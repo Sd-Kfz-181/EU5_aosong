@@ -1,0 +1,211 @@
+﻿# ============================================================================
+# --------------------------------------------------------------------------
+# 变身 CHI 兼容（Round 36）：大宋入主中原后 tag 由 GSG 变 CHI。
+#    为使本文件里的专属建筑在变身后继续可用、又不让原版大明（同为 CHI）沾光，
+#    国家门控一律写成：
+#        OR = {
+#            tag = GSG
+#            AND = {
+#                tag = CHI
+#                has_or_had_tag = GSG
+#            }
+#        }
+#    要点：
+#      · 不能只写 has_or_had_tag = GSG —— 从大宋析出的属国同样「曾为 GSG」，会被放行；
+#      · 也不能照抄原版 OR = { has_or_had_tag = ENG  has_or_had_tag = GBR } ——
+#        那样原版大明（CHI，从不曾为 GSG）也能造；
+#      · 故变身分支必须同时限定 tag = CHI。
+# --------------------------------------------------------------------------
+
+# 澳宋·两处特殊建筑
+#
+#   一、市舶港（shibogang）—— 大宋的专属港口，**只代替「船埠」wharf**，不碰港口链。
+#       port_buildings.txt 的覆写已撤（船坞/干船坞/船厂/大船厂/海军基地仍可照常建造，
+#       换时代照常升级）；改为给 town_buildings.txt 的 wharf 加
+#       country_potential = { NOT = { tag = GSG } } —— 大宋造不出船埠，只造市舶港。
+#       市舶港同时管造船与市舶（商人），故归「市民建筑」（pop_type = burghers）。
+#
+#   二、沿海制置使司（yanhaizhizhisi）—— 大宋的「海军治所」。
+#       仿 naval_governor，名额与海军治所共用 modifier:num_naval_governors；
+#       该名额默认是 0，故在 difangzhili_advance 里给了大宋 2 个。
+#       只建在与都城无水陆直连的海口，专治隔海的州岛。
+#
+# 门控原为 `tag = GSG`（不用 has_or_had_tag，否则属国也能造）；
+# 现升级为 `OR = { tag = GSG  AND = { tag = CHI  has_or_had_tag = GSG } }`，
+# 使大宋入主中原变身 CHI 后仍可建造，同时挡住原版大明。详见文首「变身 CHI 兼容」。
+# ============================================================================
+
+shibogang = { # 市舶港 —— 大宋专属港口
+	audio_tier = 2
+	is_special = yes
+	is_foreign = no
+	pop_type = burghers
+	max_levels = 3
+	increase_per_level_cost = 0.5
+	forbidden_for_estates = yes
+
+	category = naval_category
+
+	employment_size = large_foreign_trade_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = medium_port_building_time
+
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+	ai_ignore_maintenance = yes
+	ai_forbid_shutdown = yes
+
+	country_potential = {
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_variable = aosong_unlock_shibogang
+	}
+
+	# 与被它取代的「船埠」wharf 用同一判据，凡能造船埠处必能造市舶港
+	location_potential = {
+		is_coastal = yes
+	}
+
+	remove_if = {
+		owner = {
+			NOT = {
+				OR = {
+					tag = GSG
+					AND = {
+						tag = CHI
+						has_or_had_tag = GSG
+					}
+				}
+			}
+		}
+	}
+
+	unique_production_methods = {
+		shibogang_maintenance = {
+			tar = 0.5
+			naval_supplies = 0.3
+			tools = 0.4
+			lumber = 0.5
+			cloth = 0.2
+			paper = 0.2
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = port_building_construction
+
+	modifier = {
+		max_ships_built_at_same_time = 2
+		local_sailors = 0.03
+		can_build_ships_in_this_location = yes
+		harbor_suitability = 0.15
+		local_repair_speed = 0.04
+		local_ship_build_speed = 0.1
+		building_owner_maritime_presence = 0.02
+		merchant_capacity_from_building = 0.2
+		merchant_power_from_building = 0.15
+	}
+}
+
+yanhaizhizhisi = { # 沿海制置使司 —— 大宋的「海军治所」
+	audio_tier = 3
+	is_special = yes
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	important_for_UI = yes
+	forbidden_for_estates = yes
+
+	category = government_category
+
+	employment_size = large_noble_employment
+
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = government_build_time
+
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+	ai_ignore_maintenance = yes
+	ai_forbid_shutdown = yes
+	automation_build_allowed = no
+
+	country_potential = {
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_advance = difangzhili_advance
+		has_variable = aosong_unlock_yanhaizhizhisi
+	}
+
+	location_potential = {
+		is_port = yes
+		NOT = { is_connected_to_through_realm = owner.capital }
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = aosong_yanhaizhizhisi_tt
+			scope:actor = {
+				total_building_levels_including_construction:yanhaizhizhisi < {
+					value = modifier:num_naval_governors
+					subtract = total_building_levels_including_construction:naval_governor
+				}
+			}
+		}
+		owner = scope:actor #not in subjects
+		NOT = { has_building = building_type:naval_governor }
+	}
+
+	remove_if = {
+		owner = {
+			NOT = {
+				OR = {
+					tag = GSG
+					AND = {
+						tag = CHI
+						has_or_had_tag = GSG
+					}
+				}
+			}
+		}
+	}
+
+	unique_production_methods = {
+		yanhaizhizhisi_maintenance = {
+			weaponry = 0.5
+			paper = 1
+			books = 0.5
+			goods_gold = 0.1
+			naval_supplies = 0.5
+			furniture = 1
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = local_governor_construction
+
+	modifier = {
+		local_proximity_source = 70
+		local_maritime_presence = 1
+		local_sailors = 0.05
+	}
+}

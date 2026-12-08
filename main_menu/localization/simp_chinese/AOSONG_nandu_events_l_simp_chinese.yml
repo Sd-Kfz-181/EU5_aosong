@@ -1,0 +1,104 @@
+﻿l_simp_chinese:
+
+ # ================= 南渡 · 风波（.10~.14） =================
+
+ aosong_nandu.10.title: "飓风覆舟"
+ aosong_nandu.10.desc: "南海飓风一起，三日不息。新造之舶十损其三，沿海诸港屋舍倾颓，禾稼尽偃。有司奏报：漂没者众，存者嗷嗷待哺。"
+ aosong_nandu.10.a: "开仓赈济，免其租赋"
+
+ aosong_nandu.11.title: "番部夜袭"
+ aosong_nandu.11.desc: "新附之番部，本非心服。昨夜乘雨袭我屯所，杀伤戍卒数人，劫去粮械。边吏请发兵讨之。"
+ aosong_nandu.11.a: "剿抚兼施，先问其由"
+
+ aosong_nandu.12.title: "瘴疠流行"
+ aosong_nandu.12.desc: "南土卑湿，林莽之间瘴气郁结。入夏以来，戍卒与新附之民多患寒热之疾，死者相枕。医官请徙营就爽垲之地。"
+ aosong_nandu.12.a: "徙营避瘴，广施医药"
+
+ aosong_nandu.13.title: "士卒思归"
+ aosong_nandu.13.desc: "北望中原，草木皆兵。军中多有中原之人，从军既久，颇怀乡土之思。近日逃亡者渐众，将佐不能禁。"
+ aosong_nandu.13.a: "许其更代，立赏以安其心"
+
+ aosong_nandu.14.title: "粮船不继"
+ aosong_nandu.14.desc: "新附之民既众，而屯田未成，岁仰海舶转运。今岁飓风伤稼，粮船后期不至，诸州仓廪皆虚。"
+ aosong_nandu.14.a: "发帑就籴，且劝民出粟"
+
+ # ================= 南渡 · 里程碑（.20~.25） =================
+
+ aosong_nandu.20.title: "新城落成"
+ aosong_nandu.20.desc: "自浮海以来，我民所居不过旧垒；今择形胜之地，筑城凿池，列肆而居，始有城郭之观。父老相贺曰：此亦中土之风也。"
+ aosong_nandu.20.a: "赐名新城，蠲其三年之赋"
+
+ aosong_nandu.21.title: "都会初兴"
+ aosong_nandu.21.desc: "南都之外，别起一都会：舟车辐辏，商贾云集，番汉杂处，百货充牣。市舶之利，自此十倍于往岁。"
+ aosong_nandu.21.a: "设市舶司，定其税则"
+
+ aosong_nandu.22.title: "番邦来朝"
+ aosong_nandu.22.desc: "海外诸番，闻中国之礼乐衣冠，遣使奉表，愿为藩属，岁贡方物。使者言语不通，重译而达，稽首于庭下。"
+ aosong_nandu.22.a: "赐以冠带印绶，许其世守"
+
+ aosong_nandu.23.title: "版图过半"
+ aosong_nandu.23.desc: "自南洋至澳洲，可居之地已入我版图者过半。舆图之上，赤壤相连，海疆万里，皆树宋之旌节。"
+ aosong_nandu.23.a: "命史官绘图以进"
+
+ aosong_nandu.24.title: "拓地千里"
+ aosong_nandu.24.desc: "海疆之广，古未有也。南尽大洋，北接南洋，舟行数月乃穷其境。州县之设，已逾百数。"
+ aosong_nandu.24.a: "增置州县，分命长吏"
+
+ aosong_nandu.25.title: "东极新洲"
+ aosong_nandu.25.desc: "有舟自东极还，言海外别有一大陆，其地广衍无垠，其民不知耕织，其兽有巨者倍于中原之牛。举朝闻之骇然。"
+ aosong_nandu.25.a: "命博访其事，图其山川以闻"
+
+ # ================= 南洋十二国开国 =================
+
+ aosong_kaiguo.1.title: "爪哇开国"
+ aosong_kaiguo.1.desc: "爪哇在澳洲之西北，隔海相望。其地土沃民稠，稻一岁再熟，旧有满者伯夷之国。王师既至，其酋纳款请为藩属，因就其故都建府，册其长为王，使世守其土。"
+ aosong_kaiguo.1.a: "因其故都而封之"
+
+ aosong_kaiguo.2.title: "渤泥开国"
+ aosong_kaiguo.2.desc: "渤泥即婆罗洲，在爪哇之北。其地山林深阻，多大木、金砂，其民剽悍善舟。宋人既通其地，置市舶于西岸，贾舶岁至。其酋慕化，奉表称臣，愿世为外藩。"
+ aosong_kaiguo.2.a: "置市舶以通其利"
+
+ aosong_kaiguo.3.title: "吕宋开国"
+ aosong_kaiguo.3.desc: "吕宋当南海东道之冲，自澳洲北行数千里乃至。其地多良港，番舶往还必经。王师据之，筑垒列市，招徕番商；其民本以渔猎为业，见中国之文物，稍稍向化。"
+ aosong_kaiguo.3.a: "设市舶，通商贾"
+
+ aosong_kaiguo.4.title: "旧港开国"
+ aosong_kaiguo.4.desc: "旧港者，三佛齐之故都也，在苏门答腊东南，控两洋之咽喉。宋之海商旧已至此；国破之后，遗民数千家浮海据其旧城而居。及王师西巡，遂举地内附，为南洋之重镇。"
+ aosong_kaiguo.4.a: "因其旧而新之"
+
+ aosong_kaiguo.5.title: "海峡开国"
+ aosong_kaiguo.5.desc: "海峡之国，据马来半岛南端，其南即满剌加之峡 —— 海道最狭处，两洋之舟皆出于此。王师築堡于峡口，扼其要冲，凡商舶往来，皆听讥察。由是南海之利，尽归掌握。"
+ aosong_kaiguo.5.a: "置戍守峡，讥而不征"
+
+ aosong_kaiguo.6.title: "林海开国"
+ aosong_kaiguo.6.desc: "林海之国，在香料群岛之中，林木蔽天，肉蔻、丁香之属遍于山谷，番人谓之「香料之岛」。宋之贾舶求香至此，留者益众，其酋奉以为君长，请命于行在。"
+ aosong_kaiguo.6.a: "教之耕织，以化其俗"
+
+ aosong_kaiguo.7.title: "东洲开国"
+ aosong_kaiguo.7.desc: "东洲在澳洲东南，隔塔斯曼海而望。其地分为两岛，多平原丘陵，宜耕宜牧。王师浮海而东，其民未见中国之文物，奉之为主，遂建国焉。"
+ aosong_kaiguo.7.a: "抚其民，存其俗"
+
+ aosong_kaiguo.8.title: "东海开国"
+ aosong_kaiguo.8.desc: "东海之国，据新几内亚之大岛，在澳洲正北，中隔一道海峡相望。其地广袤多山，林莽深密，部落散处而无君长。王师既至，为立制度、定赋税，推一人为王，而请命于朝。"
+ aosong_kaiguo.8.a: "为之立制，使有所统"
+
+ aosong_kaiguo.9.title: "西洋开国"
+ aosong_kaiguo.9.desc: "西洋之国，即锡兰故地，在澳洲西北万里之外、印度洋之中。其地产肉桂、宝石，佛牙之塔在焉，诸番商舶多萃于此。宋之宝船西巡至此，其王请为藩属，遂建都会于科特。"
+ aosong_kaiguo.9.a: "通诸番之好"
+
+ aosong_kaiguo.10.title: "昆仑开国"
+ aosong_kaiguo.10.desc: "昆仑之国，在澳洲之西绝远处，横绝印度洋万里乃至，其地亦一大岛也。中多平原，可耕可牧，产稻与牛。王师浮海而西，穷其地而返，乃徙民实之。古人以昆仑为极西之山，故以名其国，永志故土。"
+ aosong_kaiguo.10.a: "因以为名，永志故土"
+
+ aosong_kaiguo.11.title: "大洋开国"
+ aosong_kaiguo.11.desc: "大洋之国，散在太平洋之中 —— 自澳洲东北行数千裏，岛屿星罗棋布，其最大者曰瓦胡。水草丰美，可耕可渔。王师穷其地，择其要岛立为都会，徙民实之，以通东洋之路。"
+ aosong_kaiguo.11.a: "徙民实岛，以广疆宇"
+
+ aosong_kaiguo.12.title: "琼台琉开国"
+ aosong_kaiguo.12.desc: "琼、台、琉三岛，旧隶中国，在澳洲西北数千里外。宋室既南，三岛之民犹奉正朔不绝，岁时遣使渡海而来。朝廷嘉其忠，合三岛为一国，使守南海之门户。"
+ aosong_kaiguo.12.a: "嘉其忠顺，锡以嘉名"
+
+ # ================= 南天朝面板 · 羁縻四司 =================
+
+ AOSONG_NAN_DIANZHI: "南天朝典制"
+ AOSONG_NAN_JIMI_STATUS: "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_duhufu').GetValue] 都护府 · [InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_xuanweisi').GetValue] 宣慰司 · [InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_xunjiansi').GetValue] 巡检司 · [InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_tuozhisi').GetValue] 经略司"

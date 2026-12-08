@@ -1,0 +1,105 @@
+﻿# ============================================================
+# 南天朝巡抚（aosong_nan_governor）
+#
+# 一比一复刻原版 celestial_governor（international_organization_special_statuses/middle_kingdom.txt），
+# 名额仍为 4，与 southern_middle_kingdom 的 num_of_nan_governors 变量联动。
+#
+# 澳宋化改动：
+#   · 授予条件放宽为「同区域已有南天朝巡抚」→ 改为「同区域 或 同为海外殖民地」，
+#     以便海外殖民藩属也能封疆（原版限定 capital.region 相同）
+#   · 效果加上殖民之益：殖民范围、移民规模、海军上限之属
+# ============================================================
+aosong_nan_governor = {
+	priority = 9
+
+	auto_bestowal_trigger = {
+	}
+
+	can_bestow_trigger = {
+		scope:recipient = {
+			not = {
+				country_has_special_status = {
+					type = scope:source
+					country = root
+				}
+			}
+		}
+		is_member_of_international_organization = scope:recipient
+		scope:recipient = {
+			any_international_organization_member = {
+				this != root
+				has_special_status_in_international_organization = {
+					type = scope:source
+					international_organization = scope:recipient
+				}
+				OR = {
+					# 同区域（原版之制）
+					capital.region = root.capital.region
+					# 澳宋新增：同为海外之国者亦可封疆（殖民特化）
+					AND = {
+						NOR = {
+							root.capital ?= { continent = continent:europe }
+							root.capital ?= { continent = continent:asia }
+						}
+						NOR = {
+							capital.region ?= { continent = continent:europe }
+							capital.region ?= { continent = continent:asia }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	auto_rescind_trigger = {
+		NOT = { 
+			is_member_of_international_organization = scope:recipient 
+		}
+	}
+
+	modifier = {
+		global_distance_from_capital_speed_propagation = 0.1
+		country_cabinet_efficiency = 0.1
+		monthly_legitimacy = 0.1
+		monthly_republican_tradition = 0.05
+		monthly_devotion = 0.1
+		monthly_horde_unity = 0.1
+		monthly_tribal_cohesion = 0.1
+		monthly_towards_sinicized = societal_value_large_monthly_move
+		# 澳宋新增：南天朝巡抚兼领海外开府之权
+		colonial_range_modifier = 0.1
+		colonial_migration_size_modifier = 0.15
+	}
+
+	leader_modifier = {
+		max_diplomats = 1
+		monthly_celestial_authority = 0.01
+	}
+
+	max_countries = 4
+	can_be_invited = no
+	on_bestowed_effect = {
+		scope:recipient = {
+			change_variable = {
+				name = num_of_nan_governors
+				add = 1
+			}
+		}
+	}
+	
+	on_rescinded_effect = {
+		if = {
+			limit = { 
+				scope:recipient = { var:num_of_nan_governors > 0 }
+			}
+			scope:recipient = {
+				change_variable = {
+					name = num_of_nan_governors
+					subtract = 1
+				}
+			}
+		}
+	}
+
+	map_color = define:NMapColors|INTERNATIONAL_ORGANIZATION_LEADER_COLOR
+}

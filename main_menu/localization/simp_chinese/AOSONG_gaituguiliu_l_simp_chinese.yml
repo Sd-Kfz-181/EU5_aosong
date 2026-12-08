@@ -1,0 +1,47 @@
+﻿l_simp_chinese:
+
+ # ============================================================
+ # 改土归流 · 三段式（cabinet_actions/aosong_gaituguiliu.txt）
+ #
+ # 【文案分工】
+ #   内阁行动 desc 是**效果说明**，以现代文为主、带实数；
+ #   叙述性的一句用古风起头，不与规则冲突。
+ #   修饰器 desc 同理。
+ #
+ # 【要替代的东西】
+ #   原 country_interactions/aosong_nan_tianchao.txt 的
+ #   aosong_annex_nan_tributary 一键吞并过于粗暴，
+ #   本三段式即为「别的思路」。
+ # ============================================================
+
+ # ————————————————————————————————
+ # 一 · 内阁行动
+ # ————————————————————————————————
+ aosong_gtgl_appoint_officials: "改土归流 · 派流官"
+ aosong_gtgl_appoint_officials_desc: "废其世袭土官，改派朝廷流官往莅其事。\n\n用时 2 年，开局须付一笔遣官之费。完成后：该属国控制力 +0.2%/月、渐染华风，内阁效率 -5%；其不满**大幅上升**（土酋失职，怨望生焉）。中途可停。"
+
+ aosong_gtgl_register_households: "改土归流 · 编户齐民"
+ aosong_gtgl_register_households_desc: "清查户口、登入版籍，自此按丁输赋。\n\n须先派流官。用时 2 年，须付造册之费。完成后：该属国控制力再升至 +0.3%/月；朝廷得一笔岁入，天命权威**中幅**上升；其不满**进一步上升**。中途可停。"
+
+ aosong_gtgl_establish_county: "改土归流 · 置县"
+ aosong_gtgl_establish_county_desc: "罢其国号，置为郡县，直隶朝廷。改土归流，至此而毕。\n\n须先编户齐民。用时 2 年。完成后：该属国并入版图，朝廷天命权威**大幅**上升，并得稳定度与威望。"
+
+ # ————————————————————————————————
+ # 二 · 选择目标（select_trigger 的 name 与 none_available_msg_key）
+ # ————————————————————————————————
+ aosong_gtgl_select_stage1: "择一羁縻属国派遣流官"
+ aosong_gtgl_select_stage2: "择一羁縻属国编户齐民"
+ aosong_gtgl_select_stage3: "择一羁縻属国置县"
+
+ aosong_gtgl_none_stage1: "暂无可派流官的羁縻属国（须为都护府、宣慰司、巡检司、经略司之一，且尚未开始改土归流）"
+ aosong_gtgl_none_stage2: "暂无可编户齐民的羁縻属国（须已派流官）"
+ aosong_gtgl_none_stage3: "暂无可置县的羁縻属国（须已编户齐民）"
+
+ # ————————————————————————————————
+ # 三 · 属国修饰器
+ # ————————————————————————————————
+ STATIC_MODIFIER_NAME_aosong_gtgl_liuguan_modifier: "已派流官"
+ STATIC_MODIFIER_DESC_aosong_gtgl_liuguan_modifier: "朝廷已遣流官莅事，政令始通。\n\n控制力 +0.2%/月，渐染华风；土酋失职，内阁效率 -5%。"
+
+ STATIC_MODIFIER_NAME_aosong_gtgl_bianhu_modifier: "已编户齐民"
+ STATIC_MODIFIER_DESC_aosong_gtgl_bianhu_modifier: "户口已入版籍，按丁输赋。\n\n控制力 +0.3%/月，渐染华风；内阁效率 -5%。"

@@ -1,0 +1,207 @@
+﻿l_simp_chinese:
+
+ ############################################################
+ # 澳宋「海洋帝国」系列：两洋航路 / 帝国治理 / 近代危机
+ #
+ # 键的规则与原版 DHE 一致（对照 game/main_menu/localization/simp_chinese/events/DHE/flavor_chk_l_simp_chinese.yml）：
+ #   <id>.title  —— 事件标题
+ #   <id>.entry  —— 动态历史事件列表里显示的名字（缺省就会显示成代码）
+ #   <id>.desc   —— 正文
+ #   <id>.a/b/c  —— 选项
+ # dynamic_historical_event 必须三条齐备，缺 entry 时该项在事件名录里是代码串。
+ ############################################################
+
+ # 地理名（scripted_geography）
+ aosong_new_world_geography: "东海彼岸"
+ aosong_indian_ocean_geography: "西洋航路"
+
+ ############################################################
+ # 一、两洋航路（AOSONG_ocean）
+ ############################################################
+
+ # 横绝东海
+ aosong_ocean.1.title: "横绝东海"
+ aosong_ocean.1.entry: "$aosong_ocean.1.title$"
+ aosong_ocean.1.desc: "先是，漳、泉之民习于海者言：乘东北风直行八十余日，可达日出之东有土焉。有司疑其诞，久之乃信。及至，见其地宜稻麻，其人椎髻文身，不知有宋，亦不知有元。舟师归报，请以一军戍之，或请以闲田徙罪人实其处。"
+ aosong_ocean.1.a: "置东海市舶司，徙民实之"
+ aosong_ocean.1.b: "但置戍堠，不必远略其人"
+
+ # 两洋大舶
+ aosong_ocean.2.title: "两洋大舶"
+ aosong_ocean.2.entry: "$aosong_ocean.2.title$"
+ aosong_ocean.2.desc: "海道既通，于是有议岁造巨舶往来者。舶之大者，载三千斛，一帆足以当数千人之馈运。然造一舶之费，敌中人之产十家；或言不如募海商自为之，官坐取其税，无损于国而有益于商。"
+ aosong_ocean.2.a: "官自造船，岁一再往返"
+ aosong_ocean.2.b: "听海商自造巨舶，官第取其税"
+
+ # 西出满剌加
+ aosong_ocean.3.title: "西出满剌加"
+ aosong_ocean.3.entry: "$aosong_ocean.3.title$"
+ aosong_ocean.3.desc: "自满剌加西行，水道渐阔，其地有故临、古里之属，回回、版纳之贾舟云集。其人善用海道，番货辐凑，而我朝之舶至者尚少。有司言：宜于此置市舶，收其利；或以为远方之民蛮夷错居，与之争利恐生事，不如使其修贡而已。"
+ aosong_ocean.3.a: "置市舶于诸港，与番贾争利"
+ aosong_ocean.3.b: "不与之争利，但令修贡"
+
+ # 地跨两洋
+ aosong_ocean.4.title: "地跨两洋"
+ aosong_ocean.4.entry: "$aosong_ocean.4.title$"
+ aosong_ocean.4.desc: "东至于[ShowScriptedGeographyName('aosong_new_world_geography')]，西至于[ShowScriptedGeographyName('aosong_indian_ocean_geography')]，舟舶所至，皆有官吏、有戍兵、有市舶之目。计其水程，自东极至西极，逾一岁而不能遍。史臣请上尊号，或以为名者实之宾，宜先实其内。"
+ aosong_ocean.4.a: "勒石纪功，正号两洋"
+ aosong_ocean.4.b: "名不足恃，且先实其内"
+
+ ############################################################
+ # 二、两洋帝国的治理（AOSONG_empire）
+ ############################################################
+
+ # 两都之议
+ aosong_empire.1.title: "两都之议"
+ aosong_empire.1.entry: "$aosong_empire.1.title$"
+ aosong_empire.1.desc: "行在偏在海隅，而西事日繁。自西陲奏事者，往返经年，事多后时。或请迁都于两洋之中，使东西道里适均；或请于西陲别置行台，事从中制而国都不动；亦有以太祖以来根本之地不可轻去为言者。"
+ aosong_empire.1.a: "迁都兴海，改号东京"
+ aosong_empire.1.a_tt: "国都迁于兴海，兴海升为大都会并改号东京；旧都大梁发展度之高出部分转入新都，并每年自大梁迁民实之，凡十年"
+ aosong_empire.1.b: "西陲别置行台，事从中制"
+ aosong_empire.1.c: "仍都行在，不必纷更"
+ aosong_empire.1.c_tt: "安抚使司（地方总督府）名额 +1；大梁得「旧都增缮」之益三十年"
+
+ # 经略使坐大
+ aosong_empire.2.title: "经略使坐大"
+ aosong_empire.2.entry: "$aosong_empire.2.title$"
+ aosong_empire.2.desc: "海外诸州各有经略使之设，其初不过督耕戍、通市舶而已。历年既久，擅征税、擅调兵、擅补官吏，岁入不入于司农，而幕府自给。至有一州之地，父死子继，朝廷莫能问。宰执以为此非长久之计，请更定其制。"
+ aosong_empire.2.a: "削其兵权，别置流官"
+ aosong_empire.2.b: "因其旧任，宠以虚衔而縻之"
+ aosong_empire.2.c: "分其壤地，众建而少其力"
+
+ # 侨籍请开科
+ aosong_empire.3.title: "侨籍请开科"
+ aosong_empire.3.entry: "$aosong_empire.3.title$"
+ aosong_empire.3.desc: "流寓海外者历年滋久，其子孙生长异域，亦诵《诗》《书》、习帖括，间有俊髦。今年春榜既放，彼中人士无一与者，群诣有司陈诉：同为编户，何以独外朝廷？礼部议持两端。"
+ aosong_empire.3.a: "许流寓之民一体应试"
+ aosong_empire.3.b: "别立侨籍，定额取中"
+ aosong_empire.3.c: "远方士子，不当与中土同科"
+
+ # 海禁之议
+ aosong_empire.4.title: "海禁之议"
+ aosong_empire.4.entry: "$aosong_empire.4.title$"
+ aosong_empire.4.desc: "海贾之利日厚，而沿海奸民借市舶之名私通番舶者亦日众。台谏以为不如申明祖宗之令，片板不许下海；大农以为岁入之半出于市舶，禁之则国用不足，且失业之民必为盗。"
+ aosong_empire.4.a: "开关通商，官置市舶以领其事"
+ aosong_empire.4.b: "片板不许下海"
+
+ # 西贾求通市
+ aosong_empire.5.title: "西贾求通市"
+ aosong_empire.5.entry: "$aosong_empire.5.title$"
+ aosong_empire.5.desc: "有西海之贾破浪东来，其舟制精利，铳炮亦锐。其使者伏谒行在，请立番坊、通互市，愿岁输其税。其人言语不通，状貌诡异，或言宜羁縻之而收其利，或言恐其为患于久远。"
+ aosong_empire.5.a: "许之，划一岛以处其贾"
+ aosong_empire.5.b: "限一处互市，不得入内地"
+ aosong_empire.5.c: "却其使，绝互市之请"
+
+ ############################################################
+ # 三、近代危机（AOSONG_crisis）
+ ############################################################
+
+ # 白银涌至
+ aosong_crisis.1.title: "白银涌至"
+ aosong_crisis.1.entry: "$aosong_crisis.1.title$"
+ aosong_crisis.1.desc: "东海彼岸岁出白银，舶载而来者岁增数倍。钱多而物不加多，于是米薪之属，视三十年前贵至三倍。农夫终岁勤动，而所得之值不给日用；行商坐贾反以其间牟大利。"
+ aosong_crisis.1.a: "行钱法，收洋钱以归官"
+ aosong_crisis.1.b: "百货畸贵亦其常，听之于市"
+ aosong_crisis.1.c: "禁洋钱，毋使入境"
+
+ # 海外会社
+ aosong_crisis.2.title: "海外会社"
+ aosong_crisis.2.entry: "$aosong_crisis.2.title$"
+ aosong_crisis.2.desc: "侨籍之民远居重洋，官府法令有所不及，于是自结会社以相保：赒其贫乏，理其争讼，甚者自置簿书、自敛丁税。其渠帅之令行于一乡，较有司之命为速。有司请治其罪。"
+ aosong_crisis.2.a: "编入保甲，令其输赋当差"
+ aosong_crisis.2.b: "招其渠帅，授以官爵"
+ aosong_crisis.2.c: "发兵剿之，以儆其余"
+
+ # 伏阙请立章程
+ aosong_crisis.3.title: "伏阙请立章程"
+ aosong_crisis.3.entry: "$aosong_crisis.3.title$"
+ aosong_crisis.3.desc: "海外诸州既设谘议，归国之士习闻其说。今年春，太学生与侨籍举人联名伏阙上书，大略言：商税岁增而民不得以预其议，赋役日重而输者不得问其数。请颁定章程，许民举士人以议国事。——解锁[ShowLawName('aosong_zhangcheng_law')]：开议院 / 立谘议 / 严禁朋党，三法选一颁行，余者日后可自行改行。"
+ aosong_crisis.3.a: "许开议院，颁定章程"
+ aosong_crisis.3.b: "徐徐图之，先立谘议"
+ aosong_crisis.3.c: "斥其请，严朋党之禁"
+ aosong_crisis.3.a_tt: "[ShowLawName('aosong_zhangcheng_law')]改行[ShowPolicyName('aosong_yiyuan')]"
+ aosong_crisis.3.b_tt: "[ShowLawName('aosong_zhangcheng_law')]改行[ShowPolicyName('aosong_ziyi')]"
+ aosong_crisis.3.c_tt: "[ShowLawName('aosong_zhangcheng_law')]改行[ShowPolicyName('aosong_jindang')]"
+
+ # 藩服离心
+ aosong_crisis.4.title: "藩服离心"
+ aosong_crisis.4.entry: "$aosong_crisis.4.title$"
+ aosong_crisis.4.desc: "海外诸部初以中朝兵威故，列为藩服。历年既久，其酋不出境一步，岁时贡使亦不复至，而于其境内自置官属、自铸钱币。或言宜乘其未叛收其权；或言彼地悬隔万里，绳以内地文法，适足偾事。"
+ aosong_crisis.4.a: "收其权，尽委之朝廷"
+ aosong_crisis.4.b: "因其旧俗而抚之，不必绳以文法"
+
+ ############################################################
+ # 国家修正显示名（static_modifiers/AOSONG_ocean_modifiers.txt）
+ # 名字键必须带 STATIC_MODIFIER_NAME_ 前缀，裸键无效
+ ############################################################
+
+ STATIC_MODIFIER_NAME_aosong_transpacific_route: "东海市舶"
+ STATIC_MODIFIER_NAME_aosong_transpacific_route_desc: "通东洋之航路，税入与舟师日盛。"
+ STATIC_MODIFIER_NAME_aosong_eastern_outpost: "海外戍堠"
+ STATIC_MODIFIER_NAME_aosong_eastern_outpost_desc: "只设戍守，不与远人相接。"
+ STATIC_MODIFIER_NAME_aosong_state_galleon: "官营造舶"
+ STATIC_MODIFIER_NAME_aosong_state_galleon_desc: "巨舶官造，利归公上。"
+ STATIC_MODIFIER_NAME_aosong_private_shipping: "商舶承课"
+ STATIC_MODIFIER_NAME_aosong_private_shipping_desc: "海商自造巨舶，官收其税。"
+ STATIC_MODIFIER_NAME_aosong_indian_emporium: "西洋市舶"
+ STATIC_MODIFIER_NAME_aosong_indian_emporium_desc: "于西洋诸港置市舶，与番贾争利。"
+ STATIC_MODIFIER_NAME_aosong_tribute_sea: "西洋修贡"
+ STATIC_MODIFIER_NAME_aosong_tribute_sea_desc: "不与争利，远方之国但修职贡。"
+ STATIC_MODIFIER_NAME_aosong_two_oceans: "两洋之号"
+ STATIC_MODIFIER_NAME_aosong_two_oceans_desc: "东至于东海彼岸，西至于西洋航路。"
+ STATIC_MODIFIER_NAME_aosong_consolidate_core: "先实内地"
+ STATIC_MODIFIER_NAME_aosong_consolidate_core_desc: "不务虚名，专力于内政。"
+ STATIC_MODIFIER_NAME_aosong_dual_capital: "两都并建"
+ STATIC_MODIFIER_NAME_aosong_dual_capital_desc: "迁都以便两洋，号令均而易达。"
+ STATIC_MODIFIER_NAME_aosong_western_regency: "西陲行台"
+ STATIC_MODIFIER_NAME_aosong_western_regency_desc: "西事付之行台，国都仍旧。"
+ STATIC_MODIFIER_NAME_aosong_status_quo_court: "仍都行在"
+ STATIC_MODIFIER_NAME_aosong_status_quo_court_desc: "不迁不更，务在安静；另增一安抚使司（地方总督府）名额。"
+ STATIC_MODIFIER_NAME_aosong_dongjing_capital: "定都东京"
+ STATIC_MODIFIER_NAME_aosong_dongjing_capital_desc: "銮舆既东，兴海改号东京，百司自大梁徙焉；威望、正统岁有所增，而勋旧不无怨望。"
+ STATIC_MODIFIER_NAME_aosong_daliang_legacy: "旧都增缮"
+ STATIC_MODIFIER_NAME_aosong_daliang_legacy_desc: "大梁虽不为都，宫府犹在，增缮城郭，发展之效增 15%，民怨亦减。"
+ STATIC_MODIFIER_NAME_aosong_centralize_colonies: "削落归流"
+ STATIC_MODIFIER_NAME_aosong_centralize_colonies_desc: "经略之权尽归朝廷。"
+ STATIC_MODIFIER_NAME_aosong_entrench_governors: "经略世守"
+ STATIC_MODIFIER_NAME_aosong_entrench_governors_desc: "因其旧任而縻之，威惠行于海外。"
+ STATIC_MODIFIER_NAME_aosong_divide_provinces: "众建少力"
+ STATIC_MODIFIER_NAME_aosong_divide_provinces_desc: "分其壤地，使不得相属。"
+ STATIC_MODIFIER_NAME_aosong_overseas_exam: "侨籍一体应试"
+ STATIC_MODIFIER_NAME_aosong_overseas_exam_desc: "远方之士与诸夏同科。"
+ STATIC_MODIFIER_NAME_aosong_exam_quota: "别立侨籍定额"
+ STATIC_MODIFIER_NAME_aosong_exam_quota_desc: "分额取士，以安土著之心。"
+ STATIC_MODIFIER_NAME_aosong_exam_refused: "不纳远方之士"
+ STATIC_MODIFIER_NAME_aosong_exam_refused_desc: "侨人失望，怨归于上。"
+ STATIC_MODIFIER_NAME_aosong_open_seas: "开关通商"
+ STATIC_MODIFIER_NAME_aosong_open_seas_desc: "海贾四集，百货流通。"
+ STATIC_MODIFIER_NAME_aosong_maritime_ban: "海禁"
+ STATIC_MODIFIER_NAME_aosong_maritime_ban_desc: "片板不许下海，利入于官而怨亦归之。"
+ STATIC_MODIFIER_NAME_aosong_foreign_factory: "番舶商馆"
+ STATIC_MODIFIER_NAME_aosong_foreign_factory_desc: "许西贾立馆，收其税而制其出入。"
+ STATIC_MODIFIER_NAME_aosong_single_port: "一口互市"
+ STATIC_MODIFIER_NAME_aosong_single_port_desc: "限地通市，不得入于内地。"
+ STATIC_MODIFIER_NAME_aosong_close_doors: "闭关绝市"
+ STATIC_MODIFIER_NAME_aosong_close_doors_desc: "却其使、绝其市，国体自尊。"
+ STATIC_MODIFIER_NAME_aosong_silver_reform: "行钱法"
+ STATIC_MODIFIER_NAME_aosong_silver_reform_desc: "收洋钱归于官，平市价之争。"
+ STATIC_MODIFIER_NAME_aosong_silver_flood: "洋钱涌贵"
+ STATIC_MODIFIER_NAME_aosong_silver_flood_desc: "钱多物少，百货腾踊。"
+ STATIC_MODIFIER_NAME_aosong_silver_ban: "禁洋钱"
+ STATIC_MODIFIER_NAME_aosong_silver_ban_desc: "洋钱不得入境，商贾不便。"
+ STATIC_MODIFIER_NAME_aosong_baojia_abroad: "侨乡保甲"
+ STATIC_MODIFIER_NAME_aosong_baojia_abroad_desc: "会社之众编入保甲，输赋当差。"
+ STATIC_MODIFIER_NAME_aosong_company_coopeted: "授职羁縻"
+ STATIC_MODIFIER_NAME_aosong_company_coopeted_desc: "招其渠帅，假以名器。"
+ STATIC_MODIFIER_NAME_aosong_company_crushed: "剿抚既定"
+ STATIC_MODIFIER_NAME_aosong_company_crushed_desc: "以兵威临之，会社旋定。"
+ STATIC_MODIFIER_NAME_aosong_constitutional: "颁定章程"
+ STATIC_MODIFIER_NAME_aosong_constitutional_desc: "许民举士以议国事。"
+ STATIC_MODIFIER_NAME_aosong_delayed_charter: "缓图新政"
+ STATIC_MODIFIER_NAME_aosong_delayed_charter_desc: "事未即行，士论稍稍失望。"
+ STATIC_MODIFIER_NAME_aosong_refuse_charter: "严朋党之禁"
+ STATIC_MODIFIER_NAME_aosong_refuse_charter_desc: "斥请者为朋党，士心益离。"
+ STATIC_MODIFIER_NAME_aosong_recentralize: "权归朝廷"
+ STATIC_MODIFIER_NAME_aosong_recentralize_desc: "藩服之权尽收之，法令一出于上。"
+ STATIC_MODIFIER_NAME_aosong_autonomy_accepted: "因其旧俗"
+ STATIC_MODIFIER_NAME_aosong_autonomy_accepted_desc: "万里悬隔，听其自为。"

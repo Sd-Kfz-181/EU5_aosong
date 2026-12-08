@@ -1,0 +1,17 @@
+﻿
+colors = {
+
+
+	map_GSG = rgb { 141 35 41 }
+
+	map_GSL = rgb { 36 96 148 }
+        map_song = rgb { 129 31 40 }
+
+
+	
+
+
+	map_GSM = rgb { 30 130 120 }
+
+}
+

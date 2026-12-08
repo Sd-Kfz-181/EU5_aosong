@@ -1,0 +1,63 @@
+﻿# ============================================================
+# 南天朝敕令的落地修正（原版同名修正见 static_modifiers/country.txt）
+# 搬自原版，仅改名 + 改注释；数值一律不动。
+# 名字供 generic_actions/aosong_nan_tianchao.txt 的颁行敕令使用。
+# ============================================================
+nan_expanded_palace_bureaucracy = { #若改此修正，南天朝律令 aosong_nan_chiling 里的对应政策也要改
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = 0.15
+}
+
+nan_conducted_population_census = { #若改此修正，南天朝律令 aosong_nan_chiling 里的对应政策也要改
+	game_data = {
+		category = country
+	}
+	tax_income_efficiency = large_tax_income_efficiency_bonus
+	global_monthly_control = 0.001
+}
+
+nan_increased_tariff_control = { #若改此修正，南天朝律令 aosong_nan_chiling 里的对应政策也要改
+	game_data = {
+		category = country
+	}
+	selling_efficiency = small_trade_efficiency_bonus
+}
+
+nan_issued_great_warnings = { #若改此修正，南天朝律令 aosong_nan_chiling 里的对应政策也要改
+	game_data = {
+		category = country
+	}
+	revoke_privilege_cost_modifier = -0.1
+	global_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+nan_commenced_infrastructure_works = { #若改此修正，南天朝律令 aosong_nan_chiling 里的对应政策也要改
+	game_data = {
+		category = country
+	}
+	global_road_building_time = -0.05
+	build_gravel_road_cost_modifier = -0.15
+	build_paved_road_cost_modifier = -0.15
+	build_modern_road_cost_modifier = -0.15
+}
+
+nan_reinforced_fortifications = { #若改此修正，南天朝律令 aosong_nan_chiling 里的对应政策也要改
+	game_data = {
+		category = country
+	}
+	global_fort_build_buildings_efficiency = 0.2
+}
+
+# ============================================================
+# 澳宋远航归来（events/aosong_nan_voyage.txt 的 .2 用）
+# ============================================================
+aosong_voyage_returns = {
+	game_data = {
+		category = country
+	}
+	trade_income = 0.05
+	global_merchant_power = 0.05
+	diplomatic_reputation = 1
+}

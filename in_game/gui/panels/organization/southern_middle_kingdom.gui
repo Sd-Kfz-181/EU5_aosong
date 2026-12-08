@@ -1,0 +1,287 @@
+# ============================================================
+# 南天朝（southern_middle_kingdom）组织面板主题
+#
+# 一比一复刻原版 middle_kingdom.gui：装饰、卡背、旗帜框、分隔线、
+# 信息头背景（middlekingdom_*.dds）全部沿用，故界面与天朝一般无二。
+#
+# 三处有意不同：
+#   1. 律令页签文字改为 NAN_TIANCHAO_LAWS（南天朝律令）
+#   2. 删去 payee_block / payment_block / payers_list_block 三处翻转 ——
+#      原版天朝是「天子付钱给众属国」，故原版把「付款国/受款国」标签对调；
+#      南天朝是「属国纳贡于天子」（aosong_nan_tribute），付款方本就是众属国、
+#      受款方本就是天子，用 panels/organization 的默认块即为正解。
+#   3. 「探索」页签不再用原版天朝的宝船巡行（那套写死 middle_kingdom），
+#      改挂澳宋自家的远航：可见性由天子身上的 enabled_aosong_voyages 变量控制，
+#      内容显示 aosong_voyage_running 全局量所代表的状态。
+# ============================================================
+organization_geodiplomatic_theme = {
+	blockoverride "organization_laws_tab_text" {
+		text = "NAN_TIANCHAO_LAWS"
+	}
+
+	blockoverride "io_decoration" {
+		allow_outside = yes
+		alwaystransparent = yes
+		icon = {
+			size = {555 262}
+			alwaystransparent = yes
+			texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_header.dds"
+			texture_density = 2
+			parentanchor = hcenter|top
+			position = {0 -40}
+		}
+		widget = {
+			size = {71 49}
+			parentanchor = right|top
+			position = {0 21}
+			allow_outside = yes
+
+			country_flag_mid = {
+				parentanchor = center
+				datacontext = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry]"
+			}
+			icon = {
+				size = {100% 100%}
+				ignore_layout = yes
+				texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_flag_decor.dds"
+				texture_density = 2
+			}
+		}
+	}
+	# ---- 仿神罗「帝国宪法」：打开律目大按钮，并把羁縻四司的现状列在其下 ----
+	#
+	# 【神罗的帝国宪法到底是什么】它**不是**一个独立页签 ——
+	# hre.gui:14 只是把左上角 common_ios_subheader_select_menu_button 的标题
+	# 写成了 IMPERIAL_CONSTITUTION，点进去就是律目（帝国政策）界面。
+	# 南天朝本就有十组律目，故照抄这个思路即可，不必去动
+	# common.gui 的 header_secondary_tabs（那里面 blockoverride "content"
+	# 会把所有页签一起替换掉，风险极大）。
+	#
+	# 第二行取领袖国（大宋）的变量显示羁縻四司的数量；
+	# 取法照原版先例：
+	#   gui/panels/organization/hre.gui 一带的
+	#   InternationalOrganizationsView.GetInternationalOrganization
+	#     .GetLeaderCountry.MakeScope.GetVariable
+	blockoverride "common_ios_subheader_select_menu_button" {
+		visible = yes
+	}
+
+	blockoverride "select_menu_button_text" {
+		text_single = {
+			margin_bottom = 3
+			align = left
+			autoresize = yes
+			minimumsize = { 150 18 }
+			maximumsize = { 150 18 }
+			fontsize = 14
+			text = "AOSONG_NAN_DIANZHI"
+		}
+		text_single = {
+			align = left
+			autoresize = yes
+			minimumsize = { 153 10 }
+			maximumsize = { 153 12 }
+			fontsize = 11
+			text = "AOSONG_NAN_JIMI_STATUS"
+			default_format = "#yellow_titles"
+		}
+	}
+
+	blockoverride "extra_titles_flag_overview" {}
+
+	blockoverride "common_ios_subheader_left_data_properties" {}
+
+	blockoverride "members_card_header_properties" {
+		using = bg_card_header_01_geopolitics
+		background = {
+			texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
+			texture_density = 2
+			spriteType = corneredstretched
+			spriteborder = {20 20}
+		}
+	}
+
+	blockoverride "bg_card_action" {
+		using = bg_card_header_01_geopolitics
+		background = {
+			texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
+			texture_density = 2
+			spriteType = corneredstretched
+			spriteborder = {20 20}
+			margin = {2 2}
+			margin_bottom = 3
+			alpha = 0.6
+			modify_texture = {
+				using = color_black_texture
+				blend_mode = multiply
+			}
+		}
+		background = {
+			texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
+			texture_density = 2
+			spriteType = corneredstretched
+			spriteborder = {20 20}
+			margin = {2 2}
+		}
+	}
+
+	blockoverride "common_ios_subheader_properties" {
+		layoutpolicy_horizontal = expanding
+		size = { -1 40 }
+	}
+
+	
+
+
+	blockoverride "common_ios_subheader_right_data_properties" {}
+
+	blockoverride "common_ios_subheader_decor" {}
+
+	blockoverride "ios_information_header_bg" {
+		background = {
+			texture = "gfx/interface/cards/paper_card_fancy_01.dds"
+			texture_density = 2
+			spriteType = corneredstretched
+			spriteborder = { 100 100 }
+			margin = {-17 -2}
+
+			modify_texture = {
+				using = color_paper_texture
+			}
+			modify_texture = {
+				using = color_black_texture
+				alpha = 0.3
+			}
+			modify_texture = {
+				using = overlay_paper_03
+			}
+			modify_texture = {
+				using = overlay_cloth_texture
+				blend_mode = overlay
+				alpha = 0.2
+			}
+		}
+		
+		background = {
+			texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_maincard_decor.dds"
+			texture_density = 2
+			spriteType = corneredstretched
+			spriteBorder = {20 0}
+			margin = {-15 -2}
+		}
+	}
+	blockoverride "country_header_orientation" {margin = {27 -7}
+	}
+	blockoverride "divider_flavor_01_layout_size" {layoutpolicy_vertical = fixed
+		size = {10 40}
+	}
+	blockoverride "divider_flavor_01_visible"{visible = no}
+	
+	blockoverride "country_header_religion_margin"{ margin_bottom = 3
+		margin_left = 15
+	}
+
+	blockoverride "organization_custom_tab_visible" {
+		visible = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('enabled_aosong_voyages').IsSet]"
+	}
+
+	blockoverride "organization_custom_tab_text" {
+		text = "AOSONG_NAN_EXPEDITION"
+	}
+
+	blockoverride "organization_custom_tab_tooltip" {
+		tooltipwidget = {
+			ConceptTooltipType = {
+				blockoverride "title_icon" {
+					icon = {
+						texture = "gfx/interface/icons/international_organizations/variables/celestial_authority.dds"
+						using = tooltip_concept_title_icon_size
+					}
+				}
+				blockoverride "title_text" {
+					block "title" {
+						text = "AOSONG_NAN_EXPEDITION"
+					}
+				}
+				blockoverride "tooltip_content" {
+					TooltipTextBlock = {
+						blockoverride "text" {
+							text = "AOSONG_NAN_EXPEDITION_TT_TEXT"
+						}
+					}
+					TooltipFlavorTextBlock = {
+						blockoverride "text" {
+							text = "AOSONG_NAN_EXPEDITION_TT_FLAVOR"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	blockoverride "organization_custom_content_visible" {
+		visible = "[InternationalOrganizationsView.Vars.HasValue( 'organizations', 'custom' )]"
+	}
+
+	blockoverride "organization_custom_content" {
+		spacing = 5
+
+		# 有远航在途
+		info_list_dump_card = {
+			visible = "[GetGlobalVariable('aosong_voyage_running').IsSet]"
+			blockoverride bg_sit_info_list_color {
+				using = bg_card_header_01_geopolitics
+				background = {
+					texture = "	gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
+					texture_density = 2
+					spriteType = corneredstretched
+					spriteborder = {20 20}
+				}
+			}
+			blockoverride card_title {
+				text = "AOSONG_NAN_EXPEDITION_RUNNING"
+			}
+			blockoverride card_subtitle {
+				text = "AOSONG_NAN_EXPEDITION_HOW_TO"
+			}
+			blockoverride info_content {
+				text_multi = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 30 }
+					autoresize = yes
+					align = left|nobaseline
+					text = "AOSONG_NAN_EXPEDITIONS_INFO"
+				}
+			}
+		}
+
+		# 无远航在途
+		info_list_dump_card = {
+			visible = "[Not(GetGlobalVariable('aosong_voyage_running').IsSet)]"
+			blockoverride bg_sit_info_list_color {
+				using = bg_card_header_01_geopolitics
+				background = {
+					texture = "	gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
+					texture_density = 2
+					spriteType = corneredstretched
+					spriteborder = {20 20}
+				}
+			}
+			blockoverride card_title {
+				text = "AOSONG_NAN_NO_EXPEDITION"
+			}
+			blockoverride card_subtitle {
+				text = "AOSONG_NAN_EXPEDITION_HOW_TO"
+			}
+			blockoverride info_content {
+				text_multi = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 30 }
+					autoresize = yes
+					align = left|nobaseline
+					text = "AOSONG_NAN_EXPEDITIONS_INFO"
+				}
+			}
+		}
+	}
+}

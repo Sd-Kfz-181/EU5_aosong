@@ -1,0 +1,58 @@
+﻿###############################################################
+# 南渡里程碑 · 开局快照
+#
+# 【为什么需要它】里程碑原按「当前总量」判定，而大宋开局就有 73 个地点、
+#   都城 maung 还是 megalopolis —— 于是「第一座城」「第一座新城」开局白送。
+#   用户要求：开局那些地方无效，只认开局之后新取得的。
+#
+# 【为什么不在 start 文件里做】main_menu/setup/start/ 不支持任意 effect
+#   （原版该目录 11 个文件无一例 `effect = {`），只能走 monthly_country_pulse。
+#
+# 【变量作用域】地点变量写在**地点作用域**内，原版铁证：
+#   events/situations/black_death.txt:1468
+#     every_owned_location = { limit = { has_variable = plagued_locations_variable } ... }
+#   events/situations/little_ice_age.txt:2084 同上
+#   events/economy/industrialization_events.txt:1503 在地点上 set_variable
+#   `set_variable = 变量名`（不带值的简写）全库 503 处。
+#
+# 【只跑一次】靠国家变量 aosong_start_snapshot_done 做幂等闸门；
+#   里程碑 trigger 里也要求它存在，双保险。
+#
+# 本文件由 .workbuddy/gen_r22_nandu.py 生成。
+###############################################################
+
+# 开局快照：给已拥有的地点与已有的属国打标记
+#
+# 【为什么是两组地点标记】若只打一组「开局拥有的全部地点」，会造出死结：
+#   .21 要求 city/megalopolis 且 NOT 开局标记，而都城 maung 本就是 megalopolis、
+#   开局 73 个地点全被标记 —— 玩家在**旧地上升级建城**就永远不算数，
+#   .21 只能靠征服外国城镇才能拿到。故按里程碑语义分两组：
+#     aosong_start_held_location   开局拥有的**全部**地点 → .24 拓地千里
+#     aosong_start_urban_location  开局就已是**城镇级**的  → .20 新城落成 / .21 都会初兴
+aosong_nandu_snapshot_start = {
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_start_snapshot_done }
+		}
+		# ① 开局拥有的全部地点
+		every_owned_location = {
+			set_variable = aosong_start_held_location
+		}
+		# ② 开局就已是城镇级的地点（在乡野之上新筑的城，其地本无此标记，仍算数）
+		every_owned_location = {
+			limit = {
+				OR = {
+					location_rank ?= location_rank:town
+					location_rank ?= location_rank:city
+					location_rank ?= location_rank:megalopolis
+				}
+			}
+			set_variable = aosong_start_urban_location
+		}
+		# ③ 开局的属国
+		every_subject = {
+			set_variable = aosong_start_subject
+		}
+		set_variable = aosong_start_snapshot_done
+	}
+}

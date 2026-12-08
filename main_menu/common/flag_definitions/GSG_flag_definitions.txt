@@ -1,0 +1,80 @@
+﻿GSG = { # Great Song
+	flag_definition = {
+		coa = CSO_dragon_0
+		priority = 1
+	}
+}
+
+GSA = { # 爪哇
+	flag_definition = {
+		coa = GSA_dragon
+		priority = 1
+	}
+}
+GSB = { # 渤泥
+	flag_definition = {
+		coa = GSB_dragon
+		priority = 1
+	}
+}
+GSC = { # 吕宋
+	flag_definition = {
+		coa = GSC_dragon
+		priority = 1
+	}
+}
+GSD = { # 旧港
+	flag_definition = {
+		coa = GSD_dragon
+		priority = 1
+	}
+}
+GSE = { # 海峡
+	flag_definition = {
+		coa = GSE_dragon
+		priority = 1
+	}
+}
+GSF = { # 林海
+	flag_definition = {
+		coa = GSF_dragon
+		priority = 1
+	}
+}
+GSH = { # 东洲
+	flag_definition = {
+		coa = GSH_dragon
+		priority = 1
+	}
+}
+GSI = { # 东海
+	flag_definition = {
+		coa = GSI_dragon
+		priority = 1
+	}
+}
+GSJ = { # 西洋
+	flag_definition = {
+		coa = GSJ_dragon
+		priority = 1
+	}
+}
+GSK = { # 昆仑
+	flag_definition = {
+		coa = GSK_dragon
+		priority = 1
+	}
+}
+GSL = { # 大洋
+	flag_definition = {
+		coa = GSL_dragon
+		priority = 1
+	}
+}
+
+GSM = { # 琼台琉
+	flag_definition = {
+		coa = GSM_dragon
+		priority = 1
+	}
+}

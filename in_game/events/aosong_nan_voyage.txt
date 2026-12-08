@@ -1,0 +1,59 @@
+﻿# ============================================================
+# 澳宋远航（aosong_nan_voyage）
+#
+# .1 出发 —— 由 generic_actions 的 aosong_start_nan_voyage 触发
+# .2 归来 —— 由 .1 延时触发，给声望、正统与市舶之益，并清掉全局量
+# ============================================================
+namespace = aosong_nan_voyage
+
+aosong_nan_voyage.1 = {
+	type = country_event
+	category = situation_event
+	title = aosong_nan_voyage.1.title
+	desc = aosong_nan_voyage.1.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		change_gold_effect = { scale = -3 }
+	}
+
+	option = {
+		name = aosong_nan_voyage.1.a
+		add_prestige = prestige_weak_bonus
+		trigger_event_non_silently = { id = aosong_nan_voyage.2  days = { 365 730 } }
+	}
+}
+
+aosong_nan_voyage.2 = {
+	type = country_event
+	category = situation_event
+	title = aosong_nan_voyage.2.title
+	desc = aosong_nan_voyage.2.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		remove_global_variable = aosong_voyage_running
+	}
+
+	option = {
+		name = aosong_nan_voyage.2.a
+		add_prestige = prestige_mild_bonus
+		add_legitimacy = legitimacy_weak_bonus
+		# 澳宋新增：宝船远航宣威海外，归来则天子威仪益隆（+10）。
+		change_nan_celestial_authority = { value = celestial_authority_mild_bonus }
+		add_country_modifier = {
+			modifier = aosong_voyage_returns
+			years = 10
+		}
+	}
+}

@@ -1,0 +1,35 @@
+﻿##############################################
+# 南天朝国际组织 —— 权威脚本
+#
+# 原版 change_celestial_authority 写死了
+#   international_organization:middle_kingdom ?= { ... }
+# 南天朝若直接沿用，权威增减会落到原版天朝头上；若原版天朝不存在则完全空转。
+# 故此另起一套指向 southern_middle_kingdom 的脚本，mod 内一律改用本键。
+#
+# 文本键沿用原版 change_celestial_authority_text（其本地化为通用的
+# ADD_CELESTIAL_AUTHORITY 系列，不含组织名，可安全复用）。
+##############################################
+
+change_nan_celestial_authority = {
+	international_organization:southern_middle_kingdom ?= {
+		custom_description = {
+			text = change_celestial_authority_text
+			value = $value$
+			change_variable = {
+				name = celestial_authority
+				add = $value$
+			}
+			if = {
+				limit = { has_variable = celestial_authority }
+				if = {
+					limit = { var:celestial_authority > 100 }
+					set_variable = { name = celestial_authority value = 100 }
+				}
+				if = {
+					limit = { var:celestial_authority < 0 }
+					set_variable = { name = celestial_authority value = 0 }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,101 @@
+﻿### GSG 圣地：地点插图
+#
+# 地点插图按 tag 分层显示，同一层内 priority 大者优先。
+# 原版圣地纪念层用 tag = "monuments2"，DLC d017_sacred_sites_pack 正是把插画挂进该层；
+# 这里沿用同一层，为本 mod 的圣地地点指定「孔庙」那张插画。
+#
+# 插画资源来自 DLC d017_sacred_sites_pack，故 trigger 带 has_local_dlc 判定：
+# 未启用该 DLC 时本条目不生效，地点会退回默认插图（不会出现坏图）。
+
+gsg_holy_site_images = {
+	tag = "monuments2"
+
+	# 大梁城 daliangcheng / 普济天后宫 pujitianhougong
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/location/holy_sites/asian/temple_confucius_metadata_os5115x848_d2500x125.dds"
+		priority = 10
+		scope = location
+		trigger = {
+			has_local_dlc = "d017_sacred_sites_pack"
+			this = location:maung
+		}
+	}
+
+	# 玄元景明宫 xuanyuanjingminggong
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/location/holy_sites/asian/temple_confucius_metadata_os5115x848_d2500x125.dds"
+		priority = 10
+		scope = location
+		trigger = {
+			has_local_dlc = "d017_sacred_sites_pack"
+			this = location:koko_bera
+		}
+	}
+
+	# 太和元妙宫 taiheyuanmiaogong
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/location/holy_sites/asian/temple_confucius_metadata_os5115x848_d2500x125.dds"
+		priority = 10
+		scope = location
+		trigger = {
+			has_local_dlc = "d017_sacred_sites_pack"
+			this = location:nimanburu
+		}
+	}
+
+	# 玉衡峰 yuhengfeng
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/location/holy_sites/asian/temple_confucius_metadata_os5115x848_d2500x125.dds"
+		priority = 10
+		scope = location
+		trigger = {
+			has_local_dlc = "d017_sacred_sites_pack"
+			this = location:wujal_wujal
+		}
+	}
+
+	# 天涯海角 tianyahaijiao
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/location/holy_sites/asian/temple_confucius_metadata_os5115x848_d2500x125.dds"
+		priority = 10
+		scope = location
+		trigger = {
+			has_local_dlc = "d017_sacred_sites_pack"
+			this = location:toogee
+		}
+	}
+
+	# 崖山 yashan
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/location/holy_sites/asian/temple_confucius_metadata_os5115x848_d2500x125.dds"
+		priority = 10
+		scope = location
+		trigger = {
+			has_local_dlc = "d017_sacred_sites_pack"
+			this = location:xinhui
+		}
+	}
+
+	# 净海祠 jinghaici
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/location/holy_sites/asian/temple_confucius_metadata_os5115x848_d2500x125.dds"
+		priority = 10
+		scope = location
+		trigger = {
+			has_local_dlc = "d017_sacred_sites_pack"
+			this = location:tiwi
+		}
+	}
+
+	# 皇陵坛 huanglingtan
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/location/holy_sites/asian/temple_confucius_metadata_os5115x848_d2500x125.dds"
+		priority = 10
+		scope = location
+		trigger = {
+			has_local_dlc = "d017_sacred_sites_pack"
+			this = location:larrakia
+		}
+	}
+
+}

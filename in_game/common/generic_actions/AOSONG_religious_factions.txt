@@ -1,0 +1,391 @@
+﻿aosong_literati_education = {
+	type = religiousfaction
+
+	sound = UI_action_religion_generic
+
+	potential = {
+		scope:actor = {
+			religion = religion:sanjiao
+		}
+		scope:actor.religion = {
+			has_religious_factions = yes
+		}
+	}
+
+	allow = {
+	}
+
+	cooldown = {
+		type = aosong_literati_education
+		years = 5
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	price = price:aosong_literati_education
+
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = recipient
+		name = "choose_religion"
+		column = {
+			data = name
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_country_modifier = {
+				modifier = aosong_literati_education_modifier
+				years = 5
+				mode = add_and_extend
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = "scope:actor.add_static_modifier_utility(aosong_literati_education_modifier)"
+	}
+}
+
+aosong_literati_meritocracy = {
+	type = religiousfaction
+
+	sound = UI_action_religion_generic
+
+	potential = {
+		scope:actor = {
+			religion = religion:sanjiao
+		}
+		scope:actor.religion = {
+			has_religious_factions = yes
+		}
+	}
+
+	allow = {
+	}
+
+	cooldown = {
+		type = aosong_literati_meritocracy
+		years = 5
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	price = price:aosong_literati_meritocracy
+
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = recipient
+		name = "choose_religion"
+		column = {
+			data = name
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_country_modifier = {
+				modifier = aosong_literati_meritocracy_modifier
+				years = 5
+				mode = add_and_extend
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = "scope:actor.add_static_modifier_utility(aosong_literati_meritocracy_modifier)"
+	}
+}
+
+aosong_sangha_clergy = {
+	type = religiousfaction
+
+	sound = UI_action_religion_generic
+
+	potential = {
+		scope:actor = {
+			religion = religion:sanjiao
+		}
+		scope:actor.religion = {
+			has_religious_factions = yes
+		}
+	}
+
+	allow = {
+	}
+
+	cooldown = {
+		type = aosong_sangha_clergy
+		years = 2
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	price = price:aosong_sangha_clergy
+
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = recipient
+		name = "choose_religion"
+		column = {
+			data = name
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_estate_satisfaction = {
+				type = estate_type:clergy_estate
+				value = estate_satisfaction_mild_bonus
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = "scope:actor.add_estate_satisfaction_utility(clergy_estate|0.1)"
+	}
+}
+
+aosong_sangha_piety = {
+	type = religiousfaction
+
+	sound = UI_action_religion_generic
+
+	potential = {
+		scope:actor = {
+			religion = religion:sanjiao
+		}
+		scope:actor.religion = {
+			has_religious_factions = yes
+		}
+	}
+
+	allow = {
+	}
+
+	cooldown = {
+		type = aosong_sangha_piety
+		years = 5
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	price = price:aosong_sangha_piety
+
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = recipient
+		name = "choose_religion"
+		column = {
+			data = name
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_country_modifier = {
+				modifier = aosong_sangha_piety_modifier
+				years = 5
+				mode = add_and_extend
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = "scope:actor.add_static_modifier_utility(aosong_sangha_piety_modifier)"
+	}
+}
+
+aosong_daoists_stability = {
+	type = religiousfaction
+
+	sound = UI_action_religion_generic
+
+	potential = {
+		scope:actor = {
+			religion = religion:sanjiao
+		}
+		scope:actor.religion = {
+			has_religious_factions = yes
+		}
+	}
+
+	allow = {
+	}
+
+	cooldown = {
+		type = aosong_daoists_stability
+		years = 5
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	price = price:aosong_daoists_stability
+
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = recipient
+		name = "choose_religion"
+		column = {
+			data = name
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_country_modifier = {
+				modifier = aosong_daoists_stability_modifier
+				years = 5
+				mode = add_and_extend
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = "scope:actor.add_static_modifier_utility(aosong_daoists_stability_modifier)"
+	}
+}
+
+aosong_daoists_prosperity = {
+	type = religiousfaction
+
+	sound = UI_action_religion_generic
+
+	potential = {
+		scope:actor = {
+			religion = religion:sanjiao
+		}
+		scope:actor.religion = {
+			has_religious_factions = yes
+		}
+	}
+
+	allow = {
+	}
+
+	cooldown = {
+		type = aosong_daoists_prosperity
+		years = 5
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	price = price:aosong_daoists_prosperity
+
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = recipient
+		name = "choose_religion"
+		column = {
+			data = name
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_country_modifier = {
+				modifier = aosong_daoists_prosperity_modifier
+				years = 5
+				mode = add_and_extend
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = "scope:actor.add_static_modifier_utility(aosong_daoists_prosperity_modifier)"
+	}
+}
+
+aosong_establish_yuanxue_sect = {
+	type = religious
+
+	sound = UI_action_religion_generic
+
+	potential = {
+		scope:actor = {
+			religion = religion:sanjiao
+			has_variable = aosong_yuanxue_allowed
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			NOT = {
+				any_international_organizations_member_of = {
+					international_organization_has_policy = policy:aosong_yuanxue_policy
+				}
+			}
+		}
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 12
+
+	price = price:aosong_establish_yuanxue_sect
+
+	effect = {
+		scope:actor ?= {
+			if = {
+				limit = {
+					NOT = {
+						any_international_organization = {
+							international_organization_type = international_organization_type:sect
+							international_organization_has_policy = policy:aosong_yuanxue_policy
+						}
+					}
+				}
+				create_international_organization = {
+					type = international_organization_type:sect
+					add_policy_to_international_organization = policy:aosong_yuanxue_policy
+					set_variable = { name = sect_favor value = 0.10 }
+					set_variable = { name = religion value = religion:sanjiao }
+					add_country_to_international_organization = scope:actor
+				}
+			}
+			else = {
+				random_international_organization = {
+					limit = {
+						international_organization_type = international_organization_type:sect
+						international_organization_has_policy = policy:aosong_yuanxue_policy
+					}
+					add_country_to_international_organization = scope:actor
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 20
+	}
+}

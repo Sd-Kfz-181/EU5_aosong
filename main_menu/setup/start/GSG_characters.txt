@@ -1,0 +1,519 @@
+#Remember to write sons and daughters ALWAYS after their parents to avoid crashes
+
+character_db={
+    
+
+	#度宗赵禥
+	GSG_zhaoqi = {
+		first_name = { name = GSG_qi }
+		nickname = { name = GSG_duzong }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 17 dip = 14 mil = 8
+		birth_date = 1240.5.2 
+		birth = shaoxing
+		death_date = 1274.8.12 
+		
+		dynasty = GSG_zhao_dynasty
+		tag = GSG
+	}
+	#度宗皇后全玖
+	GSG_quanjiu = {
+		first_name = { name = GSG_jiu }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 70 dip = 70 mil = 40
+        female = yes
+		birth_date = 1241.1.1 
+		birth = shaoxing
+		death_date = 1309.1.2 
+		spouse = GSG_zhaoqi
+		dynasty = GSG_quan_dynasty
+		tag = GSG
+	}
+	#度宗赵禥之子恭帝赵㬎
+	GSG_zhaoxian = {
+		first_name = { name = GSG_xian }
+		nickname = { name = GSG_gongzong }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 78 dip = 82 mil = 54
+		birth_date = 1271.11.2 
+		birth = hangzhou
+		death_date = 1323.5.31 
+
+		dynasty = GSG_zhao_dynasty
+		father = GSG_zhaoqi
+		mother = GSG_quanjiu
+		tag = GSG
+	}
+	#度宗赵禥之子宋少帝赵昺
+	GSG_zhaobing = {
+		first_name = { name = GSG_bing }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 76 dip = 68 mil = 94
+		birth_date = 1272.1.18 
+		birth = hangzhou
+		death_date = 1335.12.22
+ 
+
+		dynasty = GSG_zhao_dynasty
+		father = GSG_zhaoqi
+		tag = GSG
+	}
+	#度宗赵禥之子端宗赵昰
+	GSG_zhaoshi = {
+		first_name = { name = GSG_shi }
+		nickname = { name = GSG_liezu }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 81 dip = 92 mil = 74
+		birth_date = 1268.7.10 
+		birth = hangzhou
+		death_date = 1328.5.8 
+		spouse = GSG_lujiao
+		dynasty = GSG_zhao_dynasty
+		father = GSG_zhaoqi
+		mother = GSG_yangshufei
+		tag = GSG
+	}
+	#皇帝赵埈
+	#Ruler
+	GSG_zhaojun = {
+		first_name = { name = GSG_jun }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 89 dip = 91 mil = 87
+		birth_date = 1291.5.21
+		birth = surabaya
+		dynasty = GSG_zhao_dynasty
+		father = GSG_zhaoshi
+		mother = GSG_lujiao
+		
+		tag = GSG
+	}
+	
+	#皇太子赵铎
+	GSG_zhaoduo = {
+		first_name = { name = GSG_duo }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 89 dip = 91 mil = 87
+		birth_date = 1314.8.24
+		birth = surabaya
+		dynasty = GSG_zhao_dynasty
+		father = GSG_zhaojun
+		mother = GSG_wenying
+		tag = GSG
+	}
+	#端宗次子赵垣
+	
+	GSG_zhaoyuan = {
+		first_name = { name = GSG_yuan }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 96 dip = 67 mil = 64
+		birth_date = 1296.9.11
+		birth = larrakia
+		dynasty = GSG_zhao_dynasty
+		father = GSG_zhaoshi
+		mother = GSG_lujiao
+		spouse = GSG_zhangchunli
+		tag = GSG
+	}
+	#赵垣之子赵钦
+	
+	GSG_zhaoqin = {
+		first_name = { name = GSG_qin }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 83 dip = 87 mil = 90
+		birth_date = 1315.11.21
+		birth = larrakia
+		dynasty = GSG_zhao_dynasty
+		father = GSG_zhaoyuan
+		tag = GSG
+	}
+	
+	#杨淑妃之父	杨缵
+	GSG_yangzuan = {
+		first_name = { name = GSG_zuan }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 78 dip = 71 mil = 50  
+		birth_date = 1201.1.1
+		birth = chunan
+		death_date = 1267.6.2 
+
+		dynasty = GSG_yang_dynasty
+		tag = GSG
+	}
+	#杨淑妃之兄	杨亮节
+	GSG_yangliangjie = {
+		first_name = { name = GSG_liangjie }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 76 dip = 79 mil = 72  
+		birth_date = 1243.1.1
+		birth = chunan
+		death_date = 1324.1.1
+		father = GSG_yangzuan
+		dynasty = GSG_yang_dynasty
+		tag = GSG
+	}
+	#度宗杨淑妃
+	GSG_yangshufei = {
+		first_name = { name = GSG_shufei }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 73 dip = 70 mil = 45
+        female = yes
+		birth_date = 1247.1.12 
+		birth = chunan
+		death_date = 1279.1.2 
+		father = GSG_yangzuan
+		spouse = GSG_zhaoqi
+		dynasty = GSG_yang_dynasty
+		tag = GSG
+	}
+    #陆秀夫
+	GSG_luxiufu = {
+		first_name = { name = GSG_xiufu }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 98 dip = 98 mil = 98
+		birth_date = 1238.11.15 
+		birth = yancheng
+		death_date = 1301.3.19 
+
+		dynasty = GSG_lu_dynasty
+
+		tag = GSG
+	}
+	#端宗皇后陆娇
+	GSG_lujiao = {
+		first_name = { name = GSG_jiao }
+		culture = song_culture
+		religion = sanjiao
+		adm = 75 dip = 79 mil = 71
+        female = yes
+		birth_date = 1269.1.12 
+		birth = hangzhou
+		death_date = 1329.1.2 
+		spouse = GSG_zhaoshi
+		father = GSG_luxiufu
+		dynasty = GSG_lu_dynasty
+		tag = GSG
+	}
+	#陆繇
+	GSG_luyao = {
+		first_name = { name = GSG_yao }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 91 dip = 81 mil = 83
+		birth_date = 1264.7.5 
+		birth = jiangdu
+		death_date = 1329.8.29 
+		father = GSG_luxiufu
+
+		dynasty = GSG_lu_dynasty
+
+		tag = GSG
+	}
+	#陆繇之子陆光佃
+	GSG_luguangtian = {
+		first_name = { name = GSG_guangtian }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 93 dip = 72 mil = 63
+		birth_date = 1294.8.25 
+		birth = larrakia
+
+		father = GSG_luyao
+
+		dynasty = GSG_lu_dynasty
+
+		tag = GSG
+	}
+	#陆光佃之女陆桂枝
+	GSG_luguizhi = {
+		first_name = { name = GSG_guizhi }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 76 dip = 51 mil = 63
+		female = yes
+		birth_date = 1315.2.15 
+		birth = larrakia
+
+		father = GSG_luguangtian
+
+		dynasty = GSG_lu_dynasty
+
+		tag = GSG
+	}
+	#陆光佃之子陆师孟
+	GSG_lushimeng = {
+		first_name = { name = GSG_shimeng }
+		culture = song_culture
+		religion = sanjiao
+		estate = nobles_estate
+		adm = 88 dip = 79 mil = 77
+		birth_date = 1316.12.21 
+		birth = larrakia
+
+		father = GSG_luguangtian
+
+		dynasty = GSG_lu_dynasty
+
+		tag = GSG
+	}
+	
+	#文天祥
+	GSG_wentianxiang = {
+		first_name = { name = GSG_tianxiang }
+		culture = song_culture
+		religion = sanjiao
+		adm = 99 dip = 99 mil = 99
+		birth_date = 1236.6.6 
+		birth = luling
+		death_date = 1307.1.9 
+
+		dynasty = GSG_wen_dynasty
+
+		tag = GSG
+	}
+	#文天祥之子文道生
+	GSG_wendaosheng = {
+		first_name = { name = GSG_daosheng }
+		culture = song_culture
+		religion = sanjiao
+		adm = 89 dip = 89 mil = 89
+		birth_date = 1260.1.1 
+		birth = hangzhou
+		death_date = 1316.1.1 
+		father = GSG_wentianxiang
+
+		dynasty = GSG_wen_dynasty
+
+		tag = GSG
+	}
+	#文道生之子文德嗣
+	GSG_wendesi = {
+		first_name = { name = GSG_desi }
+		culture = song_culture
+		religion = sanjiao
+		adm = 94 dip = 94 mil = 94
+		birth_date = 1289.6.4 
+		birth = surabaya
+
+		father = GSG_wendaosheng
+
+		dynasty = GSG_wen_dynasty
+
+		tag = GSG
+	}
+	#文德嗣之女文小玲
+	GSG_wenxiaoling = {
+		first_name = { name = GSG_xiaoling }
+		culture = song_culture
+		religion = sanjiao
+		adm = 87 dip = 90 mil = 84
+		female = yes
+		birth_date = 1318.1.24 
+		birth = larrakia
+
+		father = GSG_wendesi
+
+		dynasty = GSG_wen_dynasty
+
+		tag = GSG
+	}
+	#文天祥之子文佛生
+	GSG_wenfosheng = {
+		first_name = { name = GSG_fosheng }
+		culture = song_culture
+		religion = sanjiao
+		adm = 80 dip = 80 mil = 80
+		birth_date = 1267.1.1 
+		birth = hangzhou
+
+		father = GSG_wentianxiang
+
+		dynasty = GSG_wen_dynasty
+
+		tag = GSG
+	}
+	#皇帝赵埈皇后文英文佛生之女
+	
+	GSG_wenying = {
+		first_name = { name = GSG_ying }
+		culture = song_culture
+		religion = sanjiao
+		adm = 80 dip = 81 mil = 77
+		female = yes
+		birth_date = 1290.7.21
+		birth = surabaya
+		dynasty = GSG_wen_dynasty
+		spouse = GSG_zhaojun
+		father = GSG_wenfosheng
+
+		tag = GSG
+	}
+	
+	#张世杰
+	GSG_zhangshijie = {
+		first_name = { name = GSG_shijie }
+		culture = song_culture
+		religion = sanjiao
+		adm = 98 dip = 98 mil = 98
+		birth_date = 1220.1.1
+		birth = fanyang
+		death_date = 1296.3.19 
+
+		dynasty = GSG_zhang_dynasty
+
+		tag = GSG
+	}
+	#张世杰之子张舜德
+	GSG_zhangshunde = {
+		first_name = { name = GSG_shunde }
+		culture = song_culture
+		religion = sanjiao
+		adm = 88 dip = 88 mil = 88
+		birth_date = 1252.1.1
+		birth = qixian
+		death_date = 1318.1.1 
+        father = GSG_zhangshijie
+		dynasty = GSG_zhang_dynasty
+
+		tag = GSG
+	}
+	#张舜德之子张彦丰
+	GSG_zhangyanfeng = {
+		first_name = { name = GSG_yanfeng }
+		culture = song_culture
+		religion = sanjiao
+		adm = 80 dip = 84 mil = 87
+		birth_date = 1292.1.1
+		birth = larrakia
+        father = GSG_zhangshunde
+		dynasty = GSG_zhang_dynasty
+
+		tag = GSG
+	}
+	#张舜德之女张春丽
+	GSG_zhangchunli = {
+		first_name = { name = GSG_chunli }
+		culture = song_culture
+		religion = sanjiao
+		adm = 80 dip = 84 mil = 87
+		female = yes
+		birth_date = 1296.5.20
+		birth = larrakia
+        father = GSG_zhangshunde
+		spouse = GSG_zhaoyuan
+		dynasty = GSG_zhang_dynasty
+
+		tag = GSG
+	}
+	#张彦丰之子张安群
+	GSG_zhanganqun = {
+		first_name = { name = GSG_anqun }
+		culture = song_culture
+		religion = sanjiao
+		adm = 83 dip = 89 mil = 91
+		birth_date = 1312.1.1
+		birth = larrakia
+        father = GSG_zhangyanfeng
+		dynasty = GSG_zhang_dynasty
+
+		tag = GSG
+	}
+	#陈宜中
+	GSG_chenyizhong = {
+		first_name = { name = GSG_yizhong }
+		culture = song_culture
+		religion = sanjiao
+		adm = 95 dip = 95 mil = 95
+		birth_date = 1218.5.18 
+		birth = yongjia
+		death_date = 1297.1.1 
+
+		dynasty = GSG_chen_dynasty
+
+		tag = GSG
+	}
+	#陈宜中之子陈元朴
+	GSG_chenyuanpu = {
+		first_name = { name = GSG_yuanpu }
+		culture = song_culture
+		religion = sanjiao
+		adm = 82 dip = 87 mil = 72
+		birth_date = 1255.1.11 
+		birth = yongjia
+		death_date = 1311.1.1 
+
+		dynasty = GSG_chen_dynasty
+        father = GSG_chenyizhong
+		tag = GSG
+	}
+	#陈元朴之子陈绛
+	GSG_chenjiang = {
+		first_name = { name = GSG_jiang }
+		culture = song_culture
+		religion = sanjiao
+		adm = 76 dip = 83 mil = 80
+		birth_date = 1280.1.1 
+		birth = vijaya 
+
+		dynasty = GSG_chen_dynasty
+        father = GSG_chenyuanpu
+		tag = GSG
+	}
+	#陈绛之子陈庆翁
+	GSG_chenqingweng = {
+		first_name = { name = GSG_qingweng }
+		culture = song_culture
+		religion = sanjiao
+		adm = 76 dip = 86 mil = 74
+		birth_date = 1301.12.13 
+		birth = larrakia 
+
+		dynasty = GSG_chen_dynasty
+        father = GSG_chenjiang
+		tag = GSG
+	}
+	#陈庆翁之子陈霜宁
+	GSG_chenshuangning = {
+		first_name = { name = GSG_shuangning }
+		culture = song_culture
+		religion = sanjiao
+		adm = 86 dip = 97 mil = 70
+		birth_date = 1321.1.1 
+		birth = larrakia 
+
+		dynasty = GSG_chen_dynasty
+        father = GSG_chenqingweng
+		tag = GSG
+	}
+	
+
+	
+}

@@ -1,0 +1,561 @@
+﻿# ===== 大宋在「红巾军起义」局势中的专属行动 =====
+#
+# type = situation → 只出现在局势面板里。第一段 select_trigger 用
+#   looking_for_a = situation + visible = { situation:red_turban_rebellions = this
+#   situation_is_active = yes } 把自己钉在该局势上（照抄 generic_actions/red_turban_rebellions.txt:24）
+#
+# 前提：大宋原本看不到这个局势（首都在澳洲、不邻元、非红巾军成员），
+#       已在 mod 的 situations/red_turban_rebellions.txt 的 visible 里加了 tag = GSG。
+#
+# 中国大陆的判定用四个 region（原版 red_turban_rebellions.txt:695-698 就在用这四个）：
+#   east_china_region / north_china_region / south_china_region / west_china_region
+#
+# 量纲：1 pop_size = 1000 人
+#
+# 「抽人口」的写法取自原版红巾军自己的事件 red_turban_rebellions_events:2856：
+#   every_pop = { add_pop_size = { value = pop_size  multiply = -0.2 } }
+#   —— value = pop_size 指该 pop 自身规模，multiply 为负即抽走。
+#
+# 恶名在 EU5 叫 antagonism，不叫 infamy。
+
+# ==========================================================
+# 一 · 招纳流民
+#   择中国大陆一处困苦之省（繁荣度为负、且不属我国），遣人招徕其民浮海南来。
+#   越穷的省抽走得越多（三档），抽来的人口安置在首都。
+#   代价：该省所属国家好感下降，我方得轻微恶名。
+# ==========================================================
+aosong_zhaomin_liumin = {
+	type = situation
+
+	potential = {
+		scope:actor = {
+			tag = GSG
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	price = price:aosong_zhaomin_price
+
+	cooldown = {
+		type = aosong_zhaomin_liumin
+		years = 5
+	}
+
+	# ---- 第一段：钉在红巾军起义局势上 ----
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:red_turban_rebellions = this
+			situation_is_active = yes
+		}
+	}
+
+	# ---- 第二段：选一个中国大陆的省份 ----
+	# 不写 source = actor —— 写了就只会列出本国省份，而我们要的是别国的省
+	# （原版 rtr_grant_titles 选国家也是不带 source、纯靠 visible 过滤）
+	select_trigger = {
+		looking_for_a = province
+		target_flag = target
+		name = "aosong_zhaomin_select_province"
+		none_available_msg_key = "aosong_zhaomin_no_provinces"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			# 位于中国大陆
+			any_location_in_province = {
+				OR = {
+					region = region:east_china_region
+					region = region:north_china_region
+					region = region:south_china_region
+					region = region:west_china_region
+				}
+			}
+			# 不能抽自己的地
+			any_location_in_province = {
+				has_owner = yes
+				NOT = { owner = scope:actor }
+			}
+			# 境内须有困苦之地（繁荣度为负；繁荣度可取负值，见 setup/07_cities_and_buildings.txt:372）
+			any_location_in_province = { prosperity < 0 }
+			# 至少有一处已为我国所见
+			any_location_in_province = { is_discovered_by = scope:actor }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:target = {
+				# 先记住该省所属国家（以省会为准），后面要对它施加好感惩罚
+				province_capital = {
+					if = {
+						limit = { has_owner = yes }
+						owner = { save_scope_as = aosong_victim }
+					}
+				}
+
+				every_location_in_province = {
+					limit = {
+						is_ownable = yes
+						prosperity < 0
+						has_owner = yes
+						NOT = { owner = scope:actor }
+					}
+					# 三档：繁荣度越低，抽走得越多，安置到首都的人也越多
+					if = {
+						limit = { prosperity < -0.5 }
+						every_pop = { add_pop_size = { value = pop_size  multiply = -0.25 } }
+						change_development = development_mild_penalty
+						scope:actor = {
+							capital = {
+								add_pop = {
+									culture = scope:actor.culture
+									religion = scope:actor.religion
+									type = pop_type:peasants
+									size = 3
+								}
+							}
+						}
+					}
+					else_if = {
+						limit = { prosperity < -0.25 }
+						every_pop = { add_pop_size = { value = pop_size  multiply = -0.15 } }
+						change_development = development_mild_penalty
+						scope:actor = {
+							capital = {
+								add_pop = {
+									culture = scope:actor.culture
+									religion = scope:actor.religion
+									type = pop_type:peasants
+									size = 2
+								}
+							}
+						}
+					}
+					else = {
+						every_pop = { add_pop_size = { value = pop_size  multiply = -0.10 } }
+						change_development = development_weak_penalty
+						scope:actor = {
+							capital = {
+								add_pop = {
+									culture = scope:actor.culture
+									religion = scope:actor.religion
+									type = pop_type:peasants
+									size = 1
+								}
+							}
+						}
+					}
+				}
+			}
+
+			# 被抽走人口的国家：好感下降
+			if = {
+				limit = { exists = scope:aosong_victim }
+				scope:aosong_victim = {
+					add_opinion = {
+						target = scope:actor
+						modifier = opinion_aosong_recruited_our_people
+					}
+				}
+				# 我方得轻微恶名
+				scope:actor = {
+					add_antagonism = {
+						target = scope:aosong_victim
+						modifier = aosong_antagonism_recruited_refugees
+					}
+				}
+			}
+		}
+		custom_tooltip = aosong_zhaomin_effect_tt
+	}
+
+	ai_will_do = {
+		add = 20
+	}
+}
+
+# ==========================================================
+# 二 · 延揽遗民
+#   遣人北上，密访中原故家旧族，许以田宅，招其浮海来归。
+#   首都得士族一千，我方正统性与稳定度小幅提升；被挖走士族的国家好感小幅下降。
+# ==========================================================
+aosong_yanlan_yimin = {
+	type = situation
+
+	potential = {
+		scope:actor = {
+			tag = GSG
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	price = price:aosong_yanlan_price
+
+	cooldown = {
+		type = aosong_yanlan_yimin
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:red_turban_rebellions = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = province
+		target_flag = target
+		name = "aosong_yanlan_select_province"
+		none_available_msg_key = "aosong_yanlan_no_provinces"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_location_in_province = {
+				OR = {
+					region = region:east_china_region
+					region = region:north_china_region
+					region = region:south_china_region
+					region = region:west_china_region
+				}
+			}
+			any_location_in_province = {
+				has_owner = yes
+				NOT = { owner = scope:actor }
+			}
+			# 得是有城郭的地方才招得到士族
+			any_location_in_province = {
+				OR = {
+					location_rank = location_rank:town
+					location_rank = location_rank:city
+					location_rank = location_rank:megalopolis
+				}
+			}
+			any_location_in_province = { is_discovered_by = scope:actor }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:target = {
+				province_capital = {
+					if = {
+						limit = { has_owner = yes }
+						owner = { save_scope_as = aosong_victim }
+					}
+				}
+				# 士族离去，该省人气稍损
+				every_location_in_province = {
+					limit = {
+						is_ownable = yes
+						has_owner = yes
+						NOT = { owner = scope:actor }
+					}
+					every_pop = {
+						limit = { pop_type = pop_type:nobles }
+						add_pop_size = { value = pop_size  multiply = -0.05 }
+					}
+				}
+			}
+
+			scope:actor = {
+				capital = {
+					add_pop = {
+						culture = scope:actor.culture
+						religion = scope:actor.religion
+						type = pop_type:nobles
+						size = 1
+					}
+				}
+				add_legitimacy = legitimacy_mild_bonus
+				add_stability = stability_weak_bonus
+				add_estate_satisfaction = {
+					type = estate_type:nobles_estate
+					value = estate_satisfaction_weak_bonus
+				}
+			}
+
+			if = {
+				limit = { exists = scope:aosong_victim }
+				scope:aosong_victim = {
+					add_opinion = {
+						target = scope:actor
+						modifier = opinion_aosong_lured_our_elites
+					}
+				}
+			}
+		}
+		custom_tooltip = aosong_yanlan_effect_tt
+	}
+
+	ai_will_do = {
+		add = 15
+	}
+}
+
+# ==========================================================
+# 三 · 策应中原
+#   遣间谍携金帛入中原，结纳豪杰、散布榜文，使该省所在之国境内叛乱加剧。
+#   效果：该国所有叛乱进度推进，稳定度下降；该省发展度受损。
+#   代价：该国好感大幅下降，我方得中等恶名。
+# ==========================================================
+aosong_ceying_zhongyuan = {
+	type = situation
+
+	potential = {
+		scope:actor = {
+			tag = GSG
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	price = price:aosong_ceying_price
+
+	cooldown = {
+		type = aosong_ceying_zhongyuan
+		years = 8
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:red_turban_rebellions = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = province
+		target_flag = target
+		name = "aosong_ceying_select_province"
+		none_available_msg_key = "aosong_ceying_no_provinces"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_location_in_province = {
+				OR = {
+					region = region:east_china_region
+					region = region:north_china_region
+					region = region:south_china_region
+					region = region:west_china_region
+				}
+			}
+			any_location_in_province = {
+				has_owner = yes
+				NOT = { owner = scope:actor }
+			}
+			any_location_in_province = { is_discovered_by = scope:actor }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:target = {
+				province_capital = {
+					if = {
+						limit = { has_owner = yes }
+						owner = { save_scope_as = aosong_victim }
+					}
+				}
+			}
+
+			if = {
+				limit = { exists = scope:aosong_victim }
+				scope:aosong_victim = {
+					# 该国境内已有的叛乱一并推进（every_rebel 在 country 作用域可用，
+					# 见 generic_actions/religious_factions.txt:775）
+					every_rebel = {
+						add_rebel_progress = 0.15
+					}
+					add_stability = stability_weak_penalty
+					add_opinion = {
+						target = scope:actor
+						modifier = opinion_aosong_fomented_unrest
+					}
+				}
+				scope:actor = {
+					add_antagonism = {
+						target = scope:aosong_victim
+						modifier = aosong_antagonism_fomented_unrest
+					}
+				}
+			}
+
+			scope:target = {
+				every_location_in_province = {
+					limit = {
+						is_ownable = yes
+						has_owner = yes
+						NOT = { owner = scope:actor }
+					}
+					change_development = development_weak_penalty
+				}
+			}
+		}
+		custom_tooltip = aosong_ceying_effect_tt
+	}
+
+	ai_will_do = {
+		add = 10
+	}
+}
+
+# ==========================================================
+# 五 · 经略海南
+#   北望中原既决（military.2 甲案所置 aosong_northern_resolve），值中原鼎沸，
+#   请复珠崖（海南）故土：解锁专属宣战理由 cb_GSG_hainan，此后可持此理由兴兵，
+#   而战果只许割取「海北海南」一区之地（见 wargoals/GSG_hainan_war_goal）。
+#   写法：unlock_casus_belli_effect = { type = cb_GSG_hainan }
+#   （原版用例：formable_countries/00_formable_countries.txt:1904 解锁 cb_restore_roman_borders）
+# ==========================================================
+aosong_jinglve_hainan = {
+	type = situation
+
+	potential = {
+		scope:actor = {
+			tag = GSG
+			# 须先有「北望中原」之志（military.2 甲案），方有经略海南之请
+			has_variable = aosong_northern_resolve
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			NOT = { has_unlocked_casus_belli_trigger = { type = cb_GSG_hainan } }
+		}
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	price = price:aosong_jinglve_price
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:red_turban_rebellions = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			unlock_casus_belli_effect = { type = cb_GSG_hainan }
+		}
+		custom_tooltip = aosong_jinglve_effect_tt
+	}
+
+	ai_will_do = {
+		add = 25
+	}
+}
+
+# ==========================================================
+# 四 · 遥奉正朔
+#   颁诏天下，明言赵氏承宋统、受天命，斥元为僭。一生只行一次。
+#   效果：正统性中等提升、稳定度与威望小幅提升；
+#         元廷（c:CHI）对大宋好感大幅下降 —— 从此南北成敌。
+# ==========================================================
+aosong_yaofeng_zhengshuo = {
+	type = situation
+
+	potential = {
+		scope:actor = {
+			tag = GSG
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			NOT = { has_variable = aosong_claimed_mandate }
+		}
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	price = price:aosong_yaofeng_price
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:red_turban_rebellions = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			set_variable = aosong_claimed_mandate
+			add_legitimacy = legitimacy_mild_bonus
+			add_stability = stability_weak_bonus
+			add_prestige = prestige_weak_bonus
+			if = {
+				limit = { modifier:allow_righteousness = yes }
+				add_righteousness = righteousness_weak_bonus
+			}
+			# 元廷闻之大怒
+			if = {
+				limit = { country_exists = c:CHI }
+				c:CHI = {
+					add_opinion = {
+						target = scope:actor
+						modifier = opinion_aosong_claimed_mandate
+					}
+				}
+			}
+		}
+		custom_tooltip = aosong_yaofeng_effect_tt
+	}
+
+	ai_will_do = {
+		add = 30
+	}
+}

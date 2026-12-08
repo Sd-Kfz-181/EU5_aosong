@@ -1,0 +1,474 @@
+﻿# ============================================================
+# 南天朝（southern_middle_kingdom）
+#
+# 一比一复刻原版「天朝」(international_organizations/middle_kingdom.txt) 的骨架：
+#   · 变量：celestial_authority（天命权威，0~100，起始 70，按月增减）
+#           num_of_nan_governors（南天朝巡抚名额，0~4）
+#   · 领袖国 = 皇帝（大宋），成员 = 朝贡藩属
+#   · 成员受侵时皇帝可自动应援（only_leader_country_joins_defensive_wars）
+#
+# 与原版天朝的三处差异（即「殖民特化」）：
+#   1. 入盟资格改为「海外化 + 属国化」：
+#      凡非帝国级者，只要是大宋藩属、或都城不在欧亚大陆本土（即海外之国）、
+#      或属中华文化圈/亚洲宗教者，皆可入盟 —— 去掉原版的「都城必须在亚洲」硬门槛。
+#   2. 朝贡方向反转：原版 middle_kingdom_tribute 是皇帝给属国钱换天命，
+#      南天朝改为属国向天子纳贡（aosong_nan_tribute），海外殖民属国加倍。
+#   3. 特殊地位改为「南天朝巡抚」（aosong_nan_governor），名额仍为 4。
+#
+# 配套文件：
+#   international_organization_payments/aosong_nan_tribute.txt      —— 属国纳贡
+#   international_organization_special_statuses/aosong_nan_governor.txt —— 南天朝巡抚
+#   laws/20_nan_tianchao.txt                                        —— 南天朝律令
+#   country_interactions/aosong_*                                   —— 吞并属国、升降巡抚、索取贡银
+# ============================================================
+southern_middle_kingdom = {
+	has_target = no
+	unique = yes
+	show_on_diplomatic_map = yes
+	expel_members_who_are_targets_of_other_members = no
+	land_ownership_rule = middle_kingdom_land_ownership
+	antagonism_modifier_for_taking_land_from_fellow_member = 0.5
+	has_leader_country = yes
+	leader_type = country
+
+	leader_color = define:NMapColors|INTERNATIONAL_ORGANIZATION_LEADER_COLOR
+
+	leader_title_key = "EMPEROR_NAN_TIANCHAO"
+	title_is_suffix = yes
+	override_ruler_title = yes
+	leader_type = character
+	leader = {
+		leader_country ?= {
+			if = {
+				limit = { 
+					has_regent = yes 
+					has_heir = yes
+				}
+				heir = {
+					add_to_list = leaders
+				}
+			}
+			else = {
+				ruler ?= {
+					add_to_list = leaders
+				}
+			}
+		}
+	}
+	
+	#By recognizing the Emperor as the overlord, no one can match its position.
+	modifier = {
+		monthly_towards_sinicized = societal_value_monthly_move
+	}
+	non_leader_modifier = {
+		block_from_change_to_empire_rank = yes
+	}
+
+	#If any Tributary is attacked, the Emperor gets the option to join.
+	only_leader_country_joins_defensive_wars = yes
+	join_defensive_wars_auto_call = {
+		scope:target ?= {
+			NOT = {
+				is_member_of_international_organization = root
+			}
+		}
+	}
+	
+	create_visible_trigger = {
+		always = no
+	}
+
+	invite_visible_trigger = {
+		always = yes
+	}
+
+	#Members and even the Emperor can attack the others.
+	can_declare_war = {
+		always = yes
+	}
+
+	#Being the Emperor of the Southern Celestial Court is prestigious.
+	leader_modifier = {
+		monthly_prestige = 0.1
+		cultures_capacity = 50
+		diplomatic_capacity_modifier = 0.5
+		allow_tributary_subject = yes
+		government_size = 1
+		# 殖民特化：南天朝天子另得殖民之便（殖民国界、移民规模）
+		colonial_range_modifier = 0.15
+		colonial_migration_size_modifier = 0.25
+		# —— 朝贡之利 ——
+		# 诸藩纳贡，天子天命权威日隆。
+		# （原版「天子付钱换天命」是靠 maintenance_modifier 给 monthly_celestial_authority；
+		#   南天朝方向反转后那个位置归了属国，故天子这一份改写在 leader_modifier 上）
+		monthly_celestial_authority = 0.15
+
+		# —— 封疆之权 ——
+		# 【已改回】此前为了让「天命行动」类目显示，把册封权无条件给了天子；
+		# 但那是越权 —— 原版此权由律目「典制册封」(codified_cefeng_tizhi_policy) 授予。
+		# 现改回：只有颁了 nan_codified_cefeng_tizhi_policy 才有此权。
+		# 为避免「类目整个消失」，册封/削号两个互动的 potential 只保留
+		# 「天子本人」，这条门控挪进 allow —— 按钮照常显示、灰掉并写明原因。
+	}
+	
+	can_lead_trigger = {
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
+	}
+
+	can_join_trigger = {
+		at_war = no
+		OR = {
+			is_subject_of = scope:recipient.leader_country
+			is_subject = no
+		}
+		NOT = { country_rank = country_rank:rank_empire }
+		# —— 海外化 + 属国化 ——
+		# 原版要求「都城在亚洲 或 属中华文化圈/亚洲宗教」，南天朝改为三选一：
+		OR = {
+			# 一、大宋的藩属或殖民领（南天朝以藩属为骨）
+			is_subject_of = scope:recipient.leader_country
+			# 二、海外之国：都城不在欧洲者（原版天朝此处要求「在亚洲」，
+			#     南天朝曾改为「不在欧洲且不在亚洲」，因而把亚洲诸国一并挡在门外；
+			#     今删去「不在亚洲」一条 —— 亚洲、美洲、非洲、大洋洲之国皆得入朝）
+			NOR = {
+				capital ?= { continent = continent:europe }
+			}
+			# 三、仍认中华文化或亚洲宗教者（旧日藩属之谊不断）
+			culture = {
+				OR = {
+					has_culture_group = culture_group:chinese_group
+					has_culture_group = culture_group:confucian_group
+				}
+			}
+			religion = {
+				OR = {
+					group = religion_group:folk_asian_group
+					group = religion_group:buddhist
+				}
+			}
+		}
+	}
+	
+	can_leave_trigger = {
+		NOT = { is_subject_of = scope:recipient.leader_country }
+		NOT = { is_leader_of_international_organization = scope:recipient }
+	}
+	
+	auto_leave_trigger = {
+		NOT = { is_leader_of_international_organization = scope:recipient }
+		exists = scope:recipient.leader_country
+		is_at_war_with = scope:recipient.leader_country
+	}
+	
+	auto_disband_trigger = {
+		always = no
+	}
+
+	on_joined = {
+		if = {
+			limit = { 
+				scope:recipient.leader_country != root
+			}
+			create_relation = { 
+				first = scope:recipient.leader_country
+				second = root
+				type = relation_type:exclusive_trade_rights_with_isolated
+			}
+		}
+	}
+
+	on_left = {
+		if = {
+			limit = {
+				exists = scope:recipient.leader_country
+				scope:recipient.leader_country != root
+			}
+			remove_relation = { 
+				first = scope:recipient.leader_country
+				second = root
+				type = relation_type:exclusive_trade_rights_with_isolated
+			}
+		}
+	}
+	
+	monthly_effect = {
+		#auto-join anyone who becomes subject or tributary of the Southern Court
+		leader_country ?= {
+			every_subject = {
+				limit = {
+					NOT = { is_member_of_international_organization = root }
+					# aosong_no_pull_back —— 天子兼任两朝，藩属改隶另一朝后不得再被拉回，
+					# 否则 country_interactions/aosong_nan_transfer.txt 的改隶形同虚设。
+					# 另一朝不存在时「是其成员」天然为假，故不必再包一层 exists。
+					# ⛔ 切勿写成 NOR = { exists = X  is_member = X }：NOR 是「全不成立」，
+					#    而 exists 在 X 存在时恒真，整个块就恒假，属国再也进不来
+					#    （2026-10-03 因此踩过一次 bug）。
+					NOT = { is_member_of_international_organization = international_organization:middle_kingdom }
+				}
+				root = {
+					add_country_to_international_organization = prev
+				}
+			}				
+		}
+
+		# —— 旧存档迁移（一次性） ——
+		# 早先 num_of_nan_governors 的 start = 1（照抄原版，原版那条本身偏大 1），
+		# 故旧档里「巡抚数」会比实际多 1。此处开局校正一次，并夹到 >= 0。
+		# 新开档时该值为 0 → 减 1 后被夹回 0，无副作用。
+		if = {
+			limit = { NOT = { has_variable = aosong_governor_count_fixed } }
+			set_variable = { name = aosong_governor_count_fixed value = 1 }
+			change_variable = { name = num_of_nan_governors add = -1 }
+			if = {
+				limit = { var:num_of_nan_governors < 0 }
+				set_variable = { name = num_of_nan_governors value = 0 }
+			}
+		}
+	}
+	
+	variables = {
+		# 南天朝贡率：天子定之（0~100，意为取藩属贸易与税收岁入之百分之几为贡）。
+		# 由 generic_actions/aosong_nan_tianchao.txt 的 aosong_set_nan_tribute_rate 调整，
+		# 并作为 international_organization_payments/aosong_nan_tribute.txt 的计价乘数。
+		nan_tribute_rate = {
+			min = 0
+			max = 100
+			start = 20
+			monthly_change_hidden = yes
+		}
+		num_of_nan_governors = {
+			min = 0
+			max = 4
+			# 【已修】原版 celestial_governor 这里是 start = 1，照抄过来后
+			# 「一个巡抚都没封」时界面就显示 1，且每封一个整体大 1。
+			# 计数来源是 special status 的 on_bestowed / on_rescinded 各 ±1，
+			# 故起始值应为 0。
+			start = 0
+			monthly_change_hidden = yes
+		}
+		celestial_authority = {
+			format = "celestial_authority_DISPLAY"
+			change_format = "VARIABLE_CHANGE_FORMAT"
+			min = 0
+			max = 100
+			start = 70
+			monthly_change = {
+				subtract = {
+					desc = "BASE_DECAY"
+					value = 0.1
+				}
+				add = {	
+					#internal wars
+					if = {
+						limit = {
+							any_international_organization_member = {
+								any_country_at_war_with = {
+									is_member_of_international_organization = root 
+								}
+							}
+						}
+						add = {
+							desc = "MIDDLE_KINGDOM_MEMBERS_AT_WAR"
+							value = 0
+							every_international_organization_member = {
+								limit = {
+									any_country_at_war_with = {
+										is_member_of_international_organization = root 
+									}
+								}
+								add = -0.01
+							}
+						}
+					}
+					#Number of Tributaries
+					add = {
+						desc = "NUMBER_OF_TRIBUTARIES"
+						value = 0
+						every_international_organization_member = {
+							limit = {
+								root = {
+									NOT = {
+										country_has_special_status = {
+											type = special_status:aosong_nan_governor
+											country = prev
+										}
+									}
+								}
+								NOT = { is_leader_of_international_organization = root }
+							}
+							add = {
+								value = 0.005
+								if = {
+									limit = { exists = root.leader_country }
+									multiply = {
+										value = "opinion(root.leader_country)"
+										divide = 200
+									}
+								}
+								multiply = {
+									value = country_economical_base
+									divide = 1000
+								}
+							}
+						}
+					}
+
+				# ======== 朝贡之威 ========
+				# 诸藩实纳之贡，化为天子威仪。厚薄取决于三事：
+				#   天子所定之贡率（nan_tribute_rate，0~100）、属国恭顺与否（好感）、属国体量。
+				# 故「定贡率」不再只是改个数字，而是直接关系到威仪涨落。
+				add = {
+					desc = "AOSONG_NAN_TRIBUTE_AUTHORITY"
+					value = 0
+					every_international_organization_member = {
+						limit = {
+							NOT = { is_leader_of_international_organization = root }
+							root = {
+								NOT = {
+									country_has_special_status = {
+										type = special_status:aosong_nan_governor
+										country = prev
+									}
+								}
+							}
+						}
+						add = {
+							value = 0.04
+							multiply = {
+								value = root.var:nan_tribute_rate
+								divide = 100
+							}
+							if = {
+								limit = { exists = root.leader_country }
+								multiply = {
+									value = "opinion(root.leader_country)"
+									divide = 200
+								}
+							}
+							multiply = {
+								value = country_economical_base
+								divide = 1000
+							}
+						}
+					}
+				}
+				}
+				if = {
+					limit = { 
+						NOT = { 
+							leader_country = { modifier:monthly_celestial_authority = 0 }
+						}
+					}
+					add = {
+						desc = "AOSONG_NAN_MONTHLY_CELESTIAL_AUTHORITY"
+						value = leader_country.modifier:monthly_celestial_authority
+					}
+				}
+			}
+		}
+	}
+
+	payments_implemented = {
+		aosong_nan_tribute
+	}
+
+	special_statuses_implemented = {
+		aosong_nan_governor
+	}
+
+	ai_desire_to_join = {
+		add = {
+			desc = "OPINION_OF_CHINESE_EMPEROR"
+			value = {
+				scope:recipient = {
+					leader_country = {
+						root = {
+							value = this_opinion_of_prev
+							multiply = 0.2
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				opinion = {
+					target = scope:recipient.leader_country
+					value < -20
+				}
+			}
+			add = {
+				desc = "POOR_RELATIONS"
+				value = -1000
+			}
+		}
+		add = {
+			desc = "EMPEROR_DIP_REPUTATION"
+			scope:recipient = {
+				value = leader_country.modifier:diplomatic_reputation
+				multiply = 2
+			}
+		}
+		if = {
+			limit = {
+				NOT = { within_diplomatic_range = scope:recipient.leader_country }
+			}
+			add = {
+				desc = "OUTSIDE_OF_DIP_RANGE"
+				value = -1000
+			}
+		}
+		add = {
+			desc = "DISTANCE_FROM_CHINA"
+			value = "border_distance_to(scope:recipient.leader_country)"
+			multiply = -0.05
+			min = -1000
+		}
+		if = {
+			limit = { at_war = yes }
+			add = {
+				desc = "IS_AT_WAR"
+				value = -1000
+			}
+		}
+	}
+	
+	ai_desire_to_allow_new_member = {
+		add = {
+			desc = "WE_WANT_THE_ORGANIZATION_TO_GROW"
+			value = 20
+		}
+		if = {
+			limit = {
+				leader_country = { is_during_bankruptcy = yes }
+			}
+			add = {
+				desc = "WE_EXPERIENCE_BANKRUPTCY"
+				value = -1000
+			}
+		}
+		add = {
+			desc = "CURRENT_CELESTIAL_AUTHORITY"
+			root = { 
+				value = var:celestial_authority 
+				multiply = 0.05
+			}
+		}
+		scope:actor = {
+			add = {
+				desc = "ECONOMIC_SIZE"
+				value = monthly_income_trade_and_tax
+				multiply = -1
+			}
+			if = {
+				limit = {
+					is_subject_of = root.leader_country
+				}
+				add = {
+					desc = "NOT_SUBJECT_OF_EMPEROR"
+					value = -25
+				}
+			}
+		}
+	}
+}

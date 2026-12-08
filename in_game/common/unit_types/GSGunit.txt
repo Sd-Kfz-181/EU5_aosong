@@ -1,0 +1,590 @@
+﻿#重骑兵
+a_GSG_juzhuangjiaqi = {
+	 
+	copy_from = a_age_1_traditions_heavy_cavalry
+	is_special = yes	
+    build_time_modifier = 0.50
+	
+	upgrades_to_only = a_GSG_gaijinjuzhuangjiaqi
+	
+	maintenance_demand =  heavy_cavalry_maintenance
+	construction_demand = heavy_cavalry_construction
+	
+	buildable = yes
+	combat_speed =0.5
+	movement_speed = 0.5
+	strength_damage_taken = -0.25
+	morale_damage_done = 0.2
+	combat = { 
+		grasslands = 0.1
+		sparse = 0.1
+		wetlands = -0.10
+	}
+
+	
+	
+
+	gfx_tags = { heavy_tag }
+}
+
+a_GSG_gaijinjuzhuangjiaqi = {
+	 
+	copy_from = a_age_2_renaissance_heavy_cavalry
+	is_special = yes	
+    build_time_modifier = 0.50
+	
+	upgrades_to_only = a_GSG_huoshenghuochongjiaqi
+	
+	maintenance_demand =  heavy_cavalry_maintenance
+	construction_demand = heavy_cavalry_construction
+	
+	buildable = yes
+	combat_speed =0.5
+	movement_speed = 0.5
+	strength_damage_taken = -0.25
+	morale_damage_done = 0.2
+	combat = { 
+		grasslands = 0.1
+		sparse = 0.1
+		wetlands = -0.10
+	}
+
+	
+	
+
+	gfx_tags = { heavy_tag }
+}
+
+a_GSG_huoshenghuochongjiaqi = {
+	 
+	copy_from = a_age_3_discovery_heavy_cavalry
+	is_special = yes	
+    build_time_modifier = 0.50
+	
+	upgrades_to_only = a_GSG_suifachongqibing
+	
+	maintenance_demand =  heavy_cavalry_maintenance
+	construction_demand = heavy_cavalry_construction
+	
+	buildable = yes
+	combat_speed =0.5
+	movement_speed = 0.5
+	strength_damage_taken = -0.25
+	morale_damage_done = 0.25
+	combat = { 
+		grasslands = 0.1
+		sparse = 0.1
+		wetlands = -0.10
+	}
+
+	
+	
+
+	gfx_tags = { heavy_tag musket_tag }
+}
+a_GSG_suifachongqibing = {
+	 
+	copy_from = a_age_4_reformation_heavy_cavalry
+	is_special = yes	
+    build_time_modifier = 0.50
+	
+	upgrades_to_only = a_GSG_huatangchongqibing
+	
+	maintenance_demand =  heavy_cavalry_maintenance
+	construction_demand = heavy_cavalry_construction
+	
+	buildable = yes
+	combat_speed =0.5
+	movement_speed = 0.5
+	strength_damage_taken = -0.25
+	morale_damage_done = 0.3
+	combat = { 
+		grasslands = 0.1
+		sparse = 0.1
+		wetlands = -0.10
+	}
+
+	
+	
+
+	gfx_tags = { heavy_tag musket_tag }
+}
+a_GSG_huatangchongqibing = {
+	 
+	copy_from = a_age_5_absolutism_heavy_cavalry
+	is_special = yes	
+    build_time_modifier = 0.50
+	
+	upgrades_to_only = a_GSG_xiantangchongqibing
+	
+	maintenance_demand =  heavy_cavalry_maintenance
+	construction_demand = heavy_cavalry_construction
+	
+	buildable = yes
+	combat_speed =0.5
+	movement_speed = 0.5
+	strength_damage_taken = -0.25
+	morale_damage_done = 0.33
+	combat = { 
+		grasslands = 0.1
+		sparse = 0.1
+		wetlands = -0.10
+	}
+
+	
+	
+
+	gfx_tags = { heavy_tag musket_tag }
+}
+a_GSG_xiantangchongqibing = {
+	 
+	copy_from = a_age_6_revolutions_heavy_cavalry
+	is_special = yes	
+    build_time_modifier = 0.50
+	
+	
+	
+	maintenance_demand =  heavy_cavalry_maintenance
+	construction_demand = heavy_cavalry_construction
+	
+	buildable = yes
+	combat_speed =0.5
+	movement_speed = 0.5
+	strength_damage_taken = -0.25
+	morale_damage_done = 0.33
+	combat = { 
+		grasslands = 0.1
+		sparse = 0.1
+		wetlands = -0.10
+	}
+
+	
+	
+
+	gfx_tags = { heavy_tag rifle_tag }
+}
+#轻骑兵
+a_GSG_raoyeyouqi = {
+	 
+	copy_from = a_age_1_traditions_light_cavalry
+	
+	upgrades_to_only = a_GSG_gaijinraoyeyouqi
+    flanking_ability = 0.25
+	movement_speed = 1.0
+	combat_speed = 1.0
+	is_special = yes	
+	
+
+	
+	buildable = yes
+
+	
+	combat = { 
+		grasslands = 0.2
+		sparse = 0.2
+	}
+
+	
+	
+
+	gfx_tags = { archer_tag light_tag }
+}
+a_GSG_gaijinraoyeyouqi = {
+	 
+	copy_from = a_age_2_renaissance_light_cavalry
+	
+	upgrades_to_only = a_GSG_huoshengmachongyouqi
+    flanking_ability = 0.35
+	combat_speed = 1.25
+	movement_speed = 1.25
+	is_special = yes	
+	
+
+	
+	buildable = yes
+
+	
+	combat = { 
+		grasslands = 0.2
+		sparse = 0.2
+	}
+
+	
+	
+
+	gfx_tags = { archer_tag light_tag }
+}
+a_GSG_huoshengmachongyouqi = {
+	 
+	copy_from = a_age_3_discovery_light_cavalry
+	
+	upgrades_to_only = a_GSG_suifachongqingqi
+    flanking_ability = 0.45
+	combat_speed = 1.25
+	movement_speed = 1.25
+	is_special = yes	
+	
+
+	
+	buildable = yes
+
+	
+	combat = { 
+		grasslands = 0.2
+		sparse = 0.2
+	}
+
+	
+	
+
+	gfx_tags = { musket_tag light_tag }
+}
+a_GSG_suifachongqingqi = {
+	 
+	copy_from = a_age_4_reformation_light_cavalry
+	
+	upgrades_to_only = a_GSG_huatangchongqingqi
+    flanking_ability = 0.55
+	combat_speed = 1.5
+	movement_speed = 1.5
+	is_special = yes	
+	
+
+	
+	buildable = yes
+
+	
+	combat = { 
+		grasslands = 0.2
+		sparse = 0.2
+	}
+
+	
+	
+
+	gfx_tags = { musket_tag light_tag }
+}
+a_GSG_huatangchongqingqi = {
+	 
+	copy_from = a_age_5_absolutism_light_cavalry
+	
+	upgrades_to_only = a_GSG_xiantangchongqingqi
+    flanking_ability = 0.65
+	combat_speed = 1.5
+	movement_speed = 1.5
+	is_special = yes	
+	
+
+	
+	buildable = yes
+
+	
+	combat = { 
+		grasslands = 0.2
+		sparse = 0.2
+	}
+
+	
+	
+
+	gfx_tags = { musket_tag light_tag }
+}
+a_GSG_xiantangchongqingqi = {
+	 
+	copy_from = a_age_6_revolutions_light_cavalry
+	
+    flanking_ability = 0.75
+	combat_speed = 2
+	movement_speed = 2
+	is_special = yes	
+	
+
+	
+	buildable = yes
+
+	
+	combat = { 
+		grasslands = 0.2
+		sparse = 0.2
+	}
+
+	
+	
+
+	gfx_tags = { rifle_tag light_tag }
+}
+#弩士
+a_GSG_shenbinushi = {
+ 
+	copy_from = a_age_1_traditions_light_infantry
+	
+	maintenance_demand = archer_infantry_maintenance
+	construction_demand = archer_infantry_construction
+    strength_damage_done = 0.05
+	initiative = 1
+	is_special = yes	
+	upgrades_to = a_GSG_shenbiliannushi
+    
+	buildable = yes
+
+	
+	gfx_tags = { crossbow_tag medium_tag }
+}
+a_GSG_shenbiliannushi = {
+ 
+	copy_from = a_age_2_renaissance_light_infantry
+	
+	maintenance_demand = archer_infantry_maintenance
+	construction_demand = archer_infantry_construction
+    strength_damage_done = 0.05
+	initiative = 1
+	combat_speed = 0.2
+	is_special = yes	
+	upgrades_to = a_GSG_huoshengchongshou
+    
+	buildable = yes
+
+	
+	gfx_tags = { crossbow_tag medium_tag }
+}
+#重步兵/火枪兵
+a_GSG_burenjiashi = {
+ 
+	is_special = yes
+	copy_from = a_age_1_traditions_heavy_infantry
+	upgrades_to = a_GSG_gaijinburenjiashi
+	
+	construction_demand = early_heavy_infantry_construction
+	maintenance_demand =  early_heavy_infantry_maintenance
+	
+	morale_damage_done = 0.05
+	strength_damage_taken = -0.05
+	morale_damage_taken = -0.05
+	
+	buildable = yes
+
+	gfx_tags = { heavy_tag }
+}
+a_GSG_tuhuoqiangshou = {
+ 
+	is_special = yes
+	copy_from = a_age_1_traditions_heavy_infantry
+	upgrades_to = a_GSG_huomenchongshou
+	
+	maintenance_demand =  infantry_maintenance
+	construction_demand = infantry_construction
+	
+	morale_damage_done = 0.10
+	combat_speed = -0.5
+	initiative = 4
+	
+	buildable = yes
+
+	gfx_tags = { musket_tag medium_tag }
+}
+a_GSG_gaijinburenjiashi = {
+ 
+	is_special = yes
+	copy_from = a_age_2_renaissance_heavy_infantry
+	upgrades_to = a_GSG_huoshengchongshou
+	
+	construction_demand = early_heavy_infantry_construction
+	maintenance_demand =  early_heavy_infantry_maintenance
+	
+	morale_damage_done = 0.05
+	strength_damage_taken = -0.05
+	morale_damage_taken = -0.05
+	
+	buildable = yes
+
+	gfx_tags = { heavy_tag }
+}
+a_GSG_huomenchongshou = {
+ 
+	is_special = yes
+	copy_from = a_age_2_renaissance_heavy_infantry
+	upgrades_to = a_GSG_huoshengchongshou
+	
+	maintenance_demand =  infantry_maintenance
+	construction_demand = infantry_construction
+	
+	morale_damage_done = 0.10
+	combat_speed = -0.2
+	initiative = 5
+	
+	buildable = yes
+
+	gfx_tags = { musket_tag medium_tag }
+}
+a_GSG_huoshengchongshou = {
+ 
+	is_special = yes
+	copy_from = a_age_3_discovery_heavy_infantry
+	upgrades_to = a_GSG_suifachongshou
+	
+	construction_demand = heavy_infantry_construction
+	maintenance_demand =  heavy_infantry_maintenance
+	
+	morale_damage_done = 0.10
+	initiative = 6
+	strength_damage_taken = -0.05
+	morale_damage_taken = -0.05
+	
+	buildable = yes
+
+	gfx_tags = { medium_tag musket_tag }
+}
+a_GSG_suifachongshou = {
+ 
+	is_special = yes
+	copy_from = a_age_4_reformation_heavy_infantry
+	upgrades_to = a_GSG_huatangchongshou
+	
+	construction_demand = heavy_infantry_construction
+	maintenance_demand =  heavy_infantry_maintenance
+	
+	morale_damage_done = 0.10
+	initiative = 7
+	strength_damage_taken = -0.05
+	morale_damage_taken = -0.05
+	
+	buildable = yes
+
+	gfx_tags = { medium_tag musket_tag }
+}
+a_GSG_huatangchongshou = {
+ 
+	is_special = yes
+	copy_from = a_age_5_absolutism_heavy_infantry
+	upgrades_to = a_GSG_xiantangchongshou
+	
+	construction_demand = heavy_infantry_construction
+	maintenance_demand =  heavy_infantry_maintenance
+	
+	morale_damage_done = 0.10
+	initiative = 8
+	strength_damage_taken = -0.05
+	morale_damage_taken = -0.05
+	
+	buildable = yes
+
+	gfx_tags = { medium_tag musket_tag }
+}
+a_GSG_xiantangchongshou = {
+ 
+	is_special = yes
+	copy_from = a_age_6_revolutions_heavy_infantry
+	
+	
+	construction_demand = heavy_infantry_construction
+	maintenance_demand =  heavy_infantry_maintenance
+	
+	morale_damage_done = 0.10
+	initiative = 8
+	strength_damage_taken = -0.05
+	morale_damage_taken = -0.05
+	
+	buildable = yes
+
+	gfx_tags = { medium_tag rifle_tag }
+}
+
+#海军
+a_GSG_songchuan = {
+	is_special = yes
+	upgrades_to = a_GSG_zheyangchuan
+	category = navy_light_ship
+	copy_from = n_age_1_traditions_light_ship
+	buildable = yes
+
+	movement_speed = 2
+	hull_size = 2
+	cannons = 4
+	maritime_presence = 0.1
+
+	maintenance_demand =  light_ship_1_maintenance
+	construction_demand = light_ship_2_construction
+
+}
+a_GSG_zheyangchuan = {
+	is_special = yes
+	upgrades_to = a_GSG_zongfanzheyangchuan
+	category = navy_light_ship
+	copy_from = n_age_2_renaissance_light_ship
+	buildable = yes
+
+	movement_speed = 4
+	hull_size = 4
+	cannons = 4
+	maritime_presence = 0.2
+
+	maintenance_demand =  light_ship_1_maintenance
+	construction_demand = light_ship_2_construction
+
+}
+a_GSG_zongfanzheyangchuan = {
+	is_special = yes
+	upgrades_to = a_GSG_nanyangzheyangchuan
+	category = navy_light_ship
+	copy_from = n_age_3_discovery_light_ship
+	buildable = yes
+
+	movement_speed = 4
+	hull_size = 4
+	cannons = 10
+	maritime_presence = 0.25
+
+	maintenance_demand =  light_ship_1_maintenance
+	construction_demand = light_ship_2_construction
+
+}
+a_GSG_nanyangzheyangchuan = {
+	is_special = yes
+	upgrades_to = a_GSG_nanyangzhachuan
+	category = navy_light_ship
+	copy_from = n_age_4_reformation_light_ship
+	buildable = yes
+
+	movement_speed = 6
+	hull_size = 6
+	cannons = 10
+	maritime_presence = 0.4
+
+	maintenance_demand =  light_ship_1_maintenance
+	construction_demand = light_ship_2_construction
+
+}
+a_GSG_nanyangzhachuan = {
+	is_special = yes
+	upgrades_to = a_GSG_nanyangfeijianchuan
+	category = navy_light_ship
+	copy_from = n_age_5_absolutism_light_ship
+	buildable = yes
+
+	movement_speed = 6
+	hull_size = 6
+	cannons = 20
+	maritime_presence = 0.45
+
+	maintenance_demand =  light_ship_1_maintenance
+	construction_demand = light_ship_2_construction
+
+}
+a_GSG_nanyangfeijianchuan = {
+	is_special = yes
+	
+	category = navy_light_ship
+	copy_from = n_age_6_revolutions_light_ship
+	buildable = yes
+
+	movement_speed = 8
+	hull_size = 8
+	cannons = 20
+	maritime_presence = 0.6
+
+	maintenance_demand =  light_ship_1_maintenance
+	construction_demand = light_ship_2_construction
+
+}
+
+

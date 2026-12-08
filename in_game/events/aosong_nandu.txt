@@ -1,0 +1,130 @@
+﻿namespace = aosong_nandu
+
+############################################
+# 灾难起始：南渡危局
+############################################
+aosong_nandu.1 = {
+	type = country_event
+	category = situation_event
+	title = aosong_nandu.1.title
+	desc = aosong_nandu.1.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = aosong_nandu.1.a
+	}
+}
+
+########################################
+# 灾难结束：成功 —— 南疆底定 → 建立南天朝
+#
+# 旧例：灾难达成只给威望、稳定、正统
+# 今改为：正式建立「南天朝」（southern_middle_kingdom），
+#   大宋天子为皇帝（领袖国），并解锁南天朝五条核心律令，
+#   其余律令由「填肉」阶段逐步补齐。
+########################################
+aosong_nandu.2 = {
+	type = country_event
+	category = situation_event
+	title = aosong_nandu.2.title
+	desc = aosong_nandu.2.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		# 南天朝为 unique，故先判是否已存在，避免重复创建
+		if = {
+			limit = {
+				NOT = { exists = international_organization:southern_middle_kingdom }
+			}
+
+			# 先立国际组织，再把创建者（大宋）并入，并立为领袖。
+			# 原版两处用例（generic_actions/colonial_revolution.txt:183、
+			# autocephalous_patriarchates.txt:286）都是在 scope:actor = { … } 之内写
+			#     add_country_to_international_organization = prev
+			#     set_leader_country = prev
+			# 靠外层的 actor 作用域撑住 prev。此处必须自己套一层 root = { … }，
+			# 否则 prev 无着落，组织会被建成「无人无君」的空壳。
+			root = {
+				create_international_organization = {
+					type = international_organization_type:southern_middle_kingdom
+					creator = root
+					add_country_to_international_organization = prev
+					set_leader_country = prev
+					save_scope_as = target
+				}
+
+				# 南天朝既立，五条核心律令随之开禁
+				# （天朝诸律本身只以「有 celestial_authority 变量 + IO 类型」为门，
+				#   并不查 unlocked_law_* ；此处解锁变量是为将来「逐步开禁」留的记号）
+				unlock_law_effect = { type = aosong_nan_huji }
+				unlock_law_effect = { type = aosong_nan_shuiji }
+				unlock_law_effect = { type = aosong_nan_xingsheng }
+				unlock_law_effect = { type = aosong_nan_cefeng }
+				unlock_law_effect = { type = aosong_nan_chiling }
+
+				# 开澳宋远航之制（组织面板「探索」页签的开关）
+				set_variable = { name = enabled_aosong_voyages value = yes }
+
+				# 南天朝初立，七个组织行动一律免冷却 —— 否则天子刚建号就什么都点不了。
+				# 承载冷却的作用域引擎未明示，故组织（scope:target）与天子（root）各清一遍。
+				scope:target = {
+					remove_cooldown = aosong_proclaim_nan_decree
+					remove_cooldown = aosong_set_nan_tribute_rate
+					remove_cooldown = aosong_start_nan_voyage
+					remove_cooldown = aosong_conduct_nan_keju
+					remove_cooldown = aosong_reshape_nan_bureaucracy
+					remove_cooldown = aosong_strengthen_nan_ministry
+					remove_cooldown = aosong_exempt_from_nan_tribute
+				}
+				remove_cooldown = aosong_proclaim_nan_decree
+				remove_cooldown = aosong_set_nan_tribute_rate
+				remove_cooldown = aosong_start_nan_voyage
+				remove_cooldown = aosong_conduct_nan_keju
+				remove_cooldown = aosong_reshape_nan_bureaucracy
+				remove_cooldown = aosong_strengthen_nan_ministry
+				remove_cooldown = aosong_exempt_from_nan_tribute
+			}
+		}
+	}
+
+	option = { # 诏告海外，正号为南天朝
+		name = aosong_nandu.2.a
+		add_prestige = prestige_weak_bonus
+		add_stability = stability_weak_bonus
+		add_legitimacy = legitimacy_mild_bonus
+		custom_tooltip = aosong_nandu_reward_tt
+	}
+}
+
+##########################################################
+# 灾难结束：失败 —— 纲纪不振
+##########################################################
+aosong_nandu.3 = {
+	type = country_event
+	category = situation_event
+	title = aosong_nandu.3.title
+	desc = aosong_nandu.3.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = aosong_nandu.3.a
+		add_prestige = prestige_weak_penalty
+		add_stability = stability_mild_penalty
+		add_legitimacy = legitimacy_mild_penalty
+	}
+}

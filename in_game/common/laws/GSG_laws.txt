@@ -1,0 +1,66 @@
+xinjiudang_law = {
+	law_category = administrative
+	icon = status_of_the_han_law
+	potential = {
+		has_or_had_tag = GSG
+		has_unlocked_law_trigger = { type = xinjiudang_law }
+	}
+
+	xindang = {
+	unique = yes
+		years = 2
+
+		country_modifier = {
+			global_estate_target_satisfaction = 0.05
+			global_institution_growth_modifier = 0.1
+			research_speed_modifier =0.2
+			global_crown_estate_power= 0.1
+		}
+	}
+	
+	jiudang = {
+	unique = yes
+		years = 2
+
+		country_modifier = {
+			stability_investment = 0.05
+			tolerance_own = 3
+			global_pop_conversion_speed_modifier =0.2 
+			global_pop_assimilation_speed_modifier =0.2
+
+		}
+	}
+}	
+
+aosongzhiming = {
+	law_category = administrative
+	icon = colonial_policy
+	potential = {
+		has_or_had_tag = GSG
+		has_unlocked_law_trigger = { type = aosongzhiming }
+	}
+
+	tansuo = {
+	unique = yes
+		years = 2
+
+		country_modifier = {
+			colonial_range_modifier=0.25
+			exploration_preparation_time_modifier=-0.5
+			exploration_mission_speed_modifier=1
+
+		}
+	}
+	
+	kuozhang = {
+	unique = yes
+		years = 2
+
+		country_modifier = {
+			colonial_migration_size_modifier=1
+			colonial_maintenance_efficiency = 0.5
+			create_colonial_charter_cost_modifier=-0.5
+
+		}
+	}
+}	

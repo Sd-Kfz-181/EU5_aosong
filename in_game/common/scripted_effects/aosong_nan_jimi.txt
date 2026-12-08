@@ -1,0 +1,160 @@
+﻿###############################################################
+# 南天朝 · 羁縻四司统计
+#
+# 每月把大宋四类羁縻属国的数量写进国家变量，供南天朝组织面板显示：
+#   aosong_jimi_duhufu   都护府
+#   aosong_jimi_xuanweisi 宣慰司
+#   aosong_jimi_xunjiansi 巡检司
+#   aosong_jimi_tuozhisi  经略司
+# 上限记到 8，8 即「八处以上」。
+#
+# 【计数为什么这么写】
+# 引擎的 any_ 作用域支持 count（原版用例见
+# cabinet_actions/send_people_to_the_colonies.txt:12
+#   any_subject = { is_subject_type = colonial_nation  count > 0 }），
+# 但没法在 any_subject 内部直接给 root 加变量（原版全库无此用例，不敢想当然）。
+# 故改用「升序 if 阶梯」：count >= 1 先写 1，count >= 2 再覆盖成 2 ……
+# 每次覆盖前一次的取值，最后留下的就是真实计数。
+# **顺序必须是升序**，写成降序会被低阈值覆盖成错误的小数。
+#
+# 本文件由 .workbuddy/gen_r22_nandu.py 生成。
+###############################################################
+
+aosong_nan_update_jimi = {
+	# ---- 都护府 ----
+	set_variable = { name = aosong_jimi_duhufu value = 0 }
+	if = {
+		limit = { any_subject = { is_subject_type = duhufu  count >= 1 } }
+		set_variable = { name = aosong_jimi_duhufu value = 1 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = duhufu  count >= 2 } }
+		set_variable = { name = aosong_jimi_duhufu value = 2 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = duhufu  count >= 3 } }
+		set_variable = { name = aosong_jimi_duhufu value = 3 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = duhufu  count >= 4 } }
+		set_variable = { name = aosong_jimi_duhufu value = 4 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = duhufu  count >= 5 } }
+		set_variable = { name = aosong_jimi_duhufu value = 5 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = duhufu  count >= 6 } }
+		set_variable = { name = aosong_jimi_duhufu value = 6 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = duhufu  count >= 7 } }
+		set_variable = { name = aosong_jimi_duhufu value = 7 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = duhufu  count >= 8 } }
+		set_variable = { name = aosong_jimi_duhufu value = 8 }
+	}
+	# ---- 宣慰司 ----
+	set_variable = { name = aosong_jimi_xuanweisi value = 0 }
+	if = {
+		limit = { any_subject = { is_subject_type = xuanweisi  count >= 1 } }
+		set_variable = { name = aosong_jimi_xuanweisi value = 1 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xuanweisi  count >= 2 } }
+		set_variable = { name = aosong_jimi_xuanweisi value = 2 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xuanweisi  count >= 3 } }
+		set_variable = { name = aosong_jimi_xuanweisi value = 3 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xuanweisi  count >= 4 } }
+		set_variable = { name = aosong_jimi_xuanweisi value = 4 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xuanweisi  count >= 5 } }
+		set_variable = { name = aosong_jimi_xuanweisi value = 5 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xuanweisi  count >= 6 } }
+		set_variable = { name = aosong_jimi_xuanweisi value = 6 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xuanweisi  count >= 7 } }
+		set_variable = { name = aosong_jimi_xuanweisi value = 7 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xuanweisi  count >= 8 } }
+		set_variable = { name = aosong_jimi_xuanweisi value = 8 }
+	}
+	# ---- 巡检司 ----
+	set_variable = { name = aosong_jimi_xunjiansi value = 0 }
+	if = {
+		limit = { any_subject = { is_subject_type = xunjiansi  count >= 1 } }
+		set_variable = { name = aosong_jimi_xunjiansi value = 1 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xunjiansi  count >= 2 } }
+		set_variable = { name = aosong_jimi_xunjiansi value = 2 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xunjiansi  count >= 3 } }
+		set_variable = { name = aosong_jimi_xunjiansi value = 3 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xunjiansi  count >= 4 } }
+		set_variable = { name = aosong_jimi_xunjiansi value = 4 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xunjiansi  count >= 5 } }
+		set_variable = { name = aosong_jimi_xunjiansi value = 5 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xunjiansi  count >= 6 } }
+		set_variable = { name = aosong_jimi_xunjiansi value = 6 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xunjiansi  count >= 7 } }
+		set_variable = { name = aosong_jimi_xunjiansi value = 7 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = xunjiansi  count >= 8 } }
+		set_variable = { name = aosong_jimi_xunjiansi value = 8 }
+	}
+	# ---- 经略司 ----
+	set_variable = { name = aosong_jimi_tuozhisi value = 0 }
+	if = {
+		limit = { any_subject = { is_subject_type = tuozhisi  count >= 1 } }
+		set_variable = { name = aosong_jimi_tuozhisi value = 1 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = tuozhisi  count >= 2 } }
+		set_variable = { name = aosong_jimi_tuozhisi value = 2 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = tuozhisi  count >= 3 } }
+		set_variable = { name = aosong_jimi_tuozhisi value = 3 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = tuozhisi  count >= 4 } }
+		set_variable = { name = aosong_jimi_tuozhisi value = 4 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = tuozhisi  count >= 5 } }
+		set_variable = { name = aosong_jimi_tuozhisi value = 5 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = tuozhisi  count >= 6 } }
+		set_variable = { name = aosong_jimi_tuozhisi value = 6 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = tuozhisi  count >= 7 } }
+		set_variable = { name = aosong_jimi_tuozhisi value = 7 }
+	}
+	if = {
+		limit = { any_subject = { is_subject_type = tuozhisi  count >= 8 } }
+		set_variable = { name = aosong_jimi_tuozhisi value = 8 }
+	}
+}

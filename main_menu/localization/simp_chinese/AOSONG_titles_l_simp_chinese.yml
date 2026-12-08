@@ -1,0 +1,15 @@
+﻿l_simp_chinese:
+ # 大宋（GSG）专属角色称号 —— 见 fix_r32.py / fix_r32e_titles.py
+ #
+ # 键规则（铁证 country_ranks.txt:2665/2701/2741）：
+ #   主键 = <块名>_<自定义名>；女性键 = <块名>_<自定义名>_female
+ #   *_suffix 是另一个可选装饰槽（if_invalid_loc = return_empty），不是主键
+ #
+ # 匹配顺序：country_flavor_* 各块自上而下取第一个 trigger 通过的，
+ # 大宋分支已插在各块第一个 text（fix_r32.py）。
+ country_flavor_heir_aosong: "太子"
+ country_flavor_heir_aosong_female: "皇太女"
+ country_flavor_consort_aosong: "皇夫"
+ country_flavor_consort_aosong_female: "皇后"
+ country_flavor_regent_aosong: "摄政"
+ country_flavor_regent_aosong_female: "太后"

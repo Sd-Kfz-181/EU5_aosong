@@ -1,0 +1,312 @@
+﻿grant_duhufu = {
+    type = subject
+    category = CATEGORY_SUBJECT_ACTIONS
+	ai_tick = never
+
+    potential = {
+        scope:actor = {
+            has_or_had_tag = GSG
+        }
+    }
+
+    allow = {
+        scope:actor = {
+            at_war = no
+            is_during_bankruptcy = no
+        }
+    }
+
+    select_trigger = {
+        looking_for_a = country
+        interaction_source_list = {
+            scope:actor = {
+                every_subject = {
+                    add_to_list = source
+                }
+            }
+        }
+        target_flag = recipient
+        name = "choose_country"
+        column = {
+            data = name
+        }
+        
+        visible = {
+            OR = {
+                is_subject_type = vassal
+                is_subject_type = march
+                is_subject_type = colonial_nation
+                is_subject_type = dominion
+                is_subject_type = xuanweisi
+                is_subject_type = tuozhisi
+                is_subject_type = xunjiansi
+            }
+
+            NOT = { is_subject_type = duhufu }
+        }
+
+        enabled = {
+            subject_loyalty >= 10
+            
+            opinion = {
+                target = scope:actor
+                value >= 10
+            }
+            
+            scope:actor = {
+                gold >= 50
+            }
+        }
+    }
+
+    effect = {
+
+        scope:actor = {
+            add_gold = -50
+        }
+
+
+        scope:recipient = {
+            add_stability = 30
+            change_subject_type = subject_type:duhufu	
+        }
+    }
+
+    ai_will_do = {
+        value = 0
+    }
+}
+
+grant_xuanweisi = {
+    type = subject
+    category = CATEGORY_SUBJECT_ACTIONS
+	ai_tick = never
+
+    potential = {
+        scope:actor = {
+            has_or_had_tag = GSG
+        }
+    }
+
+    allow = {
+        scope:actor = {
+            at_war = no
+            is_during_bankruptcy = no
+        }
+    }
+
+    select_trigger = {
+        looking_for_a = country
+        interaction_source_list = {
+            scope:actor = {
+                every_subject = {
+                    add_to_list = source
+                }
+            }
+        }
+        target_flag = recipient
+        name = "choose_country"
+        column = {
+            data = name
+        }
+        
+        visible = {
+            OR = {
+                is_subject_type = vassal
+                is_subject_type = march
+                is_subject_type = colonial_nation
+                is_subject_type = dominion
+                is_subject_type = duhufu
+                is_subject_type = tuozhisi
+                is_subject_type = xunjiansi
+            }
+
+            NOT = { is_subject_type = xuanweisi }
+        }
+
+        enabled = {
+            subject_loyalty >= 10
+            
+            opinion = {
+                target = scope:actor
+                value >= 10
+            }
+            
+            scope:actor = {
+                gold >= 50
+            }
+        }
+    }
+
+    effect = {
+
+        scope:actor = {
+            add_gold = -50
+        }
+
+
+        scope:recipient = {
+            add_stability = 30
+            change_subject_type = subject_type:xuanweisi	
+        }
+    }
+
+    ai_will_do = {
+        value = 0
+    }
+}
+
+grant_xunjiansi = {
+    type = subject
+    category = CATEGORY_SUBJECT_ACTIONS
+	ai_tick = never
+
+    potential = {
+        scope:actor = {
+            has_or_had_tag = GSG
+        }
+    }
+
+    allow = {
+        scope:actor = {
+            at_war = no
+            is_during_bankruptcy = no
+        }
+    }
+
+    select_trigger = {
+        looking_for_a = country
+        interaction_source_list = {
+            scope:actor = {
+                every_subject = {
+                    add_to_list = source
+                }
+            }
+        }
+        target_flag = recipient
+        name = "choose_country"
+        column = {
+            data = name
+        }
+        
+        visible = {
+            OR = {
+                is_subject_type = vassal
+                is_subject_type = march
+                is_subject_type = colonial_nation
+                is_subject_type = dominion
+                is_subject_type = duhufu
+                is_subject_type = tuozhisi
+                is_subject_type = xuanweisi
+            }
+
+            NOT = { is_subject_type = xunjiansi }
+        }
+
+        enabled = {
+            subject_loyalty >= 10
+            
+            opinion = {
+                target = scope:actor
+                value >= 10
+            }
+            
+            scope:actor = {
+                gold >= 50
+            }
+        }
+    }
+
+    effect = {
+
+        scope:actor = {
+            add_gold = -50
+        }
+
+
+        scope:recipient = {
+            add_stability = 30
+            change_subject_type = subject_type:xunjiansi	
+        }
+    }
+
+    ai_will_do = {
+        value = 0
+    }
+}
+
+grant_tuozhisi = {
+    type = subject
+    category = CATEGORY_SUBJECT_ACTIONS
+	ai_tick = never
+
+    potential = {
+        scope:actor = {
+            has_or_had_tag = GSG
+        }
+    }
+
+    allow = {
+        scope:actor = {
+            at_war = no
+            is_during_bankruptcy = no
+        }
+    }
+
+    select_trigger = {
+        looking_for_a = country
+        interaction_source_list = {
+            scope:actor = {
+                every_subject = {
+                    add_to_list = source
+                }
+            }
+        }
+        target_flag = recipient
+        name = "choose_country"
+        column = {
+            data = name
+        }
+        
+        visible = {
+            OR = {
+                is_subject_type = colonial_nation
+                is_subject_type = duhufu
+                is_subject_type = xunjiansi
+                is_subject_type = xuanweisi
+            }
+
+            NOT = { is_subject_type = tuozhisi }
+        }
+
+        enabled = {
+            subject_loyalty >= 10
+            
+            opinion = {
+                target = scope:actor
+                value >= 10
+            }
+            
+            scope:actor = {
+                gold >= 50
+            }
+        }
+    }
+
+    effect = {
+
+        scope:actor = {
+            add_gold = -50
+        }
+
+
+        scope:recipient = {
+            add_stability = 30
+            change_subject_type = subject_type:tuozhisi	
+        }
+    }
+
+    ai_will_do = {
+        value = 0
+    }
+}

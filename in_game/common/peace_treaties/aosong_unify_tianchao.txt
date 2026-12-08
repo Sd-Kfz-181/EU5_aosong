@@ -1,0 +1,208 @@
+﻿# ============================================================
+# 入主天朝 / 混一区夏（peace_nan_unify_tianchao）
+#
+# 「夺取天命」两条 CB（cb_nan_seize_mandate / cb_nan_unify_tianchao）打赢后的和约。
+#
+# 【方向：南天朝并进天朝，而不是天朝并进南天朝】
+#   本约走的是原版 peace_mandate_of_heaven 那条成熟路径：
+#     胜者加入天朝 → set_leader_country（即皇帝位）
+#   再把南天朝的诸藩一并迁入天朝。
+#   先前那版是反过来的（把天朝成员搬进南天朝、巡抚逐个转任），
+#   环节多、跨组织 status 转任没有原版先例，故按用户意见反转。
+#   现在的方向几乎全用原版现成机制，风险最低。
+#
+# 【为什么不销毁南天朝组织 —— 这是本文件最关键的一个决定】
+#   in_game/common/laws/20_nan_tianchao.txt 的十条律目里，有 **182 处**
+#   硬引用 international_organization:southern_middle_kingdom。
+#   而律目里**没有「当前组织」的动态作用域**：原版 20_middle_kingdom.txt
+#   在 policy 的 on_pay_price 里同样必须显式套
+#   international_organization:middle_kingdom（共 147 处，
+#   连内部取 total_members 都写全名，见该文件第 47 行）。
+#   —— 也就是说，南天朝律目无法改挂到天朝名下。
+#   一旦销毁南天朝组织，这十条律目全部变成空壳：
+#   颁得动、看得见，效果却静默失效，且不报错。
+#   权衡之下**不销毁南天朝**：它此刻只剩天子一人，
+#   实为「本朝家法所寄」，玩家仍可继续颁行澳宋典制。
+#   代价是大宋同时挂着天朝与南天朝两个领袖名分（加成叠加），
+#   这在叙事上正合「天命所归」，可视为特性而非缺陷。
+#
+# 【effect 顺序】
+#   ① 折算威仪（南天朝 → 天朝）
+#   ② 南天朝诸藩迁入天朝
+#   ③ 胜者加入天朝并即天子位（原版现成机制）
+#   ④ 不销毁南天朝（故意什么都不做，理由见上）
+#   ⑤ 战果：改革 + 威望 + 事件
+#
+# 作用域：和约 effect 里 root 不可靠，一律显式写 scope:winner / scope:loser
+# （原版 peace_treaties 全部如此，见 delhi_peace_treaties.txt:22）。
+# ============================================================
+
+peace_nan_unify_tianchao = {
+
+	cost = {
+		add = {
+			desc = "DIPLOREASON_BASE"
+			value = 25
+		}
+		add = {
+			desc = "game_concept_population"
+			value = scope:loser.total_population
+			divide = scope:winner.total_population
+			multiply = 5
+		}
+	}
+
+	potential = {
+		scope:war = {
+			OR = {
+				casus_belli ?= casus_belli:cb_nan_seize_mandate
+				casus_belli ?= casus_belli:cb_nan_unify_tianchao
+			}
+		}
+		# 两朝并立方可言合并
+		exists = international_organization:middle_kingdom
+		exists = international_organization:southern_middle_kingdom
+		# 败者是旧朝天子、胜者是南天朝天子
+		international_organization:middle_kingdom ?= { leader_country = scope:loser }
+		scope:winner = {
+			is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		}
+	}
+
+	allow = {
+	}
+
+	effect = {
+		# ══════════════════════════════════════════════════════
+		# 一 · 折算威仪：南天朝的天命有几分，天朝便承几分
+		# ══════════════════════════════════════════════════════
+		#
+		# 【为什么用分档，而不是直接乘 0.5】
+		# 跨组织引用变量当值用（add = international_organization:X.var:Y）
+		# 原版**全库 0 用例**；change_variable 的 add 接动态值只有 2 个用例，
+		# 且都是同作用域的 add = var:X。
+		# 跨组织那句万一静默失效，威仪一点不加、还不报错 —— 排查极难。
+		# 故改为分档。顺带也更好控平衡：不会一口气 +50 直接爆表。
+		#
+		# 档位（南天朝威仪 → 天朝所得）：
+		#   80+ → +20   60+ → +15   40+ → +10   20+ → +5   其余 → 0
+		if = {
+			limit = {
+				international_organization:southern_middle_kingdom = { var:celestial_authority >= 80 }
+			}
+			international_organization:middle_kingdom = {
+				change_variable = { name = celestial_authority add = 20 }
+			}
+		}
+		else_if = {
+			limit = {
+				international_organization:southern_middle_kingdom = { var:celestial_authority >= 60 }
+			}
+			international_organization:middle_kingdom = {
+				change_variable = { name = celestial_authority add = 15 }
+			}
+		}
+		else_if = {
+			limit = {
+				international_organization:southern_middle_kingdom = { var:celestial_authority >= 40 }
+			}
+			international_organization:middle_kingdom = {
+				change_variable = { name = celestial_authority add = 10 }
+			}
+		}
+		else_if = {
+			limit = {
+				international_organization:southern_middle_kingdom = { var:celestial_authority >= 20 }
+			}
+			international_organization:middle_kingdom = {
+				change_variable = { name = celestial_authority add = 5 }
+			}
+		}
+
+		# ══════════════════════════════════════════════════════
+		# 二 · 尽迁南天朝之藩：诸藩改奉天朝正朔
+		# ══════════════════════════════════════════════════════
+		#
+		# 胜者（南天朝天子）在第三步单独处理，此处排除。
+		#
+		# 【为什么敢直接 add，不怕 can_join_trigger 挡】
+		# 原版 peace_mandate_of_heaven.txt:34 也是直接
+		#   add_country_to_international_organization = scope:winner
+		# 而胜者完全可能是帝国级（can_join_trigger 里明写着帝国不得加入）。
+		# 原版敢这么写，说明这个 effect 绕过了 can_join_trigger，是强制加入。
+		international_organization:southern_middle_kingdom = {
+			every_international_organization_member = {
+				limit = {
+					NOT = { this = scope:winner }
+				}
+				save_scope_as = aosong_moving_member
+				international_organization:middle_kingdom = {
+					add_country_to_international_organization = scope:aosong_moving_member
+				}
+			}
+		}
+
+		# ══════════════════════════════════════════════════════
+		# 三 · 胜者入天朝，即皇帝位
+		# ══════════════════════════════════════════════════════
+		# 照抄原版 peace_mandate_of_heaven.txt:26-38，一字未改。
+		# 这一步是原版最成熟的机制，不需要自造轮子。
+		international_organization:middle_kingdom = {
+			if = {
+				limit = {
+					scope:winner = {
+						NOT = { is_member_of_international_organization = prev }
+					}
+				}
+				add_country_to_international_organization = scope:winner
+			}
+			set_leader_country = scope:winner
+		}
+
+		# ══════════════════════════════════════════════════════
+		# 四 · 南天朝不销毁
+		# ══════════════════════════════════════════════════════
+		# 理由见文件头「为什么不销毁南天朝组织」一节：
+		# 十条澳宋典制律目里有 182 处硬引用该组织，销毁即全部失效。
+		# 此处**故意什么都不做** —— 留着它，玩家才能继续颁行澳宋典制。
+
+		# ══════════════════════════════════════════════════════
+		# 五 · 战果
+		# ══════════════════════════════════════════════════════
+		scope:winner = {
+			# 「混一区夏」改革：永久、只能靠打赢这一仗拿到
+			# （改革定义里 potential 判「已有自己」，故改革面板里看不到它）
+			add_reform = government_reform:aosong_hunyi_quxia
+			add_prestige = prestige_ultimate_bonus
+			trigger_event_non_silently = aosong_unify_tianchao.1
+		}
+
+		scope:loser = {
+			add_prestige = prestige_ultimate_penalty
+		}
+	}
+
+	ai_desire = {
+		if = {
+			limit = {
+				scope:winner = {
+					is_rival_of = scope:loser
+				}
+			}
+			add = {
+				desc = "game_concept_rival"
+				value = 10
+			}
+		}
+		if = {
+			limit = {
+				scope:winner.prestige < scope:loser.prestige
+			}
+			add = {
+				desc = "DIPLOREASON_LOWER_PRESTIGE"
+				value = scope:loser.prestige
+				subtract = scope:winner.prestige
+			}
+		}
+	}
+}

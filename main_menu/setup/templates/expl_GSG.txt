@@ -1,0 +1,26 @@
+﻿discovered_regions = {
+	somalia_region
+}
+
+discovered_areas = {
+	bismarck_area
+	momase_area
+	kerema_area
+	milne_area
+	wanin_area
+	papua_area
+	anim_ha_area
+	papua_sea_zones_area
+	northern_australia_high_sea_zones_area
+	australian_northern_territory_area
+	australian_yalanji_area
+	northwestern_australia_area
+	eastern_australia_area
+	eastern_australia_high_sea_zones_area
+}
+
+discovered_provinces = {
+    yawuru_warwa_province_coast
+	jaburrara_kundal_province_coast
+	
+}

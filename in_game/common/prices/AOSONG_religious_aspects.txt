@@ -1,0 +1,24 @@
+﻿# ===== 三教「信条」改用「义」支付 =====
+#
+# 原版 add / change / remove_religious_aspect 的价格只有三档：
+#   christian → 宗教影响力 50
+#   hellenism → 宗教影响力 50
+#   else      → 稳定度 10 / 30 / 50（原本三教也落在这档）
+# 三教（sanjiao）没有「宗教影响力」货币，稳定度又不合题旨，
+# 故在 generic_actions/general_religion.txt 的三个 price 块里各加一条
+#   religion = religion:sanjiao 的分支，指向下面这三个价格。
+#
+# 量纲参考：mod 内派系行动（AOSONG_religious_factions.txt）为 10~25 义，
+# 此处沿用同一量纲：新增 15、改换 20、撤除 25。
+
+add_religious_aspect_sanjiao = {
+	righteousness = 15
+}
+
+change_religious_aspect_sanjiao = {
+	righteousness = 20
+}
+
+remove_religious_aspect_sanjiao = {
+	righteousness = 25
+}

@@ -1,0 +1,107 @@
+﻿sanjiao = {
+	has_target = no
+	unique = yes
+	expel_members_who_are_targets_of_other_members = no
+	has_leader_country = yes
+	leader_type = none
+
+	create_visible_trigger = {
+		always = no
+	}
+
+	invite_visible_trigger = {
+		always = yes
+	}
+
+	can_declare_war = {
+		always = yes
+	}
+
+	variables = {
+		#keep this as a var so it gets auto-added to the religion
+		religion = {
+			format = "RELIGION_FORMAT"
+			start = religion:sanjiao
+		}
+	}
+
+	can_lead_trigger = {
+		always = no
+	}
+
+	can_join_trigger = {
+		religion = religion:sanjiao
+	}
+
+	can_leave_trigger = {
+		always = no
+	}
+
+	auto_leave_trigger = {
+		not = {
+			religion = religion:sanjiao
+		}
+	}
+
+	auto_disband_trigger = {
+		always = no
+	}
+
+	on_joined = {
+		if = {
+			limit = {
+				scope:recipient = {
+					or = {
+						not = { has_variable = religion }
+						not = { exists = var:religion }
+					}
+				}
+			}
+			#default the religion to that of the leader
+			scope:recipient = {
+				set_variable = {
+					name = religion
+					value = root.religion
+				}
+			}
+		}
+		scope:recipient = {
+			var:religion = {
+				add_international_organization = scope:recipient
+			}
+		}
+	}
+
+	on_left = {
+	}
+
+	# Keep the membership in sync with the religion:
+	# every country of the sanjiao faith is part of the organization,
+	# and everyone who leaves the faith leaves the organization.
+	monthly_effect = {
+		religion:sanjiao = {
+			every_country_in_religion = {
+				limit = {
+					NOT = { is_member_of_international_organization = root }
+				}
+				root = { add_country_to_international_organization = prev }
+			}
+		}
+		every_international_organization_member = {
+			limit = {
+				NOT = { religion = religion:sanjiao }
+			}
+			root = { remove_country_from_international_organization = prev }
+		}
+	}
+
+	ai_desire_to_join = {
+	}
+
+	ai_desire_to_allow_new_member = {
+		add = {
+			desc = "WE_WANT_THE_ORGANIZATION_TO_GROW"
+			value = 20
+		}
+	}
+}

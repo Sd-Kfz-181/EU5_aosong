@@ -1,0 +1,35 @@
+﻿aosong_literati_education_modifier = {
+	game_data = {
+		category = country
+	}
+	research_speed_modifier = 0.1
+}
+
+aosong_literati_meritocracy_modifier = {
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = 0.1
+}
+
+aosong_sangha_piety_modifier = {
+	game_data = {
+		category = country
+	}
+	monthly_religious_influence = 0.1
+	global_clergy_max_literacy = 5
+}
+
+aosong_daoists_stability_modifier = {
+	game_data = {
+		category = country
+	}
+	stability_cost_efficiency = 0.2
+}
+
+aosong_daoists_prosperity_modifier = {
+	game_data = {
+		category = country
+	}
+	global_monthly_prosperity = 0.001
+}

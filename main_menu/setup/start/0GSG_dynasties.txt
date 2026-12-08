@@ -1,0 +1,38 @@
+dynasty_manager = {
+	
+    #赵宋皇族
+	GSG_zhao_dynasty = { 
+		name = { name = name_GSG_zhao }
+		home = hangzhou
+	}
+	#全皇后家族
+	GSG_quan_dynasty = { 
+		name = { name = name_GSG_quan }
+		home = shaoxing
+	}
+	#杨淑妃家族
+	GSG_yang_dynasty = { 
+		name = { name = name_GSG_yang }
+		home = chunan
+	}
+	#陆秀夫家族
+    GSG_lu_dynasty = { 
+		name = { name = name_GSG_lu }
+		home = yancheng
+	}
+	#文天祥家族
+	GSG_wen_dynasty = { 
+		name = { name = name_GSG_wen }
+		home = luling
+	}
+	#陈宜中家族
+	GSG_chen_dynasty = { 
+		name = { name = name_GSG_chen }
+		home = yongjia
+	}
+	#张世杰家族
+	GSG_zhang_dynasty = { 
+		name = { name = name_GSG_zhang }
+		home = fanyang
+	}
+}

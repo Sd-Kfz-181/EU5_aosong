@@ -1,0 +1,253 @@
+# --------------------------------------------------------------------------
+# 南天朝门控（Round 37）：cb_GSG_chengfu / cb_GSG_zhengfu 两条改挂南天朝天子。
+#    「率土之滨，莫非王臣」「普天之下，莫非王土」是天子口吻，理应由天子独占；
+#    且 `is_leader_of_international_organization` 与 tag 无关 —— 大宋入主中原
+#    变身 CHI 后自动继续有效，比 `tag = GSG` 套 OR 块更干净（治本）。
+#    ⛔ `exists = international_organization:...` 必须写在 `is_leader_of_...` 之前：
+#       南天朝由事件创建，开局并不存在；不先判存在会刷错。
+#       原版 95 处 `exists = international_organization:` 全是这个顺序。
+# --------------------------------------------------------------------------
+
+# 变身 CHI 兼容（Round 38）：nanyang / dayang / hainan 三条是地理扩张 CB，
+#    性质不同于 chengfu / zhengfu（天子口吻、已改挂南天朝），故仍用 tag 判定式：
+#        OR = {
+#            tag = GSG
+#            AND = {
+#                tag = CHI
+#                has_or_had_tag = GSG
+#            }
+#        }
+#    两处都改：create_visible 的 tag = GSG（不改则变身后 CB 整个消失）；
+#    create_enabled / declare_enabled 的 NOT = { tag = GSG }（排除自己，
+#    变身后恒真无害，一并升级只为语义正确）。
+# --------------------------------------------------------------------------
+
+cb_GSG_nanyang = {
+	create_visible = {
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_advance = siyibinfu_advance
+		scope:target = {
+			any_owned_location = { 
+				OR = {
+					region = region:indonesia_region
+					region = region:melanesia_region
+					area = area:malay_peninsula_area	
+				} 
+			}
+		}
+	}
+
+	create_enabled = {
+		scope:target = {
+			is_subject = no
+			NOT = {
+				OR = {
+					tag = GSG
+					AND = {
+						tag = CHI
+						has_or_had_tag = GSG
+					}
+				}
+			}
+			NOT = { is_subject_of = root }
+			any_owned_location = {
+				OR = {
+					region = region:indonesia_region
+					region = region:melanesia_region
+					area = area:malay_peninsula_area					
+				}
+			}
+		}
+	}
+	speed = 10
+	war_goal_type = GSG_nanyang_war_goal
+}
+
+cb_GSG_dayang = {
+	create_visible = {
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_advance = haibuyangbo_advance
+		scope:target = {
+			any_owned_location = { 
+				OR = {
+					region = region:micronesia_region
+					region = region:polynesia_region
+					region = region:madagascar_region
+					area = area:sailan_area
+					area = area:maldives_area					
+				} 
+			}
+		}
+	}
+
+	create_enabled = {
+		scope:target = {
+			is_subject = no
+			NOT = {
+				OR = {
+					tag = GSG
+					AND = {
+						tag = CHI
+						has_or_had_tag = GSG
+					}
+				}
+			}
+			NOT = { is_subject_of = root }
+			any_owned_location = {
+				OR = {
+					region = region:micronesia_region
+					region = region:polynesia_region
+					region = region:madagascar_region
+					area = area:sailan_area
+					area = area:maldives_area					
+				}
+			}
+		}
+	}
+	speed = 10
+	war_goal_type = GSG_dayang_war_goal
+}
+
+cb_GSG_chengfu = {
+	create_visible = {
+		# 须为南天朝天子：「率土之滨／普天之下」是天子口吻，藩属不得擅用。
+		# 用国际组织判据而非 tag —— 变身后 tag 改 CHI 也自动继续有效。
+		# 写法照抄 casus_belli/aosong_seize_mandate.txt:32（再上溯即原版 hre_cbs.txt:11）
+		exists = international_organization:southern_middle_kingdom
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		has_advance = shuaituzhibing_advance
+	}
+
+	create_enabled = {
+		exists = international_organization:southern_middle_kingdom
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		scope:target = {
+			is_subject = no
+			# 目标不能也是南天朝天子（等价于「不能是自己」，且与 tag 无关）
+			NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			NOT = { is_subject_of = root }
+			# 朝贡专用：战争目标已禁掉一切臣服形式，此处用 ignore_war_limitation 开一道口子，
+			# 只放行「朝贡国」这一种。写法照抄原版 casus_belli/make_tributary_cb.txt:37-44
+			subject_type_is_not_locked = yes
+			can_make_subject_of = {
+				target = root
+				type = subject_type:tributary
+				ignore_war_limitation = yes
+			}
+		}
+		# 和约只可能是「强制朝贡」，且战争分数要够（同上，照抄 make_tributary_cb.txt:45-49）
+		peace_treaty_war_score_cost = {
+			peace_treaty = peace_treaty:force_tributary
+			loser = scope:target
+			value <= 100
+		}
+	}
+	speed = 8
+	war_goal_type = GSG_chengfu_war_goal
+}
+
+cb_GSG_zhengfu = {
+	create_visible = {
+		# 须为南天朝天子：「率土之滨／普天之下」是天子口吻，藩属不得擅用。
+		# 用国际组织判据而非 tag —— 变身后 tag 改 CHI 也自动继续有效。
+		# 写法照抄 casus_belli/aosong_seize_mandate.txt:32（再上溯即原版 hre_cbs.txt:11）
+		exists = international_organization:southern_middle_kingdom
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		has_advance = putianzhixia_advance
+	}
+
+	create_enabled = {
+		exists = international_organization:southern_middle_kingdom
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		scope:target = {
+			is_subject = no
+			# 目标不能也是南天朝天子（等价于「不能是自己」，且与 tag 无关）
+			NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			NOT = { is_subject_of = root }
+		}
+	}
+	speed = 8
+	war_goal_type = GSG_zhengfu_war_goal
+}
+
+# 经略海南 —— 仿原版「恢复罗马疆界」（D008_restore_roman_borders.txt）：
+#   create_visible / declare_enabled / create_enabled / speed / war_goal_type
+# 与罗马那条的差别：罗马以 scripted_geography 界定，此处以 area:haibei_hainan_area 界定，
+# 且须先在红巾军局势中点「经略海南」解锁（has_unlocked_casus_belli_trigger）。
+# 战争目标只许割取该区之地（GSG_hainan_war_goal 的 allowed_locations）。
+cb_GSG_hainan = {
+	create_visible = {
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_unlocked_casus_belli_trigger = { type = cb_GSG_hainan }
+		scope:target = {
+			is_subject = no
+			NOT = {
+				OR = {
+					tag = GSG
+					AND = {
+						tag = CHI
+						has_or_had_tag = GSG
+					}
+				}
+			}
+			NOT = { is_subject_of = root }
+			any_owned_location = {
+				area = area:haibei_hainan_area
+			}
+		}
+	}
+
+	declare_enabled = {
+		scope:target = {
+			is_subject = no
+			NOT = {
+				OR = {
+					tag = GSG
+					AND = {
+						tag = CHI
+						has_or_had_tag = GSG
+					}
+				}
+			}
+			NOT = { is_subject_of = root }
+			any_owned_location = {
+				area = area:haibei_hainan_area
+			}
+		}
+	}
+
+	create_enabled = {
+		OR = {
+			is_neighbor_of_country_or_across_one_seazone = scope:target
+			scope:target = {
+				any_subject = {
+					is_neighbor_of_country_or_across_one_seazone = root
+				}
+			}
+			any_subject = {
+				is_neighbor_of_country_or_across_one_seazone = scope:target
+			}
+		}
+	}
+
+	speed = 10
+	war_goal_type = GSG_hainan_war_goal
+}

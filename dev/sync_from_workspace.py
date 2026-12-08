@@ -1,0 +1,79 @@
+"""把 EU5 工作区构建出的模组内容同步到本仓库工作树。
+
+维护者本机专用，协作者无需运行。同步范围只有「模组本体」：
+
+  in_game\\ / main_menu\\ / .metadata\\ / README.txt
+
+仓库级文件（README.md、CHANGELOG.md、dev\\、.gitignore、.gitattributes）不会被改动。
+脚本不自动提交：同步后自行 `git status` 复核，再按 Conventional Commits 提交。
+
+用法：
+  python dev/sync_from_workspace.py             # 用默认工作区路径
+  python dev/sync_from_workspace.py --src <目录>
+  python dev/sync_from_workspace.py --dry-run   # 只报告将新增/更新/删除的文件
+"""
+import argparse
+import filecmp
+import os
+import shutil
+import sys
+
+DEFAULT_SRC = os.environ.get('AOSONG_SRC') or os.path.join(os.path.expanduser('~'), 'Documents', 'EU5', 'mods', 'aosong_144', 'src')
+KEEP = {'.git', '.gitattributes', '.gitignore', 'README.md', 'CHANGELOG.md', 'dev'}
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def walk(root):
+    for dp, dns, fs in os.walk(root):
+        dns.sort()
+        for f in sorted(fs):
+            p = os.path.join(dp, f)
+            yield os.path.relpath(p, root).replace('\\', '/'), p
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--src', default=DEFAULT_SRC)
+    ap.add_argument('--dry-run', action='store_true')
+    a = ap.parse_args()
+
+    if not os.path.isdir(a.src):
+        sys.exit('源目录不存在: ' + a.src)
+
+    want = {rel: p for rel, p in walk(a.src)}
+    have = {rel: p for rel, p in walk(REPO) if rel.split('/')[0] not in KEEP}
+
+    add = sorted(set(want) - set(have))
+    rem = sorted(set(have) - set(want))
+    upd = sorted(r for r in set(want) & set(have)
+                 if not filecmp.cmp(want[r], have[r], shallow=False))
+
+    print('仓库: %s' % REPO)
+    print('来源: %s' % a.src)
+    print('新增 %d / 更新 %d / 删除 %d' % (len(add), len(upd), len(rem)))
+    for tag, rows in (('+', add), ('~', upd), ('-', rem)):
+        for r in rows[:20]:
+            print('  %s %s' % (tag, r))
+    if a.dry_run:
+        return
+
+    for r in rem:
+        os.remove(have[r])
+    for r in add + upd:
+        dst = os.path.join(REPO, *r.split('/'))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(want[r], dst)
+    # 清掉因删除而变空的目录
+    for dp, dns, fs in os.walk(REPO, topdown=False):
+        if os.path.abspath(dp) == os.path.abspath(REPO):
+            continue
+        rel = os.path.relpath(dp, REPO).replace('\\', '/')
+        if rel.split('/')[0] in KEEP:
+            continue
+        if not os.listdir(dp):
+            os.rmdir(dp)
+    print('已同步，下一步: git status --short')
+
+
+if __name__ == '__main__':
+    main()

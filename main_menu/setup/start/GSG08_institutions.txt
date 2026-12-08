@@ -1,0 +1,397 @@
+locations={
+warwa = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+unggarangi = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+umida = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+unggami = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+worora = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+wilinggin = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+wunambui = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+gamberre = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+ngarinyin = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+balanggarra = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+miwa = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+kwini = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+bagu = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+yiiji = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+kadjerong = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+jarrakan = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+jaminjung = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+alura = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+nagor = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+murrinh_patha = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+malak_malak = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+marrithiyel = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+kuwena = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+kungarakany = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+larrakia = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+tiwi = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+woolna = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+maung = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+konbudj = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+kundjeymi = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+gunbalang = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+dangbon = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+nakara = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+ongkakaringa = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+kamor = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+wardaman = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+jawoyn = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+wagiman = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+limilngan = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+gunwinggu = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+mangarayi = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+ngalakan = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+ngandi = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+ngalkbun = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+nunggubuyu = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+warnindilyakwa = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+rembarnga = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+yolngu = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+burara = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+wilingura = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+mara = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+anula = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+yanyuwa = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+manangoora = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+gananggalinda = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+gayardilt = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+mingin_australia = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+lardil = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+yadhaigana = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+anggamudi = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+tjungundji = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+wuthathi = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+anguthimri = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+awngthim = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+winda_winda = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+kukatj = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+kuthant = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+koknar = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+bakanh = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+yir_yoront = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+koko_bera = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+wiknatanja = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+nyikina  = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+yawuru  = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+jukun  = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+ngumbari  = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+jabirrjabirr  = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+bardi_australia  = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+nimanburu = {
+	feudalism = yes
+	legalism = yes
+	meritocracy = yes
+}
+}

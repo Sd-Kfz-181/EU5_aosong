@@ -1,0 +1,353 @@
+﻿###############################################################
+# 南渡危局 · 风波与里程碑
+#
+# 【风波 .10~.14】挂于灾难 aosong_nandu 的 on_monthly random_list，灾难进行中随机触发，可反复。
+# 【里程碑 .20~.25】挂于 monthly_country_pulse，各 fire_only_once = yes，一生一次。
+#
+# 【为什么里程碑要轮询】EU5 没有「殖民完成 / 建城完成」类 on_action
+# （grep 确认：只有 colonial_charter_monthly 与 settle_the_frontier_monthly 两个专用脉冲，
+#  且是为特定机制写的，不通用）。故只能照思潮追赶那一套走月度脉冲 + 一次性事件。
+#  延迟 ≤ 1 个月，实感上等于即时。
+#
+# 【里程碑的判定口径 · 一律「只认开局之后新取得的」】
+#   2026-10-05 用户反馈「开局就触发完了」，遂改为开局快照排除法：
+#   开局第一个月由 aosong_nandu_snapshot_start 打标记：
+#     aosong_start_held_location   开局拥有的**全部**地点 → .24 拓地千里用
+#     aosong_start_urban_location  开局就已是**城镇级**的  → .20/.21 用
+#     aosong_start_subject         开局的属国             → .22 用
+#   （分「全部」与「城镇级」两组，是为了让「在开局的乡野之上新筑一座城」仍算数，
+#     否则 .21 会变成只能靠征服外国城镇才能拿到。）
+#   快照本身挂 monthly_country_pulse 的**第一个**子 on_action，
+#   且里程碑 trigger 还要求 has_variable = aosong_start_snapshot_done ——
+#   即便 on_actions 列表的执行顺序不保序，最多也就晚一个月，绝不会开局白送。
+#
+#   · 「第一座新城」= 南洋/澳洲境内**新取得**的城镇级地点 >= 1
+#     （原为「总数 >= 2」—— 那 1 座是开局的都城 maung，现改为直接排除开局地）
+#   · 「第一次番邦来朝」= 有**非开局**的属国
+#   · 「版图过半」= var:aosong_nandu_progress >= 0.5（变量由
+#     scripted_effects/aosong_nandu_effects.txt 的 aosong_nandu_update_progress 每月刷新）
+#   · 「拓地千里」= 南洋/澳洲境内自有地点 >= 100
+#   · 「东极新洲」= 拥有 scripted_geography:aosong_new_world_geography 内任一地点
+#
+# 本文件由 .workbuddy/gen_r22_nandu.py 生成。
+###############################################################
+
+namespace = aosong_nandu
+
+# ============================================================
+# 风波 · 灾难进行中随机（可反复）
+# ============================================================
+
+aosong_nandu.10 = {
+	type = country_event
+	category = disaster_event
+	title = aosong_nandu.10.title
+	desc = aosong_nandu.10.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/disaster/crisis_of_the_chinese_dynasty.dds"
+
+	option = {
+		name = aosong_nandu.10.a
+		change_gold_effect = { scale = -2 }
+		add_stability = stability_weak_bonus
+	}
+}
+
+aosong_nandu.11 = {
+	type = country_event
+	category = disaster_event
+	title = aosong_nandu.11.title
+	desc = aosong_nandu.11.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/disaster/crisis_of_the_chinese_dynasty.dds"
+
+	option = {
+		name = aosong_nandu.11.a
+		add_government_power = government_power_weak_bonus
+		add_stability = stability_weak_penalty
+	}
+}
+
+aosong_nandu.12 = {
+	type = country_event
+	category = disaster_event
+	title = aosong_nandu.12.title
+	desc = aosong_nandu.12.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/disaster/crisis_of_the_chinese_dynasty.dds"
+
+	option = {
+		name = aosong_nandu.12.a
+		change_gold_effect = { scale = -1 }
+		add_pop_satisfaction = pop_satisfaction_weak_penalty
+	}
+}
+
+aosong_nandu.13 = {
+	type = country_event
+	category = disaster_event
+	title = aosong_nandu.13.title
+	desc = aosong_nandu.13.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/disaster/crisis_of_the_chinese_dynasty.dds"
+
+	option = {
+		name = aosong_nandu.13.a
+		add_stability = stability_weak_penalty
+		add_government_power = government_power_weak_bonus
+	}
+}
+
+aosong_nandu.14 = {
+	type = country_event
+	category = disaster_event
+	title = aosong_nandu.14.title
+	desc = aosong_nandu.14.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/disaster/crisis_of_the_chinese_dynasty.dds"
+
+	option = {
+		name = aosong_nandu.14.a
+		change_gold_effect = { scale = -2 }
+		change_province_food_percentage = -0.1
+	}
+}
+
+# ============================================================
+# 里程碑 · 一生一次
+# ============================================================
+
+aosong_nandu.20 = {
+	type = country_event
+	title = aosong_nandu.20.title
+	desc = aosong_nandu.20.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		# aosong_start_gate —— 开局快照打完后才开始判定（快照见 aosong_nandu_snapshot_start）
+		has_variable = aosong_start_snapshot_done
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
+			# aosong_start_gate —— 开局就已是城镇级的不算「新城」；在开局的乡野之上新筑的仍算
+			NOT = { has_variable = aosong_start_urban_location }
+			OR = {
+				location_rank ?= location_rank:town
+				location_rank ?= location_rank:city
+				location_rank ?= location_rank:megalopolis
+			}
+			count >= 1
+		}
+	}
+
+	option = {
+		name = aosong_nandu.20.a
+		add_stability = stability_mild_bonus
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+aosong_nandu.21 = {
+	type = country_event
+	title = aosong_nandu.21.title
+	desc = aosong_nandu.21.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		# aosong_start_gate —— 开局快照打完后才开始判定（快照见 aosong_nandu_snapshot_start）
+		has_variable = aosong_start_snapshot_done
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
+			# aosong_start_gate —— 开局的都城 maung 本就是 megalopolis，必须排除；
+			#   但「在旧地上升级成的都会」仍算（那块地开局不是城镇级）
+			NOT = { has_variable = aosong_start_urban_location }
+			OR = {
+				location_rank ?= location_rank:city
+				location_rank ?= location_rank:megalopolis
+			}
+		}
+	}
+
+	option = {
+		name = aosong_nandu.21.a
+		add_prestige = prestige_mild_bonus
+		change_gold_effect = { scale = 2 }
+	}
+}
+
+aosong_nandu.22 = {
+	type = country_event
+	title = aosong_nandu.22.title
+	desc = aosong_nandu.22.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		# aosong_start_gate —— 开局快照打完后才开始判定（快照见 aosong_nandu_snapshot_start）
+		has_variable = aosong_start_snapshot_done
+		any_subject = {
+			# aosong_start_gate —— 开局就有的属国不算「来朝」
+			NOT = { has_variable = aosong_start_subject }
+		}
+	}
+
+	option = {
+		name = aosong_nandu.22.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+aosong_nandu.23 = {
+	type = country_event
+	title = aosong_nandu.23.title
+	desc = aosong_nandu.23.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		# aosong_start_gate —— 开局快照打完后才开始判定（快照见 aosong_nandu_snapshot_start）
+		has_variable = aosong_start_snapshot_done
+		has_variable = aosong_nandu_progress
+		var:aosong_nandu_progress >= 0.5
+	}
+
+	option = {
+		name = aosong_nandu.23.a
+		add_prestige = prestige_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+aosong_nandu.24 = {
+	type = country_event
+	title = aosong_nandu.24.title
+	desc = aosong_nandu.24.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		# aosong_start_gate —— 开局快照打完后才开始判定（快照见 aosong_nandu_snapshot_start）
+		has_variable = aosong_start_snapshot_done
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
+			# aosong_start_gate —— 只数开局之后新取得的（用户 2026-10-05 拍板：门槛保持 100，只数新地）
+			NOT = { has_variable = aosong_start_held_location }
+			count >= 100
+		}
+	}
+
+	option = {
+		name = aosong_nandu.24.a
+		add_prestige = prestige_severe_bonus
+	}
+}
+
+aosong_nandu.25 = {
+	type = country_event
+	title = aosong_nandu.25.title
+	desc = aosong_nandu.25.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		# aosong_start_gate —— 开局快照打完后才开始判定（快照见 aosong_nandu_snapshot_start）
+		has_variable = aosong_start_snapshot_done
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+			# aosong_start_gate —— 开局在澳洲，本就没有新大陆之地；加此为口径统一
+			NOT = { has_variable = aosong_start_held_location }
+		}
+	}
+
+	option = {
+		name = aosong_nandu.25.a
+		add_prestige = prestige_severe_bonus
+		add_stability = stability_mild_bonus
+	}
+}

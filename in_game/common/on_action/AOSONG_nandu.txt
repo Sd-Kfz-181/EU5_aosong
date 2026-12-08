@@ -1,0 +1,101 @@
+﻿###############################################################
+# 澳宋 · 月度脉冲挂载（南渡里程碑 / 十二国开国 / 羁縻统计）
+#
+# 【铁律】不要给 monthly_country_pulse 的**本体**加 trigger = { }：
+#   原版共用脉冲没有 trigger，一旦发生「覆盖」而非「累加」，会让整个原版月度脉冲
+#   变成只对澳宋生效，连锁破坏大量原版事件。闸门一律下沉到专用子 on_action
+#   （原版惯例见 country_yearly.txt:5-7 的注释与其 yearly_flavor_sic_pulse 写法）。
+#
+# 四个子闸门互不排斥，故都用 on_actions 列表，不用 first_valid_on_action。
+#
+# 【aosong_start_snapshot_pulse 必须排在最前】它负责给开局已有的地点/属国打标记，
+#   里程碑要靠这些标记把「开局白送的」排除掉。排在前面是尽力而为；真正兜底的是
+#   里程碑 trigger 里的 has_variable = aosong_start_snapshot_done —— 即便
+#   on_actions 的执行顺序不保序，也最多晚一个月，不会开局白送。
+#
+# 本文件由 .workbuddy/gen_r22_nandu.py 生成。
+###############################################################
+
+monthly_country_pulse = {
+	on_actions = {
+		aosong_start_snapshot_pulse
+		aosong_nandu_milestone_pulse
+		aosong_kaiguo_pulse
+		aosong_jimi_pulse
+	}
+}
+
+# ---- 开局快照：只大宋跑，且只生效一次（见 aosong_nandu_snapshot_start） ----
+aosong_start_snapshot_pulse = {
+	trigger = { tag = GSG }
+	effect = {
+		aosong_nandu_snapshot_start = yes
+	}
+}
+
+# ---- 南渡里程碑：只大宋跑 ----
+# aosong_tag_chi_gate —— 闸门与事件 trigger 是两道门，都得认变身后的大宋：
+#   只写 tag = GSG 的话，tag 一变 CHI 脉冲就断了，事件 trigger 写得再对也永远不弹
+#   （Round 44 思潮改造已踩过一次；aosong_start_snapshot_pulse 不在此例，
+#    快照只需开局打一次，保持 tag = GSG）。
+aosong_nandu_milestone_pulse = {
+	trigger = {
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+	}
+	events = {
+		aosong_nandu.20
+		aosong_nandu.21
+		aosong_nandu.22
+		aosong_nandu.23
+		aosong_nandu.24
+		aosong_nandu.25
+	}
+}
+
+# ---- 南洋十二国开国：只这十二个 tag 跑 ----
+aosong_kaiguo_pulse = {
+	trigger = {
+		OR = {
+			tag = GSA
+			tag = GSB
+			tag = GSC
+			tag = GSD
+			tag = GSE
+			tag = GSF
+			tag = GSH
+			tag = GSI
+			tag = GSJ
+			tag = GSK
+			tag = GSL
+			tag = GSM
+		}
+	}
+	events = {
+		aosong_kaiguo.1
+		aosong_kaiguo.2
+		aosong_kaiguo.3
+		aosong_kaiguo.4
+		aosong_kaiguo.5
+		aosong_kaiguo.6
+		aosong_kaiguo.7
+		aosong_kaiguo.8
+		aosong_kaiguo.9
+		aosong_kaiguo.10
+		aosong_kaiguo.11
+		aosong_kaiguo.12
+	}
+}
+
+# ---- 羁縻四司统计：只大宋跑，用 effect 而非 events ----
+aosong_jimi_pulse = {
+	trigger = { tag = GSG }
+	effect = {
+		aosong_nan_update_jimi = yes
+	}
+}

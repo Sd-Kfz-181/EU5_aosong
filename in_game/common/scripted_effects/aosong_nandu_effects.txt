@@ -1,0 +1,79 @@
+﻿# ===== 大宋「南渡危局」：南洋与澳洲的占领进度统计 =====
+#
+# 灾难面板的进度条直接读国家上的变量，故须开局先算一次、此后每月刷新。
+#
+# 口径与 scripted_triggers/aosong_nandu_triggers.txt 的达标判定完全一致：
+#   scripted_geography:aosong_nanyang_geography 之内，is_ownable = yes 的地点中，
+#   top_owner 为自己者算「已占」（top_owner ?= root 天然含全部附属国）。
+#
+#   aosong_nandu_total_count —— 分母：可拥有地点总数
+#   aosong_nandu_owned_count —— 分子：已占之数（含附属国）
+#   aosong_nandu_progress    —— 比值 0~1，供 gui 的 progressbar 直接取用
+#
+# divide 的嵌套写法照抄原版 disasters/decline_of_majapahit.txt:100（maj_sunni_percentage），
+# 那是库里唯一一处把两个变量相除的地方，写法定然可用。
+
+aosong_nandu_update_progress = {
+	set_variable = {
+		name = aosong_nandu_owned_count
+		value = 0
+	}
+	set_variable = {
+		name = aosong_nandu_total_count
+		value = 0
+	}
+
+	scripted_geography:aosong_nanyang_geography = {
+		every_location_in_scripted_geography = {
+			limit = {
+				is_ownable = yes
+			}
+			root = {
+				change_variable = {
+					name = aosong_nandu_total_count
+					add = 1
+				}
+			}
+			if = {
+				limit = {
+					top_owner ?= root
+				}
+				root = {
+					change_variable = {
+						name = aosong_nandu_owned_count
+						add = 1
+					}
+				}
+			}
+		}
+	}
+
+	# 分母为零时不做除法（免得引擎报错），直接归零
+	if = {
+		limit = {
+			var:aosong_nandu_total_count > 0
+		}
+		set_variable = {
+			name = aosong_nandu_progress
+			value = {
+				value = var:aosong_nandu_owned_count
+				divide = {
+					value = var:aosong_nandu_total_count
+				}
+			}
+		}
+	}
+	else = {
+		set_variable = {
+			name = aosong_nandu_progress
+			value = 0
+		}
+	}
+}
+
+# 灾难收场即清掉，免得三个变量挂在国家上一辈子
+aosong_nandu_clear_progress = {
+	remove_variable = aosong_nandu_owned_count
+	remove_variable = aosong_nandu_total_count
+	remove_variable = aosong_nandu_progress
+}

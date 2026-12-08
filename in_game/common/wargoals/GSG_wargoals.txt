@@ -1,0 +1,129 @@
+﻿GSG_nanyang_war_goal = {
+	type = take_capital
+
+	attacker = {
+		conquer_cost = 0.5
+		subjugate_cost = 1
+		antagonism = 0.75
+		allowed_locations = {
+			OR = {
+				region = region:indonesia_region
+				region = region:melanesia_region
+				area = area:malay_peninsula_area
+			}
+		}
+	}
+
+	defender = {
+		conquer_cost = 1
+		subjugate_cost = 1
+		antagonism = 1
+	}
+
+	ticking_war_score = 0.5
+}
+
+GSG_dayang_war_goal = {
+	type = take_capital
+
+	attacker = {
+		conquer_cost = 0.5
+		subjugate_cost = 1
+		antagonism = 0.75
+		allowed_locations = {
+			OR = {
+				region = region:micronesia_region
+				region = region:polynesia_region
+				region = region:madagascar_region
+				area = area:sailan_area
+				area = area:maldives_area	
+			}
+		}		
+	}
+
+	defender = {
+		conquer_cost = 1
+		subjugate_cost = 1
+		antagonism = 1
+	}
+
+	ticking_war_score = 0.5
+}
+
+# 「率土之滨，莫非王臣」—— 2026-10-05 用户要求：**只能收朝贡，不能割地**
+#
+# 照抄原版 wargoals/00_default.txt:142 的 take_capital_tributary ——
+# 那是原版「使其成为朝贡国」CB（casus_belli/make_tributary_cb.txt:70）用的战争目标：
+#   allowed_locations   = { casus_belli_forbids_location_conquest = yes }
+#     该触发器恒假（scripted_triggers/war_triggers.txt:12 里就是 always = no + tooltip），
+#     于是**没有任何地点可割** = 禁割地
+#   allowed_subjugation = { casus_belli_forbids_normal_subjugation_tributary = yes }
+#     同理恒假，禁掉**所有**常规臣服形式
+#
+# ⚠ 两个恒假连 CB 自身也会一起废掉，故必须在 cb_GSG_chengfu 的 create_enabled 里
+#   用 can_make_subject_of = { type = subject_type:tributary  ignore_war_limitation = yes }
+#   强行开一道口子 —— 原版 make_tributary_cb.txt:39-43 就是这么写的，其注释明言
+#   "casus_belli:cb_make_tributary disables all forms of subjugation"。
+#
+# ⚠ 也因此不能再留 conquer_cost / subjugate_cost：既然什么都割不了、常规臣服也禁了，
+#   那两个倍率已经没有意义（原版 take_capital_tributary 同样不写）。
+GSG_chengfu_war_goal = {
+	type = take_capital
+
+	attacker = {
+		allowed_locations = {
+			casus_belli_forbids_location_conquest = yes
+		}
+		allowed_subjugation = {
+			casus_belli_forbids_normal_subjugation_tributary = yes
+		}
+		antagonism = 0.9
+	}
+
+	defender = {
+		antagonism = 1
+	}
+
+	ticking_war_score = 0.5
+}
+
+GSG_zhengfu_war_goal = {
+	type = take_capital
+
+	attacker = {
+		conquer_cost = 0.75
+		subjugate_cost = 1
+		antagonism = 0.9
+	}
+
+	defender = {
+		conquer_cost = 1
+		subjugate_cost = 1
+		antagonism = 1
+	}
+
+	ticking_war_score = 0.5
+}
+
+# 经略海南：只能割取「海北海南」一区之地（allow_locations 在地点作用域判定，
+# 写法照抄本文件 GSG_dayang_war_goal 的 area = area:xxx）
+GSG_hainan_war_goal = {
+	type = take_province
+
+	attacker = {
+		conquer_cost = 0.5
+		subjugate_cost = 1
+		antagonism = 0.75
+		allowed_locations = {
+			area = area:haibei_hainan_area
+		}
+	}
+
+	defender = {
+		conquer_cost = 1
+		subjugate_cost = 1
+		antagonism = 1
+	}
+
+	ticking_war_score = 0.5
+}

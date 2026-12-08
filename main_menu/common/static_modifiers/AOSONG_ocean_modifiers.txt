@@ -1,0 +1,379 @@
+﻿###############################################################
+# 澳宋「海洋帝国」系列事件专用修正
+#
+# 仅被 in_game/events/AOSONG_DHE/AOSONG_ocean.txt、
+#                              AOSONG_empire.txt、
+#                              AOSONG_crisis.txt 三文件引用。
+# 时间上属于第二个时代以后（跨太平洋、通印度洋、两洋帝国、近代危机）。
+#
+# 参数名与量纲全部取自原版实证：
+#   trade_range        100~300（绝对值，非百分比）
+#   naval_range        250~1000
+#   ship_build_speed   0.1~0.33（比例）
+#   monthly_navy_tradition / monthly_army_tradition   0.05~0.5
+#   monthly_prestige   0.05 / 0.1（原版主流取值）
+#   monthly_legitimacy 0.05 / -0.05
+#   global_monthly_prosperity  0.001~0.005
+#   global_monthly_control     0.001~0.05
+#   monthly_righteousness      0.05~0.5
+#   diplomatic_reputation      1~5
+#   *_estate_target_satisfaction 取 script_values 里的 permanent 等级常量
+# 显示名一律用 STATIC_MODIFIER_NAME_<键>，见 AOSONG_ocean_l_simp_chinese.yml。
+###############################################################
+
+
+###############################################################
+# 一、两洋航路（AOSONG_ocean）
+###############################################################
+
+# 横绝东海·置东海市舶司，徙民实之
+aosong_transpacific_route = {
+	game_data = {
+		category = country
+	}
+	trade_range = 200
+	monthly_navy_tradition = 0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 横绝东海·仅置戍堠，不与番相接
+aosong_eastern_outpost = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.002
+	ship_build_speed = 0.1
+}
+
+# 大帆船·官自造船，岁一再往返
+aosong_state_galleon = {
+	game_data = {
+		category = country
+	}
+	trade_range = 150
+	monthly_prestige = 0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 大帆船·听海商自造舟趋之，官取其税
+aosong_private_shipping = {
+	game_data = {
+		category = country
+	}
+	trade_range = 100
+	monthly_navy_tradition = 0.03
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 印度洋·置市舶于故临诸港
+aosong_indian_emporium = {
+	game_data = {
+		category = country
+	}
+	trade_range = 150
+	diplomatic_reputation = 1
+	monthly_prestige = 0.05
+}
+
+# 印度洋·不与之争利，惟通贡而已
+aosong_tribute_sea = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.05
+	monthly_righteousness = 0.05
+}
+
+# 两洋之枢·勒石纪功，建号两洋
+aosong_two_oceans = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.1
+	diplomatic_reputation = 2
+	monthly_legitimacy = 0.05
+}
+
+# 两洋之枢·先实内地，慎其终计
+aosong_consolidate_core = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.003
+	country_cabinet_efficiency = 0.05
+}
+
+
+###############################################################
+# 二、两洋帝国的治理（AOSONG_empire）
+###############################################################
+
+# 两都之议·迁都赤道之下，以便两洋
+aosong_dual_capital = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.003
+	diplomatic_reputation = 1
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 两都之议·置行台于西陲，事从中制
+aosong_western_regency = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.002
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 两都之议·仍旧贯，不迁（另增一地方总督府名额）
+aosong_status_quo_court = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.05
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+	# 不迁都则于旧都增置督抚之任：安抚使司（地方总督府）名额 +1
+	num_local_governors = 1
+}
+
+# 两都之议·甲案：迁都兴海，改号东京
+aosong_dongjing_capital = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.05
+	monthly_legitimacy = 0.05
+	global_monthly_control = 0.003
+	diplomatic_reputation = 1
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 两都之议·丙案：旧都大梁增缮（地点）
+aosong_daliang_legacy = {
+	game_data = {
+		category = location
+	}
+	local_monthly_development_modifier = 0.15
+	local_unrest = -1
+}
+
+# 经略使坐大·削其兵权，改为流官
+aosong_centralize_colonies = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.003
+	country_cabinet_efficiency = 0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 经略使坐大·因其旧任，宠以虚衔
+aosong_entrench_governors = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = 0.0001
+	monthly_prestige = -0.05
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 经略使坐大·分其壤地，众建而少其力
+aosong_divide_provinces = {
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = 0.05
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+	monthly_legitimacy = 0.05
+}
+
+# 番籍进士·许流寓之民一体应试
+aosong_overseas_exam = {
+	game_data = {
+		category = country
+	}
+	global_max_literacy = 5
+	monthly_towards_innovative = 0.03
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 番籍进士·定名额，别为侨籍
+aosong_exam_quota = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+	monthly_prestige = -0.05
+}
+
+# 番籍进士·斥而不许
+aosong_exam_refused = {
+	game_data = {
+		category = country
+	}
+	pop_join_rebel_threshold = -0.03
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 海禁之议·开关通商
+aosong_open_seas = {
+	game_data = {
+		category = country
+	}
+	trade_range = 150
+	global_monthly_prosperity = 0.002
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+# 海禁之议·片板不许下海
+aosong_maritime_ban = {
+	game_data = {
+		category = country
+	}
+	stability_cost_efficiency = 0.1
+	pop_join_rebel_threshold = 0.02
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+}
+
+# 红毛求市·划一岛以居其贾
+aosong_foreign_factory = {
+	game_data = {
+		category = country
+	}
+	trade_range = 100
+	global_monthly_prosperity = 0.001
+	monthly_towards_innovative = 0.03
+}
+
+# 红毛求市·只于一处互市
+aosong_single_port = {
+	game_data = {
+		category = country
+	}
+	trade_range = 50
+	diplomatic_reputation = -1
+}
+
+# 红毛求市·绝之不通
+aosong_close_doors = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = -0.05
+	stability_cost_efficiency = 0.1
+}
+
+
+###############################################################
+# 三、近代危机（AOSONG_crisis）
+###############################################################
+
+# 白银洪流·行钱法，收洋钱以归于官
+aosong_silver_reform = {
+	game_data = {
+		category = country
+	}
+	global_monthly_prosperity = 0.001
+	global_monthly_control = 0.002
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 白银洪流·听其自然，百货随市
+aosong_silver_flood = {
+	game_data = {
+		category = country
+	}
+	global_monthly_prosperity = 0.002
+	global_population_growth = 0.0001
+	monthly_prestige = -0.05
+}
+
+# 白银洪流·禁洋钱入境
+aosong_silver_ban = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+}
+
+# 海外会社·编入保甲，令其输赋
+aosong_baojia_abroad = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.002
+	pop_join_rebel_threshold = 0.02
+}
+
+# 海外会社·招其渠帅，授以官职
+aosong_company_coopeted = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 海外会社·发兵剿之
+aosong_company_crushed = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.05
+	pop_join_rebel_threshold = -0.05
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 立宪之请·许开议院，颁定章程
+aosong_constitutional = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.05
+	monthly_righteousness = 0.1
+	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
+}
+
+# 立宪之请·徐徐图之，先立谘议
+aosong_delayed_charter = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = -0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 立宪之请·斥其请，严朋党之禁
+aosong_refuse_charter = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+	pop_join_rebel_threshold = -0.05
+}
+
+# 藩服离心·收其权，尽归朝廷
+# 两案皆为「补忠诚」之策：甲案以威服，收权后忠诚回稳（+10）；乙案以怀柔，忠诚大复（+25）而损威望
+aosong_recentralize = {
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = 0.05
+	global_monthly_control = 0.002
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+	# subject_loyalty = 「属国之忠诚」（宗主侧修正），原版先进项多用 +5
+	subject_loyalty = 10
+}
+
+# 藩服离心·因其旧俗而抚之
+aosong_autonomy_accepted = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = 0.0002
+	monthly_prestige = -0.05
+	subject_loyalty = 25
+}

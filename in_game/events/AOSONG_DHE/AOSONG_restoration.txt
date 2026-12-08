@@ -1,0 +1,1042 @@
+﻿namespace = aosong_restoration
+
+# ============================================================================
+# 澳宋·中兴系列（ Restoration ）
+#
+# 与 main_menu/setup/templates/GSG_monarchy.txt 配套：
+# 开局已将 4 项政府改革削去 3 项（另置两项「行在」权宜版改革）、7 项澳宋专属法条尽行剥落；
+# 科技等级维持 3 不变，削弱只体现于改革与法条两项。
+#
+# 触发途径两条，取其一即可：
+#   ① 日期兜底 —— 熬到年头自然水到渠成（能触发的最早年份）
+#   ② 功业捷径 —— 玩家自己打出来的成就（达成即可提前，不必死等）
+#
+# 选项一律照原版拜占庭 d008_flavor_byz.5 / flavor_byz.20 的双案结构：
+#   immediate 里先解锁（无论选哪一案都会解锁），
+#   甲案 ＝ 立即颁行（花钱 + 即刻生效，改革则同步撤去行在权宜版）
+#   乙案 ＝ 只解锁、暂不颁行（省下这笔钱，换一时之利，日后自己在律目下改行）
+#
+# 三种解锁机制别混用（这是本文件最容易写错的地方）：
+#   法条 policy → unlock_policy_effect / has_unlocked_policy_trigger / add_policy
+#   改革 reform → unlock_government_reform_effect / has_unlocked_government_reform_trigger / add_reform
+#   整条律 law  → unlock_law_effect / has_unlocked_law_trigger（无 add 手段，只能解锁）
+# 三者的门控分别写在 in_game/common/laws/*.txt 与 government_reforms/GSG_reforms.txt 的 potential 里，
+# 改本文件时两边要同步。
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# 幕一 · 草创（枢机初设）
+# ---------------------------------------------------------------------------
+
+aosong_restoration.1 = { # 枢密院之复（改革）
+	type = country_event
+	title = aosong_restoration.1.title
+	desc = aosong_restoration.1.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1338.1.1
+		to = 1450.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1338.1.1
+		current_date < 1450.1.1
+		has_ruler = yes
+		has_reform = government_reform:xing_shumiyuan
+		NOT = { has_unlocked_government_reform_trigger = { type = shumiyuan } }
+		OR = {
+			AND = { current_date >= 1342.1.1 }
+			AND = { num_locations > 20 }
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_government_reform_effect = { type = shumiyuan }
+	}
+
+	option = { # 依祖宗故事，设枢密院掌军政
+		name = aosong_restoration.1.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -3 }
+
+		remove_reform = government_reform:xing_shumiyuan
+		add_reform = government_reform:shumiyuan
+		custom_tooltip = aosong_restoration.1.reform_tt
+
+		add_legitimacy = legitimacy_mild_bonus
+
+		set_variable = aosong_unlock_shumiyuanfu
+		custom_tooltip = {
+			text = aosong_restoration.1.building_tt
+			capital ?= {
+				construct_building = {
+					building_type = building_type:shumiyuanfu
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = { # 权以幕府领军事，岁省经费
+		name = aosong_restoration.1.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_shumiyuanfu
+		}
+
+		show_as_tooltip = { unlock_government_reform_effect = { type = shumiyuan } }
+		custom_tooltip = able_to_add_reform_later_tt
+
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_prestige = prestige_weak_penalty
+
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+aosong_restoration.2 = { # 中书门下之复（改革 + 二府三司法条）
+	type = country_event
+	title = aosong_restoration.2.title
+	desc = aosong_restoration.2.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1342.1.1
+		to = 1460.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1342.1.1
+		current_date < 1460.1.1
+		has_ruler = yes
+		has_reform = government_reform:shumiyuan
+		has_reform = government_reform:xing_zhongshumengxia
+		NOT = { has_unlocked_government_reform_trigger = { type = zhongshumengxia } }
+		OR = {
+			AND = { current_date >= 1350.1.1 }
+			AND = { average_control_in_home_region >= 0.55 }
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_government_reform_effect = { type = zhongshumengxia }
+		unlock_policy_effect = { type = erfusansi }
+	}
+
+	option = { # 复置中书门下，政出二府
+		name = aosong_restoration.2.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -3 }
+
+		remove_reform = government_reform:xing_zhongshumengxia
+		add_reform = government_reform:zhongshumengxia
+		custom_tooltip = aosong_restoration.2.reform_tt
+
+		add_policy = policy:erfusansi
+
+		add_stability = stability_weak_bonus
+
+		set_variable = aosong_unlock_zhengshitang
+		custom_tooltip = {
+			text = aosong_restoration.2.building_tt
+			capital ?= {
+				construct_building = {
+					building_type = building_type:zhengshitang
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 65
+		}
+	}
+
+	option = { # 事从简易，权归内廷
+		name = aosong_restoration.2.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_zhengshitang
+		}
+
+		show_as_tooltip = {
+			unlock_government_reform_effect = { type = zhongshumengxia }
+			unlock_policy_effect = { type = erfusansi }
+		}
+		custom_tooltip = able_to_add_reform_later_tt
+		custom_tooltip = aosong_restoration.2.later_tt
+
+		add_prestige = prestige_weak_penalty
+		add_war_exhaustion = 1
+
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+
+aosong_restoration.7 = { # 三司之立（改革）
+	# 次序：紧跟「中书门下之复」（.2）——二府既定，乃分盐铁、度支、户部为三司。
+	# 故窗口自 1346 起（.2 为 1342），门槛亦较旧制为低，不复 1372 年／威望 50／四十五地。
+	type = country_event
+	title = aosong_restoration.7.title
+	desc = aosong_restoration.7.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1346.1.1
+		to = 1470.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1346.1.1
+		current_date < 1470.1.1
+		has_ruler = yes
+		has_reform = government_reform:zhongshumengxia
+		NOT = { has_unlocked_government_reform_trigger = { type = sansi } }
+		OR = {
+			AND = { current_date >= 1352.1.1 }
+			AND = {
+				prestige >= 40
+				num_locations > 30
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_government_reform_effect = { type = sansi }
+	}
+
+	option = { # 分盐铁、度支、户部为三司
+		name = aosong_restoration.7.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -4 }
+
+		add_reform = government_reform:sansi
+		custom_tooltip = aosong_restoration.7.reform_tt
+
+		add_legitimacy = legitimacy_mild_bonus
+
+		set_variable = aosong_unlock_sansiyuan
+		custom_tooltip = {
+			text = aosong_restoration.7.building_tt
+			capital ?= {
+				construct_building = {
+					building_type = building_type:sansiyuan
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 65
+		}
+	}
+
+	option = { # 事权宜一，并归官中不复分领
+		name = aosong_restoration.7.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_sansiyuan
+		}
+
+		show_as_tooltip = { unlock_government_reform_effect = { type = sansi } }
+		custom_tooltip = able_to_add_reform_later_tt
+
+		add_prestige = prestige_weak_penalty
+		add_war_exhaustion = 1
+
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+aosong_restoration.3 = { # 大宋律之定（法条）
+	type = country_event
+	title = aosong_restoration.3.title
+	desc = aosong_restoration.3.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1344.1.1
+		to = 1460.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1344.1.1
+		current_date < 1460.1.1
+		has_ruler = yes
+		NOT = { has_unlocked_policy_trigger = { type = dasonglv } }
+		OR = {
+			AND = { current_date >= 1354.1.1 }
+			AND = {
+				stability >= 60
+				num_locations > 25
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_policy_effect = { type = dasonglv }
+	}
+
+	option = { # 颁《宋律》，一断于法
+		name = aosong_restoration.3.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -2 }
+
+		add_policy = policy:dasonglv
+		custom_tooltip = aosong_restoration.3.effect_tt
+
+		add_stability = stability_weak_bonus
+		aosong_righteousness_mild_bonus = yes
+
+		set_variable = aosong_unlock_dalisi
+		custom_tooltip = {
+			text = aosong_restoration.3.building_tt
+			capital ?= {
+				construct_building = {
+					building_type = building_type:dalisi
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = { # 治新附之民，宜用轻典
+		name = aosong_restoration.3.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_dalisi
+		}
+
+		show_as_tooltip = { unlock_policy_effect = { type = dasonglv } }
+		custom_tooltip = aosong_restoration.3.later_tt
+
+		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_weak_penalty
+
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+aosong_restoration.4 = { # 六部之序（法条）
+	type = country_event
+	title = aosong_restoration.4.title
+	desc = aosong_restoration.4.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1346.1.1
+		to = 1470.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1346.1.1
+		current_date < 1470.1.1
+		has_ruler = yes
+		has_reform = government_reform:zhongshumengxia
+		NOT = { has_unlocked_policy_trigger = { type = shangshusheng } }
+		OR = {
+			AND = { current_date >= 1356.1.1 }
+			AND = { num_locations > 35 }
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_policy_effect = { type = shangshusheng }
+	}
+
+	option = { # 设尚书省总领六部
+		name = aosong_restoration.4.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -3 }
+
+		add_policy = policy:shangshusheng
+		custom_tooltip = aosong_restoration.4.effect_tt
+
+		add_legitimacy = legitimacy_mild_bonus
+		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+
+		set_variable = aosong_unlock_liubuyamen
+		custom_tooltip = {
+			text = aosong_restoration.4.building_tt
+			capital ?= {
+				construct_building = {
+					building_type = building_type:liubuyamen
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 65
+		}
+	}
+
+	option = { # 六部径达御前，不设总领
+		name = aosong_restoration.4.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_liubuyamen
+		}
+
+		show_as_tooltip = { unlock_policy_effect = { type = shangshusheng } }
+		custom_tooltip = aosong_restoration.4.later_tt
+
+		add_prestige = prestige_weak_penalty
+		add_stability = stability_weak_bonus
+
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 幕二 · 典章（文教与经制）
+# ---------------------------------------------------------------------------
+
+aosong_restoration.5 = { # 三舍取士（法条）
+	type = country_event
+	title = aosong_restoration.5.title
+	desc = aosong_restoration.5.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1348.1.1
+		to = 1470.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1348.1.1
+		current_date < 1470.1.1
+		has_ruler = yes
+		NOT = { has_unlocked_policy_trigger = { type = sanshefa } }
+		OR = {
+			AND = { current_date >= 1362.1.1 }
+			AND = {
+				legitimacy >= 75
+				num_locations > 30
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_policy_effect = { type = sanshefa }
+	}
+
+	option = { # 行三舍法，学校养士
+		name = aosong_restoration.5.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -4 }
+
+		add_policy = policy:sanshefa
+		custom_tooltip = aosong_restoration.5.effect_tt
+
+		add_prestige = prestige_weak_bonus
+		aosong_righteousness_mild_bonus = yes
+
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 海外地广人稀，取士不必拘文法
+		name = aosong_restoration.5.b
+
+		show_as_tooltip = { unlock_policy_effect = { type = sanshefa } }
+		custom_tooltip = aosong_restoration.5.later_tt
+
+		add_stability = stability_weak_bonus
+		add_legitimacy = legitimacy_mild_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+aosong_restoration.6 = { # 州府之制（法条）
+	type = country_event
+	title = aosong_restoration.6.title
+	desc = aosong_restoration.6.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1352.1.1
+		to = 1480.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1352.1.1
+		current_date < 1480.1.1
+		has_ruler = yes
+		NOT = { has_unlocked_policy_trigger = { type = zhoufuzhi } }
+		OR = {
+			AND = { current_date >= 1368.1.1 }
+			AND = { num_locations > 50 }
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_policy_effect = { type = zhoufuzhi }
+	}
+
+	option = { # 画野分州，置牧守以治之
+		name = aosong_restoration.6.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -3 }
+
+		add_policy = policy:zhoufuzhi
+		custom_tooltip = aosong_restoration.6.effect_tt
+		set_variable = aosong_unlock_yamen
+		custom_tooltip = aosong_restoration.6.yamen_tt
+
+		add_stability = stability_weak_bonus
+
+		ai_chance = {
+			base = 65
+		}
+	}
+
+	option = { # 地远难以遥制，许其自便
+		name = aosong_restoration.6.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_yamen
+		}
+
+		show_as_tooltip = { unlock_policy_effect = { type = zhoufuzhi } }
+		custom_tooltip = aosong_restoration.6.later_tt
+
+		add_prestige = prestige_weak_penalty
+		aosong_harmony_mild_equilibrium = yes
+
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+aosong_restoration.8 = { # 官山海（法条）
+	type = country_event
+	title = aosong_restoration.8.title
+	desc = aosong_restoration.8.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1358.1.1
+		to = 1480.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1358.1.1
+		current_date < 1480.1.1
+		has_ruler = yes
+		NOT = { has_unlocked_policy_trigger = { type = guanshanhai } }
+		OR = {
+			AND = { current_date >= 1378.1.1 }
+			AND = { num_locations > 60 }
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_policy_effect = { type = guanshanhai }
+	}
+
+	option = { # 山泽之利，皆归王府
+		name = aosong_restoration.8.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -2 }
+
+		add_policy = policy:guanshanhai
+		custom_tooltip = aosong_restoration.8.effect_tt
+
+		add_prestige = prestige_weak_penalty
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_penalty }
+
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 弛山泽之禁，听民自采而取税
+		name = aosong_restoration.8.b
+
+		show_as_tooltip = { unlock_policy_effect = { type = guanshanhai } }
+		custom_tooltip = aosong_restoration.8.later_tt
+
+		add_prestige = prestige_weak_bonus
+		add_stability = stability_weak_bonus
+		add_estate_satisfaction = { type = estate_type:burghers_estate value = estate_satisfaction_mild_bonus }
+
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 幕三 · 底定（朝廷体统）
+# ---------------------------------------------------------------------------
+
+aosong_restoration.9 = { # 新旧之议（整条律，只能解锁；甲案即刻颁行新党之法）
+	type = country_event
+	title = aosong_restoration.9.title
+	desc = aosong_restoration.9.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1362.1.1
+		to = 1500.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1362.1.1
+		current_date < 1500.1.1
+		has_ruler = yes
+		NOT = { has_unlocked_law_trigger = { type = xinjiudang_law } }
+		OR = {
+			AND = { current_date >= 1385.1.1 }
+			AND = { num_locations > 70 }
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_law_effect = { type = xinjiudang_law }
+	}
+
+	# 本朝朋党之争，两案各择其一法：甲用绍述新党、乙用元祐旧党。
+	# 整条律在 immediate 里已解锁，故选了一法之后，另一法仍可自行在律目下改行。
+	option = { # 甲：绍述新党
+		name = aosong_restoration.9.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -4 }
+
+		add_policy = policy:xindang
+		custom_tooltip = aosong_restoration.9.a_tt
+
+		add_prestige = prestige_weak_bonus
+		add_stability = stability_weak_penalty
+
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # 乙：元祐旧党
+		name = aosong_restoration.9.b
+
+		change_gold_effect = { scale = -2 }
+
+		add_policy = policy:jiudang
+		custom_tooltip = aosong_restoration.9.b_tt
+
+		add_stability = stability_weak_bonus
+		add_prestige = prestige_weak_penalty
+
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+aosong_restoration.10 = { # 澳州行在（法条）
+	type = country_event
+	title = aosong_restoration.10.title
+	desc = aosong_restoration.10.desc
+	outcome = neutral
+	fire_only_once = yes
+	major = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1366.1.1
+		to = 1500.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1366.1.1
+		current_date < 1500.1.1
+		has_ruler = yes
+		NOT = { has_unlocked_policy_trigger = { type = aozhouxingzai } }
+		OR = {
+			AND = { current_date >= 1392.1.1 }
+			AND = {
+				has_reform = government_reform:sansi
+				average_control_in_home_region >= 0.6
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_policy_effect = { type = aozhouxingzai }
+	}
+
+	option = { # 定澳州为行在，衙署百司悉如旧京
+		name = aosong_restoration.10.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -5 }
+
+		add_policy = policy:aozhouxingzai
+		custom_tooltip = aosong_restoration.10.effect_tt
+		set_variable = aosong_unlock_huangcheng
+		custom_tooltip = {
+			text = aosong_restoration.10.building_tt
+			capital ?= {
+				construct_building = {
+					building_type = building_type:huangcheng
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+		}
+
+		add_prestige = prestige_weak_bonus
+		add_legitimacy = legitimacy_mild_bonus
+
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 仍称行朝，示不忘中原
+		name = aosong_restoration.10.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_huangcheng
+		}
+
+		show_as_tooltip = { unlock_policy_effect = { type = aozhouxingzai } }
+		custom_tooltip = aosong_restoration.10.later_tt
+
+		aosong_righteousness_mild_bonus = yes
+		add_stability = stability_weak_bonus
+		add_prestige = prestige_weak_penalty
+
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+aosong_restoration.11 = { # 澳宋之命（整条律，只能解锁；甲案即刻颁行探索之法）
+	# 中兴诸事之首：南渡之初便要定下「穷极四海」还是「辟疆拓土」的国策，
+	# 故不设年份与规模门槛，开局即可触发（1337 年起，月概率 30 → 数月内必至）。
+	type = country_event
+	title = aosong_restoration.11.title
+	desc = aosong_restoration.11.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1337.1.1
+		to = 1520.1.1
+		monthly_chance = 30
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1337.1.1
+		current_date < 1520.1.1
+		has_ruler = yes
+		NOT = { has_unlocked_law_trigger = { type = aosongzhiming } }
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		unlock_law_effect = { type = aosongzhiming }
+	}
+
+	# 周饶殖民之策，两案各择其一：甲「穷极四海」主探察、乙「辟疆拓土」主殖民。
+	# 整条律在 immediate 里已解锁，故选了一法之后，另一法仍可自行在律目下改行。
+	option = { # 甲：穷极四海
+		name = aosong_restoration.11.a
+		historical_option = yes
+
+		change_gold_effect = { scale = -4 }
+
+		add_policy = policy:tansuo
+		custom_tooltip = aosong_restoration.11.a_tt
+
+		add_navy_tradition = navy_tradition_weak_bonus
+		add_prestige = prestige_weak_bonus
+
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 乙：辟疆拓土
+		name = aosong_restoration.11.b
+
+		change_gold_effect = { scale = -3 }
+
+		add_policy = policy:kuozhang
+		custom_tooltip = aosong_restoration.11.b_tt
+
+		add_stability = stability_weak_bonus
+		add_legitimacy = legitimacy_mild_bonus
+
+		ai_chance = {
+			base = 45
+		}
+	}
+}

@@ -1,0 +1,82 @@
+﻿# ===== 大宋专属灾难：南渡危局 =====
+# 仿 DLC「凤凰的命运」(game/in_game/common/disasters/D008_fate_of_the_phoenix.txt) 的写法。
+#
+# 立意：崖山之后，赵宋浮海南渡，立足澳洲而未稳。旧臣倾轧于内，番部环伺于外，
+#       故土难回而新邦未固 —— 与拜占庭 1337 年的处境同构。
+#
+# 触发：开局过一个月（1337.2.1）必然触发，一辈子一次。
+# 结束：见 scripted_triggers/aosong_nandu_triggers.txt
+#       · 成功 = 地理大发现时代之前，自己与附属国占下「南洋 + 澳洲」可拥有地点的 30%
+#         （原 80% → 50% → 2026-10-13 因实际无法达成，再降为 30%）
+#       · 失败 = 已进入地理大发现时代仍未达标
+#
+# 配套：
+#   scripted_geography/aosong_nanyang.txt      —— 南洋 + 澳洲的地理范围
+#   scripted_triggers/aosong_nandu_triggers.txt —— 结束判定
+#   events/aosong_nandu.txt                     —— 起始 / 成功 / 失败三个事件
+#   localization/simp_chinese/AOSONG_nandu_l_simp_chinese.yml
+
+aosong_nandu = {
+	content_priority = 700
+	image = "gfx/interface/illustrations/disaster/crisis_of_the_chinese_dynasty.dds"
+
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	fire_only_once = yes
+
+	can_start = {
+		tag = GSG
+		current_age = age_1_traditions
+		current_date >= 1337.2.1
+	}
+
+	can_end = {
+		aosong_nandu_end_trigger = yes
+	}
+
+	modifier = {
+		# 流亡新邦，号令不行：佣兵昂贵、新附之地难化、番部难同
+		hire_mercenary_premium_cost_modifier = 0.5
+		global_integration_speed_modifier = -0.25
+		global_pop_assimilation_speed_modifier = -0.20
+	}
+
+	on_start = {
+		# 先算一次占领进度，好让面板一打开就有数（此后每月刷新）
+		aosong_nandu_update_progress = yes
+		trigger_event_non_silently = aosong_nandu.1
+	}
+
+	on_monthly = {
+		aosong_nandu_update_progress = yes
+
+		# 与凤凰的命运同一套节奏：多数月份无事，偶尔出事。
+		# 旧版这里只显示一句提示、并不真的放事件；今改为真正随机触发五桩风波
+		# （events/aosong_nandu_milestones.txt 的 aosong_nandu.10~.14）。
+		hidden_effect = {
+			random_list = {
+				1000 = {  }
+				20 = { trigger_event_silently = aosong_nandu.10 }
+				20 = { trigger_event_silently = aosong_nandu.11 }
+				20 = { trigger_event_silently = aosong_nandu.12 }
+				20 = { trigger_event_silently = aosong_nandu.13 }
+				20 = { trigger_event_silently = aosong_nandu.14 }
+			}
+		}
+	}
+
+	on_end = {
+		# ⛔ 顺序铁律（2026-10-13）：**必须先判断、后清变量**。
+		#   判定条件 aosong_nandu_target_reached 现在读的是国家变量
+		#   aosong_nandu_progress；若先跑 aosong_nandu_clear_progress 把它删掉，
+		#   判定就会恒假 → 每次收场都误判成失败。
+		if = {
+			limit = { aosong_nandu_target_reached = yes }
+			trigger_event_non_silently = aosong_nandu.2
+		}
+		else = {
+			trigger_event_non_silently = aosong_nandu.3
+		}
+
+		aosong_nandu_clear_progress = yes
+	}
+}

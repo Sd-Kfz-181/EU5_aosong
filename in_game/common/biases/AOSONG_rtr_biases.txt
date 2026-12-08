@@ -1,0 +1,74 @@
+﻿# ===== 大宋在「红巾军起义」局势中的专属好感度 / 恶名修正 =====
+#
+# biases 目录同时存放两类东西：
+#   opinion_*      —— 国家之间的好感修正（add_opinion 用）
+#   antagonism_*   —— 恶名（EU5 里不叫 infamy），add_antagonism 用
+# 两者字段相同：value（一次性增减）+ yearly_decay（每年衰减）。
+# 注：opinion 还可写 max，但**负值修正一律不写** —— 原版所有负面 opinion
+#     （如 opinion_accepted_primas_germaniae = -50）都只有 value + yearly_decay，
+#     负 max 的钳制方向不确定，写了可能反效果。
+#
+# 原版标尺参考：
+#   opinion_rtr_granted_titles = 25      （正面）
+#   opinion_accepted_primas_germaniae = -50（负面）
+#   antagonism_forced_migrate = 0.5      （最轻的一档恶名）
+
+# ---- 招纳流民：被抽走人口的国家对大宋的好感 ----
+opinion_aosong_recruited_our_people = {
+	value = -30
+	yearly_decay = 2
+}
+
+# ---- 延揽遗民：被挖走士族的国家对大宋的好感（较轻）----
+opinion_aosong_lured_our_elites = {
+	value = -20
+	yearly_decay = 3
+}
+
+# ---- 策应中原：被煽动叛乱的国家对大宋的好感 ----
+opinion_aosong_fomented_unrest = {
+	value = -45
+	yearly_decay = 1
+}
+
+# ---- 遥奉正朔：元廷得知大宋自称正统后的好感（很重）----
+opinion_aosong_claimed_mandate = {
+	value = -60
+	yearly_decay = 1
+}
+
+# ---- 恶名：招纳流民（最轻，因为是「收留」不是「掳掠」）----
+aosong_antagonism_recruited_refugees = {
+	value = 0.5
+	yearly_decay = 2
+}
+
+# ---- 恶名：策应中原（干涉内政，比收留重）----
+aosong_antagonism_fomented_unrest = {
+	value = 1.5
+	yearly_decay = 2
+}
+
+
+# ============================================================
+# 南天朝：被大宋殖民领吞并的属国，对该殖民领的好感
+#   标尺参考：opinion_demoted_to_member = -75（原版最重的一档）
+#             opinion_elevated_to_celestial_governor = +50
+#   吞并他国终究是「亡人之国」，给 -60，衰减慢（yearly_decay = 1）
+# ============================================================
+opinion_aosong_annexed_by_colony = {
+	value = -60
+	yearly_decay = 1
+}
+
+# ---- 南天朝：被册封为巡抚者对天子的好感（原版已有，此处补一条更贴合南天朝的）----
+opinion_aosong_elevated_to_nan_governor = {
+	value = 50
+	yearly_decay = -1
+}
+
+# ---- 南天朝：被夺去巡抚名号者对天子的好感 ----
+opinion_aosong_demoted_to_member = {
+	value = -75
+	yearly_decay = -1
+}

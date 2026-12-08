@@ -1,0 +1,713 @@
+======================================================================
+澳宋 mod 完整审查 · 第 1 部分：引用一致性
+======================================================================
+
+### 一 · 悬空引用（脚本里用了但找不到定义）###
+  [!] 类型 religion 无任何定义来源（疑引用错了前缀）
+  [scripted_geography] 1 个悬空键：
+      aosong_nanyang                 见于 in_game\events\aosong_nandu_milestones.txt
+  [static_modifier] 25 个悬空键：
+      num_naval_governors            见于 in_game\common\building_types\AOSONG_special_buildings.txt
+      num_local_governors            见于 in_game\common\building_types\GSG_buildings.txt
+      enable_pest_house              见于 in_game\common\building_types\town_buildings.txt
+      may_convert_vassals_to_nan_governors 见于 in_game\common\country_interactions\aosong_nan_tianchao.txt, main_menu\common\modifier_type_definitions\aosong_nan_tianchao.txt
+      allow_righteousness            见于 in_game\common\generic_actions\aosong_nan_tianchao.txt, in_game\common\generic_actions\aosong_rtr_actions.txt, in_game\common\generic_actions\pilgrimage.txt, in_game\common\scripted_effects\AOSONG_event_effects.txt
+      country_cabinet_efficiency     见于 in_game\common\generic_actions\aosong_nan_tianchao.txt, in_game\common\laws\20_nan_tianchao.txt
+      government_size                见于 in_game\common\generic_actions\aosong_nan_tianchao.txt
+      tribute_payment_received_modifier 见于 in_game\common\generic_actions\aosong_nan_tianchao.txt, in_game\common\international_organization_payments\aosong_nan_tribute.txt
+      blocked_from_conversion        见于 in_game\common\generic_actions\general_religion.txt
+      allow_mysticism_vs_jurisprudence 见于 in_game\common\generic_actions\pilgrimage.txt
+      monthly_celestial_authority    见于 in_game\common\international_organizations\middle_kingdom.txt, in_game\common\international_organizations\southern_middle_kingdom.txt
+      diplomatic_reputation          见于 in_game\common\international_organizations\middle_kingdom.txt, in_game\common\international_organizations\southern_middle_kingdom.txt, in_game\common\laws\20_nan_tianchao.txt
+      block_forums_of_thought        见于 in_game\common\laws\01_common.txt
+      allow_theocratic_education     见于 in_game\common\laws\01_common.txt
+      allow_apprenticeships_education 见于 in_game\common\laws\01_common.txt
+      ban_exports_of_firearms        见于 in_game\common\laws\01_common.txt
+      ban_exports_of_cannons         见于 in_game\common\laws\01_common.txt
+      ban_exports_of_weaponry        见于 in_game\common\laws\01_common.txt
+      disallows_female_rulers        见于 in_game\common\laws\01_legal_system.txt
+      allow_guilds_of_florence_law   见于 in_game\common\laws\02_country_specific.txt
+      has_ashta_pradham_council_policies 见于 in_game\common\laws\02_country_specific.txt
+      allows_hanseatic_federation_buildings 见于 in_game\common\laws\02_distribution_of_power.txt
+      allow_harmony                  见于 in_game\common\scripted_effects\AOSONG_event_effects.txt
+      local_manpower                 见于 in_game\common\scripted_triggers\institution_triggers.txt
+      harbor_suitability             见于 in_game\events\AOSONG_DHE\AOSONG_economy.txt
+
+### 二 · 事件 id 引用 ###
+  悬空事件引用：
+      aosong_nan_crisis.7            见于 in_game\common\cabinet_actions\aosong_nan_reform_taxation.txt
+      aosong_nandu.1                 见于 in_game\common\disasters\aosong_nandu.txt
+      aosong_nandu.10                见于 in_game\common\disasters\aosong_nandu.txt
+      aosong_nandu.11                见于 in_game\common\disasters\aosong_nandu.txt
+      aosong_nandu.12                见于 in_game\common\disasters\aosong_nandu.txt
+      aosong_nandu.13                见于 in_game\common\disasters\aosong_nandu.txt
+      aosong_nandu.14                见于 in_game\common\disasters\aosong_nandu.txt
+      aosong_nandu.2                 见于 in_game\common\disasters\aosong_nandu.txt
+      aosong_nandu.3                 见于 in_game\common\disasters\aosong_nandu.txt
+      aosong_nan_crisis.1            见于 in_game\common\disasters\aosong_nan_crisis.txt
+      aosong_nan_crisis.2            见于 in_game\common\disasters\aosong_nan_crisis.txt
+      aosong_nan_crisis.3            见于 in_game\common\disasters\aosong_nan_crisis.txt
+      aosong_nan_crisis.4            见于 in_game\common\disasters\aosong_nan_crisis.txt
+      aosong_nan_crisis.5            见于 in_game\common\disasters\aosong_nan_crisis.txt
+      aosong_crisis.1                见于 in_game\common\disasters\aosong_nan_crisis.txt
+      aosong_crisis.2                见于 in_game\common\disasters\aosong_nan_crisis.txt
+      aosong_crisis.3                见于 in_game\common\disasters\aosong_nan_crisis.txt
+      aosong_crisis.4                见于 in_game\common\disasters\aosong_nan_crisis.txt
+      flavor_mch.5                   见于 in_game\common\formable_countries\00_formable_countries.txt
+      rise_of_timur.9                见于 in_game\common\formable_countries\00_formable_countries.txt
+      aosong_nan_crisis.6            见于 in_game\common\generic_actions\aosong_nan_crisis_actions.txt
+      aosong_nan_crisis.8            见于 in_game\common\generic_actions\aosong_nan_crisis_actions.txt
+      aosong_nan_crisis.9            见于 in_game\common\generic_actions\aosong_nan_crisis_actions.txt
+      aosong_nan_voyage.1            见于 in_game\common\generic_actions\aosong_nan_tianchao.txt
+      imperial_examination_events.1  见于 in_game\common\generic_actions\aosong_nan_tianchao.txt
+      imperial_examination_events.2  见于 in_game\common\generic_actions\aosong_nan_tianchao.txt
+      imperial_examination_events.3  见于 in_game\common\generic_actions\aosong_nan_tianchao.txt
+      imperial_examination_events.4  见于 in_game\common\generic_actions\aosong_nan_tianchao.txt
+      imperial_examination_events.5  见于 in_game\common\generic_actions\aosong_nan_tianchao.txt
+      imperial_examination_events.6  见于 in_game\common\generic_actions\aosong_nan_tianchao.txt
+      aosong_keju_events.1           见于 in_game\common\generic_actions\aosong_nan_tianchao.txt
+      aosong_unify_tianchao.1        见于 in_game\common\peace_treaties\aosong_unify_tianchao.txt
+      colonial_revolution.1          见于 in_game\common\situations\colonial_revolution.txt
+      colonial_revolution.2          见于 in_game\common\situations\colonial_revolution.txt
+      colonial_revolution.3          见于 in_game\common\situations\colonial_revolution.txt
+      colonial_revolution.10         见于 in_game\common\situations\colonial_revolution.txt
+      colonial_revolution.15         见于 in_game\common\situations\colonial_revolution.txt
+      colonial_revolution.4          见于 in_game\common\situations\colonial_revolution.txt
+      colonial_revolution.5          见于 in_game\common\situations\colonial_revolution.txt
+      colonial_revolution.6          见于 in_game\common\situations\colonial_revolution.txt
+      colonial_revolution.12         见于 in_game\common\situations\colonial_revolution.txt
+      colonial_revolution.13         见于 in_game\common\situations\colonial_revolution.txt
+      colonial_revolution.14         见于 in_game\common\situations\colonial_revolution.txt
+      red_turban_rebellions.1        见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.2        见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.3        见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.4        见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.5        见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.6        见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.7        见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.8        见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.9        见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.10       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.11       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.12       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.13       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.14       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.15       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.16       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.17       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.18       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.20       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.21       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.40       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.41       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.42       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.43       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.44       见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.1000     见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.100      见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.103      见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.105      见于 in_game\common\situations\red_turban_rebellions.txt
+      red_turban_rebellions.106      见于 in_game\common\situations\red_turban_rebellions.txt
+      aosong_nan_voyage.2            见于 in_game\events\aosong_nan_voyage.txt
+      aosong_unify_tianchao.2        见于 in_game\events\aosong_unify_tianchao.txt
+      aosong_economy.5               见于 in_game\events\AOSONG_DHE\AOSONG_economy.txt
+      aosong_military.6              见于 in_game\events\AOSONG_DHE\AOSONG_military.txt
+      treaty_of_tordesillas.1        见于 in_game\events\colonization\colonial_charter.txt
+      colonial_nation.5              见于 in_game\events\colonization\colonial_nation.txt
+      colonial_nation.6              见于 in_game\events\colonization\colonial_nation.txt
+      colonial_nation.15             见于 in_game\events\colonization\colonial_nation.txt
+
+### 三 · namespace 冲突检查 ###
+  无重复 namespace
+
+### 四 · 本地化键检查 ###
+  本地化键总数：8146
+  脚本引用键（可识别）：689
+  脚本用了但本地化缺失：139 个
+      [缺] aosong_governor_count_fixed
+      [缺] aosong_gtgl_stage
+      [缺] aosong_jimi_duhufu
+      [缺] aosong_jimi_tuozhisi
+      [缺] aosong_jimi_xuanweisi
+      [缺] aosong_jimi_xunjiansi
+      [缺] aosong_nandu_owned_count
+      [缺] aosong_nandu_progress
+      [缺] aosong_nandu_total_count
+      [缺] aosong_zhaofu_used
+      [缺] ar_colonial_overlord.tt
+      [缺] ar_disloyal_colonial_subject.tt
+      [缺] ar_loyal_colonial_subject.tt
+      [缺] colonial_charter.1.a
+      [缺] colonial_charter.1.b
+      [缺] colonial_charter.1.desc
+      [缺] colonial_charter.1.title
+      [缺] colonial_charter.10.a
+      [缺] colonial_charter.10.b
+      [缺] colonial_charter.10.desc
+      [缺] colonial_charter.10.title
+      [缺] colonial_charter.100.a
+      [缺] colonial_charter.100.b
+      [缺] colonial_charter.100.c
+      [缺] colonial_charter.100.d
+      [缺] colonial_charter.100.desc
+      [缺] colonial_charter.100.e
+      [缺] colonial_charter.100.e.tt
+      [缺] colonial_charter.100.f
+      [缺] colonial_charter.100.g
+      [缺] colonial_charter.100.h
+      [缺] colonial_charter.100.title
+      [缺] colonial_charter.200.a
+      [缺] colonial_charter.200.desc
+      [缺] colonial_charter.200.title
+      [缺] colonial_charter.3.a
+      [缺] colonial_charter.3.desc
+      [缺] colonial_charter.3.title
+      [缺] colonial_charter.4.a
+      [缺] colonial_charter.4.b
+      [缺] colonial_charter.4.desc
+      [缺] colonial_charter.4.title
+      [缺] colonial_charter.5.a
+      [缺] colonial_charter.5.desc
+      [缺] colonial_charter.5.title
+      [缺] colonial_charter.6.a
+      [缺] colonial_charter.6.desc
+      [缺] colonial_charter.6.title
+      [缺] colonial_charter.7.a
+      [缺] colonial_charter.7.desc
+      [缺] colonial_charter.7.title
+      [缺] colonial_charter.8.a
+      [缺] colonial_charter.8.desc
+      [缺] colonial_charter.8.title
+      [缺] colonial_charter.9.a
+      [缺] colonial_charter.9.b
+      [缺] colonial_charter.9.desc
+      [缺] colonial_charter.9.title
+      [缺] colonial_nation.14.a
+      [缺] colonial_nation.14.b
+      [缺] colonial_nation.14.desc
+      [缺] colonial_nation.14.title
+      [缺] colonial_nation.15.a
+      [缺] colonial_nation.15.desc
+      [缺] colonial_nation.15.title
+      [缺] colonial_nation.182.a
+      [缺] colonial_nation.182.desc
+      [缺] colonial_nation.182.title
+      [缺] colonial_nation.183.a
+      [缺] colonial_nation.183.b
+      [缺] colonial_nation.183.desc
+      [缺] colonial_nation.183.title
+      [缺] colonial_nation.184.a
+      [缺] colonial_nation.184.b
+      [缺] colonial_nation.184.desc
+      [缺] colonial_nation.184.title
+      [缺] colonial_nation.186.a
+      [缺] colonial_nation.186.desc
+      [缺] colonial_nation.186.title
+      [缺] colonial_nation.187.a
+      [缺] colonial_nation.187.b
+      [缺] colonial_nation.187.desc
+      [缺] colonial_nation.187.title
+      [缺] colonial_nation.188.a
+      [缺] colonial_nation.188.b
+      [缺] colonial_nation.188.desc
+      [缺] colonial_nation.188.title
+      [缺] colonial_nation.4.a
+      [缺] colonial_nation.4.b
+      [缺] colonial_nation.4.desc
+      [缺] colonial_nation.4.title
+      [缺] colonial_nation.5.a
+      [缺] colonial_nation.5.desc
+      [缺] colonial_nation.5.title
+      [缺] colonial_nation.6.a
+      [缺] colonial_nation.6.desc
+      [缺] colonial_nation.6.title
+      [缺] colonial_policies.10.a
+      [缺] colonial_policies.10.desc
+      [缺] colonial_policies.10.title
+      [缺] colonial_policies.11.a
+      [缺] colonial_policies.11.b
+      [缺] colonial_policies.11.desc
+      [缺] colonial_policies.11.title
+      [缺] colonial_policies.13.a
+      [缺] colonial_policies.13.desc
+      [缺] colonial_policies.13.title
+      [缺] colonial_policies.14.a
+      [缺] colonial_policies.14.b
+      [缺] colonial_policies.14.desc
+      [缺] colonial_policies.14.title
+      [缺] colonial_policies.21.a
+      [缺] colonial_policies.21.desc
+      [缺] colonial_policies.21.title
+      [缺] colonial_policies.22.a
+      [缺] colonial_policies.22.desc
+      [缺] colonial_policies.22.title
+      [缺] colonial_policies.23.a
+      [缺] colonial_policies.23.desc
+      [缺] colonial_policies.23.title
+      [缺] colonial_policies.24.a
+      [缺] colonial_policies.24.desc
+      [缺] colonial_policies.24.title
+      [缺] colonial_policies.25.a
+      [缺] colonial_policies.25.desc
+      [缺] colonial_policies.25.title
+      [缺] colonial_policies.26.a
+      [缺] colonial_policies.26.desc
+      [缺] colonial_policies.26.title
+      [缺] colonial_policies.28.a
+      [缺] colonial_policies.28.b
+      [缺] colonial_policies.28.desc
+      [缺] colonial_policies.28.title
+      [缺] colonial_policies.29.a
+      [缺] colonial_policies.29.desc
+      [缺] colonial_policies.29.title
+      [缺] colonial_policies.30.a
+      [缺] colonial_policies.30.desc
+      [缺] colonial_policies.30.title
+  本地化疑似死键：384 个
+      [死?] AOSONG_PILGRIMAGE_RIGHTEOUSNESS_GAIN
+      [死?] AOSONG_PILGRIMAGE_RIGHTEOUSNESS_GAIN_TT
+      [死?] aosong_academies
+      [死?] aosong_academies_desc
+      [死?] aosong_annex_nan_tributary
+      [死?] aosong_annex_nan_tributary_act
+      [死?] aosong_annex_nan_tributary_desc
+      [死?] aosong_annex_nan_tributary_effect_text
+      [死?] aosong_annex_nan_tributary_effect_text_past
+      [死?] aosong_annex_nan_tributary_price
+      [死?] aosong_annex_nan_tributary_reject_effect_text
+      [死?] aosong_annex_nan_tributary_reject_effect_text_past
+      [死?] aosong_anshan_zhoubian
+      [死?] aosong_anshan_zhoubian_desc
+      [死?] aosong_antagonism_fomented_unrest
+      [死?] aosong_antagonism_recruited_refugees
+      [死?] aosong_artworks.1.entry
+      [死?] aosong_artworks.2.entry
+      [死?] aosong_artworks.3.entry
+      [死?] aosong_artworks.4.entry
+      [死?] aosong_artworks.5.entry
+      [死?] aosong_artworks.6.entry
+      [死?] aosong_artworks.7.entry
+      [死?] aosong_ceying_price
+      [死?] aosong_ceying_zhongyuan
+      [死?] aosong_ceying_zhongyuan_desc
+      [死?] aosong_chanjing
+      [死?] aosong_chanjing_desc
+      [死?] aosong_civil_service
+      [死?] aosong_civil_service_desc
+      [死?] aosong_conduct_nan_keju
+      [死?] aosong_conduct_nan_keju_desc
+      [死?] aosong_crisis.1.entry
+      [死?] aosong_crisis.2.entry
+      [死?] aosong_crisis.3.entry
+      [死?] aosong_crisis.4.entry
+      [死?] aosong_dandao
+      [死?] aosong_dandao_desc
+      [死?] aosong_daoists
+      [死?] aosong_daoists_prosperity
+      [死?] aosong_daoists_prosperity_desc
+      [死?] aosong_daoists_stability
+      [死?] aosong_daoists_stability_desc
+      [死?] aosong_demand_nan_tribute
+      [死?] aosong_demand_nan_tribute_desc
+      [死?] aosong_demand_nan_tribute_effect_text
+      [死?] aosong_demand_nan_tribute_effect_text_past
+      [死?] aosong_demand_nan_tribute_reject_effect_text
+      [死?] aosong_demand_nan_tribute_reject_effect_text_past
+      [死?] aosong_economy.1.entry
+      [死?] aosong_economy.2.entry
+      [死?] aosong_economy.3.entry
+      [死?] aosong_economy.4.entry
+      [死?] aosong_economy.5.entry
+      [死?] aosong_empire.1.entry
+      [死?] aosong_empire.2.entry
+      [死?] aosong_empire.3.entry
+      [死?] aosong_empire.4.entry
+      [死?] aosong_empire.5.entry
+      [死?] aosong_establish_yuanxue_sect
+      [死?] aosong_establish_yuanxue_sect_desc
+      [死?] aosong_exempt_from_nan_tribute
+      [死?] aosong_exempt_from_nan_tribute_desc
+      [死?] aosong_flavor.1.entry
+      [死?] aosong_flavor.2.entry
+      [死?] aosong_flavor.3.entry
+      [死?] aosong_flavor.4.entry
+      [死?] aosong_gangchang
+      [死?] aosong_gangchang_desc
+      [死?] aosong_gewu
+      [死?] aosong_gewu_desc
+      [死?] aosong_gezhiyuan_advance
+      [死?] aosong_gezhiyuan_advance_desc
+      [死?] aosong_grand_unity
+      [死?] aosong_grand_unity_desc
+      [死?] aosong_gtgl_appoint_officials
+      [死?] aosong_gtgl_appoint_officials_desc
+      [死?] aosong_gtgl_establish_county
+      [死?] aosong_gtgl_establish_county_desc
+      [死?] aosong_gtgl_register_households
+      [死?] aosong_gtgl_register_households_desc
+      [死?] aosong_huayi
+      [死?] aosong_huayi_desc
+      [死?] aosong_hunyi_quxia
+      [死?] aosong_hunyi_quxia_desc
+      [死?] aosong_hunyi_quxia_plural
+      [死?] aosong_hunyi_quxia_tt
+      [死?] aosong_huoqiju_advance
+      [死?] aosong_huoqiju_advance_desc
+      [死?] aosong_indian_ocean_geography
+      [死?] aosong_institutions.1.entry
+      [死?] aosong_institutions.10.entry
+      [死?] aosong_institutions.11.entry
+      [死?] aosong_institutions.12.entry
+      [死?] aosong_institutions.13.entry
+      [死?] aosong_institutions.14.entry
+      [死?] aosong_institutions.15.entry
+      [死?] aosong_institutions.2.entry
+      [死?] aosong_institutions.3.entry
+      [死?] aosong_institutions.4.entry
+      [死?] aosong_institutions.5.entry
+      [死?] aosong_institutions.6.entry
+      [死?] aosong_institutions.7.entry
+      [死?] aosong_institutions.8.entry
+      [死?] aosong_institutions.9.entry
+      [死?] aosong_jiaozi
+      [死?] aosong_jiaozi_desc
+      [死?] aosong_jindang
+      [死?] aosong_jindang_desc
+      [死?] aosong_jinglve_hainan
+      [死?] aosong_jinglve_hainan_desc
+      [死?] aosong_jinglvehaiwai_advance
+      [死?] aosong_jinglvehaiwai_advance_desc
+      [死?] aosong_jingtian
+      [死?] aosong_jingtian_desc
+      [死?] aosong_kaochengfa_advance
+      [死?] aosong_kaochengfa_advance_desc
+      [死?] aosong_keju
+      [死?] aosong_keju_desc
+      [死?] aosong_kuangzheng_advance
+      [死?] aosong_kuangzheng_advance_desc
+      [死?] aosong_literati
+      [死?] aosong_literati_education
+      [死?] aosong_literati_education_desc
+      [死?] aosong_literati_meritocracy
+      [死?] aosong_literati_meritocracy_desc
+      [死?] aosong_military.1.entry
+      [死?] aosong_military.2.entry
+      [死?] aosong_military.3.entry
+      [死?] aosong_military.4.entry
+      [死?] aosong_military.5.entry
+      [死?] aosong_military.6.entry
+      [死?] aosong_mingtang
+      [死?] aosong_mingtang_desc
+      [死?] aosong_muzheng_advance
+      [死?] aosong_muzheng_advance_desc
+      [死?] aosong_nan_cefeng
+      [死?] aosong_nan_cefeng_desc
+      [死?] aosong_nan_chiling
+      [死?] aosong_nan_chiling_desc
+      [死?] aosong_nan_crisis
+      [死?] aosong_nan_crisis_desc
+      [死?] aosong_nan_disaster_reform_taxation_modifier
+      [死?] aosong_nan_disaster_reform_taxation_modifier_desc
+      [死?] aosong_nan_governor
+      [死?] aosong_nan_governor_desc
+      [死?] aosong_nan_huayi
+      [死?] aosong_nan_huayi_desc
+      [死?] aosong_nan_huji
+      [死?] aosong_nan_huji_desc
+      [死?] aosong_nan_junzhi
+      [死?] aosong_nan_junzhi_desc
+      [死?] aosong_nan_keju
+      [死?] aosong_nan_keju_desc
+      [死?] aosong_nan_liubu
+      [死?] aosong_nan_liubu_desc
+      [死?] aosong_nan_reform_taxation_system
+      [死?] aosong_nan_reform_taxation_system_desc
+      [死?] aosong_nan_renewed_taxation_system_modifier
+      [死?] aosong_nan_renewed_taxation_system_modifier_desc
+      [死?] aosong_nan_shuiji
+      [死?] aosong_nan_shuiji_desc
+      [死?] aosong_nan_tianxia
+      [死?] aosong_nan_tianxia_desc
+      [死?] aosong_nan_transfer_to_middle_kingdom
+      [死?] aosong_nan_transfer_to_middle_kingdom_desc
+      [死?] aosong_nan_transfer_to_middle_kingdom_effect_text
+      [死?] aosong_nan_transfer_to_middle_kingdom_effect_text_past
+      [死?] aosong_nan_transfer_to_nan_tianchao
+      [死?] aosong_nan_transfer_to_nan_tianchao_desc
+      [死?] aosong_nan_transfer_to_nan_tianchao_effect_text
+      [死?] aosong_nan_transfer_to_nan_tianchao_effect_text_past
+      [死?] aosong_nan_tribute
+      [死?] aosong_nan_tribute_desc
+      [死?] aosong_nan_tribute_price
+      [死?] aosong_nan_xingsheng
+      [死?] aosong_nan_xingsheng_desc
+      [死?] aosong_nandu
+      [死?] aosong_nandu.1.entry
+      [死?] aosong_nandu.2.entry
+      [死?] aosong_nandu.3.entry
+      [死?] aosong_nandu_action_price
+      [死?] aosong_nandu_desc
+      [死?] aosong_nandu_end_trigger_tt
+      [死?] aosong_nandu_monthly
+      [死?] aosong_nandu_target_reached_tt
+      [死?] aosong_nanyang_geography
+      [死?] aosong_neo_confucian
+      [死?] aosong_neo_confucian_desc
+      [死?] aosong_new_world_geography
+      [死?] aosong_ocean.1.entry
+      [死?] aosong_ocean.2.entry
+      [死?] aosong_ocean.3.entry
+      [死?] aosong_ocean.4.entry
+      [死?] aosong_proclaim_nan_decree
+      [死?] aosong_proclaim_nan_decree_desc
+      [死?] aosong_qingli_junchen
+      [死?] aosong_qingli_junchen_desc
+      [死?] aosong_religion.1.entry
+      [死?] aosong_religion.2.entry
+      [死?] aosong_religion.3.entry
+      [死?] aosong_religion.4.entry
+      [死?] aosong_reshape_nan_bureaucracy
+      [死?] aosong_reshape_nan_bureaucracy_desc
+      [死?] aosong_restoration.1.entry
+      [死?] aosong_restoration.10.entry
+      [死?] aosong_restoration.11.entry
+      [死?] aosong_restoration.2.entry
+      [死?] aosong_restoration.3.entry
+      [死?] aosong_restoration.4.entry
+      [死?] aosong_restoration.5.entry
+      [死?] aosong_restoration.6.entry
+      [死?] aosong_restoration.7.entry
+      [死?] aosong_restoration.8.entry
+      [死?] aosong_restoration.9.entry
+      [死?] aosong_rite_system
+      [死?] aosong_rite_system_desc
+      [死?] aosong_sangha
+      [死?] aosong_sangha_clergy
+      [死?] aosong_sangha_clergy_desc
+      [死?] aosong_sangha_piety
+      [死?] aosong_sangha_piety_desc
+      [死?] aosong_set_nan_tribute_rate
+      [死?] aosong_set_nan_tribute_rate_desc
+      [死?] aosong_shibosi_advance
+      [死?] aosong_shibosi_advance_desc
+      [死?] aosong_shixue_advance
+      [死?] aosong_shixue_advance_desc
+      [死?] aosong_shuyuan
+      [死?] aosong_shuyuan_desc
+      [死?] aosong_society.1.entry
+      [死?] aosong_society.2.entry
+      [死?] aosong_society.3.entry
+      [死?] aosong_society.4.entry
+      [死?] aosong_start_nan_voyage
+      [死?] aosong_start_nan_voyage_desc
+      [死?] aosong_strengthen_nan_ministry
+      [死?] aosong_strengthen_nan_ministry_desc
+      [死?] aosong_tianxia
+      [死?] aosong_tianxia_desc
+      [死?] aosong_tuozhi
+      [死?] aosong_tuozhi_desc
+      [死?] aosong_tuozhi_price
+      [死?] aosong_wuwei
+      [死?] aosong_wuwei_desc
+      [死?] aosong_xinjun_advance
+      [死?] aosong_xinjun_advance_desc
+      [死?] aosong_yanlan_price
+      [死?] aosong_yanlan_yimin
+      [死?] aosong_yanlan_yimin_desc
+      [死?] aosong_yaofeng_price
+      [死?] aosong_yaofeng_zhengshuo
+      [死?] aosong_yaofeng_zhengshuo_desc
+      [死?] aosong_yicang
+      [死?] aosong_yicang_desc
+      [死?] aosong_yiyuan
+      [死?] aosong_yiyuan_desc
+      [死?] aosong_yuanxue_policy
+      [死?] aosong_yuanxue_policy_desc
+      [死?] aosong_zhangcheng_law
+      [死?] aosong_zhangcheng_law_desc
+      [死?] aosong_zhaofu_liuwang
+      [死?] aosong_zhaofu_liuwang_desc
+      [死?] aosong_zhaomin_liumin
+      [死?] aosong_zhaomin_liumin_desc
+      [死?] aosong_zhaomin_price
+      [死?] aosong_zhongnong
+      [死?] aosong_zhongnong_desc
+      [死?] aosong_zhucheng
+      [死?] aosong_zhucheng_desc
+      [死?] aosong_zhucheng_price
+      [死?] aosong_ziyi
+      [死?] aosong_ziyi_desc
+      [死?] aosongzhiming
+      [死?] aosongzhiming_desc
+      [死?] cb_GSG_chengfu
+      [死?] cb_GSG_chengfu_PROV
+      [死?] cb_GSG_chengfu_desc
+      [死?] cb_GSG_dayang
+      [死?] cb_GSG_dayang_PROV
+      [死?] cb_GSG_dayang_desc
+      [死?] cb_GSG_hainan
+      [死?] cb_GSG_hainan_PROV
+      [死?] cb_GSG_hainan_desc
+      [死?] cb_GSG_nanyang
+      [死?] cb_GSG_nanyang_PROV
+      [死?] cb_GSG_nanyang_desc
+      [死?] cb_GSG_zhengfu
+      [死?] cb_GSG_zhengfu_PROV
+      [死?] cb_GSG_zhengfu_desc
+      [死?] cb_nan_seize_mandate
+      [死?] cb_nan_seize_mandate_desc
+      [死?] cb_nan_unify_tianchao
+      [死?] cb_nan_unify_tianchao_desc
+      [死?] nan_allow_trade
+      [死?] nan_allow_trade_desc
+      [死?] nan_banzhi_suwei_policy
+      [死?] nan_banzhi_suwei_policy_desc
+      [死?] nan_centralized_civil_registration_policy
+      [死?] nan_centralized_civil_registration_policy_desc
+      [死?] nan_cmd_anfu_haiwai
+      [死?] nan_cmd_anfu_haiwai_desc
+      [死?] nan_cmd_liding_shuize
+      [死?] nan_cmd_liding_shuize_desc
+      [死?] nan_cmd_qingli_nanban
+      [死?] nan_cmd_qingli_nanban_desc
+      [死?] nan_cmd_zhaofu_liuyu
+      [死?] nan_cmd_zhaofu_liuyu_desc
+      [死?] nan_cmd_zunchong_tianwei
+      [死?] nan_cmd_zunchong_tianwei_desc
+      [死?] nan_codified_cefeng_tizhi_policy
+      [死?] nan_codified_cefeng_tizhi_policy_desc
+      [死?] nan_commence_infrastructure_works_decree
+      [死?] nan_commence_infrastructure_works_decree_desc
+      [死?] nan_conduct_population_census_decree
+      [死?] nan_conduct_population_census_decree_desc
+      [死?] nan_curtailed_governors_policy
+      [死?] nan_curtailed_governors_policy_desc
+      [死?] nan_delegated_civil_registration_policy
+      [死?] nan_delegated_civil_registration_policy_desc
+      [死?] nan_direct_appointment
+      [死?] nan_direct_appointment_desc
+      [死?] nan_established_provincial_governors
+      [死?] nan_established_provincial_governors_desc
+      [死?] nan_expand_palace_bureaucracy_decree
+      [死?] nan_expand_palace_bureaucracy_decree_desc
+      [死?] nan_expand_the_tianxia_policy
+      [死?] nan_expand_the_tianxia_policy_desc
+      [死?] nan_focus_on_classics
+      [死?] nan_focus_on_classics_desc
+      [死?] nan_free_cefeng_tizhi_policy
+      [死?] nan_free_cefeng_tizhi_policy_desc
+      [死?] nan_gaituguiliu_policy
+      [死?] nan_gaituguiliu_policy_action
+      [死?] nan_gaituguiliu_policy_action_progress
+      [死?] nan_gaituguiliu_policy_action_progress_tooltip
+      [死?] nan_gaituguiliu_policy_action_progress_wordier
+      [死?] nan_gaituguiliu_policy_active
+      [死?] nan_gaituguiliu_policy_desc
+      [死?] nan_gaituguiliu_policy_tooltip
+      [死?] nan_gaituguiliu_policy_wordier
+      [死?] nan_haijin_policy
+      [死?] nan_haijin_policy_desc
+      [死?] nan_increase_tariff_control_decree
+      [死?] nan_increase_tariff_control_decree_desc
+      [死?] nan_introduce_gaituguiliu_policy
+      [死?] nan_introduce_gaituguiliu_policy_desc
+      [死?] nan_issue_great_warnings_decree
+      [死?] nan_issue_great_warnings_decree_desc
+      [死?] nan_lifan_yuan_policy
+      [死?] nan_lifan_yuan_policy_desc
+      [死?] nan_military_examination
+      [死?] nan_military_examination_desc
+      [死?] nan_ministry_of_justice
+      [死?] nan_ministry_of_justice_desc
+      [死?] nan_ministry_of_personnel
+      [死?] nan_ministry_of_personnel_desc
+      [死?] nan_ministry_of_revenue
+      [死?] nan_ministry_of_revenue_desc
+      [死?] nan_ministry_of_rites
+      [死?] nan_ministry_of_rites_desc
+      [死?] nan_ministry_of_war
+      [死?] nan_ministry_of_war_desc
+      [死?] nan_ministry_of_works
+      [死?] nan_ministry_of_works_desc
+      [死?] nan_new_keju_formats_policy
+      [死?] nan_new_keju_formats_policy_desc
+      [死?] nan_reinforce_fortifications_decree
+      [死?] nan_reinforce_fortifications_decree_desc
+      [死?] nan_restrict_the_tianxia_policy
+      [死?] nan_restrict_the_tianxia_policy_desc
+      [死?] nan_rice_based_tax
+      [死?] nan_rice_based_tax_desc
+      [死?] nan_shuishi_tidu_policy
+      [死?] nan_shuishi_tidu_policy_desc
+      [死?] nan_single_whip_policy
+      [死?] nan_single_whip_policy_desc
+      [死?] nan_tribute_rate_desc
+      [死?] nan_zongdu_policy
+      [死?] nan_zongdu_policy_desc
+      [死?] peace_nan_unify_tianchao
+      [死?] peace_nan_unify_tianchao_desc
+      [死?] peace_nan_unify_tianchao_entry
+      [死?] peace_nan_unify_tianchao_entry_short
+
+### 五 · 贴图/图标资源 ###
+  脚本引用 icon：70 个（其中 55 个在 mod 内找不到同 dds）
+      [?] a_dynamic_society（或为原版图标）
+      [?] add_religious_aspect（或为原版图标）
+      [?] azhaliism（或为原版图标）
+      [?] buddhist_syncretism（或为原版图标）
+      [?] burmese_buddhism（或为原版图标）
+      [?] cba_lineage_of_taira（或为原版图标）
+      [?] cd_purge_cabinet_member（或为原版图标）
+      [?] cha_towers_on_water（或为原版图标）
+      [?] chi_peasant_empire_reform（或为原版图标）
+      [?] colonial_policy（或为原版图标）
+      [?] confucianism（或为原版图标）
+      [?] crown_power_advance_renaissance（或为原版图标）
+      [?] cultural_acceptance_advance（或为原版图标）
+      [?] dai_don_dien（或为原版图标）
+      [?] dai_thuan_thien（或为原版图标）
+      [?] dai_trade_advance（或为原版图标）
+      [?] daoism（或为原版图标）
+      [?] dharma_school（或为原版图标）
+      [?] empower_the_eunuchs（或为原版图标）
+      [?] flower_garland_school（或为原版图标）
+      [?] grand_military_parades（或为原版图标）
+      [?] hindu_muslim_relations（或为原版图标）
+      [?] imperial_diet_law（或为原版图标）
+      [?] incense_burning（或为原版图标）
+      [?] ira_improved_silk_road（或为原版图标）
+      [?] jurchen_honor（或为原版图标）
+      [?] khmer_buddhism（或为原版图标）
+      [?] kor_border_defense_council（或为原版图标）
+      [?] kor_court_poetry（或为原版图标）
+      [?] kor_metal_movable_type（或为原版图标）
+      [?] lankavong（或为原版图标）
+      [?] library_advance（或为原版图标）
+      [?] mahavihara（或为原版图标）
+      [?] mantra_school（或为原版图标）
+      [?] meditation_school（或为原版图标）
+      [?] military_regime_reform（或为原版图标）
+      [?] mulasarvastivada（或为原版图标）
+      [?] musok（或为原版图标）
+      [?] nichiren（或为原版图标）
+      [?] por_bombardeiros（或为原版图标）
+      [?] pure_land_school（或为原版图标）
+      [?] religious_melting_pot（或为原版图标）
+      [?] samsa_system（或为原版图标）
+      [?] shaivism（或为原版图标）
+      [?] shaktism（或为原版图标）
+      [?] shugendo（或为原版图标）
+      [?] smartism（或为原版图标）
+      [?] smooth_administration（或为原版图标）
+      [?] status_of_the_han_law（或为原版图标）
+      [?] taluqdar_tax_collection（或为原版图标）
+      [?] tendai_buddhism（或为原版图标）
+      [?] tiantai_buddhism（或为原版图标）
+      [?] tributary_system（或为原版图标）
+      [?] tusi_titles（或为原版图标）
+      [?] vaishnavism（或为原版图标）
+  mod 内 dds/png 总数：91
+
+======================================================================
+第 1 部分完成
+======================================================================

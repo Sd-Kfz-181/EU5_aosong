@@ -1,0 +1,7 @@
+﻿# ===== 大宋「南渡危局」灾难行动的价目 =====
+# 写法照抄原版 prices/00_hardcoded.txt:1191（fate_of_phoenix_actions_price）
+# 用 government_power（君权）作价 —— 危局之中，行一事须耗一分朝廷威柄。
+
+aosong_nandu_action_price = {
+	government_power = 5
+}

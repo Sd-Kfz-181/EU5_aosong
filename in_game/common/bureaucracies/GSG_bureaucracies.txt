@@ -1,0 +1,296 @@
+#中书门下
+zhongshumenxia_bureaucracy = {
+	implementation_price = price:implement_bureaucracy_price
+	maintenance_price = price:maintain_bureaucracy_price
+	removal_price = price:remove_bureaucracy_price
+	maintenance_price_modifier = {
+		value = country_economical_base
+		multiply = 0.001
+	}
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+
+	estates_that_like = {
+		crown_estate
+	}
+	estates_that_dislike = {
+		nobles_estate
+	}
+
+	#neutral
+	neutral_modifier = {
+		government_size = 1
+		global_estate_satisfaction_from_legitimacy= 0.05
+	}
+
+	#positive - zhongshu_sheng advance raises scale by 50%
+	positive_modifier = {
+		scale = {
+			value = scope:maintenance
+			if = {
+				limit = { root ?= { has_reform = government_reform:zhongshumengxia } }
+				multiply = 1.25
+			}
+			if = {
+				limit = { root ?= { has_policy = shangshusheng } }
+				multiply = 1.25
+			}
+		}
+		
+		global_crown_estate_power = 0.2
+		country_cabinet_efficiency =0.1
+		# 天朝威仪：官署得人、政令通畅，则朝廷威仪日隆。
+		# （写在 positive_modifier 内，故随维护度 scope:maintenance 缩放：
+		#   经费不足则这份威仪也随之缩水）
+		monthly_celestial_authority = 0.02
+	}
+
+	#negative - administrative chaos from an underfunded secretariat raises the cost of political decisions
+	negative_modifier = {
+		scale = {
+			value = 1
+			subtract = scope:maintenance
+		}
+		tax_income_efficiency= -0.05
+
+		# 天朝威仪：经费不继、衙署废弛，则朝廷威仪日损。
+		monthly_celestial_authority = -0.04
+	}
+}
+#枢密院
+shumiyuan_bureaucracy = {
+	icon = kor_border_defense_council
+	implementation_price = price:implement_bureaucracy_price
+	maintenance_price = price:maintain_bureaucracy_price
+	removal_price = price:remove_bureaucracy_price
+	maintenance_price_modifier = {
+		value = country_economical_base
+		multiply = 0.001
+	}
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+
+	estates_that_like = {
+		crown_estate
+	}
+	estates_that_dislike = {
+		nobles_estate
+		burghers_estate
+	}
+
+	#neutral
+	neutral_modifier = {
+		global_war_score_efficiency = 0.05
+		government_size = 1
+	}
+
+	#positive - the_censorate advance raises scale by 50%
+	positive_modifier = {
+		scale = {
+			value = scope:maintenance
+			if = {
+				limit = { root ?= { has_reform = government_reform:shumiyuan } }
+				multiply = 1.25
+			}
+		}
+		global_integration_speed_modifier =0.1
+		antagonism_received_modifier =-0.1
+
+		# 天朝威仪：官署得人、政令通畅，则朝廷威仪日隆。
+		# （写在 positive_modifier 内，故随维护度 scope:maintenance 缩放：
+		#   经费不足则这份威仪也随之缩水）
+		monthly_celestial_authority = 0.02
+	}
+
+	#negative - without active inspectors, estates exploit the oversight vacuum and accumulate unchecked power
+	negative_modifier = {
+		scale = {
+			value = 1
+			subtract = scope:maintenance
+		}
+		global_estate_power = 0.1
+	}
+}
+#布政使司
+
+		# 天朝威仪：经费不继、衙署废弛，则朝廷威仪日损。
+		monthly_celestial_authority = -0.04
+buzhengshisi_bureaucracy = {
+	implementation_price = price:implement_bureaucracy_price
+	maintenance_price = price:maintain_bureaucracy_price
+	removal_price = price:remove_bureaucracy_price
+	maintenance_price_modifier = {
+		value = country_economical_base
+		multiply = 0.003
+	}
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+
+	estates_that_like = {
+		crown_estate
+	}
+	estates_that_dislike = {
+		peasants_estate
+	}
+
+	#neutral
+	neutral_modifier = {
+		max_constructions_at_same_time = 1
+		global_monthly_literacy = 1
+	}
+
+	#positive - the_censorate advance raises scale by 50%
+	positive_modifier = {
+		scale = {
+			value = scope:maintenance
+			if = {
+				limit = { root ?= { has_reform = government_reform:sansi } }
+				multiply = 1.5
+			}
+		}
+		global_monthly_prosperity = 0.0015
+		global_monthly_development = 0.0015
+
+		# 天朝威仪：官署得人、政令通畅，则朝廷威仪日隆。
+		# （写在 positive_modifier 内，故随维护度 scope:maintenance 缩放：
+		#   经费不足则这份威仪也随之缩水）
+		monthly_celestial_authority = 0.02
+	}
+
+	#negative - six entrenched ministries without funding become fiefdoms of powerful officials
+	negative_modifier = {
+		scale = {
+			value = 1
+			subtract = scope:maintenance
+		}
+		global_estate_target_satisfaction =-0.05
+	}
+}
+#都指挥使司
+duzhihuishisi_bureaucracy = {
+	implementation_price = price:implement_bureaucracy_price
+	maintenance_price = price:maintain_bureaucracy_price
+
+		# 天朝威仪：经费不继、衙署废弛，则朝廷威仪日损。
+		monthly_celestial_authority = -0.03
+	removal_price = price:remove_bureaucracy_price
+	maintenance_price_modifier = {
+		value = country_economical_base
+		multiply = 0.003
+	}
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+
+	estates_that_like = {
+		crown_estate
+	}
+	estates_that_dislike = {
+		peasants_estate
+	}
+
+	#neutral
+	neutral_modifier = {
+		monthly_legitimacy =0.1
+		monthly_republican_tradition = 0.1
+		levy_recovery_modifier = 0.1
+
+	}
+
+	#positive - the_censorate advance raises scale by 50%
+	positive_modifier = {
+		scale = {
+			value = scope:maintenance
+			if = {
+				limit = { root ?= { has_reform = government_reform:sansi } }
+				multiply = 1.5
+			}
+		}
+		global_estate_power = -0.5
+		stability_cost_efficiency =0.2
+
+		# 天朝威仪：官署得人、政令通畅，则朝廷威仪日隆。
+		# （写在 positive_modifier 内，故随维护度 scope:maintenance 缩放：
+		#   经费不足则这份威仪也随之缩水）
+		monthly_celestial_authority = 0.02
+	}
+
+	#negative - six entrenched ministries without funding become fiefdoms of powerful officials
+	negative_modifier = {
+		scale = {
+			value = 1
+			subtract = scope:maintenance
+		}
+		global_crown_estate_power =-0.05
+	}
+}
+#按察使司
+anchashisi_bureaucracy = {
+	implementation_price = price:implement_bureaucracy_price
+	maintenance_price = price:maintain_bureaucracy_price
+	removal_price = price:remove_bureaucracy_price
+	maintenance_price_modifier = {
+		value = country_economical_base
+
+		# 天朝威仪：经费不继、衙署废弛，则朝廷威仪日损。
+		monthly_celestial_authority = -0.03
+		multiply = 0.003
+	}
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+
+	estates_that_like = {
+		crown_estate
+	}
+	estates_that_dislike = {
+		peasants_estate
+	}
+
+	#neutral
+	neutral_modifier = {
+		
+		estate_enrichment =-0.1
+		minting_inflation_threshold =0.05
+
+	}
+
+	#positive - the_censorate advance raises scale by 50%
+	positive_modifier = {
+		scale = {
+			value = scope:maintenance
+			if = {
+				limit = { root ?= { has_reform = government_reform:sansi } }
+				multiply = 1.5
+			}
+		}
+
+		tax_income_efficiency =0.05
+		monthly_inflation =-0.0005
+
+		# 天朝威仪：官署得人、政令通畅，则朝廷威仪日隆。
+		# （写在 positive_modifier 内，故随维护度 scope:maintenance 缩放：
+		#   经费不足则这份威仪也随之缩水）
+		monthly_celestial_authority = 0.02
+	}
+
+	#negative - six entrenched ministries without funding become fiefdoms of powerful officials
+	negative_modifier = {
+		scale = {
+			value = 1
+			subtract = scope:maintenance
+		}
+		bank_interest =0.1
+	}
+}
+
+		# 天朝威仪：经费不继、衙署废弛，则朝廷威仪日损。
+		monthly_celestial_authority = -0.03

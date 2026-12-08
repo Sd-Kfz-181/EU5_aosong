@@ -1,0 +1,2550 @@
+﻿# ============================================================
+# 南天朝律令（骨架：五条核心律目）
+#
+# 由原版 laws/20_middle_kingdom.txt 的对应律目改名复制而来，
+#   改键规则：律目 → aosong_nan_*；政策 → nan_* 前缀；
+#   international_organization(:type):middle_kingdom → :southern_middle_kingdom；
+#   special_status:celestial_governor → special_status:aosong_nan_governor
+# 填肉阶段已补齐：科举（aosong_nan_keju）、对外政策（aosong_nan_huayi）、
+#               天下（aosong_nan_tianxia）、军制（aosong_nan_junzhi）、六部（aosong_nan_liubu）。
+# 原版 jakun_gusa（八旗）限女真文化组，与澳宋无涉，故以自撰「军制」律目替之。
+# ============================================================
+
+aosong_nan_huji = {
+	custom_tags = { forbids_no_policy }
+	type = international_organization
+	requires_vote = no
+	law_category = socioeconomic
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_very_strong_bonus
+		leader_country ?= { government_power >= 25 }
+		leader_country ?= {
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 6
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+	}
+	locked = {
+	}
+
+	nan_delegated_civil_registration_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						} 
+						min = -100000 
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			monthly_legitimacy = 0.1
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			loyalty_to_overlord = 10
+			payment_to_overlord_modifier = -0.1
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			loyalty_to_overlord = 5
+			payment_to_overlord_modifier = -0.05
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			global_pop_assimilation_speed_modifier = 0.1
+			colonial_migration_size_modifier = 0.1
+		}
+	}
+
+	nan_centralized_civil_registration_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			global_distance_from_capital_speed_propagation = 0.1
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			loyalty_to_overlord = -10
+			global_monthly_control_decline = -0.002
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			loyalty_to_overlord = -5
+			global_monthly_control_decline = -0.001
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			global_pop_assimilation_speed_modifier = 0.1
+			colonial_migration_size_modifier = 0.1
+		}
+	}
+}
+
+aosong_nan_shuiji = {
+	custom_tags = { forbids_no_policy }
+	type = international_organization
+	requires_vote = no
+	law_category = socioeconomic
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+		current_age = age_4_reformation
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_very_strong_bonus
+		leader_country ?= { government_power >= 25 }
+		leader_country ?= {
+			has_reform = government_reform:single_whip_law
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 6
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+		leader_country.capital.market ?= {
+			NOT = { is_import_banned = goods:silver }
+		}
+	}
+	locked = {
+	}
+	nan_rice_based_tax = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			selling_efficiency = small_trade_efficiency_bonus
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			global_monthly_food_modifier = 0.2
+			tax_income_efficiency = small_tax_income_efficiency_bonus
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			global_monthly_food_modifier = 0.1
+			tax_income_efficiency = tiny_tax_income_efficiency_bonus
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			trade_income = 0.05
+			global_monthly_control = 0.001
+		}
+	}
+	nan_single_whip_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			allow_tribute_in_silver = yes
+			country_cabinet_efficiency = 0.05
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			global_silver_output_modifier = 0.2
+			loyalty_to_overlord = 10
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			global_silver_output_modifier = 0.1
+			loyalty_to_overlord = 5
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			trade_income = 0.05
+			global_monthly_control = 0.001
+		}
+	}
+}
+
+aosong_nan_xingsheng = {
+	custom_tags = { forbids_no_policy }
+	type = international_organization
+	requires_vote = no
+	law_category = administrative
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_very_strong_bonus
+		leader_country ?= { government_power >= 25 }
+		leader_country ?= {
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 6
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+	}
+	locked = {
+	}
+	nan_curtailed_governors_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			court_spending_efficiency = 0.1
+			diplomatic_spending_cost = -0.01
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			country_cabinet_efficiency = 0.1
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			country_cabinet_efficiency = 0.05
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_range_modifier = 0.1
+			global_monthly_control = 0.001
+		}
+	}
+	nan_established_provincial_governors = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			monthly_rebel_growth = -0.001
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			monthly_legitimacy = 0.1
+			loyalty_to_overlord = 5
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			monthly_legitimacy = 0.05
+			loyalty_to_overlord = 2
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_range_modifier = 0.1
+			global_monthly_control = 0.001
+		}
+	}
+	nan_zongdu_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			global_distance_from_capital_speed_propagation = 0.1
+			scale = {
+				add = {
+					desc = zongdu_policy_scaling
+					value = produced_in_country:silver
+					divide = 200
+					max = 1
+					add = 1
+				}
+			}
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			global_monthly_prosperity = 0.001
+			loyalty_to_overlord = 10
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			global_monthly_prosperity = 0.0005
+			loyalty_to_overlord = 5
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_range_modifier = 0.1
+			global_monthly_control = 0.001
+		}
+	}
+	nan_introduce_gaituguiliu_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+					custom_tooltip = nan_unlock_gaituguiliu_tt
+				}
+			}
+		}
+		on_activate = {
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					custom_tooltip = nan_unlock_gaituguiliu_tt
+				}
+			}
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			monthly_towards_sinicized = societal_value_monthly_move
+			loyalty_to_overlord = 10
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			monthly_towards_sinicized = societal_value_minor_monthly_move
+			loyalty_to_overlord = 5
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_range_modifier = 0.1
+			global_monthly_control = 0.001
+		}
+	}
+	nan_lifan_yuan_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		potential = {
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					culture = { has_culture_group = culture_group:jurchen_group }
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			global_integration_speed_modifier = 0.20
+			diplomatic_reputation = diplomatic_reputation_weak_bonus
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			improve_relation_impact = 0.2
+			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			improve_relation_impact = 0.1
+			nobles_estate_target_satisfaction = tiny_permanent_target_satisfaction
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_range_modifier = 0.1
+			global_monthly_control = 0.001
+		}
+	}
+}
+
+aosong_nan_cefeng = {
+	custom_tags = { forbids_no_policy }
+	type = international_organization
+	requires_vote = no
+	law_category = socioeconomic
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_very_strong_bonus
+		leader_country ?= { government_power >= 25 }
+		leader_country ?= {
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 6
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+		
+	}
+	locked = {
+	}
+	nan_free_cefeng_tizhi_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			monthly_prestige = 0.1
+		}
+		country_modifier = {
+			#Celestial Governor Benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			loyalty_to_overlord = 10
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			loyalty_to_overlord = 5
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_codified_cefeng_tizhi_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			subject_loyalty = 10
+			may_convert_vassals_to_nan_governors = yes
+		}
+		country_modifier = {
+			#Celestial Governor Benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			payment_to_overlord_modifier = 0.1
+			monthly_legitimacy = 0.1
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			payment_to_overlord_modifier = 0.05
+			monthly_legitimacy = 0.05
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+}
+
+##############################################
+# 科举取士（原版 keju_examination）
+##############################################
+aosong_nan_keju = {
+	custom_tags = { forbids_no_policy }
+	type = international_organization
+	requires_vote = no
+	law_category = socioeconomic
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_very_strong_bonus
+		leader_country ?= { government_power >= 25 }
+		leader_country ?= {
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 6
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+	}
+	locked = {
+	}
+	nan_new_keju_formats_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		on_activate = {
+			international_organization:southern_middle_kingdom = {
+				custom_tooltip = nan_new_keju_formats_policy.tt
+			}
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			global_max_literacy = 5
+			loyalty_to_overlord = 10
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			global_max_literacy = 3
+			loyalty_to_overlord = 5
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_focus_on_classics = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			monthly_legitimacy = 0.1
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			research_speed_modifier = 0.1
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			research_speed_modifier = 0.05
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_direct_appointment = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		on_activate = {
+			custom_tooltip = nan_direct_appointment.tt
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			monthly_prestige = 0.1
+			hire_advisor_cost_modifier = -0.25
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			stability_investment = small_stability_investment
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			stability_investment = tiny_stability_investment
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_military_examination = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		potential = {
+			international_organization_has_unlocked_policy_trigger = {
+				type = nan_military_examination
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			government_size = 1
+			monthly_towards_quality = societal_value_minor_monthly_move
+			monthly_army_tradition = 0.05
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			monthly_army_tradition = 0.05
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			monthly_army_tradition = 0.02
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+}
+
+
+##############################################
+# 对外政策（原版 outwards_view）
+##############################################
+aosong_nan_huayi = {
+	custom_tags = { forbids_no_policy }
+	type = international_organization
+	requires_vote = no
+	law_category = socioeconomic
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_very_strong_bonus
+		leader_country ?= { government_power >= 25 }
+		leader_country ?= {
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 6
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+	}
+	locked = {
+	}
+	nan_allow_trade = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			selling_efficiency = small_trade_efficiency_bonus
+			sea_cost_on_distance_from_capital_when_maritime = -0.5
+		}
+		country_modifier = {
+		 	#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			global_merchant_capacity_modifier = 0.1
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			global_merchant_capacity_modifier = 0.05
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_haijin_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			global_maritime_presence_modifier = 0.2
+			import_efficiency = large_trade_efficiency_penalty
+			trade_isolation = yes
+			monthly_towards_inward =  societal_value_monthly_move
+			monthly_towards_mercantilism = societal_value_monthly_move
+		}
+		country_modifier = {
+		 	#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			global_maritime_presence_modifier = 0.2
+			monthly_towards_inward = societal_value_minor_monthly_move
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			global_maritime_presence_modifier = 0.1
+			monthly_towards_inward = societal_value_tiny_monthly_move
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+}
+
+
+##############################################
+# 天下（原版 tianxia）
+##############################################
+aosong_nan_tianxia = {
+	custom_tags = { forbids_no_policy }
+	type = international_organization
+	requires_vote = no
+	law_category = administrative
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_very_strong_bonus
+		leader_country ?= { government_power >= 25 }
+		leader_country ?= {
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 6
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+	}
+	nan_expand_the_tianxia_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		on_activate = {
+			international_organization:southern_middle_kingdom = {
+				custom_tooltip = {
+					text = chi_have_extra_celestial_governor_tt
+				}
+			}
+		}
+		on_deactivate = {
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			change_policy_cost_modifier = -0.2
+			loyalty_to_overlord = 10
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			change_policy_cost_modifier = -0.1
+			loyalty_to_overlord = 5
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_restrict_the_tianxia_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty 
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000  
+					}
+				}
+			}
+		}
+		country_modifier = {
+			#Emperor benefits
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
+			}
+			country_cabinet_efficiency = 0.2
+		}
+		country_modifier = {
+			#Celestial Governor benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			payment_to_overlord_modifier = -0.1
+		}
+		country_modifier = {
+			#Tributary benefits
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			payment_to_overlord_modifier = -0.05
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				#opinion of the leader country
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				#diplomatic rep of the leader country
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+}
+
+
+##############################################
+# 六部（原版 six_ministries）
+#   本律目 potential = always = no，仅作 aosong_strengthen_nan_ministry 行动的选择容器
+##############################################
+aosong_nan_liubu = {
+	potential = {
+		always = no
+	}
+	nan_ministry_of_rites = {
+		on_activate = {
+			custom_tooltip = countries_more_likely_to_accept_invite_to_sect_tt
+		}
+		country_modifier = { #Change if the actual modifier is changed
+			stability_investment = small_stability_investment
+			global_pop_conversion_speed_modifier = 0.1
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_ministry_of_personnel = {
+		on_activate = {
+			if = {
+				limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+				custom_tooltip = nan_better_exams_results_tt
+			}
+		}
+		country_modifier = { #Change if the actual modifier is changed
+			government_size = 1
+			country_cabinet_efficiency = 0.2
+		}
+
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_ministry_of_revenue = {
+		on_activate = {
+			if = {
+				limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+				custom_tooltip = nan_better_census_results_tt
+			}
+		}
+		country_modifier = { #Change if the actual modifier is changed
+			minting_income_factor = 0.1
+			minting_inflation_threshold = 0.01
+			global_estate_max_tax = 0.1
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_ministry_of_war = {
+		on_activate = {
+			if = {
+				limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+				custom_tooltip = nan_better_reinforce_fortification_results_tt
+			}
+		}
+		country_modifier = { #Change if the actual modifier is changed
+			army_maintenance_efficiency = 0.2
+			fort_maintenance_efficiency = 0.2
+			army_logistics_distance_modifier = 0.1
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_ministry_of_justice = {
+		on_activate = {
+			if = {
+				limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+				custom_tooltip = nan_better_warning_results_tt
+			}
+		}
+		country_modifier = { #Change if the actual modifier is changed
+			monthly_rebel_growth = -0.0005
+			pop_join_rebel_threshold = -0.05
+			pop_leave_rebels_threshold = -0.05
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_ministry_of_works = {
+		on_activate = {
+			if = {
+				limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+				custom_tooltip = nan_better_infrastructure_works_results_tt
+			}
+		}
+		country_modifier = { #Change if the actual modifier is changed
+			build_gravel_road_cost_modifier = -0.1
+			build_paved_road_cost_modifier = -0.1
+			build_modern_road_cost_modifier = -0.1
+			build_railroad_cost_modifier = -0.1
+			global_build_buildings_efficiency = 0.2
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+}
+
+##############################################
+# 军制（自撰，替代原版 jakun_gusa）
+#   原版 jakun_gusa（八旗）限女真文化组、且需 the_eight_banners 思潮，与澳宋无涉，
+#   故不移植；另立此律，就澳宋「浮海立国、以舟楫为藩垣」之情势而设。
+##############################################
+aosong_nan_junzhi = {
+	custom_tags = { forbids_no_policy }
+	type = international_organization
+	requires_vote = no
+	law_category = military
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_very_strong_bonus
+		leader_country ?= { government_power >= 25 }
+		leader_country ?= {
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 6
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+	}
+	locked = {
+	}
+	nan_shuishi_tidu_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000
+					}
+				}
+			}
+		}
+		on_activate = {
+			international_organization:southern_middle_kingdom = {
+				custom_tooltip = nan_shuishi_tidu_policy.tt
+			}
+		}
+		country_modifier = {
+			#天子：水师提督总领舟师
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			navy_maintenance_efficiency = 0.2
+			ship_build_speed = 0.15
+			colonial_range_modifier = 0.25
+		}
+		country_modifier = {
+			#南天朝巡抚：沿海诸卫
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			navy_maintenance_efficiency = 0.1
+			global_sailors_modifier = 0.15
+		}
+		country_modifier = {
+			#藩属：分巡海道
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			own_coast_naval_combat_bonus = 0.1
+			global_sailors_modifier = 0.1
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+	nan_banzhi_suwei_policy = {
+		years = 2
+		on_pay_price = {
+			change_nan_celestial_authority = { value = celestial_authority_very_strong_penalty }
+			international_organization:southern_middle_kingdom = {
+				leader_country ?= {
+					add_government_power = government_power_ultimate_penalty
+					add_gold = {
+						value = this.monthly_income_trade_and_tax
+						multiply = {
+							value = -6
+							add = {
+								value = -1
+								multiply = {
+									value = international_organization:southern_middle_kingdom.total_members
+									divide = 10
+								}
+							}
+						}
+						min = -100000
+					}
+				}
+			}
+		}
+		on_activate = {
+			international_organization:southern_middle_kingdom = {
+				custom_tooltip = nan_banzhi_suwei_policy.tt
+			}
+		}
+		country_modifier = {
+			#天子：班直宿卫
+			potential_trigger = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			army_maintenance_efficiency = 0.2
+			monthly_legitimacy = 0.05
+		}
+		country_modifier = {
+			#南天朝巡抚：屯卫诸军
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+			army_maintenance_efficiency = 0.1
+			fort_maintenance_efficiency = 0.15
+		}
+		country_modifier = {
+			#藩属：戍守城壁
+			potential_trigger = {
+				international_organization:southern_middle_kingdom = {
+					NOT = {
+						country_has_special_status = {
+							type = special_status:aosong_nan_governor
+							country = root
+						}
+					}
+				}
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			global_manpower_modifier = 0.1
+			fort_maintenance_efficiency = 0.15
+		}
+		wants_this_policy_bias = {
+			if = {
+				limit = { scope:recipient = { international_organization_has_leader = yes } }
+				add = {
+					desc = "POLICY_BIAS_OPINION_OF_EMPEROR"
+					value = "opinion(scope:recipient.leader_country)"
+				}
+				add = {
+					desc = "IO_LEADER_DIP_REP"
+					value = scope:recipient.leader_country.modifier:diplomatic_reputation
+				}
+			}
+			else = {
+				add = {
+					desc = "VOTE_BASE_VALUE"
+					value = 20
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			subject_loyalty = 5
+			diplomatic_reputation = 1
+		}
+	}
+}
+
+aosong_nan_chiling = {
+	potential = {
+		always = no
+	}
+
+	nan_expand_palace_bureaucracy_decree = {
+		country_modifier = { #Change if the actual modifier is changed
+			country_cabinet_efficiency = 0.15
+			scale = {
+				value = 1
+				add = {
+					desc = nan_tianchao_members
+					value = {
+						add = international_organization:southern_middle_kingdom.total_members
+						divide = 100
+					}
+				}
+				add = {
+					desc = MODIFIER_TYPE_NAME_country_cabinet_efficiency
+					value = modifier:country_cabinet_efficiency
+					divide = 2
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_migration_size_modifier = 0.15
+			global_monthly_development = 0.001
+		}
+	}
+	nan_conduct_population_census_decree = {
+		country_modifier = { #Change if the actual modifier is changed
+			tax_income_efficiency = large_tax_income_efficiency_bonus
+			global_monthly_control = 0.001
+			scale = {
+				value = 1
+				add = {
+					desc = nan_tianchao_members
+					value = {
+						add = international_organization:southern_middle_kingdom.total_members
+						divide = 100
+					}
+				}
+				add = {
+					desc = MODIFIER_TYPE_NAME_country_cabinet_efficiency
+					value = modifier:country_cabinet_efficiency
+					divide = 2
+				}
+				if = {
+					limit = {
+						has_country_modifier = strengthened_ministry_of_revenue
+					}
+					add = {
+						desc = STATIC_MODIFIER_NAME_strengthened_ministry_of_revenue
+						value = 0.5
+					}
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_migration_size_modifier = 0.15
+			global_monthly_development = 0.001
+		}
+	}
+	nan_increase_tariff_control_decree = {
+		country_modifier = { #Change if the actual modifier is changed
+			selling_efficiency = small_trade_efficiency_bonus
+			scale = {
+				value = 1
+				add = {
+					desc = nan_tianchao_members
+					value = {
+						add = international_organization:southern_middle_kingdom.total_members
+						divide = 100
+					}
+				}
+				add = {
+					desc = MODIFIER_TYPE_NAME_country_cabinet_efficiency
+					value = modifier:country_cabinet_efficiency
+					divide = 2
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_migration_size_modifier = 0.15
+			global_monthly_development = 0.001
+		}
+	}
+	nan_issue_great_warnings_decree = {
+		country_modifier = { #Change if the actual modifier is changed
+			revoke_privilege_cost_modifier = -0.1
+			global_estate_target_satisfaction = medium_permanent_target_satisfaction
+			scale = {
+				value = 1
+				add = {
+					desc = nan_tianchao_members
+					value = {
+						add = international_organization:southern_middle_kingdom.total_members
+						divide = 100
+					}
+				}
+				add = {
+					desc = MODIFIER_TYPE_NAME_country_cabinet_efficiency
+					value = modifier:country_cabinet_efficiency
+					divide = 2
+				}
+				if = {
+					limit = {
+						has_country_modifier = strengthened_ministry_of_justice
+					}
+					add = {
+						desc = STATIC_MODIFIER_NAME_strengthened_ministry_of_justice
+						value = 0.1
+					}
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_migration_size_modifier = 0.15
+			global_monthly_development = 0.001
+		}
+	}
+	nan_commence_infrastructure_works_decree = {
+		country_modifier = { #Change if the actual modifier is changed
+			global_road_building_time = -0.05
+			build_gravel_road_cost_modifier = -0.15
+			build_paved_road_cost_modifier = -0.15
+			build_modern_road_cost_modifier = -0.15
+			scale = {
+				value = 1
+				add = {
+					value = {
+						desc = nan_tianchao_members
+						add = international_organization:southern_middle_kingdom.total_members
+						divide = 100
+					}
+				}
+				add = {
+					desc = MODIFIER_TYPE_NAME_country_cabinet_efficiency
+					value = modifier:country_cabinet_efficiency
+					divide = 2
+				}
+				if = {
+					limit = {
+						has_country_modifier = strengthened_ministry_of_works
+					}
+					add = {
+						desc = STATIC_MODIFIER_NAME_strengthened_ministry_of_works
+						value = 0.1
+					}
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_migration_size_modifier = 0.15
+			global_monthly_development = 0.001
+		}
+	}
+	nan_reinforce_fortifications_decree = {
+		country_modifier = { #Change if the actual modifier is changed
+			global_fort_build_buildings_efficiency = 0.2
+			scale = {
+				value = 1
+				add = {
+					value = {
+						desc = nan_tianchao_members
+						add = international_organization:southern_middle_kingdom.total_members
+						divide = 100
+					}
+				}
+				add = {
+					desc = MODIFIER_TYPE_NAME_country_cabinet_efficiency
+					value = modifier:country_cabinet_efficiency
+					divide = 2
+				}
+				if = {
+					limit = {
+						has_country_modifier = strengthened_ministry_of_war
+					}
+					add = {
+						desc = STATIC_MODIFIER_NAME_strengthened_ministry_of_war
+						value = 0.1
+					}
+				}
+			}
+		}
+		country_modifier = {
+			# 澳宋：南天朝殖民特化（全律通用加成，成员皆得）
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+			colonial_migration_size_modifier = 0.15
+			global_monthly_development = 0.001
+		}
+	}
+}

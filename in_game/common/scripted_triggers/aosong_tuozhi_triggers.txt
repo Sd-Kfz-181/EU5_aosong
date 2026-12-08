@@ -1,0 +1,46 @@
+﻿# ===== 拓殖 / 立镇两个行动的共用判定 =====
+#
+# 两者都限定：① 只在「南洋与澳洲」范围内可用；② 大宋 1337 开局即有的省份不可用。
+#
+# 作用域约定：两个脚本触发器都**在 location（地块）作用域**下求值。
+#   - aosong_in_nanyang_geography
+#       is_in_scripted_geography 的官方用法见
+#       common/scripted_geography/scripted_geography.info:34-38
+#       （"Can also be used on province_definition, area, region, sub_continent and continent scope"）
+#       地块作用域下的原版用例：scripted_triggers/location_triggers.txt:187
+#   - aosong_is_starting_province_location
+#       province_definition = province_definition:<key> 的原版用例：
+#       in_game/events/wokou_events.txt:522-528（同一 OR 里 this = location:x 与
+#       （同一 OR 里「地点相等」与「省份相等」两种写法混用，说明在地块作用域下可用）
+#
+# 省份清单由脚本从 mod 的 main_menu/setup/start/GSG.txt 的 own_control_core 反查
+# definitions.txt 得出：79 个地点 → 10 个省份，无一遗漏。
+
+# ---------------------------------------------------------
+# 一 · 是否属于「南洋与澳洲」
+# 范围 = australia_region + indonesia_region + melanesia_region + malay_peninsula_area
+# （见 common/scripted_geography/aosong_nanyang.txt）
+# ---------------------------------------------------------
+aosong_in_nanyang_geography = {
+	is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
+}
+
+# ---------------------------------------------------------
+# 二 · 是否属于大宋开局即有的省份
+# 这 10 个省是 GSG own_control_core 里 79 个地点所在的全部省份。
+# 用意：开国故地不许再用拓殖 / 立镇，两按钮只服务于「新拓之地」。
+# ---------------------------------------------------------
+aosong_is_starting_province_location = {
+	OR = {
+		province_definition = province_definition:jaminjung_province
+		province_definition = province_definition:kukatj_province
+		province_definition = province_definition:ngalakan_province
+		province_definition = province_definition:ngarinyin_province
+		province_definition = province_definition:ongkakaringa_province
+		province_definition = province_definition:tiwi_province
+		province_definition = province_definition:warwa_province
+		province_definition = province_definition:wilingura_province
+		province_definition = province_definition:yadhaigana_province
+		province_definition = province_definition:yawuru_province
+	}
+}

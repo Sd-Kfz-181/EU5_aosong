@@ -1,0 +1,57 @@
+﻿# ============================================================
+# 混一区夏（aosong_hunyi_quxia）· 政府改革
+#
+# 「夺取天命」打赢原版天朝后，由和约 peace_nan_unify_tianchao 授予，
+# 是南天朝吞并旧朝的终极战果。
+#
+# 【为什么做成改革而不是修正器】
+# 最直觉的想法是给个永久国家修正器，但
+#   add_country_modifier_forever  **全库 0 用例** —— 它只在
+#   effect_localization/country_effects.txt 里注册了本地化键，
+#   没有任何一处脚本真的用过。这类「只注册不实现」的 effect 属于
+#   静默失效高发区（参考 HANDOFF「凭直觉写 effect 名」一条），不能用。
+# 故改用政府改革：改革天然永久、有面板显示、有图标。
+# 原版 primasgermaniae 事件（events/primasgermaniae.txt:54）也是这么干的。
+#
+# 【为什么不写 icon】
+# 原版 primas_germaniae（government_reforms/theocracy.txt:80）就没有 icon 字段，
+# 走默认图标。改革图标是另一套资源，为避免引用到不存在的 dds，这里不写。
+#
+# 【为什么 potential 里判「已有此改革」】
+# 照抄 primas_germaniae 的写法：potential 为「自己已有自己」，
+# 未获得时 potential 恒假 → 改革面板里根本看不到它，
+# 唯一获得途径就是 add_reform 这个 effect（即打赢合并战争）。
+# 这正是「只能靠战果拿到」的标准做法。
+# ============================================================
+
+aosong_hunyi_quxia = {
+	unique = yes
+
+	potential = {
+		has_reform = government_reform:aosong_hunyi_quxia
+	}
+
+	country_modifier = {
+		# —— 天命归一 ——
+		# 两朝并立之势既解，天命权威日隆。
+		# （威仪最终都汇总到领袖国的 monthly_celestial_authority 上，
+		#   故国家修正器里写这一条是有效的 —— 南天朝自己的 leader_modifier
+		#   里也是这么给天子的，见 international_organizations/southern_middle_kingdom.txt）
+		monthly_celestial_authority = 0.1
+
+		# —— 九州一家 ——
+		monthly_prestige = 0.2
+		diplomatic_capacity = 3
+		# 旧朝诸族尽入版图，需有容人之量
+		cultures_capacity = 30
+
+		# —— 正朔在兹 ——
+		monthly_legitimacy = 0.05
+		global_crown_estate_power = 0.1
+		government_reform_slots = 1
+
+		pure_tooltip_entry = aosong_hunyi_quxia_tt
+	}
+
+	years = 1
+}

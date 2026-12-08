@@ -1,0 +1,62 @@
+﻿
+daliangcheng = {
+	location = maung
+	type = city
+	importance = 5
+	religions = {  sanjiao }
+}
+pujitianhougong = {
+	location = maung
+	type = temple
+	importance = 5
+	religions = {  sanjiao }
+}
+
+xuanyuanjingminggong = {
+	location = koko_bera
+	type = temple
+	importance = 4
+	religions = {  sanjiao }
+}
+
+taiheyuanmiaogong= {
+	location = nimanburu
+	type = temple
+	importance = 4
+	religions = {  sanjiao }
+}
+
+yuhengfeng= {
+	location = wujal_wujal
+	type = mountain
+	importance = 3
+	religions = {  sanjiao }
+}
+
+tianyahaijiao= {
+	location = toogee
+	type = mountain
+	importance = 3
+	religions = {  sanjiao }
+}
+
+yashan= {
+	location = xinhui
+	type = mountain
+	importance = 5
+	religions = {  sanjiao }
+}
+
+jinghaici= {
+	location = tiwi
+	type = shrine
+	importance = 3
+	religions = {  sanjiao }
+}
+
+huanglingtan= {
+	location = larrakia
+	type = shrine
+	importance = 5
+	religions = {  sanjiao }
+}

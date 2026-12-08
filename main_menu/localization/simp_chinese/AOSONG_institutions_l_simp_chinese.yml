@@ -1,0 +1,91 @@
+﻿l_simp_chinese:
+
+ # ---- 01 文艺复兴 (renaissance) ----
+ aosong_institutions.1.title: "泰西新学·文艺复新"
+ aosong_institutions.1.entry: "$aosong_institutions.1.title$"
+ aosong_institutions.1.desc: "泰西诸邦近有所谓「文艺复兴」者，上溯希腊罗马之遗编，下开格致测算之新途，绘事、营造、舆地之学一时俱起。其书随海舶东来，市舶司以闻。朝廷命钞其图籍，置于国子监，使士人得观其法。"
+ aosong_institutions.1.a: "钞其图籍，置于国子监"
+
+ # ---- 02 银行系统 (banking) ----
+ aosong_institutions.2.title: "泰西新学·银行之制"
+ aosong_institutions.2.entry: "$aosong_institutions.2.title$"
+ aosong_institutions.2.desc: "泰西商人立为银行之制，以票易金、以信通财，虽千里之外可立致巨万；海舶往来，往往赖此周转。户部奏言：此法有利于市舶，请仿其大要，以通海外之货。"
+ aosong_institutions.2.a: "仿其法，以通海外之货"
+
+ # ---- 03 职业军队 (professional_armies) ----
+ aosong_institutions.3.title: "泰西新学·募兵之法"
+ aosong_institutions.3.entry: "$aosong_institutions.3.title$"
+ aosong_institutions.3.desc: "泰西列国罢征召之旧，募民为常备之兵，月给廪饷，日事操练，故其卒可用。枢密院奏言：我朝厢军、蕃兵名籍虽众，实不堪战；请参其法，别练一军。"
+ aosong_institutions.3.a: "别练一军，以参其法"
+
+ # ---- 04 发现新大陆 (new_world) ----
+ aosong_institutions.4.title: "泰西新学·海外新洲"
+ aosong_institutions.4.entry: "$aosong_institutions.4.title$"
+ aosong_institutions.4.desc: "泰西之舶穷大瀛之东西，别得一洲，其地广衍，其民古朴。彼既据而有之，殖民、通市、置吏，其略与我之经略海南颇有同者。朝廷命备边诸臣录其事以进。"
+ aosong_institutions.4.a: "录其始末，以备筹边"
+
+ # ---- 05 印刷机应用 (printing_press) ----
+ aosong_institutions.5.title: "泰西新学·印书之法"
+ aosong_institutions.5.entry: "$aosong_institutions.5.title$"
+ aosong_institutions.5.desc: "泰西创为活字印书之机，一日可印千纸，故其书价贱而流传广。我国刻版之工固精，然一版之成动经旬月。工部请按其法试造，以广典籍之传。"
+ aosong_institutions.5.a: "按其法，试造印机"
+
+ # ---- 06 枪刺与射击 (pike_and_shot) ----
+ aosong_institutions.6.title: "泰西新学·矛铳相资"
+ aosong_institutions.6.entry: "$aosong_institutions.6.title$"
+ aosong_institutions.6.desc: "泰西战法，以长矛结阵当其冲，以火铳迭发继其后，矛铳相资，故能破骑。兵部按其图谱演习于教场，请更定我朝行伍之法。"
+ aosong_institutions.6.a: "更定行伍之法"
+
+ # ---- 07 认信主义 (confessionalism) ----
+ aosong_institutions.7.title: "泰西新学·教争之局"
+ aosong_institutions.7.entry: "$aosong_institutions.7.title$"
+ aosong_institutions.7.desc: "泰西之教自路德倡言以来，裂为新旧二途，诸侯各奉其一以相攻伐，卒至立约而各定其信。朝廷览其译本而叹曰：以教而裂国，非社稷之福也。然其定分立约之术，亦有可观者。"
+ aosong_institutions.7.a: "姑存其说，以备参酌"
+
+ # ---- 08 全球贸易 (global_trade) ----
+ aosong_institutions.8.title: "泰西新学·环球贸易"
+ aosong_institutions.8.entry: "$aosong_institutions.8.title$"
+ aosong_institutions.8.desc: "泰西诸国设公司于海外，通有无于数万里之外，货如轮转，利若川流。市舶司奏：彼之贸易已遍四海，我若自限于南海一隅，恐终为其所绌。"
+ aosong_institutions.8.a: "广市舶，以通四海"
+
+ # ---- 09 炮兵应用 (artillery_institution) ----
+ aosong_institutions.9.title: "泰西新学·炮营之设"
+ aosong_institutions.9.entry: "$aosong_institutions.9.title$"
+ aosong_institutions.9.desc: "泰西之炮铸以精铜，膛有准绳，能洞坚城；其用炮别为一军，推步测算各有专官。工部请按其法改铸我炮，并别立炮营，使有专习之士。"
+ aosong_institutions.9.a: "改铸火炮，别立炮营"
+
+ # ---- 10 工场生产 (manufactories) ----
+ aosong_institutions.10.title: "泰西新学·聚工之法"
+ aosong_institutions.10.entry: "$aosong_institutions.10.title$"
+ aosong_institutions.10.desc: "泰西聚百工于一厂，分业而作，各专一事，故其器倍精而其价倍廉。我国匠户散处，各成一器，难与之竞。朝廷命于国都试设工场，以观其效。"
+ aosong_institutions.10.a: "于国都试设工场"
+
+ # ---- 11 科学革命 (scientific_revolution) ----
+ aosong_institutions.11.title: "泰西新学·格致新理"
+ aosong_institutions.11.entry: "$aosong_institutions.11.title$"
+ aosong_institutions.11.desc: "泰西学士创为格致之新法：立说必先设假设，验之必以实测，不合则改，不尚空言。故其历算、格物、医律之学，一日千里。钦天监请译其书，以正我历。"
+ aosong_institutions.11.a: "译其书，以正我历"
+
+ # ---- 12 军事革命 (military_revolution) ----
+ aosong_institutions.12.title: "泰西新学·兵制大变"
+ aosong_institutions.12.entry: "$aosong_institutions.12.title$"
+ aosong_institutions.12.desc: "泰西兵制近又大变：常备之军益众，火器之用益广，筑垒之法益密，而国家养兵之费亦益巨。枢密院奏：此非更张旧制不可支也。"
+ aosong_institutions.12.a: "更张旧制，以支军费"
+
+ # ---- 13 启蒙运动 (enlightenment) ----
+ aosong_institutions.13.title: "泰西新学·启蒙之学"
+ aosong_institutions.13.entry: "$aosong_institutions.13.title$"
+ aosong_institutions.13.desc: "泰西学士倡言：民各有其权，政当为其民谋，不当以一人之私而役天下。其说风行，诸侯为之悚然。朝廷命儒臣译而议其得失。"
+ aosong_institutions.13.a: "命儒臣议其得失"
+
+ # ---- 14 工业革命 (industrialization) ----
+ aosong_institutions.14.title: "泰西新学·机巧兴作"
+ aosong_institutions.14.entry: "$aosong_institutions.14.title$"
+ aosong_institutions.14.desc: "泰西以机代人力，一机之运可当百工，故其布帛铁器充溢四海，而用工反寡。工部奏：此古今之大变，若不早图，我将徒为其市。"
+ aosong_institutions.14.a: "设局仿制，以图自造"
+
+ # ---- 15 全民动员 (levee_en_masse) ----
+ aosong_institutions.15.title: "泰西新学·举国征发"
+ aosong_institutions.15.entry: "$aosong_institutions.15.title$"
+ aosong_institutions.15.desc: "泰西之国一旦有警，则尽发其丁壮以赴戎行，国有急而民皆为兵。枢密院奏：此法可应急，然势必久而不堪，宜斟酌行之。"
+ aosong_institutions.15.a: "斟酌行之，以备缓急"

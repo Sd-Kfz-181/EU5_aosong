@@ -1,0 +1,124 @@
+﻿# ============================================================
+# 承继大统 · 变身中华（CHI）
+#
+# 门槛两条，缺一不可：
+#   ① 据有中国四区（west/east/north/south_china_region）七成之地
+#      —— CHI_f 的 required_locations_fraction = 0.7；
+#         location_progress_for_formable 的 value 是**归一化进度**，
+#         占满 required fraction 即为 1.0。
+#         铁证：scripted_triggers/situation_triggers.txt:542 对
+#         MUG_f（required_locations_fraction = 0.8）写 value >= 1.0。
+#   ② 已即天朝（middle_kingdom）天子位
+#
+# 变身后「只是换 tag」：国号、国旗、地图颜色、形容词一仍大宋之旧。
+#   靠原版现成的 change_tag_cosmetic 脚本效果
+#   （in_game/common/scripted_effects/country_effects.txt:1265）一次改回：
+#       change_country_name       = $tag$
+#       change_country_flag       = $tag$          （hidden_effect 内）
+#       change_country_color      = map_$tag$      （hidden_effect 内）
+#       change_country_adjective  = $tag$_ADJ      （hidden_effect 内）
+#   若不改，国名会落到 CHI 的本地化键（country_names_l_simp_chinese.yml:2996
+#   的 CHI = 「中华」），而大宋的 GSG / GSG_ADJ 都是「宋」。
+#   map_GSG 见 main_menu/common/named_colors/GSG.txt。
+#
+# form_country 会执行 CHI_f 的 form_effect（本 mod 已改写）：
+#   change_government_type = monarchy        —— 大宋本就是 monarchy，等同无事
+#   rtr_recreate_middle_kingdom = yes        —— 见 scripted_effects/situation_effects.txt:125
+#       · 天朝不在则重建；已在则只把本国设为领袖（我们已是领袖，故不重建）
+#       · 补置六部官僚（six_boards_bureaucracy）
+#       · 天朝所领的中国之地尽入我核 + 中国四区吞并战争借口
+#       · 中华文化圈诸族尽为宽容
+#       · 派发原版 flavor_chi.115（新朝之诏，50 年 chi_new_dynasty）
+#   set_country_rank_effect = rank_empire    —— 大宋已是帝国，等同无事
+#
+# 【触发方式 · 2026-10-05 改】本事件**不挂 dynamic_historical_event**，
+#   否则会被登记进编年史（历史事件列表），而那不是玩家该在那里看到的东西。
+#   改由 monthly_country_pulse 的专用闸门 aosong_become_china_pulse 派发，
+#   见 in_game/common/on_action/AOSONG_become_china.txt。
+#   条件门槛（中国四区七成 + 已即天朝天子位）一字不动，仍在下面的 trigger 里。
+#
+# ⚠ 顺序铁律：exists = international_organization:X **必须写在**
+#   is_leader_of_international_organization = X 之前（组织可能尚未创建；
+#   原版 95 处都是这个顺序）。
+# ============================================================
+
+namespace = aosong_become_china
+
+aosong_become_china.1 = {
+	type = country_event
+	title = aosong_become_china.1.title
+	desc = aosong_become_china.1.desc
+	outcome = positive
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真
+		has_or_had_tag = GSG
+		# 已经变过身就不必再来一次
+		NOT = { tag = CHI }
+		# 原版大明尚在则不作（免得同一 tag 两立）
+		NOT = { country_exists = c:CHI }
+		# 冷却：拒过一次，五年后再问
+		NOT = { has_cooldown = aosong_become_china_offer }
+		has_ruler = yes
+
+		# ① 据有中国七成
+		location_progress_for_formable = {
+			formable_country = formable_country:CHI_f
+			value >= 1.0
+		}
+
+		# ② 已即天朝天子位
+		exists = international_organization:middle_kingdom
+		is_leader_of_international_organization = international_organization:middle_kingdom
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:nobles_estate
+			background = estate_type:nobles_estate
+		}
+		# 无论选哪一案都先落冷却，免得拒了之后月月来烦
+		# （add_cooldown / has_cooldown 对照明：
+		#   in_game/events/free_cities.txt:566、:516）
+		add_cooldown = {
+			type = aosong_become_china_offer
+			years = 5
+		}
+	}
+
+	option = { # 正号中华，不改旧章
+		name = aosong_become_china.1.a
+
+		ai_chance = {
+			factor = 90
+		}
+
+		# custom_tooltip 只给 text、不带条件块 —— 原版 events 目录下
+		# 「只给 text 就闭合」的用例有 17 处，而写 `always = yes` 的 0 处
+		custom_tooltip = {
+			text = aosong_become_china.1.a_tt
+		}
+
+		form_country = formable_country:CHI_f
+
+		# 外表一仍大宋之旧：国号「宋」、大宋国旗、大宋地图色、形容词「宋」
+		change_tag_cosmetic = { tag = GSG }
+
+		add_stability = stability_ultimate_bonus
+		add_prestige = prestige_extreme_bonus
+	}
+
+	option = { # 且待来日
+		name = aosong_become_china.1.b
+
+		ai_chance = {
+			factor = 10
+		}
+
+		add_prestige = prestige_weak_penalty
+	}
+}

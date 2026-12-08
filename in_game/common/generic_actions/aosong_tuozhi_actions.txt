@@ -1,0 +1,230 @@
+﻿# ===== 大宋「南渡危局」面板里的两个行动：拓殖 / 立镇 =====
+#
+# type = disaster → 只出现在南渡危局面板里（灾难结束则按钮消失，符合本意）
+#
+# 两段 select_trigger（照抄 D008_fate_of_the_phoenix_actions.txt:116/129）：
+#   第一段 looking_for_a = disaster —— 把自己钉在灾难面板上（target_flag = recipient，
+#          与 disasters_common.gui 的 disaster_card_actions 传参名一致）
+#   第二段 —— 真正要选的东西：拓殖选 province，立镇选 location
+#
+# 「每省只能用一次」的实现：
+#   标记打在**地块**上（地块变量确证可用，province 变量无确证用例）。
+#   拓殖：标记打在该省省会地块，判定看「省内有无任一地块带标记」。
+#   立镇：标记打在被选中的地块，判定看全省有无任一地块带标记。
+#
+# 量纲：1 pop_size = 1000 人（由 mod 的 GSG06_pops.txt 校准）
+
+# ==========================================================
+# 一 · 拓殖：择一「已完全殖民」之省，全省每处地块各增农户千人、发展五点
+#      每省只能行一次
+# ==========================================================
+aosong_tuozhi = {
+	type = disaster
+
+	potential = {
+		scope:actor = {
+			has_or_had_tag = GSG
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	price = price:aosong_tuozhi_price
+
+	# ---- 第一段：钉在灾难面板上 ----
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = { data = name }
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	# ---- 第二段：选一个已完全殖民的省 ----
+	select_trigger = {
+		looking_for_a = province
+		source = actor
+		target_flag = target
+		name = "aosong_tuozhi_select_province"
+		none_available_msg_key = "aosong_tuozhi_no_provinces"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			# 仅限南洋与澳洲（脚本触发器见 scripted_triggers/aosong_tuozhi_triggers.txt）
+			any_location_in_province = { aosong_in_nanyang_geography = yes }
+			# 开国故地（1337 开局即有的 10 个省）不得再用此令
+			NOT = {
+				any_location_in_province = { aosong_is_starting_province_location = yes }
+			}
+			# 省内须有可居之地
+			any_location_in_province = { is_ownable = yes }
+			# 「已完全殖民」= 无一处「可居而无主」之地（即没有还没殖民完的空地）
+			# is_ownable / has_owner 都取自 cabinet_actions/settle_the_frontier.txt 的 is_finished
+			NOT = {
+				any_location_in_province = {
+					is_ownable = yes
+					NOT = { has_owner = yes }
+				}
+			}
+			# 每省只能行一次：省内任一地块带过标记就不行
+			# （判定用 any_location_in_province —— trigger 侧确证可用；
+			#   打标记放在 effect 侧的 province_capital 上）
+			NOT = {
+				any_location_in_province = { has_variable = aosong_tuozhi_done }
+			}
+		}
+		enabled = {
+			always = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:target = {
+				every_location_in_province = {
+					limit = { is_ownable = yes }
+					add_pop = {
+						culture = scope:actor.culture
+						religion = scope:actor.religion
+						type = pop_type:peasants
+						size = 1
+					}
+					change_development = 5
+				}
+				# 打标记：此省已行拓殖，不可再行
+				province_capital = { set_variable = aosong_tuozhi_done }
+			}
+		}
+		custom_tooltip = aosong_tuozhi_effect_tt
+	}
+
+	ai_will_do = {
+		add = {
+			value = { 1 30 }
+			desc = "settled lands can now thrive"
+		}
+	}
+}
+
+# ==========================================================
+# 二 · 立镇：择一处地块（其所属省尚无城镇），
+#      该地即定为省会，得劳工五千、发展五点，并即刻兴工筑镇
+#      每省只能择一处升级
+# ==========================================================
+aosong_zhucheng = {
+	type = disaster
+
+	potential = {
+		scope:actor = {
+			has_or_had_tag = GSG
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	price = price:aosong_zhucheng_price
+
+	# ---- 第一段：钉在灾难面板上 ----
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = { data = name }
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	# ---- 第二段：选一处地块 ----
+	select_trigger = {
+		looking_for_a = location
+		source = actor
+		source_flags = only_actual_locations   # readme.txt:22 列举的合法值，缩小候选池
+		target_flag = target
+		name = "aosong_zhucheng_select_location"
+		none_available_msg_key = "aosong_zhucheng_no_locations"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			# 仅限南洋与澳洲
+			aosong_in_nanyang_geography = yes
+			# 开国故地不得再用此令
+			NOT = { aosong_is_starting_province_location = yes }
+			is_ownable = yes
+			owner = scope:actor
+			# 所在省尚无城镇（镇 / 城 / 巨邑）
+			province = {
+				NOT = {
+					any_location_in_province = {
+						OR = {
+							location_rank = location_rank:town
+							location_rank = location_rank:city
+							location_rank = location_rank:megalopolis
+						}
+					}
+				}
+			}
+			# 每省只能择一处：省内若已有地块带标记，则全省都不可再选
+			province = {
+				NOT = {
+					any_location_in_province = { has_variable = aosong_zhucheng_done }
+				}
+			}
+		}
+		enabled = {
+			always = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			# 先立此地为省会（原版 generic_actions/province_capital.txt:23 的一字不差写法：
+			#   set_province_capital 必须在 province 作用域下调用、参数为 location）
+			# 语义：设为「永久省会」，不再因人口消长自动改派
+			scope:target.province = {
+				set_province_capital = scope:target
+			}
+			scope:target = {
+				add_pop = {
+					culture = scope:actor.culture
+					religion = scope:actor.religion
+					type = pop_type:laborers
+					size = 5
+				}
+				change_development = 5
+				# 即刻兴工筑镇（进入建造队列，不瞬间完成）
+				# 语义确证：CONSTRUCT_LOCATION_RANK_EFFECT =
+				#   "Starts a construction to become a [TARGET_LOCATION_RANK.GetName]"
+				# 语法按同族的 change_location_rank = location_rank:town 推定
+				# （全库无脚本用例；若报错，退回 change_location_rank = location_rank:town 即可瞬间成镇）
+				construct_location_rank = location_rank:town
+				# 打标记：此省已择地立镇，不可再择
+				set_variable = aosong_zhucheng_done
+			}
+		}
+		custom_tooltip = aosong_zhucheng_effect_tt
+	}
+
+	ai_will_do = {
+		add = {
+			value = { 1 40 }
+			desc = "a new town would strengthen the realm"
+		}
+	}
+}

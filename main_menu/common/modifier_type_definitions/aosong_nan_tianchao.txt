@@ -1,0 +1,18 @@
+﻿# ============================================================
+# 南天朝自建的 modifier type
+#
+# 为什么必须在这里注册：
+#   「册封之权」原版是 may_convert_vassals_to_celestial_governors，
+#   在 main_menu/common/modifier_type_definitions/00_modifier_types.txt 里有正式定义
+#   （boolean=yes / category=country）。南天朝改名为 nan_ 版本后若不同步注册，
+#   `modifier:may_convert_vassals_to_nan_governors = yes` 恒为假，
+#   于是 promote/demote 两个国互动的 potential 永远不过 ——
+#   外交面板的「天命行动」类目整个不显示，看上去像没做这个功能。
+#   （与 change_celestial_authority 那批硬编码键同一类坑：改名 = 作废。）
+# ============================================================
+may_convert_vassals_to_nan_governors={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}

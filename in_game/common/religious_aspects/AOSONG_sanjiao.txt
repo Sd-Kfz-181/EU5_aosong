@@ -1,0 +1,206 @@
+﻿aosong_keju = {
+	icon = aosong_keju
+	religion = sanjiao
+
+	modifier = {
+		global_max_literacy = 5
+		country_cabinet_efficiency = 0.1
+	}
+
+	opinions = {
+		aosong_keju = 10
+		aosong_shuyuan = 10
+
+		aosong_wuwei = -10
+		aosong_dandao = -5
+	}
+}
+
+aosong_shuyuan = {
+	icon = aosong_shuyuan
+	religion = sanjiao
+
+	modifier = {
+		research_speed_modifier = 0.05
+		global_estate_target_satisfaction = small_permanent_target_satisfaction
+	}
+
+	opinions = {
+		aosong_shuyuan = 10
+		aosong_keju = 10
+		aosong_gewu = 5
+
+		aosong_zhongnong = -5
+	}
+}
+
+aosong_jingtian = {
+	icon = aosong_jingtian
+	religion = sanjiao
+
+	modifier = {
+		monthly_legitimacy = 0.05
+		stability_cost_efficiency = 0.1
+	}
+
+	opinions = {
+		aosong_jingtian = 10
+		aosong_mingtang = 5
+
+		aosong_gewu = -10
+	}
+}
+
+aosong_gangchang = {
+	icon = aosong_gangchang
+	religion = sanjiao
+
+	modifier = {
+		global_crown_estate_power = 0.1
+		court_spending_efficiency = 0.1
+	}
+
+	opinions = {
+		aosong_gangchang = 10
+		aosong_mingtang = 5
+
+		aosong_wuwei = -10
+	}
+}
+
+aosong_gewu = {
+	icon = aosong_gewu
+	religion = sanjiao
+
+	modifier = {
+		monthly_towards_innovative = societal_value_monthly_move
+		global_pop_promotion_speed_modifier = 0.1
+	}
+
+	opinions = {
+		aosong_gewu = 10
+		aosong_shuyuan = 5
+
+		aosong_jingtian = -10
+	}
+}
+
+aosong_wuwei = {
+	icon = aosong_wuwei
+	religion = sanjiao
+
+	modifier = {
+		global_monthly_prosperity = 0.001
+		monthly_war_exhaustion = -0.025
+	}
+
+	opinions = {
+		aosong_wuwei = 10
+		aosong_dandao = 5
+
+		aosong_gangchang = -10
+		aosong_keju = -10
+	}
+}
+
+aosong_yicang = {
+	icon = aosong_yicang
+	religion = sanjiao
+
+	modifier = {
+		global_monthly_food_modifier = 0.1
+		global_food_decay = -0.005
+	}
+
+	opinions = {
+		aosong_yicang = 10
+		aosong_zhongnong = 5
+		aosong_keju = 5
+	}
+}
+
+aosong_huayi = {
+	icon = aosong_huayi
+	religion = sanjiao
+
+	modifier = {
+		tolerance_own = 1
+		global_pop_conversion_speed_modifier = 0.1
+	}
+
+	opinions = {
+		aosong_huayi = 10
+
+		aosong_chanjing = -5
+	}
+}
+
+aosong_zhongnong = {
+	icon = aosong_zhongnong
+	religion = sanjiao
+
+	modifier = {
+		global_population_growth = 0.0001
+		global_max_rgo_size_modifier = 0.05
+	}
+
+	opinions = {
+		aosong_zhongnong = 10
+		aosong_yicang = 5
+
+		aosong_shuyuan = -5
+	}
+}
+
+aosong_mingtang = {
+	icon = aosong_mingtang
+	religion = sanjiao
+
+	modifier = {
+		monthly_prestige = 0.05
+		cultural_tradition_modifier = 0.1
+	}
+
+	opinions = {
+		aosong_mingtang = 10
+		aosong_jingtian = 5
+		aosong_gangchang = 5
+
+		aosong_wuwei = -5
+	}
+}
+
+aosong_chanjing = {
+	icon = aosong_chanjing
+	religion = sanjiao
+
+	modifier = {
+		clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+		global_clergy_desired_pop = 0.01
+	}
+
+	opinions = {
+		aosong_chanjing = 10
+		aosong_dandao = 5
+
+		aosong_huayi = -5
+	}
+}
+
+aosong_dandao = {
+	icon = aosong_dandao
+	religion = sanjiao
+
+	modifier = {
+		global_life_expectancy = 2
+		global_disease_resistance = 0.1
+	}
+
+	opinions = {
+		aosong_dandao = 10
+		aosong_wuwei = 5
+		aosong_chanjing = 5
+
+		aosong_keju = -5
+	}
+}

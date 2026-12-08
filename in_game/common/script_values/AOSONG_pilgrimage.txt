@@ -1,0 +1,14 @@
+﻿# 朝圣所得之「义」：必须与 generic_actions/pilgrimage.txt 的 effect 完全同一公式，
+# 否则界面显示的数字和实际到手的会对不上。
+# 调用方：
+#   in_game/gui/select_holy_site.gui            （卡片视图）
+#   in_game/gui/attribute_columns/holy_site.gui （表格列）
+# 两者都用 GuiScope 注入 scope:country（玩家国）与 scope:holy_site（该行圣地）。
+aosong_pilgrimage_righteousness_gain = {
+	scope:country = {
+		value = "capital.distance_to_squared(scope:holy_site.location)"
+		multiply = 0.0001
+		add = righteousness_mild_bonus
+		max = 100
+	}
+}

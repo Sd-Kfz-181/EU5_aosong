@@ -1,0 +1,129 @@
+﻿# ============================================================
+# 夺取天命 · 混一区夏（南天朝专用）
+#
+# 原版「天命」体系是单向的：谁都能去打天朝天子、抢他的位子
+# （casus_belli/unify_china.txt 的 cb_claim_mandate_of_heaven，
+#   和约 peace_mandate_of_heaven 的 effect 就是「拉胜者入组织 → set_leader_country」）。
+# 但南天朝是澳宋自立的新朝，与原版天朝是「两朝并立」之势 ——
+# 玩家要的不是「我去当明朝的皇帝」（那是原版那条 CB 干的事），
+# 而是「把旧朝彻底合进南天朝」。
+#
+# 故本文件提供两条专用 CB，方向固定为「南天朝天子 → 旧朝天子」：
+#   cb_nan_seize_mandate   —— 夺取天命。战争目标：攻占敌都（take_capital）
+#   cb_nan_unify_tianchao  —— 混一区夏。战争目标：兵威压服，针对旧朝领地
+#
+# 两条都只在「两朝并立」时出现（双方组织都存在）。
+# 打赢后走和约 peace_nan_unify_tianchao（peace_treaties/aosong_unify_tianchao.txt）：
+# 旧朝成员尽数搬进南天朝 → 折算威仪 → 巡抚转任 → 销毁天朝组织。
+#
+# war_goal_type 的说明：
+#   take_capital 与 superiority_chinese_unification 都定义在
+#   wargoals/00_default.txt（引擎只读这一个文件），直接引用即可，不必自建。
+# ============================================================
+
+# ————————————————————————————————————————————
+# 一 · 夺取天命：直取旧朝都城
+# ————————————————————————————————————————————
+cb_nan_seize_mandate = {
+	speed = 10
+
+	create_visible = {
+		# 两朝并立：南天朝与旧朝天朝须同时存在
+		exists = international_organization:southern_middle_kingdom
+		exists = international_organization:middle_kingdom
+		# 我是南天朝天子
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		# 对方是旧朝天子
+		scope:target = {
+			is_leader_of_international_organization = international_organization:middle_kingdom
+		}
+		# —— 须为中华之主 ——
+		# 同原版 cb_claim_mandate_of_heaven 的文化门槛，一字未改：
+		# 中华文化圈四组其一，或已行汉化（sinicized < 75）。
+		# 澳宋 song_culture 属 chinese_group，正常开局即满足。
+		OR = {
+			culture = {
+				OR = {
+					has_culture_group = culture_group:chinese_group
+					has_culture_group = culture_group:confucian_group
+					has_culture_group = culture_group:jurchen_group
+					has_culture_group = culture_group:mongolian_group
+				}
+			}
+			AND = {
+				has_societal_value = societal_value_type:sinicized_vs_unsinicized
+				societal_value:sinicized_vs_unsinicized < 75
+			}
+		}
+	}
+
+	declare_enabled = {
+		exists = international_organization:southern_middle_kingdom
+		exists = international_organization:middle_kingdom
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		scope:target = {
+			is_leader_of_international_organization = international_organization:middle_kingdom
+		}
+		OR = {
+			culture = {
+				OR = {
+					has_culture_group = culture_group:chinese_group
+					has_culture_group = culture_group:confucian_group
+					has_culture_group = culture_group:jurchen_group
+					has_culture_group = culture_group:mongolian_group
+				}
+			}
+			AND = {
+				has_societal_value = societal_value_type:sinicized_vs_unsinicized
+				societal_value:sinicized_vs_unsinicized < 75
+			}
+		}
+	}
+
+	war_goal_type = take_capital
+}
+
+# ————————————————————————————————————————————
+# 二 · 混一区夏：凡据旧朝疆土者，皆可讨之
+# ————————————————————————————————————————————
+# 对应原版 cb_chinese_unification（天朝天子讨伐占据天朝领地者）。
+# 南天朝版把「天朝领地」换成「旧朝天朝的领地」——
+# 即南天朝以正朔自居，代旧朝行讨伐之权。
+cb_nan_unify_tianchao = {
+	speed = 8
+
+	create_visible = {
+		exists = international_organization:southern_middle_kingdom
+		exists = international_organization:middle_kingdom
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		scope:target = {
+			any_owned_location = {
+				is_owned_by_international_organization = international_organization:middle_kingdom
+			}
+		}
+		# 不打自己人：目标不能已是南天朝成员
+		scope:target = {
+			NOT = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+		}
+	}
+
+	declare_enabled = {
+		exists = international_organization:southern_middle_kingdom
+		exists = international_organization:middle_kingdom
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		scope:target = {
+			any_owned_location = {
+				is_owned_by_international_organization = international_organization:middle_kingdom
+			}
+		}
+		scope:target = {
+			NOT = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+			}
+		}
+	}
+
+	war_goal_type = superiority_chinese_unification
+}
