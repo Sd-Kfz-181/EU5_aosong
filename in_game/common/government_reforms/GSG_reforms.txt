@@ -23,6 +23,8 @@ zhongshumengxia = {
 		government_reform_slots = 1
 		unlock_prikazi_reform_cabinet_actions = yes
 		pure_tooltip_entry = improves_zhongshumengxia_tt
+		# 【2026-12-07 平衡】三省六部叠床架屋
+		global_bureaucracy_maintenance_efficiency = -0.03
 	}
 	
 	years = 2
@@ -49,6 +51,9 @@ shumiyuan = {
 		regiment_reinforcement_speed = 0.25
 		monthly_experience_gain = 0.1
 		pure_tooltip_entry = improves_shumiyuan_tt
+		# 【2026-12-07 平衡】兵籍虎符之权既备，冗兵随之
+		army_maintenance_efficiency = -0.05
+		navy_maintenance_efficiency = -0.03
 	}
 	
 	years = 2
@@ -68,6 +73,9 @@ haiwaitianzi = {
 		merchant_power_from_maritime_modifier = 0.2
 		trade_range_modifier = 0.1	# 【2026-11-28 定值】贸易范围 0.2 → 0.1（用户指定 +10%）
 		naval_range_modifier = 0.2
+		# 【2026-12-07 平衡】浮海朝廷：水师糜费、流亡官僚虚衔泛滥
+		navy_maintenance_efficiency = -0.05			# 冗兵：水师维护成本 +5%
+		global_bureaucracy_maintenance_efficiency = -0.03	# 冗官：官僚部门维护成本 +3%
 	}
 	
 	location_modifier = {
@@ -97,6 +105,9 @@ sansi = {
 		pure_tooltip_entry = improves_buzhengshisi_tt
 		pure_tooltip_entry = improves_duzhihuishisi_tt
 		pure_tooltip_entry = improves_anchashisi_tt
+		# 【2026-12-07 平衡】盐铁度支户部三分，机构臃肿、号令不专
+		global_bureaucracy_maintenance_efficiency = -0.03
+		monthly_legitimacy = -0.01
 	}
 
 	# 分盐铁、度支、户部为三司，事体重大，须二年而后施行完备
@@ -129,6 +140,8 @@ xing_zhongshumengxia = {
 		#   删掉它会让开局 3 个改革只有 2 格可放。
 		government_reform_slots = 1
 		pure_tooltip_entry = improves_zhongshumengxia_tt_weak
+		# 【2026-12-07 平衡】衙署草创、官多事少
+		global_bureaucracy_maintenance_efficiency = -0.02
 	}
 
 	years = 2

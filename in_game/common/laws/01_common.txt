@@ -614,6 +614,9 @@ administrative_system = {
 			road_cost_on_distance_from_capital= -5   
 			global_non_rural_monthly_prosperity= 0.0015
 			global_non_rural_monthly_development= 0.0015
+			# 【2026-12-07 平衡】州县兴役，民力疲弊
+			peasants_estate_max_tax = -0.03
+			peasants_estate_target_satisfaction = -0.01
 		}
 		
 		years = 2
@@ -2251,6 +2254,8 @@ mining_law = {
 			global_raw_material_output= 0.05
 			global_production_efficiency= 0.05
 			clergy_estate_target_satisfaction= 0.025
+			# 【2026-12-07 平衡】盐铁专利养出豪商，市井权柄渐重
+			global_burghers_estate_power = 0.05
 			monthly_towards_capital_economy = societal_value_minor_monthly_move
 		}
 		

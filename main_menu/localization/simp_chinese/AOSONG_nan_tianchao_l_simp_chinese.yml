@@ -198,14 +198,7 @@
  WE_PERFORM_aosong_start_nan_voyage_ACTION_BTN1: "恭送"
  WE_PERFORM_aosong_start_nan_voyage_ACTION_BTN2: "恭送"
 
- # ---- 远航事件（events/aosong_nan_voyage.txt）----
- aosong_nan_voyage.1.title: "宝船启航"
- aosong_nan_voyage.1.desc: "楼船百尺，帆樯连云。天子遣宝船赍金币浮海，宣扬威德于未至之境。此一去，风涛万里，归期未卜。"
- aosong_nan_voyage.1.a: "望其早归"
- aosong_nan_voyage.2.title: "宝船归来"
- aosong_nan_voyage.2.desc: "历数载风涛，宝船载方物、图籍与远人之使而还。天子受其献，颁赏有差；市舶之利自此益广，海外诸国始知南天朝之盛 —— 四夷来朝，朝廷威仪因之益隆。"
- aosong_nan_voyage.2.a: "厚赏来使，颁示四方"
- STATIC_MODIFIER_NAME_aosong_voyage_returns: "宝船归来·市舶益广"
+
 
  # ---- 组织面板「探索」页签（gui/panels/organization/southern_middle_kingdom.gui）----
  AOSONG_NAN_EXPEDITION: "探索"

@@ -37,6 +37,9 @@ legal_code_law = {
 			global_monthly_control = 0.005
 			tax_income_efficiency = 0.05
 			global_estate_target_satisfaction = small_permanent_target_satisfaction
+			# 【2026-12-07 平衡】律条繁密、讼狱淹滞：冗官 + 寺院田产优免
+			global_bureaucracy_maintenance_efficiency = -0.03
+			clergy_estate_max_tax = -0.03
 		}
 		
 		years = 2

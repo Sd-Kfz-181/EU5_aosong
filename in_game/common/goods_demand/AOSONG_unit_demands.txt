@@ -1,0 +1,119 @@
+﻿# ============================================================
+# 澳宋特色兵种的维护需求档（2026-12-07 平衡 · 冗兵）
+#
+# 定位：大宋「贸易繁华而冗兵」。金币收入高，但军费也重 —— 特色兵种
+# 一律按原版同类的 1.5 倍维护（商品构成不变，只放大数量），由
+# unit_types\GSGunit.txt 的 maintenance_demand 指到这里。
+#
+# 覆盖：重骑 6 代 / 轻骑 6 代 / 弩士 2 代 / 甲士 2 代 /
+#       火器兵（突火枪、火门铳、后四代铳手）/ 战船 6 代
+#
+# 口径：×1.5 是按原版档位逐项乘 1.5 后取两位小数（.075 这类保留三位），
+#       不改商品种类，避免换料导致周边产业需求结构被带偏。
+# ============================================================
+
+# ---- 重骑：原 heavy_cavalry_maintenance ----
+aosong_heavy_cavalry_maintenance = {
+	leather = 0.15
+	weaponry = 0.3
+	cloth = 0.15
+	horses = 1.5
+	tools = 0.3
+	category = regiment_maintenance
+}
+
+# ---- 轻骑：原 cavalry_maintenance ----
+aosong_light_cavalry_maintenance = {
+	leather = 0.12
+	cloth = 0.12
+	horses = 0.75
+	weaponry = 0.15
+	category = regiment_maintenance
+}
+
+# ---- 弩士：原 archer_infantry_maintenance ----
+aosong_archer_maintenance = {
+	weaponry = 0.09
+	leather = 0.09
+	lumber = 0.09
+	category = regiment_maintenance
+}
+
+# ---- 甲士：原 early_heavy_infantry_maintenance ----
+aosong_early_heavy_infantry_maintenance = {
+	weaponry = 0.15
+	leather = 0.09
+	category = regiment_maintenance
+}
+
+# ---- 早期火器（突火枪手 / 火门铳手）：原 infantry_maintenance ----
+aosong_infantry_maintenance = {
+	firearms = 0.15
+	weaponry = 0.15
+	leather = 0.09
+	category = regiment_maintenance
+}
+
+# ---- 后期铳手：原 heavy_infantry_maintenance ----
+aosong_heavy_infantry_maintenance = {
+	firearms = 0.15
+	weaponry = 0.15
+	leather = 0.09
+	tools = 0.06
+	category = regiment_maintenance
+}
+
+# ---- 战船六代：原 light_ship_1..6_maintenance ----
+aosong_ship_1_maintenance = {
+	naval_supplies = 0.15
+	liquor = 0.03
+	weaponry = 0.075
+	salt = 0.03
+	cloth = 0.06
+	category = ship_maintenance
+}
+
+aosong_ship_2_maintenance = {
+	naval_supplies = 0.27
+	liquor = 0.054
+	weaponry = 0.15
+	salt = 0.054
+	cloth = 0.09
+	category = ship_maintenance
+}
+
+aosong_ship_3_maintenance = {
+	naval_supplies = 0.39
+	liquor = 0.078
+	cannons = 0.3
+	salt = 0.078
+	cloth = 0.12
+	category = ship_maintenance
+}
+
+aosong_ship_4_maintenance = {
+	naval_supplies = 0.51
+	liquor = 0.102
+	cannons = 0.3
+	salt = 0.102
+	cloth = 0.15
+	category = ship_maintenance
+}
+
+aosong_ship_5_maintenance = {
+	naval_supplies = 0.63
+	liquor = 0.126
+	cannons = 0.45
+	salt = 0.126
+	cloth = 0.3
+	category = ship_maintenance
+}
+
+aosong_ship_6_maintenance = {
+	naval_supplies = 0.75
+	liquor = 0.15
+	cannons = 0.45
+	salt = 0.15
+	cloth = 0.3
+	category = ship_maintenance
+}

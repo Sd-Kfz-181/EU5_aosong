@@ -7,7 +7,7 @@ a_GSG_juzhuangjiaqi = {
 	
 	upgrades_to_only = a_GSG_gaijinjuzhuangjiaqi
 	
-	maintenance_demand =  heavy_cavalry_maintenance
+	maintenance_demand =  aosong_heavy_cavalry_maintenance
 	construction_demand = heavy_cavalry_construction
 	
 	buildable = yes
@@ -35,7 +35,7 @@ a_GSG_gaijinjuzhuangjiaqi = {
 	
 	upgrades_to_only = a_GSG_huoshenghuochongjiaqi
 	
-	maintenance_demand =  heavy_cavalry_maintenance
+	maintenance_demand =  aosong_heavy_cavalry_maintenance
 	construction_demand = heavy_cavalry_construction
 	
 	buildable = yes
@@ -63,7 +63,7 @@ a_GSG_huoshenghuochongjiaqi = {
 	
 	upgrades_to_only = a_GSG_suifachongqibing
 	
-	maintenance_demand =  heavy_cavalry_maintenance
+	maintenance_demand =  aosong_heavy_cavalry_maintenance
 	construction_demand = heavy_cavalry_construction
 	
 	buildable = yes
@@ -90,7 +90,7 @@ a_GSG_suifachongqibing = {
 	
 	upgrades_to_only = a_GSG_huatangchongqibing
 	
-	maintenance_demand =  heavy_cavalry_maintenance
+	maintenance_demand =  aosong_heavy_cavalry_maintenance
 	construction_demand = heavy_cavalry_construction
 	
 	buildable = yes
@@ -117,7 +117,7 @@ a_GSG_huatangchongqibing = {
 	
 	upgrades_to_only = a_GSG_xiantangchongqibing
 	
-	maintenance_demand =  heavy_cavalry_maintenance
+	maintenance_demand =  aosong_heavy_cavalry_maintenance
 	construction_demand = heavy_cavalry_construction
 	
 	buildable = yes
@@ -144,7 +144,7 @@ a_GSG_xiantangchongqibing = {
 	
 	
 	
-	maintenance_demand =  heavy_cavalry_maintenance
+	maintenance_demand =  aosong_heavy_cavalry_maintenance
 	construction_demand = heavy_cavalry_construction
 	
 	buildable = yes
@@ -167,6 +167,7 @@ a_GSG_xiantangchongqibing = {
 a_GSG_raoyeyouqi = {
 	 
 	copy_from = a_age_1_traditions_light_cavalry
+	maintenance_demand = aosong_light_cavalry_maintenance
 	build_time_modifier = 0.25
 	
 	upgrades_to_only = a_GSG_gaijinraoyeyouqi
@@ -193,6 +194,7 @@ a_GSG_raoyeyouqi = {
 a_GSG_gaijinraoyeyouqi = {
 	 
 	copy_from = a_age_2_renaissance_light_cavalry
+	maintenance_demand = aosong_light_cavalry_maintenance
 	build_time_modifier = 0.25
 	
 	upgrades_to_only = a_GSG_huoshengmachongyouqi
@@ -219,6 +221,7 @@ a_GSG_gaijinraoyeyouqi = {
 a_GSG_huoshengmachongyouqi = {
 	 
 	copy_from = a_age_3_discovery_light_cavalry
+	maintenance_demand = aosong_light_cavalry_maintenance
 	build_time_modifier = 0.25
 	
 	upgrades_to_only = a_GSG_suifachongqingqi
@@ -245,6 +248,7 @@ a_GSG_huoshengmachongyouqi = {
 a_GSG_suifachongqingqi = {
 	 
 	copy_from = a_age_4_reformation_light_cavalry
+	maintenance_demand = aosong_light_cavalry_maintenance
 	build_time_modifier = 0.25
 	
 	upgrades_to_only = a_GSG_huatangchongqingqi
@@ -271,6 +275,7 @@ a_GSG_suifachongqingqi = {
 a_GSG_huatangchongqingqi = {
 	 
 	copy_from = a_age_5_absolutism_light_cavalry
+	maintenance_demand = aosong_light_cavalry_maintenance
 	build_time_modifier = 0.25
 	
 	upgrades_to_only = a_GSG_xiantangchongqingqi
@@ -297,6 +302,7 @@ a_GSG_huatangchongqingqi = {
 a_GSG_xiantangchongqingqi = {
 	 
 	copy_from = a_age_6_revolutions_light_cavalry
+	maintenance_demand = aosong_light_cavalry_maintenance
 	build_time_modifier = 0.25
 	
     flanking_ability = 0.45
@@ -325,7 +331,7 @@ a_GSG_shenbinushi = {
 	copy_from = a_age_1_traditions_light_infantry
 	build_time_modifier = 0.25
 	
-	maintenance_demand = archer_infantry_maintenance
+	maintenance_demand = aosong_archer_maintenance
 	construction_demand = archer_infantry_construction
     strength_damage_done = 0.20
     morale_damage_done = 0.05
@@ -343,7 +349,7 @@ a_GSG_shenbiliannushi = {
 	copy_from = a_age_2_renaissance_light_infantry
 	build_time_modifier = 0.25
 	
-	maintenance_demand = archer_infantry_maintenance
+	maintenance_demand = aosong_archer_maintenance
 	construction_demand = archer_infantry_construction
     strength_damage_done = 0.20
     morale_damage_done = 0.05
@@ -365,7 +371,7 @@ a_GSG_burenjiashi = {
 	upgrades_to = a_GSG_gaijinburenjiashi
 	
 	construction_demand = early_heavy_infantry_construction
-	maintenance_demand =  early_heavy_infantry_maintenance
+	maintenance_demand =  aosong_early_heavy_infantry_maintenance
 	
 	morale_damage_done = 0.05
 	strength_damage_taken = -0.10
@@ -382,7 +388,7 @@ a_GSG_tuhuoqiangshou = {
 	copy_from = a_age_1_traditions_heavy_infantry
 	upgrades_to = a_GSG_huomenchongshou
 	
-	maintenance_demand =  infantry_maintenance
+	maintenance_demand =  aosong_infantry_maintenance
 	construction_demand = infantry_construction
 	
 	morale_damage_done = 0.10
@@ -401,7 +407,7 @@ a_GSG_gaijinburenjiashi = {
 	upgrades_to = a_GSG_huoshengchongshou
 	
 	construction_demand = early_heavy_infantry_construction
-	maintenance_demand =  early_heavy_infantry_maintenance
+	maintenance_demand =  aosong_early_heavy_infantry_maintenance
 	
 	morale_damage_done = 0.05
 	strength_damage_taken = -0.10
@@ -418,7 +424,7 @@ a_GSG_huomenchongshou = {
 	copy_from = a_age_2_renaissance_heavy_infantry
 	upgrades_to = a_GSG_huoshengchongshou
 	
-	maintenance_demand =  infantry_maintenance
+	maintenance_demand =  aosong_infantry_maintenance
 	construction_demand = infantry_construction
 	
 	morale_damage_done = 0.15
@@ -438,7 +444,7 @@ a_GSG_huoshengchongshou = {
 	upgrades_to = a_GSG_suifachongshou
 	
 	construction_demand = heavy_infantry_construction
-	maintenance_demand =  heavy_infantry_maintenance
+	maintenance_demand =  aosong_heavy_infantry_maintenance
 	
 	morale_damage_done = 0.15
 	strength_damage_done = 0.10
@@ -458,7 +464,7 @@ a_GSG_suifachongshou = {
 	upgrades_to = a_GSG_huatangchongshou
 	
 	construction_demand = heavy_infantry_construction
-	maintenance_demand =  heavy_infantry_maintenance
+	maintenance_demand =  aosong_heavy_infantry_maintenance
 	
 	morale_damage_done = 0.15
 	strength_damage_done = 0.10
@@ -478,7 +484,7 @@ a_GSG_huatangchongshou = {
 	upgrades_to = a_GSG_xiantangchongshou
 	
 	construction_demand = heavy_infantry_construction
-	maintenance_demand =  heavy_infantry_maintenance
+	maintenance_demand =  aosong_heavy_infantry_maintenance
 	
 	morale_damage_done = 0.15
 	strength_damage_done = 0.10
@@ -498,7 +504,7 @@ a_GSG_xiantangchongshou = {
 	
 	
 	construction_demand = heavy_infantry_construction
-	maintenance_demand =  heavy_infantry_maintenance
+	maintenance_demand =  aosong_heavy_infantry_maintenance
 	
 	morale_damage_done = 0.15
 	strength_damage_done = 0.10
@@ -524,7 +530,7 @@ a_GSG_songchuan = {
 	cannons = 4
 	maritime_presence = 0.1
 
-	maintenance_demand =  light_ship_1_maintenance
+	maintenance_demand =  aosong_ship_1_maintenance
 	construction_demand = light_ship_1_construction
 
 }
@@ -540,7 +546,7 @@ a_GSG_zheyangchuan = {
 	cannons = 4
 	maritime_presence = 0.2
 
-	maintenance_demand =  light_ship_2_maintenance
+	maintenance_demand =  aosong_ship_2_maintenance
 	construction_demand = light_ship_2_construction
 
 }
@@ -556,7 +562,7 @@ a_GSG_zongfanzheyangchuan = {
 	cannons = 10
 	maritime_presence = 0.25
 
-	maintenance_demand =  light_ship_3_maintenance
+	maintenance_demand =  aosong_ship_3_maintenance
 	construction_demand = light_ship_3_construction
 
 }
@@ -572,7 +578,7 @@ a_GSG_nanyangzheyangchuan = {
 	cannons = 10
 	maritime_presence = 0.4
 
-	maintenance_demand =  light_ship_4_maintenance
+	maintenance_demand =  aosong_ship_4_maintenance
 	construction_demand = light_ship_4_construction
 
 }
@@ -588,7 +594,7 @@ a_GSG_nanyangzhachuan = {
 	cannons = 10
 	maritime_presence = 0.45
 
-	maintenance_demand =  light_ship_5_maintenance
+	maintenance_demand =  aosong_ship_5_maintenance
 	construction_demand = light_ship_5_construction
 
 }
@@ -604,7 +610,7 @@ a_GSG_nanyangfeijianchuan = {
 	cannons = 10
 	maritime_presence = 0.6
 
-	maintenance_demand =  light_ship_6_maintenance
+	maintenance_demand =  aosong_ship_6_maintenance
 	construction_demand = light_ship_6_construction
 
 }

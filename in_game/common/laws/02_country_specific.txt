@@ -770,6 +770,8 @@ six_ministries_overseer_law = {
 			global_crown_estate_power = 0.1	# 【2026-11-28 定值】0.15 → 0.1
 			country_cabinet_efficiency = 0.05	# 【2026-11-27 压】0.1 → 0.05
 			pure_tooltip_entry = shangshusheng_tt
+			# 【2026-12-07 平衡】六部奏章迁延、政出多门
+			global_bureaucracy_maintenance_efficiency = -0.03
 		}
 
 		years = 2
@@ -1062,6 +1064,8 @@ imperial_examination_law = {
 			global_nobles_max_literacy = 5	# 太学升舍·由学入仕
 			global_burghers_max_literacy = 5	# 外舍广收
 			global_pop_promotion_speed_modifier= 0.25
+			# 【2026-12-07 平衡】太学升舍，学田与士绅优免
+			nobles_estate_max_tax = -0.03
 		}
 		estate_preferences = {
 			burghers_estate

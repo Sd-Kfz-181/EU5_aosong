@@ -1,0 +1,18 @@
+﻿l_simp_chinese:
+ # ============================================================
+ # 澳宋特色兵种维护档（goods_demand/AOSONG_unit_demands.txt）
+ # 引擎会在单位维护提示里显示需求档名，缺键会回落成英文自动名，
+ # 实测启动日志报 12 条 localization_util.cpp:103，故补齐。
+ # ============================================================
+ aosong_heavy_cavalry_maintenance: "重骑维护"
+ aosong_light_cavalry_maintenance: "轻骑维护"
+ aosong_archer_maintenance: "弩士维护"
+ aosong_early_heavy_infantry_maintenance: "甲士维护"
+ aosong_infantry_maintenance: "火器兵维护"
+ aosong_heavy_infantry_maintenance: "铳手维护"
+ aosong_ship_1_maintenance: "战船维护（一代）"
+ aosong_ship_2_maintenance: "战船维护（二代）"
+ aosong_ship_3_maintenance: "战船维护（三代）"
+ aosong_ship_4_maintenance: "战船维护（四代）"
+ aosong_ship_5_maintenance: "战船维护（五代）"
+ aosong_ship_6_maintenance: "战船维护（六代）"

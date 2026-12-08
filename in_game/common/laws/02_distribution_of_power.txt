@@ -15,6 +15,9 @@ distribution_of_power_law = {
 			global_crown_estate_power = 0.1	# 【2026-11-28 定值】0.12 → 0.1
 			legislative_efficiency=0.1
 			country_cabinet_efficiency=0.05	# 【2026-11-27 压】0.1 → 0.05
+			# 【2026-12-07 平衡】二府三司叠床架屋、事权不一
+			global_bureaucracy_maintenance_efficiency = -0.03
+			monthly_legitimacy = -0.01
 
 		}
 		

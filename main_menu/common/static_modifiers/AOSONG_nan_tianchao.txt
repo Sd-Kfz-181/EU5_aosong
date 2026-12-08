@@ -53,11 +53,3 @@ nan_reinforced_fortifications = { #若改此修正，南天朝律令 aosong_nan_
 # ============================================================
 # 澳宋远航归来（events/aosong_nan_voyage.txt 的 .2 用）
 # ============================================================
-aosong_voyage_returns = {
-	game_data = {
-		category = country
-	}
-	trade_income = 0.05
-	global_merchant_power = 0.05
-	diplomatic_reputation = 1
-}
