@@ -47,6 +47,8 @@ git diff v2.1.21 v2.1.24 --stat     # 看平衡这一层
 
 ## 协作约定
 
+逐条流程（分支、PR、测试、版本与 tag）见 **[`CONTRIBUTING.md`](CONTRIBUTING.md)**，要点如下：
+
 - 提交信息用 Conventional Commits：`type(scope): 中文说明`，正文写「为什么」；
 - 一个提交一个主题；版本号变更单独一条 `chore(release): x.y.z`，tag 名 = 模组版本号；
 - 行尾与编码按字节稳定：`.gitattributes` 设 `* -text`、仓库级 `core.autocrlf=false`。
