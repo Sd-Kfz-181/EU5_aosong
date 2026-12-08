@@ -1,0 +1,37 @@
+﻿l_simp_chinese:
+ # ============================================================
+ # 羁縻四司 · 执政官头衔 / 天朝总督改革 / 宋制共和选举（2026-12-02）
+ #
+ # 【2026-12-04：四司头衔改由「构建期剥除作者旧键 + 本文件给新值」实现】
+ #   rank_*_ruler_* 原本也定义在作者的 AFcountry_names_l_simp_chinese.yml 里，
+ #   过去靠「后加载同键覆盖」，代价是引擎每次启动为这 6 个键报
+ #   pdx_localize.cpp:221 Duplicate localization key（12 行），且最终取值取决于
+ #   加载顺序。现由 tools\build_aosong_144.py 的 strip_obsolete_rank_titles()
+ #   在构建时把作者那 6 行删掉（其余 240 余键照旧跟随上游，不整份覆盖），
+ #   本文件成为这 6 个键的唯一定义。
+ #   引擎把 country_flavor 选中的键后缀 _ruler_male/_ruler_female 作为统治者
+ #   头衔（原版实例：rank_empire_republic_judicate_reform_ruler_male）。
+ # ============================================================
+
+ # ---- 四司执政官：头衔与属国名相呼应 ----
+ rank_duhufu_ruler_male: "都护"
+ rank_duhufu_ruler_female: "都护"
+ rank_xunjiansi_ruler_male: "巡检使"
+ rank_xunjiansi_ruler_female: "巡检使"
+ rank_tuozhisi_ruler_male: "经略使"
+ rank_tuozhisi_ruler_female: "经略使"
+
+ # ---- 天朝总督（政府改革，四司默认自带）----
+ aosong_celestial_governor: "天朝总督"
+ aosong_celestial_governor_desc: "羁縻之司，地远民杂，特设总督以镇之：广敷教化以同其俗，绥靖地方以息其乱，编户通驿以速其整合。"
+
+ # ---- 宋制共和选举（四司专用继承法）----
+ aosong_subject_republic_terms: "宋制共和选举"
+ aosong_subject_republic_terms_desc: "以宋制行共和：执政官由贵族与市民共举，四年一任，唯本国主流文化、主流宗教者可膺其选。"
+
+ # ---- 南天朝改制过的成员国：国名「总督府」、执政官「总督」----
+ # 触发见 customizable_localization\country_ranks.txt 的 rank_nan_governor 分支。
+ rank_nan_governor: "总督府"
+ rank_nan_governor_ADJ: "总督府"
+ rank_nan_governor_ruler_male: "总督"
+ rank_nan_governor_ruler_female: "总督"

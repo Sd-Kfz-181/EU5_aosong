@@ -77,7 +77,7 @@
  aosong_restoration.3.effect_tt: "[ShowLawName('legal_code_law')]改行[ShowPolicyName('dasonglv')]"
  aosong_restoration.4.effect_tt: "[ShowLawName('six_ministries_overseer_law')]改行[ShowPolicyName('shangshusheng')]"
  aosong_restoration.5.effect_tt: "[ShowLawName('imperial_examination_law')]改行[ShowPolicyName('sanshefa')]"
- aosong_restoration.6.yamen_tt: "解锁[ShowBuildingTypeName('yamen')]，许于州县自建"
+ aosong_restoration.6.yamen_tt: "[ShowBuildingTypeName('yamen')]今后可于州县自建（须先通【地方治理】科技）"
  aosong_restoration.6.effect_tt: "[ShowLawName('administrative_system')]改行[ShowPolicyName('zhoufuzhi')]"
  aosong_restoration.8.effect_tt: "[ShowLawName('mining_law')]改行[ShowPolicyName('guanshanhai')]"
  aosong_restoration.10.building_tt: "于[capital|e]起造[ShowBuildingTypeName('huangcheng')]，此次不计建造费用"

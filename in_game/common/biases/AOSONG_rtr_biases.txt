@@ -72,3 +72,11 @@ opinion_aosong_demoted_to_member = {
 	value = -75
 	yearly_decay = -1
 }
+
+io_opinion_sanjiao = {
+	value = 10
+}
+
+io_opinion_southern_middle_kingdom = {
+	value = 10
+}

@@ -4,26 +4,26 @@
  # 大宋专属灾难：南渡危局（aosong_nandu）
  # ==========================================================
  aosong_nandu: "南渡危局"
- aosong_nandu_desc: "崖山之后，六军浮海。朝廷播迁于澳洲绝域，城郭未立、田畴未辟，旧臣各怀其志，番部环伺于外。故土沦于腥膻，新邦危如累卵 —— 若不于泰西诸邦东来之前定南洋、实澳洲，则赵氏一脉，终为海上逋客耳。"
-  aosong_nandu_monthly: "$BULLET$我国与藩属须控有南洋、澳洲可居之地的 30%\n$BULLET$须在[ShowAgeName('age_3_discovery')]之前达成"
- aosong_nandu_end_trigger_tt: "我国与藩属已控有南洋、澳洲可居之地的 30%，或时代已入[ShowAgeName('age_3_discovery')]"
- aosong_nandu_target_reached_tt: "我国与藩属控有南洋、澳洲可居之地的 30%"
+ aosong_nandu_desc: "崖山之后，宋军浮海南渡，朝廷辗转来到澳洲。这里尚未建起城镇、开辟农田，随行旧臣各有打算，周边番部也尚未归附。故土已经沦陷，这个新政权仍十分脆弱。若不能在泰西诸邦东来之前控制南洋、开发澳洲，赵氏一脉便只能继续漂泊海上。"
+ aosong_nandu_monthly: "$BULLET$我国与藩属须控制南洋、澳洲可居住地块的 30%\n$BULLET$须完成「兴复绝学」六项议题（求书·讲学·观象·名辩·通译·告成）\n$BULLET$两者都须在[ShowAgeName('age_3_discovery')]之前完成"
+ aosong_nandu_end_trigger_tt: "我国与藩属控制南洋、澳洲可居住地块的 30%，且完成「兴复绝学」；或已进入[ShowAgeName('age_3_discovery')]"
+ aosong_nandu_target_reached_tt: "我国与藩属已控制南洋、澳洲可居住地块的 30%"
 
  # ---- 事件 ----
  aosong_nandu.1.title: "南渡危局"
  aosong_nandu.1.entry: "$aosong_nandu.1.title$"
- aosong_nandu.1.desc: "銮舆南狩，寄命沧溟。行在初设于大梁，百官草创，府库空虚；而四境番部未服，旧日勋臣亦各树党援。陛下若不能于海疆立稳足跟、广布声教，则此间残局，恐难支数年。\n\n——须在[ShowAgeName('age_3_discovery')]之前，让我国与藩属控有南洋、澳洲可居之地的 30%，才算达成目标。"
- aosong_nandu.1.a: "卧薪尝胆，以图后举"
+ aosong_nandu.1.desc: "宋室浮海南渡，行在刚刚迁至大梁，朝廷机构与各项制度仍未健全，府库空虚。崖山之后，故土已经沦陷；周边番部尚未归附，随驾南来的勋臣也各自结党。若只顾眼前苟安，这个新朝廷恐怕维持不了几年。\n\n必须在[ShowAgeName('age_3_discovery')]之前完成两件事：第一，我国与藩属控制南洋、澳洲可居住地块的 30%；第二，完成「兴复绝学」的六项议题（求书、讲学、观象、名辩、通译、告成）。两条战线都完成，才算走上中兴之路；只完成其中一条，进入发现时代后仍会失败。"
+ aosong_nandu.1.a: "先站稳脚跟"
 
  aosong_nandu.2.title: "南疆底定"
  aosong_nandu.2.entry: "$aosong_nandu.2.title$"
- aosong_nandu.2.desc: "数十年间，州县棋布于南洋，卫所星罗于澳洲；番部纳贡，海舶来朝，户口日增而仓廪日实。昔年浮海之余烬，今已重为天下之雄藩。\n\n[DisasterView.GetDisaster.GetName]至此而终。"
- aosong_nandu.2.a: "此诚社稷之福"
+ aosong_nandu.2.desc: "数十年间，州县已遍布南洋，卫所也在澳洲陆续建立，东文馆校订的书籍与试制的器物陆续取得成果。周边番部前来纳贡，各国商船往来不断，人口持续增长，粮仓也日渐充实。士人开始重视兵农与财用，不再崇尚空谈。\n\n当年浮海南渡的流亡朝廷，如今已重新成为举足轻重的强国。[DisasterView.GetDisaster.GetName]至此结束。"
+ aosong_nandu.2.a: "正号称制，四方来贺"
 
  aosong_nandu.3.title: "纲纪不振"
  aosong_nandu.3.entry: "$aosong_nandu.3.title$"
- aosong_nandu.3.desc: "泰西诸邦之帆樯已遍于南洋，而我国之号令犹不出澳洲一隅。开拓无成，藩属未立，府库日绌而勋臣日骄。\n\n[DisasterView.GetDisaster.GetName]以此收场，后世史笔，恐不以中兴许我。"
- aosong_nandu.3.a: "唯有收拾残局"
+ aosong_nandu.3.desc: "泰西诸邦的帆船已遍布南洋，我国的号令却仍传不出澳洲。东文馆的改革一再停摆，搜集的书籍尚未校订，器物也没有完成试制。开拓没有成果，藩属体系未能建立，府库日益空虚，勋臣却愈发骄纵。\n\n[DisasterView.GetDisaster.GetName]就此收场，后世恐怕不会把这段历史称作中兴。"
+ aosong_nandu.3.a: "只能收拾残局"
 
  # ==========================================================
  # 南渡危局面板里的两个行动：拓殖 / 立镇
@@ -35,13 +35,13 @@
  # （原先的内阁行动 cabinet_actions/aosong_tuozhi.txt 已停用时改名为 .disabled）
  # ==========================================================
  aosong_tuozhi: "拓殖"
- aosong_tuozhi_desc: "择一已尽辟之州，徙民实之，使野无旷土、邑有编氓。只行于南洋、澳洲，开国故地不与焉；一州一行，既行则不复。"
+ aosong_tuozhi_desc: "选择一个已经完成殖民的省份，向当地迁入移民。仅限南洋、澳洲，开国故地不可使用；每个省份只能执行一次。"
  aosong_tuozhi_select_province: "选择要拓殖的省份"
  aosong_tuozhi_no_provinces: "@trigger_no! 目前没有可用的省份 —— 目标省份必须位于南洋与澳洲、不属于开国故地、已全部殖民完成（省内没有无主的可居住地块），且之前没有执行过拓殖。"
- aosong_tuozhi_effect_tt: "向该省份迁入少量移民并提升发展度，每省份只能使用一次"
+ aosong_tuozhi_effect_tt: "向该省份迁入少量移民并提升发展度，每个省份只能使用一次"
 
  aosong_zhucheng: "立镇"
- aosong_zhucheng_desc: "于未有城邑之州，择地立镇，即以为州治，使商旅有所归、赋役有所统。只行于南洋、澳洲，开国故地不与焉；一州止择一处。"
+ aosong_zhucheng_desc: "选择一个还没有城镇的省份，在省内选定地块立镇并设为省会，便利商旅往来，统一管理赋役。仅限南洋、澳洲，开国故地不可使用；每个省份只能选择一处地块。"
  aosong_zhucheng_select_location: "选择要立镇的地块"
  aosong_zhucheng_no_locations: "@trigger_no! 目前没有可用的地块 —— 目标地块必须位于南洋与澳洲、不属于开国故地、归我国所有、可以居住，它所在的省还没有城镇，且这个省之前没有选过地块立镇。"
  aosong_zhucheng_effect_tt: "向该地块迁入劳工并提升发展度，立即开始建造城镇并设为省会。执行后此省不能再选地块立镇。"
@@ -73,31 +73,35 @@
  WE_PERFORM_aosong_zhucheng_ACTION_BTN3: "$common_string_go_to$"
  WE_PERFORM_aosong_zhucheng_ACTION_MAP: ""
 
+
  # ==========================================================
  # 灾难中的可用行动（generic_actions/aosong_nandu_actions.txt）
  # ==========================================================
  aosong_zhaofu_liuwang: "招抚流亡"
- aosong_zhaofu_liuwang_desc: "收拾浮海之余烬，招辑流散之宋民，徙置京畿，使户口日蕃、根本日固。国中未大定则不可行，且用之有数。"
- aosong_zhaofu_liuwang_times_tt: "本行动总共只能执行 5 次，已用尽则不再可用。"
+ aosong_zhaofu_liuwang_desc: "招纳浮海南渡后流散各地的宋人，增加人口、稳固根基。执行后一年内，本国人口增长加快，中原各地人口增长随之放缓。每次耗费 5 稳定度与 5 正统。"
+ aosong_zhaofu_liuwang_times_tt: "本行动无次数限制；施行后冷却 5 年。"
+ aosong_zhaofu_zhongyuan_tt: "中原各地（无论归属）人口增长 −0.2%，持续 1 年。"
+ aosong_renaissance_not_done_tt: "文教改革尚未告成"
  aosong_qingli_junchen: "整饬旧臣"
- aosong_qingli_junchen_desc: "勋旧南来，各树党援而人心未一。乃加抚绥、均其权任，使贵戚无怨、百工知劝，朝廷之体于是乎立。"
+ aosong_qingli_junchen_desc: "南渡的旧臣与勋贵各自结党，人心尚未统一。朝廷需要加以安抚，平衡他们的权责，减少贵戚的不满，督促百官尽职，逐步建立稳定的朝廷秩序。"
  aosong_anshan_zhoubian: "安抚番部"
- aosong_anshan_zhoubian_desc: "四境番部环伺而未服，乃遣使赍赐，宣谕德意，结以恩信，使不为边患。"
+ aosong_anshan_zhoubian_desc: "周边番部环伺，尚未真正归附。可以派遣使者赐予礼物，表明朝廷的善意，并通过恩惠与承诺建立信任，使其不再成为边患。"
 
  # 价目（prices/aosong_nandu.txt）
  aosong_nandu_action_price: "南渡危局 · 行动花费"
+ aosong_zhaofu_price: "招抚流亡 · 花费"
 
  # ==========================================================
  # 灾难面板：结束条件的两行可读文案（custom_tooltip 用）
  # ==========================================================
- aosong_nandu_success_tt: "达成条件：我国与藩属控有南洋、澳洲可居之地的 30%（且须在[ShowAgeName('age_3_discovery')]之前达成）"
- aosong_nandu_fail_tt: "失败条件：时代已进入[ShowAgeName('age_3_discovery')]，而我国尚未达标"
+ aosong_nandu_success_tt: "达成条件：我国与藩属控制南洋、澳洲可居住地块的 30%，且完成「兴复绝学」（两者都须在[ShowAgeName('age_3_discovery')]之前完成）"
+ aosong_nandu_fail_tt: "失败条件：已进入[ShowAgeName('age_3_discovery')]，且海外开拓与「兴复绝学」未能在期限前全部完成"
 
  # ==========================================================
  # 灾难面板 gui（in_game/gui/panels/disaster/aosong_nandu.gui）
  # ==========================================================
  AOSONG_NANDU_PROGRESS_TITLE: "南洋与澳洲"
- AOSONG_NANDU_PROGRESS_HINT: "目标是控有 30%，且须在[ShowAgeName('age_3_discovery')]之前达成"
+ AOSONG_NANDU_PROGRESS_HINT: "目标是控制 30%，且须在[ShowAgeName('age_3_discovery')]之前达成"
  AOSONG_NANDU_PROGRESS_TT: "南洋（南洋诸岛、美拉尼西亚、马来半岛）与澳洲境内，凡是能居住、并且归我国或藩属控制的地块，都计入这个比例。\n\n进度条颜色代表当前进度：\n$BULLET$红色：已控制不足 12%\n$BULLET$橙色：已控制 12% 以上\n$BULLET$金色：已控制 18% 以上\n$BULLET$绿色：已控制 24% 以上\n$BULLET$满格即 30%，已达标，灾难即可收场"
 
  # ==========================================================
@@ -108,4 +112,8 @@
  # ==========================================================
  # 灾难达成之赏：建立南天朝
  # ==========================================================
- aosong_nandu_reward_tt: "南天朝既立：[GetInternationalOrganizationType('southern_middle_kingdom').GetName]以[GetCountry('GSG').GetName]为$EMPEROR_NAN_TIANCHAO_MALE$，藩属四面纳贡，[ShowLawName('aosong_nan_huji')]、[ShowLawName('aosong_nan_shuiji')]、[ShowLawName('aosong_nan_xingsheng')]、[ShowLawName('aosong_nan_cefeng')]、[ShowLawName('aosong_nan_chiling')]五律一并开禁。"
+ aosong_nandu_reward_tt: "南天朝建立后：[GetInternationalOrganizationType('southern_middle_kingdom').GetName]以[GetCountry('GSG').GetName]为$EMPEROR_NAN_TIANCHAO_MALE$，四方藩属前来纳贡，[ShowLawName('aosong_nan_huji')]、[ShowLawName('aosong_nan_shuiji')]、[ShowLawName('aosong_nan_xingsheng')]、[ShowLawName('aosong_nan_cefeng')]、[ShowLawName('aosong_nan_chiling')]五项法律同时解锁。"
+
+ # ---- 南渡危局 · 文教改革卡（第二战线，GUI 用） ----
+ AOSONG_WENJIAO_TITLE: "文教改革"
+ AOSONG_WENJIAO_HINT: "兴复绝学：求书 · 讲学 · 观象 · 名辩 · 通译，五项议题全部完成后即可告成"

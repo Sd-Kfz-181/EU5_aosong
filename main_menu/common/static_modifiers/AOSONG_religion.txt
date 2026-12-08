@@ -9,7 +9,7 @@ aosong_literati_meritocracy_modifier = {
 	game_data = {
 		category = country
 	}
-	country_cabinet_efficiency = 0.1
+	country_cabinet_efficiency = 0.1	# 【2026-11-28 定值】0.1 → 0.1
 }
 
 aosong_sangha_piety_modifier = {

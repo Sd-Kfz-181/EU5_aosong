@@ -21,7 +21,7 @@
  aosong_yanlan_yimin_desc: "密遣使客，访中原故家旧族，许以田宅爵禄，招其浮海来归，使衣冠不至于沦没。"
  aosong_yanlan_select_province: "选择要延揽士族的省份"
  aosong_yanlan_no_provinces: "@trigger_no! 目前没有可用的省份 —— 目标省份须位于中国大陆、已为我国所见、不归我国所有，且境内有城镇。"
- aosong_yanlan_effect_tt: "首都增加 1000 士族（贵族阶层人口）；我国正统性小幅提升、稳定度小幅提升、贵族阶层满意度小幅提升。该省士族人口减少 5%，其所属国家对我方好感 -20。"
+ aosong_yanlan_effect_tt: "目标省士族减少 5%。我国首都增加上层阶级 3,000 人：市民 2,340、教士 570、贵族 90。我国正统性、稳定度、贵族阶层满意度小幅提升，其所属国家对我方好感 -20。"
 
  # ---- 三 · 策应中原 ----
  aosong_ceying_zhongyuan: "策应中原"
@@ -42,6 +42,10 @@
  aosong_yanlan_price: "延揽遗民花费"
  aosong_ceying_price: "策应中原花费"
  aosong_yaofeng_price: "遥奉正朔花费"
+
+ # ==========================================================
+ #
+ # ==========================================================
 
  # ==========================================================
  # 好感度 / 恶名修正的显示名
@@ -72,7 +76,7 @@
  WE_PERFORM_aosong_yanlan_yimin_ACTION_SETUP: "当我们遣人延揽中原告家旧族。"
  WE_PERFORM_aosong_yanlan_yimin_ACTION_HEADER: "$MESSENGER$"
  WE_PERFORM_aosong_yanlan_yimin_ACTION_TITLE: "遗民来归"
- WE_PERFORM_aosong_yanlan_yimin_ACTION_DESC: "中原故家旧族已应邀南渡，安置在首都。我国正统性与稳定度提升。"
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_DESC: "中原故家旧族已应邀南渡，市民、教士、士族三千余口徙置首都。我国正统性与稳定度提升。"
  WE_PERFORM_aosong_yanlan_yimin_ACTION_EFFECTS: "$EFFECT$"
  WE_PERFORM_aosong_yanlan_yimin_ACTION_LOG: "我国延揽中原士族，首都增加士族人口。"
  WE_PERFORM_aosong_yanlan_yimin_ACTION_BTN1: "好的"

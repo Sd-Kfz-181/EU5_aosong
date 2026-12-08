@@ -55,8 +55,7 @@ aosong_keju_opened = {
 	game_data = {
 		category = country
 	}
-	global_monthly_literacy = 0.01
-	country_cabinet_efficiency = 0.03
+	country_cabinet_efficiency = 0.03	# 识字月增已删（2026-11-27 限制增速）
 }
 
 # 循门荫之旧
@@ -259,7 +258,9 @@ aosong_confucian_temple = {
 	game_data = {
 		category = country
 	}
-	global_max_literacy = 5
+	# 【2026-11-27 定案】文庙既立：教士 +5、贵族 +5（每族各 5 点，农民不加）
+	global_clergy_max_literacy = 5	# 祠祀·释奠·经学传承
+	global_nobles_max_literacy = 5	# 士人观礼受教
 	monthly_righteousness = 0.03
 }
 

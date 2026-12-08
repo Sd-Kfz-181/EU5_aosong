@@ -4,9 +4,7 @@
 	ai_tick = never
 
     potential = {
-        scope:actor = {
-            has_or_had_tag = GSG
-        }
+        scope:actor = { has_or_had_tag = GSG }
     }
 
     allow = {
@@ -83,9 +81,7 @@ grant_xuanweisi = {
 	ai_tick = never
 
     potential = {
-        scope:actor = {
-            has_or_had_tag = GSG
-        }
+        scope:actor = { has_or_had_tag = GSG }
     }
 
     allow = {
@@ -162,9 +158,7 @@ grant_xunjiansi = {
 	ai_tick = never
 
     potential = {
-        scope:actor = {
-            has_or_had_tag = GSG
-        }
+        scope:actor = { has_or_had_tag = GSG }
     }
 
     allow = {
@@ -241,9 +235,7 @@ grant_tuozhisi = {
 	ai_tick = never
 
     potential = {
-        scope:actor = {
-            has_or_had_tag = GSG
-        }
+        scope:actor = { has_or_had_tag = GSG }
     }
 
     allow = {

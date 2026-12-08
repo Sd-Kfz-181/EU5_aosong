@@ -16,3 +16,255 @@ may_convert_vassals_to_nan_governors={
 		category=country
 	}
 }
+
+# 官僚维护度对国库的反馈修正：引擎按 <官僚名>_bureaucracy_impact_modifier 取名，
+# 每个自建官僚都必须在这里注册一条，否则刷 DB 报 must exist in DB。
+# 格式照原版 main_menu/common/modifier_type_definitions/02_generic_bureaucracies.txt。
+zhongshumenxia_bureaucracy_impact_modifier = {
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+shumiyuan_bureaucracy_impact_modifier = {
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+buzhengshisi_bureaucracy_impact_modifier = {
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+duzhihuishisi_bureaucracy_impact_modifier = {
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+anchashisi_bureaucracy_impact_modifier = {
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+monthly_celestial_authority_bureaucracy_impact_modifier = {
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+# 特殊地位 aosong_nan_governor 在议会中的两项修正（引擎按 <特殊地位>_<键> 取名）
+aosong_nan_governor_can_participate_in_parliament={
+	boolean=yes
+	game_data={
+		category=country
+	}
+}
+
+aosong_nan_governor_agenda_impact={
+	percent=yes
+	game_data={
+		category=internationalorganization
+	}
+}
+
+# 自定义 price 的 cost modifier：引擎按 <price 名>_cost_modifier 取名并查 DB。
+add_religious_aspect_sanjiao_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+change_religious_aspect_sanjiao_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+remove_religious_aspect_sanjiao_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_literati_education_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_literati_meritocracy_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_sangha_clergy_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_sangha_piety_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_daoists_stability_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_daoists_prosperity_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_establish_yuanxue_sect_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_nan_tribute_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_annex_nan_tributary_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_proclaim_nan_decree_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_conduct_nan_keju_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_reshape_nan_bureaucracy_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_strengthen_nan_ministry_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_exempt_from_nan_tribute_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_nandu_action_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+# 【我方 overlay 新增 · 2026-11-27】价目 aosong_zhaofu_price（招抚流亡：
+# 5 稳定度 + 5 正统）的费用修正类型。引擎按 <price 名>_cost_modifier 查 DB，
+# 缺了会在 price_database.cpp:121 报「Missing modifier type for price」——
+# 自建 price 都必须在这里登记一条（本文件里其余 *_price_cost_modifier 同理）。
+aosong_zhaofu_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_zhaomin_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_yanlan_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_ceying_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_yaofeng_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_jinglve_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_tuozhi_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_zhucheng_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+# 2026-11-28 v2.1.13：南天朝两个新行动的价目费用修正
+aosong_nan_culture_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_nan_religion_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+aosong_nan_ennoble_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+# 2026-12-02：改为天朝总督政体行动的费用修正（price_database 要求每个价目都有同名
+# _cost_modifier，缺失即报 Missing modifier type）
+aosong_nan_governor_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}

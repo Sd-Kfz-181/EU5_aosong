@@ -725,7 +725,10 @@ six_ministries_overseer_law = {
 		}
 	}
 	allow = {
-
+		OR = {
+			has_bureaucracy_of_type = bureaucracy_type:six_boards_bureaucracy
+			has_or_had_tag = GSG
+		}
 	}
 
 	chi_grand_chancellorship = {
@@ -764,8 +767,8 @@ six_ministries_overseer_law = {
 		}
 		country_modifier = {
 			monthly_towards_centralization = societal_value_monthly_move
-			global_crown_estate_power = 0.25
-			country_cabinet_efficiency = 0.1
+			global_crown_estate_power = 0.1	# 【2026-11-28 定值】0.15 → 0.1
+			country_cabinet_efficiency = 0.05	# 【2026-11-27 压】0.1 → 0.05
 			pure_tooltip_entry = shangshusheng_tt
 		}
 
@@ -1055,7 +1058,9 @@ imperial_examination_law = {
 		}
 		country_modifier = {
 			government_size = 1
-			global_max_literacy = 5
+			# 【2026-11-27 定案】三舍法：贵族 +5、市民 +5（每族各 5 点，农民不加）
+			global_nobles_max_literacy = 5	# 太学升舍·由学入仕
+			global_burghers_max_literacy = 5	# 外舍广收
 			global_pop_promotion_speed_modifier= 0.25
 		}
 		estate_preferences = {

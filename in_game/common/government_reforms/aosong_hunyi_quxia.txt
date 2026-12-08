@@ -43,11 +43,11 @@ aosong_hunyi_quxia = {
 		monthly_prestige = 0.2
 		diplomatic_capacity = 3
 		# 旧朝诸族尽入版图，需有容人之量
-		cultures_capacity = 30
+		cultures_capacity = 15	# 【2026-11-27 压】30 → 15
 
 		# —— 正朔在兹 ——
 		monthly_legitimacy = 0.05
-		global_crown_estate_power = 0.1
+		global_crown_estate_power = 0.05	# 【2026-11-28 定值】0.06 → 0.05
 		government_reform_slots = 1
 
 		pure_tooltip_entry = aosong_hunyi_quxia_tt

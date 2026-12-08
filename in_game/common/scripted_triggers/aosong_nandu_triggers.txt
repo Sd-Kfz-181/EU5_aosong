@@ -30,11 +30,19 @@ aosong_nandu_age_expired = {
 # 两条分支各包一层 custom_tooltip —— 灾难面板「结束条件」一栏靠它渲染可读文案。
 # 写法照抄 game/in_game/common/scripted_triggers/disaster_triggers.txt:678
 # （fate_of_the_phoenix_end_trigger）
+# 功成 = 两条战线都办成（2026-11-27 用户定）：
+#   一、生存空间：南洋+澳洲 30%
+#   二、经济文教：「兴复绝学」告成（completed）
+aosong_nandu_won = {
+	aosong_nandu_target_reached = yes
+	has_variable = aosong_renaissance_completed
+}
+
 aosong_nandu_end_trigger = {
 	OR = {
 		custom_tooltip = {
 			text = aosong_nandu_success_tt
-			aosong_nandu_target_reached = yes
+			aosong_nandu_won = yes
 		}
 		custom_tooltip = {
 			text = aosong_nandu_fail_tt

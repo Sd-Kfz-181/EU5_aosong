@@ -1,0 +1,114 @@
+﻿# ============================================================
+# 羁縻四司 · 宋制共和选举（aosong_subject_republic_terms）
+#
+# 与 republic_4_year_terms 同构（选举制 / 48 个月一任 / 最多 4 名候选人 /
+# 贵族与市民两阶层），唯一的差别是加了 heir_is_allowed：
+#
+#     culture  = scope:target.culture
+#     religion = scope:target.religion
+#
+#   root = 候选人（character），scope:target = 举行选举的国家。
+#   原版同款写法见 heir_selections\specialized.txt:246-247（教团选举用
+#   `religion = scope:target.religion` 过滤），故这套过滤对 random_election_candidates
+#   生效 —— 普通选举事件 election.1 的候选人池就来自继承法。
+#
+# 为什么用「scope:target 当前文化/宗教」而不是写死 song_culture/sanjiao：
+#   用户口径是「执政官只能是国家默认的主流文化和宗教……除非附庸国自己改了」。
+#   subject type 建立时已把属国文化与宗教改成宗主（宋 / 三教），此后若属国
+#   自行改宗改俗，这里自动改按新的那一组筛，不需要再动脚本。
+#
+# 本继承法只在 government_types\00_default.txt 的 republic 列表里注册，
+# potential 又限定为四类羁縻属国（或南天朝改制的成员国），故不会出现在
+# 其它共和国的可选列表中。
+# ============================================================
+
+aosong_subject_republic_terms = {
+	# allow_female = yes
+	use_election = yes
+	term_duration = 48			# 月：四年一任（同 republic_4_year_terms）
+	max_possible_candidates = 4
+
+	allowed_estates = { nobles_estate burghers_estate }
+
+	# ---- 执政官资格：本国当前主流文化 + 主流宗教 ----
+	heir_is_allowed = {
+		culture = scope:target.culture
+		religion = scope:target.religion
+	}
+
+	calc = {
+		if = {
+			limit = {
+				exists = root
+			}
+			add = {
+				desc = "HEIR_SELECTION_ADM_DESC"
+				value = root.adm
+			}
+			add = {
+				desc = "HEIR_SELECTION_DIP_DESC"
+				value = root.dip
+			}
+			add = {
+				desc = "HEIR_SELECTION_MIL_DESC"
+				value = root.mil
+			}
+			add = {
+				desc = "HEIR_SELECTION_OLDER_HEIR_DESC"
+				value = character_age
+			}
+			if = {
+				limit = { modifier:blocked_from_being_ruler = yes }
+				add = {
+					desc = "HEIR_SELECTION_IS_UNSUITED_TO_RULE_DESC"
+					value = -1000
+				}
+			}
+		}
+
+		# 通用 tooltip 用（原版每条选举法都有这一支）
+		if = {
+			limit = {
+				not = { exists = root }
+			}
+			add = {
+				desc = "HEIR_SELECTION_ADM_DESC"
+				value = 1
+			}
+			add = {
+				desc = "HEIR_SELECTION_DIP_DESC"
+				value = 1
+			}
+			add = {
+				desc = "HEIR_SELECTION_MIL_DESC"
+				value = 1
+			}
+			add = {
+				desc = "HEIR_SELECTION_OLDER_HEIR_DESC"
+				value = 1
+			}
+		}
+	}
+
+	modifier = {
+		care_about_producing_heirs = yes
+	}
+
+	# ---- 只在四类羁縻属国（或南天朝改制过的成员国）的共和政体下出现/生效 ----
+	potential = {
+		government_type = government_type:republic
+		OR = {
+			AND = {
+				is_subject = yes
+				OR = {
+					is_subject_type = duhufu
+					is_subject_type = xuanweisi
+					is_subject_type = xunjiansi
+					is_subject_type = tuozhisi
+				}
+			}
+			# 南天朝「改为天朝总督政体」行动改制过的成员国（非属国亦适用）
+			has_variable = nan_celestial_governor
+		}
+	}
+}

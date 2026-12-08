@@ -1,0 +1,162 @@
+﻿# ===== 大宋局势「人定胜天」专用脚本触发器 =====
+# 设计稿 §2 / §3.1（tools/_staging/aosong_tianren_plan.md）
+#
+# 三个判据全部只在地点作用域使用（由 generic_actions/aosong_tianren_actions.txt
+# 的地块 select_trigger 调用）：
+#   aosong_tianren_good_allowed    —— 目标原产白名单（商品作用域）
+#   aosong_tianren_is_mineral      —— 矿产黑名单：矿脉不能改成果园（地点作用域）
+#   aosong_tianren_location_ok     —— 劳力 + 水土（地点作用域）
+
+# ---------------------------------------------------------------------------
+# 目标原产白名单：18 种
+#   15 种旧大陆农畜 = 原版 goods 里 origin_in_old_world 的 16 种去掉骆驼
+#     （骆驼只在沙漠商队路线有意义，澳洲没有；保留会让选单出现不合理的项）
+#   另加丝绸 / 茶 / 染料 3 种 —— 原版这三样没有 location_potential，
+#   水土改由 aosong_tianren_location_ok 手写（见该触发器末尾三支）。
+# 矿产天然不在表内：铁/铜/金/银/锡/铅/煤/大理石/石料/明矾/硝石/宝石/珍珠/琥珀/水银。
+# ---------------------------------------------------------------------------
+aosong_tianren_good_allowed = {
+	OR = {
+		this = goods:rice
+		this = goods:wheat
+		this = goods:millet
+		this = goods:livestock
+		this = goods:wool
+		this = goods:horses
+		this = goods:beeswax
+		this = goods:sugar
+		this = goods:cotton
+		this = goods:pepper
+		this = goods:cloves
+		this = goods:coffee
+		this = goods:wine
+		this = goods:olives
+		this = goods:saffron
+		this = goods:silk
+		this = goods:tea
+		this = goods:dyes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 矿产黑名单（地点作用域）：当前 RGO 是矿的，一律不许改种
+# 键名逐条取自原版 goods/00_raw_materials.txt；salt / clay / sand 也算矿。
+# ---------------------------------------------------------------------------
+aosong_tianren_is_mineral = {
+	OR = {
+		raw_material = goods:goods_gold
+		raw_material = goods:silver
+		raw_material = goods:gems
+		raw_material = goods:pearls
+		raw_material = goods:amber
+		raw_material = goods:mercury
+		raw_material = goods:iron
+		raw_material = goods:copper
+		raw_material = goods:tin
+		raw_material = goods:lead
+		raw_material = goods:coal
+		raw_material = goods:stone
+		raw_material = goods:marble
+		raw_material = goods:alum
+		raw_material = goods:saltpeter
+		raw_material = goods:salt
+		raw_material = goods:clay
+		raw_material = goods:sand
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 地块是否可改造（地点作用域；scope:target_good 由行动传入）
+#   ① 劳力：农民或劳工 > 2（原版 is_candidate_for_OW_good 是 > 1，
+#      本包按定案抬到 > 2，保证换过去的第一级雇工填得满）
+#   ② 水土：15 种旧大陆原产走引擎商品判定 is_goods_valid_for_location；
+#      丝绸 / 茶 / 染料三种原版无 location_potential，按下表手写
+#        丝绸：气候 tropical/subtropical/continental/mediterranean/oceanic
+#              植被 farmland/forest/woods/grasslands；地形 flatland/hills/plateau
+#        茶  ：气候 tropical/subtropical；植被 woods/forest/jungle；
+#              地形 flatland/hills/plateau/mountains
+#        染料：气候 tropical/subtropical；植被 jungle/forest/woods；
+#              地形 flatland/hills/plateau
+#   注：原版「同省同原产 < 2」只写在地块 select_trigger 的 ai_interaction_source_list 里，
+#       玩家侧选单并不拦（见 columbian_exchange.txt:110-136 与 :306-359）。
+#       本包照此口径：玩家侧不拦，避免同一判据在两个作用域读出不同结果。
+# ---------------------------------------------------------------------------
+aosong_tianren_location_ok = {
+	OR = {
+		num_pop_type:peasants > 2
+		num_pop_type:laborers > 2
+	}
+
+	OR = {
+		# 15 种：引擎原生商品水土判定
+		AND = {
+			scope:target_good = {
+				NOR = {
+					this = goods:silk
+					this = goods:tea
+					this = goods:dyes
+				}
+			}
+			is_goods_valid_for_location = scope:target_good
+		}
+		# 丝绸
+		AND = {
+			scope:target_good = { this = goods:silk }
+			OR = {
+				climate = tropical
+				climate = subtropical
+				climate = continental
+				climate = mediterranean
+				climate = oceanic
+			}
+			OR = {
+				vegetation = farmland
+				vegetation = forest
+				vegetation = woods
+				vegetation = grasslands
+			}
+			OR = {
+				topography = flatland
+				topography = hills
+				topography = plateau
+			}
+		}
+		# 茶
+		AND = {
+			scope:target_good = { this = goods:tea }
+			OR = {
+				climate = tropical
+				climate = subtropical
+			}
+			OR = {
+				vegetation = woods
+				vegetation = forest
+				vegetation = jungle
+			}
+			OR = {
+				topography = flatland
+				topography = hills
+				topography = plateau
+				topography = mountains
+			}
+		}
+		# 染料
+		AND = {
+			scope:target_good = { this = goods:dyes }
+			OR = {
+				climate = tropical
+				climate = subtropical
+			}
+			OR = {
+				vegetation = jungle
+				vegetation = forest
+				vegetation = woods
+			}
+			OR = {
+				topography = flatland
+				topography = hills
+				topography = plateau
+			}
+		}
+	}
+}

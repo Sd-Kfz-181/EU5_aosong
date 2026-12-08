@@ -1,0 +1,289 @@
+﻿###############################################################
+# 大宋「东方文艺复兴」· 脚本效果
+#
+# 两个效果：
+#   aosong_renaissance_finish_effect   告成结算（顺序见下，不可调换）
+#   aosong_renaissance_seed_effect     永久种子：已发源思潮在首都缓慢增长
+#
+# 【告成顺序铁律】
+#   ① 先给思潮（首都三门各 +100）—— 首都还在才给
+#   ② 再落 completed / exempt 变量 —— 变量即豁免开关，必须晚于思潮
+#   ③ 再发奖励与豁免传播（every_country 只跑这一次）
+#   ④ 最后清中间变量（completed / exempt 永不清；2026-11-27 改为面板行动后，
+#      started/pending/deferred/unfinished 已废弃，不再写入）
+#   反序会出现「变量落了、思潮没给」的假成功，与灾难 on_end 的「先判断后清变量」同构。
+#
+# 【种子速率】+0.5/月 = 每门约 16.7 年从 0 到 100（1.4.9 的 institution_progress 是
+#   定点数，原版 institution_progress_weak_bonus = 2.5 即小数先例）。
+#   18 门逐一判定：先在世界上发源（institution:X = { has_spawned = yes }），
+#   且首都该门未满 100，才加。
+###############################################################
+
+# ===== 告成结算 =====
+# ⛔ 2026-11-27 修（重复触发 bug）：原先本效果末尾会 remove_variable s1~s5，
+#   而六个面板行动的 allow 只认 s1~s5 —— 于是告成当刻「求遗书」重新变为可点，
+#   面板显示 6/6 却能把六步再走一遍（实测可无限刷，奖励与豁免重复叠加）。
+#   现在两层保险：
+#     · 整段包一层「未告成」闸门：completed 已在时直接空转，重复调用也无害；
+#     · s1~s5 一律保留为「已完成」标记，不再清除（作废路径走 abandon_effect）。
+aosong_renaissance_finish_effect = {
+	if = {
+		limit = { NOT = { has_variable = aosong_renaissance_completed } }
+
+		# ① 首都三门各 +100（文艺复兴时代的三门：文艺复兴 / 银行 / 职业军队）
+		if = {
+			limit = { exists = capital }
+			capital ?= {
+				change_institution_progress = { type = institution:renaissance value = 100 }
+				change_institution_progress = { type = institution:banking value = 100 }
+				change_institution_progress = { type = institution:professional_armies value = 100 }
+			}
+		}
+
+		# ② 终态变量
+		set_variable = { name = aosong_renaissance_completed value = yes }
+		set_variable = { name = aosong_renaissance_exempt value = yes }
+
+		# ③ 奖励：六议合并后的唯一永久勋章 + 二十年「文运」（mode = replace：万一被重复触发也不叠加）
+		add_country_modifier = {
+			modifier = aosong_renaissance_legacy
+			months = -1
+			mode = replace
+		}
+		add_country_modifier = {
+			modifier = aosong_renaissance_wenyun
+			years = 20
+			mode = replace
+		}
+
+		# ③-b 豁免传播：全体宋文化国家（含南洋宋文化诸国与日后分封者）
+		every_country = {
+			limit = {
+				culture = culture:song_culture
+			}
+			set_variable = { name = aosong_renaissance_exempt value = yes }
+		}
+
+		# ④ 中间变量保留 —— 见本块开头说明：删掉会让六步链重新可点。
+	}
+}
+
+# ===== 永久种子：已发源思潮在首都缓慢增长 =====
+aosong_renaissance_seed_effect = {
+	# W1 兜底：即便子 on_action 的 trigger 因跨文件合并未被评估，这里也只在告成后才灌
+	if = {
+		limit = { has_variable = aosong_renaissance_completed }
+	# ---- age_1 ----
+	if = {
+		limit = { institution:feudalism = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:feudalism < 100 }
+				change_institution_progress = { type = institution:feudalism value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:legalism = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:legalism < 100 }
+				change_institution_progress = { type = institution:legalism value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:meritocracy = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:meritocracy < 100 }
+				change_institution_progress = { type = institution:meritocracy value = 0.5 }
+			}
+		}
+	}
+
+	# ---- age_2 ----
+	if = {
+		limit = { institution:renaissance = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:renaissance < 100 }
+				change_institution_progress = { type = institution:renaissance value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:banking = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:banking < 100 }
+				change_institution_progress = { type = institution:banking value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:professional_armies = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:professional_armies < 100 }
+				change_institution_progress = { type = institution:professional_armies value = 0.5 }
+			}
+		}
+	}
+
+	# ---- age_3 ----
+	if = {
+		limit = { institution:new_world = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:new_world < 100 }
+				change_institution_progress = { type = institution:new_world value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:printing_press = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:printing_press < 100 }
+				change_institution_progress = { type = institution:printing_press value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:pike_and_shot = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:pike_and_shot < 100 }
+				change_institution_progress = { type = institution:pike_and_shot value = 0.5 }
+			}
+		}
+	}
+
+	# ---- age_4 ----
+	if = {
+		limit = { institution:confessionalism = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:confessionalism < 100 }
+				change_institution_progress = { type = institution:confessionalism value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:global_trade = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:global_trade < 100 }
+				change_institution_progress = { type = institution:global_trade value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:artillery_institution = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:artillery_institution < 100 }
+				change_institution_progress = { type = institution:artillery_institution value = 0.5 }
+			}
+		}
+	}
+
+	# ---- age_5 ----
+	if = {
+		limit = { institution:manufactories = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:manufactories < 100 }
+				change_institution_progress = { type = institution:manufactories value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:scientific_revolution = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:scientific_revolution < 100 }
+				change_institution_progress = { type = institution:scientific_revolution value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:military_revolution = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:military_revolution < 100 }
+				change_institution_progress = { type = institution:military_revolution value = 0.5 }
+			}
+		}
+	}
+
+	# ---- age_6 ----
+	if = {
+		limit = { institution:enlightenment = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:enlightenment < 100 }
+				change_institution_progress = { type = institution:enlightenment value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:industrialization = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:industrialization < 100 }
+				change_institution_progress = { type = institution:industrialization value = 0.5 }
+			}
+		}
+	}
+	if = {
+		limit = { institution:levee_en_masse = { has_spawned = yes } }
+		capital ?= {
+			if = {
+				limit = { institution_progress:levee_en_masse < 100 }
+				change_institution_progress = { type = institution:levee_en_masse value = 0.5 }
+			}
+		}
+	}
+	}
+}
+
+# ===== 面板进度：0~6（灾难面板「文教改革」卡直接读）=====
+aosong_renaissance_update_progress = {
+	set_variable = { name = aosong_wenjiao_steps value = 0 }
+	if = {
+		limit = { has_variable = aosong_renaissance_s1 }
+		change_variable = { name = aosong_wenjiao_steps add = 1 }
+	}
+	if = {
+		limit = { has_variable = aosong_renaissance_s2 }
+		change_variable = { name = aosong_wenjiao_steps add = 1 }
+	}
+	if = {
+		limit = { has_variable = aosong_renaissance_s3 }
+		change_variable = { name = aosong_wenjiao_steps add = 1 }
+	}
+	if = {
+		limit = { has_variable = aosong_renaissance_s4 }
+		change_variable = { name = aosong_wenjiao_steps add = 1 }
+	}
+	if = {
+		limit = { has_variable = aosong_renaissance_s5 }
+		change_variable = { name = aosong_wenjiao_steps add = 1 }
+	}
+	if = {
+		limit = { has_variable = aosong_renaissance_completed }
+		set_variable = { name = aosong_wenjiao_steps value = 6 }
+	}
+}
+
+# ===== 作废：灾难失败时清掉文教进度（本局不得再启）=====
+aosong_renaissance_abandon_effect = {
+	remove_variable = aosong_renaissance_s1
+	remove_variable = aosong_renaissance_s2
+	remove_variable = aosong_renaissance_s3
+	remove_variable = aosong_renaissance_s4
+	remove_variable = aosong_renaissance_s5
+	set_variable = { name = aosong_wenjiao_steps value = 0 }
+}

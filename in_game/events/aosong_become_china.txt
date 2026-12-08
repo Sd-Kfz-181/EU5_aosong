@@ -108,6 +108,10 @@ aosong_become_china.1 = {
 		# 外表一仍大宋之旧：国号「宋」、大宋国旗、大宋地图色、形容词「宋」
 		change_tag_cosmetic = { tag = GSG }
 
+		# 【2026-11-29】change_tag_cosmetic 内部的 change_country_flag = GSG 会把旗键
+		#   重置回开局龙旗；玩家若已用常驻决议选过金线金盘/白线白盘，这里按变量刷回来。
+		aosong_apply_country_flag = yes
+
 		add_stability = stability_ultimate_bonus
 		add_prestige = prestige_extreme_bonus
 	}

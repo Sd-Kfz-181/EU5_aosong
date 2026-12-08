@@ -1,4 +1,4 @@
-﻿# 南渡之初百务草创，开局只保留最低限度的能立国的架构；
+# 南渡之初百务草创，开局只保留最低限度的能立国的架构；
 # 其余改革与「澳宋专属法度」全部改为由历史事件逐步解锁
 # （见 in_game/events/AOSONG_DHE/AOSONG_restoration.txt）。
 # 这里的每一项都与那份事件文件一一对应，改动时两边要同步。
@@ -66,6 +66,8 @@ government = {
 	privilege = {
 		#Nobles
 		nobles_land_rights
+		scholar_officials
+		nobility_council
 		
 		
 		

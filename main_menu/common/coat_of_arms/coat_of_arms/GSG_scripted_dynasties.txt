@@ -1,4 +1,4 @@
-GSG_zhao_dynasty = { # 赵宋皇族
+﻿GSG_zhao_dynasty = { # 赵宋皇族
 	pattern = "pattern_solid.dds"
 	color1 = "red_secondary"
 	color2 = "white"

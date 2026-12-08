@@ -1,0 +1,194 @@
+﻿###############################################################
+# 思潮减速（2026-11-27 建，2026-11-28 按用户定值重设档位）
+#
+# 目标：澳宋抢到/接纳的思潮，不应让旧大陆各地立刻跟进；科技差距要拉得开。
+#
+#   · 土耳其（turkish_culture）        ：-0.15（单独一档，不叠其他档）
+#   · 北非 + 中东                      ：-0.15（2026-11-28 按用户「都统一减15」）
+#   · 亚洲其余地区                     ：-0.50
+#   · 撒哈拉以南非洲（北非以外）        ：-0.80
+#   · 美洲土著                         ：-1.00（彻底停滞）
+#   · 宋文化（culture:song_culture）   ：先按亚洲档 −0.50，完成「东方文艺复兴」后豁免
+#
+# 2026-11-28 用户定值：亚洲 −50% / 美洲土著 −100% / 北非与中东 −15% /
+#   北非以外的非洲 −80%。土耳其与北非中东现在同值 −15%，仍保留独立块，
+#   以后要单调土耳其不用动中东/北非。
+#
+# 说明：
+#   - 豁免用 `NOT = { has_variable = aosong_renaissance_exempt }`（2026-11-27 用户定）：
+#     该变量由事件链告成时设置（events\aosong_renaissance.txt 的 .6），
+#     并同时发给全体宋文化国家（scripted_effects\aosong_renaissance_effects.txt）。
+#     未完成之前，宋文化国家按文化组落入「亚洲其余 −0.50」档，与其他东亚国家同档 ——
+#     这正是「东方文艺复兴」要挣的那张门票。
+#   - 判定写法 `culture = { has_culture_group = culture_group:X }` 是原版国家
+#     作用域的标准写法（casus_belli\unify_china.txt:34、advances\region_*.txt）。
+#   - 一个文化可属多个组（song_culture = chinese_group + confucian_group；
+#     korean_culture 属 confucian_group），所以「亚洲其余」用 OR 收组，
+#     并排除中东/北非组与土耳其，避免同一国家叠两层。
+#   - 美洲土著用 culture 级触发器 is_culture_native_american（原版
+#     generic_actions\columbian_exchange.txt:495 同款），覆盖全部土著文化组。
+#   - 非洲档的两个排除是必需的：godala / lamtuna / messufa 三个撒哈拉柏柏尔文化
+#     同时属 amazigh_group + maghrebi_group + west_african_group，不排除会同时命中
+#     「北非中东 −0.20」与「非洲 −0.80」，叠成 −1.00。它们是北非文化，判给 −0.20 档。
+#   - 三个无文化组的非洲文化（nubian / funj_culture / tunjur_culture，均在
+#     cultures\horn_of_africa.txt）单独点名，否则苏丹一带完全不吃减速；
+#     coptic_culture（cultures\egypt.txt）无文化组，按埃及归入北非中东档。
+#   - category = country + global_institution_growth_modifier 是原版已有组合
+#     （auto_modifiers\catholic_church.txt:129/141/153 有 -0.05/-0.10/-0.175 先例），
+#     零原版文件覆盖。
+#   - 引擎没有「按单个思潮」的增速修正（modifier_type_definitions 只有
+#     institution_growth / local_institution_growth_modifier /
+#     global_institution_growth_modifier / promote_institution_chance 四个键，
+#     全部作用于该国/该地的所有思潮），故本文件无法只豁免某一门思潮。
+#
+# 调参：各档数值直接改下面的 global_institution_growth_modifier。
+###############################################################
+
+# ── 土耳其：单独小档（不参与「亚洲其余」的 -0.50）──────────────
+aosong_institution_brake_turkish = {
+	category = country
+
+	potential_trigger = {
+		NOT = { has_variable = aosong_renaissance_exempt }
+		culture = { this = culture:turkish_culture }
+	}
+
+	global_institution_growth_modifier = -0.15
+}
+
+# ── 北非 + 中东：小幅度（与土耳其同值 −0.15）────────────────────
+aosong_institution_brake_mideast_north_africa = {
+	category = country
+
+	potential_trigger = {
+		NOT = { has_variable = aosong_renaissance_exempt }
+		culture = {
+			OR = {
+				has_culture_group = culture_group:arabian_group
+				has_culture_group = culture_group:arabic_group
+				has_culture_group = culture_group:iranian_group
+				has_culture_group = culture_group:maghrebi_group
+				has_culture_group = culture_group:amazigh_group
+				has_culture_group = culture_group:caucasian_group
+				# 无文化组：埃及科普特
+				this = culture:coptic_culture
+			}
+		}
+	}
+
+	global_institution_growth_modifier = -0.15
+}
+
+# ── 亚洲其余地区：较大幅度 ────────────────────────────────────
+aosong_institution_brake_asia = {
+	category = country
+
+	potential_trigger = {
+		NOT = { has_variable = aosong_renaissance_exempt }
+		culture = {
+			OR = {
+				has_culture_group = culture_group:chinese_group
+				has_culture_group = culture_group:confucian_group
+				has_culture_group = culture_group:japanese_group
+				has_culture_group = culture_group:jurchen_group
+				has_culture_group = culture_group:mongolian_group
+				has_culture_group = culture_group:tibetan_group
+				has_culture_group = culture_group:tibeto_burman_group
+				has_culture_group = culture_group:indian_group
+				has_culture_group = culture_group:indo_aryan_group
+				has_culture_group = culture_group:dravidian_group
+				has_culture_group = culture_group:nepali_group
+				has_culture_group = culture_group:thai_group
+				has_culture_group = culture_group:shan_group
+				has_culture_group = culture_group:austroasiatic_group
+				has_culture_group = culture_group:austronesian_group
+				has_culture_group = culture_group:hmong_mien_group
+				has_culture_group = culture_group:steppe_group
+				has_culture_group = culture_group:tatar_group
+				has_culture_group = culture_group:tungusic_group
+				has_culture_group = culture_group:turkic_group
+				has_culture_group = culture_group:samoyedic_group
+				has_culture_group = culture_group:ob_ugric_group
+				has_culture_group = culture_group:yukaghir_group
+				has_culture_group = culture_group:chukotko_kamchatkan_group
+			}
+		}
+		# 土耳其单列 -0.15；中东/北非单列 -0.20，均不在此档重复计
+		NOT = { culture = { this = culture:turkish_culture } }
+		# 美洲土著单列 -1.00：跨组土著（如部分南岛系）不在此档叠一层
+		NOT = { culture = { is_culture_native_american = yes } }
+		NOT = {
+			culture = {
+				OR = {
+					has_culture_group = culture_group:arabian_group
+					has_culture_group = culture_group:arabic_group
+					has_culture_group = culture_group:iranian_group
+					has_culture_group = culture_group:maghrebi_group
+					has_culture_group = culture_group:amazigh_group
+					has_culture_group = culture_group:caucasian_group
+				}
+			}
+		}
+	}
+
+	global_institution_growth_modifier = -0.50
+}
+
+# ── 撒哈拉以南非洲（北非以外）：大幅度 ────────────────────────
+# 22 个非洲文化组 + 3 个无文化组的非洲文化（苏丹一带）。
+# 排除 maghrebi / amazigh：三个撒哈拉柏柏尔文化同时属 west_african_group，
+# 不排除会与「北非中东 −0.20」叠成 −1.00。
+aosong_institution_brake_africa = {
+	category = country
+
+	potential_trigger = {
+		NOT = { has_variable = aosong_renaissance_exempt }
+		culture = {
+			OR = {
+				has_culture_group = culture_group:west_african_group
+				has_culture_group = culture_group:atlantic_group
+				has_culture_group = culture_group:kru_group
+				has_culture_group = culture_group:kwa_group
+				has_culture_group = culture_group:volta_niger_group
+				has_culture_group = culture_group:bantu_group
+				has_culture_group = culture_group:central_african_group
+				has_culture_group = culture_group:nilotic_group
+				has_culture_group = culture_group:nilosahelian_group
+				has_culture_group = culture_group:cushitic_group
+				has_culture_group = culture_group:ethiopian_group
+				has_culture_group = culture_group:khoisan_group
+				has_culture_group = culture_group:east_african_coast_group
+				has_culture_group = culture_group:east_african_nomad_group
+				has_culture_group = culture_group:great_lakes_kingdoms_group
+				has_culture_group = culture_group:nguni_group
+				has_culture_group = culture_group:sotho_tswana_group
+				has_culture_group = culture_group:shona_group
+				has_culture_group = culture_group:kongo_group
+				has_culture_group = culture_group:luba_group
+				has_culture_group = culture_group:chokwe_group
+				has_culture_group = culture_group:malagasy_group
+				# 无文化组：苏丹一带
+				this = culture:nubian
+				this = culture:funj_culture
+				this = culture:tunjur_culture
+			}
+			# 北非柏柏尔文化归 −0.20 档，避免叠加
+			NOT = { has_culture_group = culture_group:maghrebi_group }
+			NOT = { has_culture_group = culture_group:amazigh_group }
+		}
+	}
+
+	global_institution_growth_modifier = -0.80
+}
+
+# ── 美洲土著：彻底停滞 ────────────────────────────────────────
+aosong_institution_brake_native_america = {
+	category = country
+
+	potential_trigger = {
+		NOT = { has_variable = aosong_renaissance_exempt }
+		culture = { is_culture_native_american = yes }
+	}
+
+	global_institution_growth_modifier = -1.00
+}

@@ -1,0 +1,48 @@
+﻿# ============================================================
+# 天朝总督（aosong_celestial_governor）
+#
+# 2026-12-02 用户定：四类羁縻属国（都护府 / 宣慰司 / 巡检司 / 经略司）
+# 「默认自带天朝总督政府改革」，给三项：
+#   · 加同化     global_pop_assimilation_speed_modifier
+#   · 加异端容忍 tolerance_heretic（全国；原版同款用法见
+#                government_reforms\common.txt:9 等，取值 1~2 是原版常规档）
+#   · 加整合速度 global_integration_speed_modifier
+#   原第二轮稿的 location_modifier { local_unrest = -0.05 } 已按用户要求撤除。
+#
+# 两条获得路径（potential 两臂对应）：
+#   一 · 四司本身 —— subject type 的 on_enable / on_monthly
+#        （scripted_effects\zz_aosong_subject_republic.txt）用 add_reform 直接授予，
+#        不靠解锁、不进普通国家的可选列表；解除属国时 on_disable 里收掉。
+#   二 · 南天朝「改为天朝总督政体」行动（generic_actions\aosong_nan_tianchao.txt
+#        的 aosong_nan_adopt_celestial_governor）——
+#        对同文同教的成员国施行，先打 nan_celestial_governor 变量再改政体/授改革；
+#        变量分支让本项在 add_reform 那一刻 potential 即为真（不依赖引擎是否校验）。
+#
+# government_reform_slots = 1：自备一格，避免顶掉属国原有的改革
+#   （同 GSG_reforms.txt 的 zhongshumengxia，换制时不再凭空少一格）。
+# ============================================================
+aosong_celestial_governor = {
+	unique = yes
+	icon = soyurghal_governor_reform
+
+	potential = {
+		OR = {
+			is_subject_type = duhufu
+			is_subject_type = xuanweisi
+			is_subject_type = xunjiansi
+			is_subject_type = tuozhisi
+			# 南天朝「改为天朝总督政体」行动授予的成员国
+			AND = {
+				has_variable = nan_celestial_governor
+				government_type = government_type:republic
+			}
+		}
+	}
+
+	country_modifier = {
+		global_pop_assimilation_speed_modifier = 0.15	# 人口同化速度 +15%
+		tolerance_heretic = 1						# 异端容忍度 +1（全国）
+		global_integration_speed_modifier = 0.20		# 整合速度 +20%
+		government_reform_slots = 1
+	}
+}

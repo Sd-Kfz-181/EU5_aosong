@@ -1,0 +1,305 @@
+﻿# 澳宋通用属国 ensign：9 种排布结构（2026-11-29；底本 EU5 1.4.9）
+#
+# 设计单位是「元素的位置 / 数量 / 层级 / 组合方式」，不是某一个图案：
+# 每套结构的几何与层级固定，具体贴图与配色在各自槽位的素材池里随机
+# （texture = list / colorN = list，池定义见 template_lists\zz_aosong_emblem_lists.txt）。
+# 原版同构参考：英国殖民领 ensign（template_colonial_ensign_canton /
+# _badge / _metal / _coa_canton / _cross_*）、葡式边框与五点簇、
+# 双徽纵列与斜带，均在 main_menu\common\coat_of_arms\coat_of_arms\00_random_countries.txt。
+#
+# 每套最后的 ce_solid 是 0.25/0.25、0.54 的金色角标框：引擎随后叠
+# GSG_dragon_canton。除该框与下横带外，所有元素限制在 x >= 0.52；
+# 下横带只在 y >= 0.75，故都不侵入左上象限。
+# 旧 A–G 七套（纯色 + 中央单徽记）已删除：结构上等于本文件的 fly_charge，
+# 且从未随任何版本发布，无存档兼容问题。
+
+template = {
+	# 01 / 基线：右侧单个大徽记。仿 template_colonial_ensign_canton。
+	template_aosong_ensign_fly_charge = {
+		pattern = "pattern_solid.dds"
+		color1 = list "aosong_ensign_field_colors"
+		color2 = list "aosong_ensign_metal_colors"
+		color3 = list "aosong_ensign_ink_colors"
+		color4 = "yellow"
+
+		colored_emblem = {
+			texture = list "aosong_ensign_large_charges"
+			color1 = color2
+			color2 = color2
+			color3 = color3
+			instance = { position = { 0.76 0.50 } scale = { 0.48 0.48 } }
+		}
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color4
+			instance = { position = { 0.25 0.25 } scale = { 0.54 0.54 } }
+		}
+	}
+
+	# 02 / 同心圆环 + 单个大徽记；圆环是结构层，不是徽记换皮。
+	template_aosong_ensign_ring_charge = {
+		pattern = "pattern_solid.dds"
+		color1 = list "aosong_ensign_field_colors"
+		color2 = list "aosong_ensign_metal_colors"
+		color3 = list "aosong_ensign_ink_colors"
+		color4 = "yellow"
+
+		colored_emblem = {
+			texture = "ce_circle.dds"
+			color1 = color2
+			instance = { position = { 0.76 0.50 } scale = { 0.48 0.48 } }
+		}
+		colored_emblem = {
+			texture = "ce_circle.dds"
+			color1 = color1
+			instance = { position = { 0.76 0.50 } scale = { 0.39 0.39 } }
+		}
+		colored_emblem = {
+			texture = list "aosong_ensign_badge_charges"
+			color1 = color2
+			color2 = color2
+			color3 = color3
+			instance = { position = { 0.76 0.50 } scale = { 0.29 0.29 } }
+		}
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color4
+			instance = { position = { 0.25 0.25 } scale = { 0.54 0.54 } }
+		}
+	}
+
+	# 04 / 一条右侧竖带承载一个反色大徽记。
+	template_aosong_ensign_pale_charge = {
+		pattern = "pattern_solid.dds"
+		color1 = list "aosong_ensign_field_colors"
+		color2 = list "aosong_ensign_metal_colors"
+		color3 = list "aosong_ensign_ink_colors"
+		color4 = "yellow"
+
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color2
+			instance = { position = { 0.78 0.50 } scale = { 0.30 1.00 } }
+		}
+		colored_emblem = {
+			texture = list "aosong_ensign_large_charges"
+			color1 = color3
+			color2 = color3
+			color3 = color2
+			instance = { position = { 0.78 0.50 } scale = { 0.34 0.34 } }
+		}
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color4
+			instance = { position = { 0.25 0.25 } scale = { 0.54 0.54 } }
+		}
+	}
+
+	# 05 / 下横带 + 上移圆牌 + 横带三饰物；纵向分区与横向重复同时存在。
+	template_aosong_ensign_base_badge = {
+		pattern = "pattern_solid.dds"
+		color1 = list "aosong_ensign_field_colors"
+		color2 = list "aosong_ensign_metal_colors"
+		color3 = list "aosong_ensign_ink_colors"
+		color4 = "yellow"
+
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color2
+			instance = { position = { 0.50 0.84 } scale = { 1.00 0.18 } }
+		}
+		colored_emblem = {
+			texture = "ce_circle.dds"
+			color1 = color2
+			instance = { position = { 0.76 0.35 } scale = { 0.48 0.48 } }
+		}
+		colored_emblem = {
+			texture = "ce_circle.dds"
+			color1 = color3
+			instance = { position = { 0.76 0.35 } scale = { 0.39 0.39 } }
+		}
+		colored_emblem = {
+			texture = list "aosong_ensign_badge_charges"
+			color1 = color2
+			color2 = color2
+			color3 = color2
+			instance = { position = { 0.76 0.35 } scale = { 0.25 0.25 } }
+		}
+		colored_emblem = {
+			texture = list "aosong_ensign_band_ornaments"
+			color1 = color3
+			color2 = color3
+			color3 = color3
+			instance = { position = { 0.60 0.84 } scale = { 0.12 0.12 } }
+			instance = { position = { 0.76 0.84 } scale = { 0.12 0.12 } }
+			instance = { position = { 0.92 0.84 } scale = { 0.12 0.12 } }
+		}
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color4
+			instance = { position = { 0.25 0.25 } scale = { 0.54 0.54 } }
+		}
+	}
+
+	# 06 / 右半旗十字 + 四个象限小徽；十字由两个矩形实例组成。
+	template_aosong_ensign_cross_four = {
+		pattern = "pattern_solid.dds"
+		color1 = list "aosong_ensign_field_colors"
+		color2 = list "aosong_ensign_metal_colors"
+		color3 = list "aosong_ensign_ink_colors"
+		color4 = "yellow"
+
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color2
+			instance = { position = { 0.76 0.50 } scale = { 0.10 1.00 } }
+			instance = { position = { 0.76 0.50 } scale = { 0.48 0.12 } }
+		}
+		colored_emblem = {
+			texture = list "aosong_ensign_small_charges"
+			color1 = color2
+			color2 = color2
+			color3 = color2
+			instance = { position = { 0.63 0.23 } scale = { 0.15 0.15 } }
+			instance = { position = { 0.89 0.23 } scale = { 0.15 0.15 } }
+			instance = { position = { 0.63 0.77 } scale = { 0.15 0.15 } }
+			instance = { position = { 0.89 0.77 } scale = { 0.15 0.15 } }
+		}
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color4
+			instance = { position = { 0.25 0.25 } scale = { 0.54 0.54 } }
+		}
+	}
+
+	# 08 / 深色圆牌与金属外环中并置两个独立小徽记。
+	template_aosong_ensign_ring_twin = {
+		pattern = "pattern_solid.dds"
+		color1 = list "aosong_ensign_field_colors"
+		color2 = list "aosong_ensign_metal_colors"
+		color3 = list "aosong_ensign_ink_colors"
+		color4 = "yellow"
+
+		colored_emblem = {
+			texture = "ce_circle.dds"
+			color1 = color2
+			instance = { position = { 0.76 0.50 } scale = { 0.48 0.48 } }
+		}
+		colored_emblem = {
+			texture = "ce_circle.dds"
+			color1 = color3
+			instance = { position = { 0.76 0.50 } scale = { 0.39 0.39 } }
+		}
+		colored_emblem = {
+			texture = list "aosong_ensign_twin_charges"
+			color1 = color2
+			color2 = color2
+			color3 = color2
+			instance = { position = { 0.67 0.50 } scale = { 0.18 0.18 } }
+		}
+		colored_emblem = {
+			texture = list "aosong_ensign_twin_charges"
+			color1 = color2
+			color2 = color2
+			color3 = color2
+			instance = { position = { 0.85 0.50 } scale = { 0.18 0.18 } }
+		}
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color4
+			instance = { position = { 0.25 0.25 } scale = { 0.54 0.54 } }
+		}
+	}
+
+	# 09 / 原版斜带 ordinary 压缩在右半旗 + 带上一枚反色徽记。
+	template_aosong_ensign_bend_charge = {
+		pattern = "pattern_solid.dds"
+		color1 = list "aosong_ensign_field_colors"
+		color2 = list "aosong_ensign_metal_colors"
+		color3 = list "aosong_ensign_ink_colors"
+		color4 = "yellow"
+
+		colored_emblem = {
+			texture = "ce_bend.dds"
+			color1 = color2
+			color2 = color2
+			color3 = color2
+			instance = { position = { 0.76 0.50 } scale = { 0.48 1.00 } }
+		}
+		colored_emblem = {
+			texture = list "aosong_ensign_large_charges"
+			color1 = color3
+			color2 = color3
+			color3 = color2
+			instance = { position = { 0.78 0.50 } scale = { 0.32 0.32 } }
+		}
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color4
+			instance = { position = { 0.25 0.25 } scale = { 0.54 0.54 } }
+		}
+	}
+
+	# 10 / 盾框 + 盾形内徽；仿 template_colonial_ensign_coa_canton 的双层盾徽。
+	template_aosong_ensign_shield_badge = {
+		pattern = "pattern_solid.dds"
+		color1 = list "aosong_ensign_field_colors"
+		color2 = list "aosong_ensign_metal_colors"
+		color3 = list "aosong_ensign_ink_colors"
+		color4 = "yellow"
+
+		colored_emblem = {
+			texture = "ce_shield_frame.dds"
+			color1 = color3
+			color2 = color2
+			color3 = color2
+			instance = { position = { 0.76 0.525 } scale = { 0.48 0.48 } }
+		}
+		colored_emblem = {
+			texture = list "aosong_ensign_shield_charges"
+			color1 = color2
+			color2 = color2
+			color3 = color2
+			instance = { position = { 0.76 0.51 } scale = { 0.34 0.34 } }
+		}
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color4
+			instance = { position = { 0.25 0.25 } scale = { 0.54 0.54 } }
+		}
+	}
+
+	# 11 / 中央大徽 + 四小徽环绕；无十字，靠五点簇形成轮廓。
+	template_aosong_ensign_orbit_four = {
+		pattern = "pattern_solid.dds"
+		color1 = list "aosong_ensign_field_colors"
+		color2 = list "aosong_ensign_metal_colors"
+		color3 = list "aosong_ensign_ink_colors"
+		color4 = "yellow"
+
+		colored_emblem = {
+			texture = list "aosong_ensign_large_charges"
+			color1 = color2
+			color2 = color2
+			color3 = color3
+			instance = { position = { 0.76 0.50 } scale = { 0.34 0.34 } }
+		}
+		colored_emblem = {
+			texture = list "aosong_ensign_small_charges"
+			color1 = color2
+			color2 = color2
+			color3 = color2
+			instance = { position = { 0.59 0.18 } scale = { 0.14 0.14 } }
+			instance = { position = { 0.93 0.18 } scale = { 0.14 0.14 } }
+			instance = { position = { 0.59 0.82 } scale = { 0.14 0.14 } }
+			instance = { position = { 0.93 0.82 } scale = { 0.14 0.14 } }
+		}
+		colored_emblem = {
+			texture = "ce_solid.dds"
+			color1 = color4
+			instance = { position = { 0.25 0.25 } scale = { 0.54 0.54 } }
+		}
+	}
+}
+
+# 各槽位独立建池：改变某个池只会改变该位置的素材，不会改变排布结构。

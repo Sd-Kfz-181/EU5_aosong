@@ -1,0 +1,66 @@
+﻿# ============================================================
+# 澳宋 · 宝船下西洋（2026-12-07）
+#
+# 复用原版 expedition_types\treasure_fleet.txt 那一整套真实远征：
+# 从母港出发、沿航线逐港停靠、逐港事件、送礼换威望与朝贡、返航结算。
+#
+# 为什么自己写「开启」而不用原版 enable_treasure_voyages：
+#   原版那个效果会同时建一张**全世界共用**的 treasure_voyage_areas 区域表，
+#   而大明「远航时代结束」事件（treasure_fleet_events.2）关航时会把这张表
+#   整表清空（只删自己的 enabled_treasure_voyages）。大宋若正依赖这张表，
+#   行动就会变成「无可选区域」。故拆成三件事：
+#     · aosong_build_treasure_voyage_areas —— 只建表（可反复补建）
+#     · aosong_enable_treasure_voyages     —— 给资格 + 建表
+#     · aosong_disable_treasure_voyages    —— 只收回资格，不动表
+# ============================================================
+
+aosong_build_treasure_voyage_areas = {
+	every_area = {
+		limit = {
+			is_area_coastal_sea = yes
+			OR = {
+				sub_continent = sub_continent:south_east_asia
+				sub_continent = sub_continent:east_africa
+				sub_continent = sub_continent:south_asia
+				sub_continent = sub_continent:middle_east
+			}
+			NOR = {
+				region = region:anatolia_region
+				region = region:crescent_region
+			}
+		}
+		add_to_global_variable_list = {
+			name = treasure_voyage_areas
+			target = this
+		}
+	}
+}
+
+aosong_enable_treasure_voyages = {
+	custom_tooltip = aosong_able_to_send_treasure_voyages
+	set_variable = enabled_treasure_voyages
+	if = {
+		limit = {
+			NOT = { has_global_variable_list = treasure_voyage_areas }
+		}
+		aosong_build_treasure_voyage_areas = yes
+	}
+}
+
+# 月度兜底：有资格但表被别家清掉了就补回来（正常路径一个月即止）
+aosong_ensure_treasure_voyage_areas = {
+	if = {
+		limit = {
+			has_variable = enabled_treasure_voyages
+			NOT = { has_global_variable_list = treasure_voyage_areas }
+		}
+		aosong_build_treasure_voyage_areas = yes
+	}
+}
+
+# 只收回资格。表是纯地理数据（沿海区域清单），留着对谁都无害，
+# 故不跟着清 —— 否则会重演原版 .2 扫掉别家区域表的坑。
+aosong_disable_treasure_voyages = {
+	custom_tooltip = aosong_unable_to_send_treasure_voyages
+	remove_variable = enabled_treasure_voyages
+}

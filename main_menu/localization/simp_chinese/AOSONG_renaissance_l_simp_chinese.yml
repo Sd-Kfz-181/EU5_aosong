@@ -1,0 +1,30 @@
+﻿l_simp_chinese:
+
+ # ==========================================================
+ # 澳宋「兴复绝学」· 南渡危局第二战线（面板六个行动）
+ # generic_actions/aosong_renaissance_actions.txt
+ # main_menu/common/static_modifiers/AOSONG_renaissance.txt
+ #
+ # 文案口径（2026-11-27）：正文不出现「东方文艺复兴」；宋人自称「兴复绝学」「东文馆」。
+ # ==========================================================
+
+ # ---- 六个行动 ----
+ aosong_qiuyishu: "求遗书"
+ aosong_qiuyishu_desc: "募献书者，循海舶访故家，校异同、补脱简。须先在国都建成架阁库。代价：正统 −5、稳定 −2.5。"
+ aosong_fujiangxue: "复讲学"
+ aosong_fujiangxue_desc: "仿稷下遗意，九流各置讲席；来者不论门第，所言必问其用。须先建国子监。代价：稳定 −2.5、教士满意度 −0.10。"
+ aosong_fujiangxue_need_guozijian_tt: "国都须先建国子监。\n国子监须待「肇建文庙」事件（须国都已有官学）后方可兴建。"
+ aosong_guanxiang: "观象制器"
+ aosong_guanxiang_desc: "合阴阳之历算与墨者之绳墨：正历以授农时，制器以固城垒。须先建司天监。代价：稳定 −2.5、市民满意度 −0.05。"
+ aosong_mingzheng: "名实有征"
+ aosong_mingzheng_desc: "会名家、法家、杂家之说，辨名物、考制度，使名皆有实指。须先建博古院。代价：正统 −5、教士满意度 −0.10。"
+ aosong_jiuyi: "九译通辞"
+ aosong_jiuyi_desc: "选通译，习诸夷语言，译其国书与市则，兼遣使通好。须先建四方馆。代价：正统 −5、稳定 −2.5。"
+ aosong_jiuliuhuacheng: "九流化成"
+ aosong_jiuliuhuacheng_desc: "五议既备，诸子各尽其用：兵农财用皆有可守之法。须晚于文艺复兴时代开始（1342 年）。国都即刻得三门思潮各 100%（文艺复兴、银行、职业军队），全宋文化获思潮减速豁免；此后凡有思潮发源，国都每月自长。告成后获永久国策「兴复绝学」（六议之功并作一条）。"
+
+ # ---- 两条修正（2026-11-27 六合一：原六条阶段 buff 已合并为「兴复绝学」） ----
+ STATIC_MODIFIER_NAME_aosong_renaissance_legacy: "兴复绝学"
+ STATIC_MODIFIER_DESC_aosong_renaissance_legacy: "六议既备：遗经复明、讲席重开、历算验天、名物考实、殊方通译，兵农财用皆有可守之法。"
+ STATIC_MODIFIER_NAME_aosong_renaissance_wenyun: "文运既开"
+ STATIC_MODIFIER_DESC_aosong_renaissance_wenyun: "绝学颁于学宫，新说传布益速，四方承学之费亦省。"

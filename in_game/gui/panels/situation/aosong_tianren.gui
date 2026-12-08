@@ -1,0 +1,47 @@
+# ==============================================================
+# 澳宋「人定胜天」局势面板（最小覆盖）
+#
+# 基准：原版 gui/panels/situation/columbian_exchange.gui（同样是「啥都不改」的最小面板），
+#       默认版式由同目录 common.gui 的 type situation_panel 提供：
+#         · 头图  —— [GetSituationIllustration(局势)]，即
+#                    gfx/interface/illustrations/situation/aosong_tianren.dds
+#         · 行动区 —— situations_actions 模板自动列出本局势可用的 generic_actions
+#                    （即 aosong_tianren_reclaim，见 generic_action_ai_lists 登记）
+#
+# 本文件只做三件事：
+#   ① 右侧表头显示「已改造地块」计数（读局势变量 aosong_tianren_count）
+#   ② 副标题区留空
+#   ③ 结局提示块留空 —— 本局势 can_end 恒假、永不结束，没有结局文案可读
+# ==============================================================
+situation_panel = {
+
+	##################################### TOP HEADER #####################################
+
+	blockoverride "situation_header_right" {
+		expand = {}
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = right|nobaseline
+				text = "aosong_tianren_count"
+				default_format = "#subtle_name"
+			}
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = right|nobaseline
+				fontsize = 13
+				text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_tianren_count').GetValue]"
+			}
+		}
+	}
+
+	##################################### SUBHEADER #####################################
+
+	blockoverride "situation_subheader_content" {}
+
+	##################################### MAIN CONTENT #####################################
+
+	blockoverride "situation_panel_outcome_hint" {}
+	blockoverride "situation_panel_main_content" {}
+}

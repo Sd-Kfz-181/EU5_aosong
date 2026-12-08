@@ -1,0 +1,9 @@
+﻿# 2026-11-27 自用版新增：镇级港模板。
+# 原版 korean_city_port 是城级 27 栋建筑，挂 town 等级会把城级配置塞进集镇；
+# 这里用 copy_from 继承 korea_town（镇级 13 栋）再追加 wharf
+# （wharf 的 town = yes，允许镇级），供 07b_aosong_cities_and_buildings.txt
+# 的 4 个港城使用。town_setups 的 copy_from 是「基础模板 + 增量」语义。
+aosong_town_port = {
+	copy_from = korea_town
+	wharf = 1
+}

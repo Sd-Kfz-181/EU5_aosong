@@ -39,9 +39,7 @@
 # cabinet_actions/send_people_to_the_colonies.txt 的选目标写法：
 #   interaction_source_list + scope:actor.every_subject.add_to_list = source
 # 用来把候选限定为「我自己的属国」。
-# 时长与回调照 mod 自己的内阁行动惯例（days / on_fully_activated）。
-# （原注明「照 aosong_nan_reform_taxation.txt」，那份已随南天朝危机灾难一并移除，
-#   2026-10-05；此文件本身不依赖它。）
+# 时长与回调照 mod 自己的 aosong_nan_reform_taxation.txt（days / on_fully_activated）。
 #
 # 四种羁縻属国：duhufu 都护府 / xuanweisi 宣慰司 / xunjiansi 巡检司 / tuozhisi 经略司
 # ============================================================

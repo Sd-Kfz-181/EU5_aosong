@@ -1,4 +1,14 @@
 ﻿# ============================================================
+# 【我方 overlay 改动 · 2026-11-27】行动自动化回退
+#   底本把五个组织行动（颁敕 / 开科 / 整饬铨选 / 加强六部 / 免贡）
+#   写成了 automation_tick = monthly + automation_tick_frequency = 3 +
+#   player_automated_category = diplomacy，等于允许玩家把「正统 20 + 稳定 10」
+#   「稳定 50」「稳定 20」这类重成本行动挂进外交自动化，误开后会自动烧资源。
+#   现一律回退原版天朝写法：automation_tick = never、
+#   automation_tick_frequency = 12，并删掉 player_automated_category。
+#   （AI 侧仍由各自的 ai_tick / ai_tick_frequency 管，不受影响。）
+# ============================================================
+# ============================================================
 # 南天朝 · 颁行敕令（aosong_proclaim_nan_decree）
 #
 # 一比一搬自原版 generic_actions/middle_kingdom.txt 的 proclaim_decree。
@@ -24,9 +34,8 @@ aosong_proclaim_nan_decree = {
 	ai_tick = monthly
 	ai_tick_frequency = 6
 
-	automation_tick = monthly
-	automation_tick_frequency = 3
-	player_automated_category = diplomacy
+	automation_tick = never
+	automation_tick_frequency = 12
 
 	potential = {
 		exists = international_organization:southern_middle_kingdom
@@ -324,97 +333,18 @@ aosong_proclaim_nan_decree = {
 }
 
 # ============================================================
-# 南天朝 · 定贡率（aosong_set_nan_tribute_rate）
+# 南天朝 · 遣宝船下西洋（aosong_start_nan_voyage）
 #
-# 天子定「南天朝贡率」—— 取藩属贸易与税收岁入的百分之几为贡。
-# 该率存入 southern_middle_kingdom 的变量 nan_tribute_rate（0~100），
-# 由 international_organization_payments/aosong_nan_tribute.txt 的
-# price_multiplier 读取并乘入贡额。
+# 2026-12-07 起改为**直接驱动原版真实远征**（expedition_type:treasure_fleet_expedition）：
+# 出海、沿海路逐港停靠、逐港访问事件、送礼换威望与朝贡、返航结算，全部走原版那套；
+# 本行动只负责「选目的地 / 选提督 / 定礼金」并 start_expedition。
 #
-# 属国一侧则由 uses_maintenance 决定：每个付款国各有自己的
-# payment scale（缴付比例），足额则天子天命权威日增，缺额则日损。
-# 故「税率在天子、缴付在属国」，两下分权。
-# ============================================================
-aosong_set_nan_tribute_rate = {
-	type = internationalorganization
-
-	ai_tick = monthly
-	ai_tick_frequency = 12
-
-	automation_tick = never
-
-	potential = {
-		exists = international_organization:southern_middle_kingdom
-		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
-	}
-
-	allow = {
-		international_organization:southern_middle_kingdom = {
-			var:celestial_authority > 10
-		}
-	}
-
-	# 贡率是天子的日常政务，一年只能改一次太死板；放宽到一个月。
-	cooldown = {
-		type = aosong_set_nan_tribute_rate
-		months = 1
-	}
-
-	select_trigger = {
-		looking_for_a = value
-		target_flag = target_value
-		name = "aosong_select_nan_tribute_rate"
-		min = 0
-		max = 100
-		step = 5
-		# 【踩坑】generic_action 里的 root 是 scope:actor（国家），不是组织；
-		# nan_tribute_rate 存在国际组织身上，写 root.var: 恒为 0，滑块每次都归零。
-		# 必须显式指到组织上。
-		default = {
-			value = international_organization:southern_middle_kingdom.var:nan_tribute_rate
-		}
-	}
-
-	effect = {
-		international_organization:southern_middle_kingdom = {
-			# 【踩坑】change_variable 没有 value 字段（只有 add/subtract/multiply/divide/min/max），
-			# 写 value = 会被静默忽略 —— 贡率永远停在起始值 20。必须用 set_variable。
-			set_variable = {
-				name = nan_tribute_rate
-				value = scope:target_value
-			}
-		}
-		custom_tooltip = {
-			text = aosong_set_nan_tribute_rate_tt
-			change_nan_celestial_authority = { value = celestial_authority_weak_penalty }
-		}
-	}
-
-	ai_will_do = {
-		add = -20
-		if = {
-			limit = { scope:target_value < international_organization:southern_middle_kingdom.var:nan_tribute_rate }
-			add = 30
-		}
-		add = {
-			desc = "IS_AT_WAR"
-			if = {
-				limit = { scope:actor = { at_war = yes } }
-				value = 40
-			}
-		}
-	}
-}
-
-# ============================================================
-# 南天朝 · 遣宝船远航（aosong_start_nan_voyage）
-#
-# 原版的 start_a_treasure_voyage 整条链（flavor_chi.2002 起的一串事件、
-# treasure_voyage_areas 全局表、chinese_treasure_* 变量）都写死 middle_kingdom，
-# 无法借给南天朝用，故另起一套自足的「澳宋远航」：
-#   · 本行动设定全局量 aosong_voyage_running，并触发 aosong_nan_voyage.1
-#   · 事件归来后清掉该全局量，并给声望、正统、市舶之益
-#   · 组织面板的「探索」页签由 gui 里的 enabled_aosong_voyages 变量开关控制
+# 与旧版（自撰的出发/归来事件，aosong_nan_voyage.1/.2）的区别：
+#   · 旧版一张事件纸，没有舰队、没有航线、没有沿途互动；
+#   · 新版是地图上真跑的一支宝船队，且与大明共用同一支「全球唯一」宝船槽
+#     （chinese_treasure_voyage_running），两朝并立时排队出海。
+#   · 大明的 start_a_treasure_voyage 已加闸：南天朝既立，中华天子不得另派（见构建期派生）。
+# 旧事件 aosong_nan_voyage.1/.2 已无人调用，保留仅作存档兼容。
 # ============================================================
 aosong_start_nan_voyage = {
 	type = internationalorganization
@@ -434,29 +364,54 @@ aosong_start_nan_voyage = {
 
 	allow = {
 		scope:actor = {
-			has_ports = yes
-			NOT = { has_global_variable = aosong_voyage_running }
+			# 全世界同时只允许一支宝船在航（原版的全局量，两朝并立时排队）
+			custom_tooltip = {
+				text = not_is_treasure_voyage_active
+				NOT = { has_global_variable = chinese_treasure_voyage_running }
+			}
+			# 目的地表为空时给一条明示，避免按钮点了没反应
+			custom_tooltip = {
+				text = aosong_treasure_need_voyage_areas_tt
+				has_global_variable_list = treasure_voyage_areas
+			}
+			has_non_rural_port = yes
+			gold >= 200
+			at_war = no
 		}
 	}
 
-	# 不设冷却：远航本身已由全局变量 aosong_voyage_running 串行化，
-	# 一趟要走一到两年，无需再叠一层冷却。（空块 = 无冷却，同原版 exempt_from_tribute）
+	# 远航本身已由全局量串行化，无需再叠冷却（空块 = 无冷却）
 	cooldown = {
 	}
 
+	# 行动的 recipient 管道（type = internationalorganization 必需），
+	# 只用于把行动挂到南天朝面板，effect 不读取。
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:southern_middle_kingdom
+		}
+	}
+
+	# 目的地：原版共用的西洋区域表（东南亚 / 南亚 / 中东 / 东非沿海）
 	select_trigger = {
 		looking_for_a = area
+		source_global_list = treasure_voyage_areas
 		target_flag = target_area
 		name = "aosong_select_voyage_area"
 		none_available_msg_key = "aosong_select_voyage_no_areas"
 		column = {
 			data = name
 		}
-		visible = {
-			NOT = { any_location_in_area = { is_owned_by = scope:actor } }
-		}
 	}
 
+	# 提督：非统治者的成年男性（与原版同口径）
 	select_trigger = {
 		looking_for_a = character
 		source = actor
@@ -475,35 +430,72 @@ aosong_start_nan_voyage = {
 			is_adult = yes
 			is_alive = yes
 			is_ruler = no
+			is_female = no
 		}
 	}
 
+	# 礼金：国库的一成到五成（与原版同口径，受宝船载货量修正与提督行政能力影响）
 	select_trigger = {
 		looking_for_a = value
 		target_flag = target_value
 		name = "aosong_select_voyage_gifts"
 		min = {
-			value = scope:actor.yearly_gold
+			value = scope:actor.gold
 			divide = 10
 		}
 		max = {
-			value = scope:actor.yearly_gold
+			value = scope:actor.gold
 			divide = 2
+			multiply = {
+				value = 1
+				add = scope:actor.modifier:treasure_voyage_cargo_size_modifier
+			}
+			multiply = {
+				value = 1
+				add = { value = scope:target_character.adm divide = 100 }
+			}
+			max = scope:actor.gold
 		}
 		step = {
-			value = scope:actor.yearly_gold
+			value = scope:actor.gold
 			divide = 20
 		}
 		default = {
-			value = scope:actor.yearly_gold
+			value = scope:actor.gold
+			divide = 10
+		}
+		ai_override_value = {
+			value = scope:actor.gold
 			divide = 10
 		}
 	}
 
 	effect = {
 		scope:actor = {
-			set_global_variable = aosong_voyage_running
-			trigger_event_non_silently = { id = aosong_nan_voyage.1 }
+			if = {
+				limit = { exists = scope:target_area }
+				custom_tooltip = {
+					text = start_treasure_voyage_tt
+					if = {
+						limit = { exists = scope:target_value }
+						set_variable = {
+							name = chinese_treasure_voyage_cargo
+							value = scope:target_value
+						}
+					}
+					set_variable = { name = gifts_received value = 0 }
+					set_variable = {
+						name = chinese_treasure_target_area
+						value = scope:target_area
+					}
+					set_variable = chinese_treasure_voyage_setup
+					save_scope_as = expedition_initiator
+					start_expedition = {
+						type = expedition_type:treasure_fleet_expedition
+						leader = scope:target_character
+					}
+				}
+			}
 		}
 	}
 
@@ -543,9 +535,8 @@ aosong_conduct_nan_keju = {
 	ai_tick = monthly
 	ai_tick_frequency = 6
 
-	automation_tick = monthly
-	automation_tick_frequency = 3
-	player_automated_category = diplomacy
+	automation_tick = never
+	automation_tick_frequency = 12
 
 	potential = {
 		exists = international_organization:southern_middle_kingdom
@@ -589,6 +580,25 @@ aosong_conduct_nan_keju = {
 				limit = { modifier:allow_righteousness = yes }
 				add_righteousness = righteousness_weak_bonus
 			}
+			# 「增设武科」解锁写点（原版 flavor_chi.57 同门槛：在任者 mil >= 90，
+			# 只解锁、不自动颁行；2026-10-29 的修复在作者 10-30 底本回并时丢失，此处补回）
+			international_organization:southern_middle_kingdom ?= {
+				if = {
+					limit = {
+						NOT = { international_organization_has_unlocked_policy_trigger = { type = nan_military_examination } }
+						scope:actor = {
+							any_cabinet_character = { mil >= 90 }
+						}
+					}
+					international_organization_unlock_policy_effect = { type = nan_military_examination }
+				}
+			}
+			# 【2026-11-27 修：一次开科出两个人】
+			#   原先 custom_tooltip 内的 if/else 会触发原版 imperial_examination_events
+			#   （造 1 个人物），紧随其后的 trigger_event_silently = aosong_keju_events.1
+			#   （同样造 1 个人物）是无条件的 —— 于是两个分支都出 2 人。
+			#   现改为互斥：已入主中原（tag = CHI）走原版历史人物（刘基/于谦/王阳明…），
+			#   否则走自撰的通用取士。两者只出一条，永远每人一次。
 			custom_tooltip = {
 				text = aosong_conduct_nan_keju_tt
 				if = {
@@ -629,7 +639,13 @@ aosong_conduct_nan_keju = {
 						}
 					}
 				}
-				else = { trigger_event_silently = imperial_examination_events.1 }			
+			}
+			# 原 mod 把这条写在 action 的右括号之外（引擎报 Unexpected token: text），
+			# 结果 aosong_keju_events.1 成了 orphaned 事件；这里放回 effect 里。
+			# 【2026-11-27 修】加 NOT tag = CHI 闸门，避免与上面的原版历史人物双触发。
+			if = {
+				limit = { NOT = { tag = CHI } }
+				trigger_event_silently = aosong_keju_events.1
 			}
 		}
 	}
@@ -772,20 +788,14 @@ aosong_conduct_nan_keju = {
 		}
 	}
 }
-			custom_tooltip = {
-				text = aosong_conduct_nan_keju_tt
-				trigger_event_silently = aosong_keju_events.1
-			}
-
 aosong_reshape_nan_bureaucracy = {
 	type = internationalorganization
 
 	ai_tick = monthly
 	ai_tick_frequency = 6
 
-	automation_tick = monthly
-	automation_tick_frequency = 3
-	player_automated_category = diplomacy
+	automation_tick = never
+	automation_tick_frequency = 12
 
 	potential = {
 		exists = international_organization:southern_middle_kingdom
@@ -910,26 +920,21 @@ aosong_strengthen_nan_ministry = {
 	ai_tick = monthly
 	ai_tick_frequency = 6
 
-	automation_tick = monthly
-	automation_tick_frequency = 3
-	player_automated_category = diplomacy
+	automation_tick = never
+	automation_tick_frequency = 12
 
 	potential = {
 		exists = international_organization:southern_middle_kingdom
 		scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
 	}
 
-	# 原版只要求 has_reform = government_reform:three_departments_system （三省六部制）。
-	# 该改革是原版 country_specific 里的中国专属改革，门控之一是
-	# 「为 international_organization:middle_kingdom 之领袖」—— 澳宋并非其领袖，
-	# 若照搬则按钮可能永远不出现。故改为：南天朝天子即可加强六部；
-	# 已行三省六部制者亦同（两项满足其一即可）。
+	# 只限南天朝天子。2026-11-28 修正：原写法为「天子 OR 拥有 three_departments_system」，
+	# 但十二国全部 include = "chinese_monarchy"，该模板自带三省六部制，等于全员可点；
+	# 配合成员 AI 清单会让藩属每 20 年施行一次，并向所有成员弹空白消息。
+	# 现与「整饬铨选」及原版口径一致：只有天子能加强六部。
 	allow = {
 		scope:actor = {
-			OR = {
-				is_leader_of_international_organization = international_organization:southern_middle_kingdom
-				has_reform = government_reform:three_departments_system
-			}
+			is_leader_of_international_organization = international_organization:southern_middle_kingdom
 		}
 	}
 	
@@ -1130,9 +1135,8 @@ aosong_exempt_from_nan_tribute = {
 	ai_tick = monthly
 	ai_tick_frequency = 6
 
-	automation_tick = monthly
-	automation_tick_frequency = 3
-	player_automated_category = diplomacy
+	automation_tick = never
+	automation_tick_frequency = 12
 
 	potential = {
 		exists = international_organization:southern_middle_kingdom
@@ -1247,5 +1251,389 @@ aosong_exempt_from_nan_tribute = {
 			}
 
 		}
+	}
+}
+
+# ============================================================
+# 南天朝 · 转为附庸（aosong_nan_ennoble_subject）—— 2026-11-28 v2.1.13
+#   条件：同文化、同宗教、入会满 50 年。
+#   已是天子的属国 → 升为附庸；独立朝贡国 → make_subject_of。
+#   行动 10 年冷却；花天朝威仪 + 金币 + 威望。
+# ============================================================
+aosong_nan_ennoble_subject = {
+	type = internationalorganization
+
+	ai_tick = never
+	automation_tick = never
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	allow = {
+		international_organization:southern_middle_kingdom = { var:celestial_authority > celestial_authority_strong_bonus }
+	}
+
+	price = price:aosong_nan_ennoble_price
+
+	cooldown = {
+		type = aosong_nan_ennoble_subject
+		years = 10
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:southern_middle_kingdom
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = {
+			data = name
+		}
+		interaction_source_list = {
+			international_organization:southern_middle_kingdom = {
+				every_international_organization_member = {
+					limit = { this != scope:actor }
+					add_to_list = source
+				}
+			}
+		}
+		visible = {
+		}
+		enabled = {
+			custom_tooltip = {
+				text = nan_ennoble_need_50y_tt
+				has_variable = nan_member_clock
+				NOT = { has_variable = nan_member_since }
+				culture = scope:actor.culture
+				religion = scope:actor.religion
+				NOT = { is_subject_type = vassal }
+			}
+			custom_tooltip = {
+				text = nan_ennoble_no_subject_tt
+				OR = {
+					is_subject_of = scope:actor
+					can_make_subject_of = {
+						target = scope:actor
+						type = subject_type:vassal
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:target ?= {
+				if = {
+					limit = { is_subject_of = scope:actor }
+					change_subject_type = subject_type:vassal
+				}
+				else = {
+					make_subject_of = {
+						target = scope:actor
+						type = subject_type:vassal
+					}
+				}
+			}
+			scope:actor = {
+				change_nan_celestial_authority = { value = celestial_authority_strong_penalty }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 0
+	}
+}
+
+# ============================================================
+# 南天朝 · 改变文化（aosong_nan_civilize_culture）—— 2026-11-28 v2.1.13
+#   花费天朝威仪与金币，把一个朝贡国的文化改为天子的文化。
+#   每国只能改一次（nan_civilized_culture 标记），行动本身 5 年冷却。
+# ============================================================
+aosong_nan_civilize_culture = {
+	type = internationalorganization
+
+	ai_tick = never
+	automation_tick = never
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	allow = {
+		international_organization:southern_middle_kingdom = { var:celestial_authority > celestial_authority_weak_bonus }
+	}
+
+	price = price:aosong_nan_culture_price
+
+	cooldown = {
+		type = aosong_nan_civilize_culture
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:southern_middle_kingdom
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = {
+			data = name
+		}
+		interaction_source_list = {
+			international_organization:southern_middle_kingdom = {
+				every_international_organization_member = {
+					limit = { this != scope:actor }
+					add_to_list = source
+				}
+			}
+		}
+		visible = {
+		}
+		enabled = {
+			custom_tooltip = {
+				text = nan_culture_same_tt
+				NOT = { has_variable = nan_civilized_culture }
+				NOT = { culture = scope:actor.culture }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:target ?= {
+				change_culture = scope:actor.culture
+				set_variable = { name = nan_civilized_culture value = yes }
+			}
+			scope:actor = {
+				change_nan_celestial_authority = { value = celestial_authority_weak_penalty }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 0
+	}
+}
+
+# ============================================================
+# 南天朝 · 改变宗教（aosong_nan_civilize_religion）—— 2026-11-28 v2.1.13
+#   花费天朝威仪与金币，把一个朝贡国的宗教改为天子的宗教。
+#   每国只能改一次（nan_civilized_religion 标记），行动本身 5 年冷却。
+# ============================================================
+aosong_nan_civilize_religion = {
+	type = internationalorganization
+
+	ai_tick = never
+	automation_tick = never
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	allow = {
+		international_organization:southern_middle_kingdom = { var:celestial_authority > celestial_authority_weak_bonus }
+	}
+
+	price = price:aosong_nan_religion_price
+
+	cooldown = {
+		type = aosong_nan_civilize_religion
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:southern_middle_kingdom
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = {
+			data = name
+		}
+		interaction_source_list = {
+			international_organization:southern_middle_kingdom = {
+				every_international_organization_member = {
+					limit = { this != scope:actor }
+					add_to_list = source
+				}
+			}
+		}
+		visible = {
+		}
+		enabled = {
+			custom_tooltip = {
+				text = nan_religion_same_tt
+				NOT = { has_variable = nan_civilized_religion }
+				NOT = { religion = scope:actor.religion }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:target ?= {
+				change_religion = scope:actor.religion
+				set_variable = { name = nan_civilized_religion value = yes }
+			}
+			scope:actor = {
+				change_nan_celestial_authority = { value = celestial_authority_weak_penalty }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 0
+	}
+}
+
+# ============================================================
+# 南天朝 · 改为天朝总督政体（aosong_nan_adopt_celestial_governor）—— 2026-12-02
+#   条件：与天子同文化、同宗教的成员国（不含天子本人、不含已行者）。
+#   效果：该国改行共和政体 → 授「天朝总督」政府改革 → 改用宋制共和选举，
+#         即羁縻四司那一套「执政官制」；**不改其属国身份**（不动 subject）。
+#   配套：government_reforms\zz_aosong_celestial_governor.txt 的 potential
+#         与 heir_selections\zz_aosong_subject_republic.txt 的 potential
+#         都认这个 nan_celestial_governor 变量；
+#         customizable_localization\country_ranks.txt 里该国改称「总督府」。
+#   行动 5 年冷却；花天朝威仪 + 金币 + 威望。
+# ============================================================
+aosong_nan_adopt_celestial_governor = {
+	type = internationalorganization
+
+	ai_tick = never
+	automation_tick = never
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	allow = {
+		international_organization:southern_middle_kingdom = { var:celestial_authority > celestial_authority_weak_bonus }
+	}
+
+	price = price:aosong_nan_governor_price
+
+	cooldown = {
+		type = aosong_nan_adopt_celestial_governor
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:southern_middle_kingdom
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = {
+			data = name
+		}
+		interaction_source_list = {
+			international_organization:southern_middle_kingdom = {
+				every_international_organization_member = {
+					limit = { this != scope:actor }
+					add_to_list = source
+				}
+			}
+		}
+		visible = {
+		}
+		enabled = {
+			custom_tooltip = {
+				text = nan_governor_same_culture_religion_tt
+				culture = scope:actor.culture
+				religion = scope:actor.religion
+			}
+			custom_tooltip = {
+				text = nan_governor_already_tt
+				NOT = { has_reform = government_reform:aosong_celestial_governor }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:target ?= {
+				# 先落变量：本项与宋制选举的 potential 都要读它
+				set_variable = { name = nan_celestial_governor value = yes }
+				if = {
+					limit = { NOT = { government_type = government_type:republic } }
+					change_government_type = government_type:republic
+				}
+				if = {
+					limit = { NOT = { has_reform = government_reform:aosong_celestial_governor } }
+					add_reform = government_reform:aosong_celestial_governor
+				}
+				if = {
+					limit = { NOT = { succession_law = heir_selection:aosong_subject_republic_terms } }
+					change_heir_selection = heir_selection:aosong_subject_republic_terms
+				}
+			}
+			scope:actor = {
+				change_nan_celestial_authority = { value = celestial_authority_weak_penalty }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 0
 	}
 }

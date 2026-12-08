@@ -665,7 +665,6 @@ aosong_restoration.6 = { # 州府之制（法条）
 
 		add_policy = policy:zhoufuzhi
 		custom_tooltip = aosong_restoration.6.effect_tt
-		set_variable = aosong_unlock_yamen
 		custom_tooltip = aosong_restoration.6.yamen_tt
 
 		add_stability = stability_weak_bonus
@@ -677,10 +676,6 @@ aosong_restoration.6 = { # 州府之制（法条）
 
 	option = { # 地远难以遥制，许其自便
 		name = aosong_restoration.6.b
-		custom_tooltip = {
-			text = aosong_building_unlocked_later_tt
-			set_variable = aosong_unlock_yamen
-		}
 
 		show_as_tooltip = { unlock_policy_effect = { type = zhoufuzhi } }
 		custom_tooltip = aosong_restoration.6.later_tt
@@ -920,7 +915,6 @@ aosong_restoration.10 = { # 澳州行在（法条）
 
 		add_policy = policy:aozhouxingzai
 		custom_tooltip = aosong_restoration.10.effect_tt
-		set_variable = aosong_unlock_huangcheng
 		custom_tooltip = {
 			text = aosong_restoration.10.building_tt
 			capital ?= {
@@ -942,10 +936,7 @@ aosong_restoration.10 = { # 澳州行在（法条）
 
 	option = { # 仍称行朝，示不忘中原
 		name = aosong_restoration.10.b
-		custom_tooltip = {
-			text = aosong_building_unlocked_later_tt
-			set_variable = aosong_unlock_huangcheng
-		}
+		custom_tooltip = aosong_building_unlocked_later_tt
 
 		show_as_tooltip = { unlock_policy_effect = { type = aozhouxingzai } }
 		custom_tooltip = aosong_restoration.10.later_tt

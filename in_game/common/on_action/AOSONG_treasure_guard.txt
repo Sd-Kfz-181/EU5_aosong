@@ -1,0 +1,38 @@
+﻿# ============================================================
+# 澳宋宝船 · 资格与目的地区域表的月度兜底（2026-12-07）
+#
+# 两条路径都覆盖：
+#   ① 旧存档：南渡危局在本版之前已经打完，aosong_nandu.2 的 immediate 不会再跑，
+#      资格变量与区域表都不会被建立 —— 这里按「南天朝领袖是本国」补发。
+#   ② 别家扫场：大明远航时代结束会清空共用的 treasure_voyage_areas 表，
+#      治标就是本月发现本月补回。
+#
+# 【挂法】照 AOSONG_tianren.txt / AOSONG_meritocracy_europe.txt 的教训：
+#   monthly_country_pulse 的 on_actions 跨文件累加，本体不得加 trigger，
+#   闸门写在子 on_action，并在 effect 里再兜一层。
+# ============================================================
+
+monthly_country_pulse = {
+	on_actions = {
+		aosong_treasure_voyage_guard
+	}
+}
+
+aosong_treasure_voyage_guard = {
+	trigger = {
+		international_organization:southern_middle_kingdom ?= { leader_country ?= prev }
+	}
+
+	effect = {
+		if = {
+			limit = {
+				international_organization:southern_middle_kingdom ?= { leader_country ?= prev }
+			}
+			if = {
+				limit = { NOT = { has_variable = enabled_treasure_voyages } }
+				set_variable = enabled_treasure_voyages
+			}
+			aosong_ensure_treasure_voyage_areas = yes
+		}
+	}
+}

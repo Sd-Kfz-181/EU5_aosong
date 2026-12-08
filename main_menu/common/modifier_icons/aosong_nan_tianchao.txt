@@ -2,3 +2,137 @@
 may_convert_vassals_to_nan_governors = {
 	positive = "gfx/interface/icons/modifier_types/may_convert_vassals_to_celestial_governors.dds"
 }
+
+# 官僚维护度与自定义 price 的图标：全部沿用原版「宫廷开支」那张
+zhongshumenxia_bureaucracy_impact_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+shumiyuan_bureaucracy_impact_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+buzhengshisi_bureaucracy_impact_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+duzhihuishisi_bureaucracy_impact_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+anchashisi_bureaucracy_impact_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+monthly_celestial_authority_bureaucracy_impact_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+add_religious_aspect_sanjiao_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+change_religious_aspect_sanjiao_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+remove_religious_aspect_sanjiao_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_literati_education_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_literati_meritocracy_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_sangha_clergy_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_sangha_piety_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_daoists_stability_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_daoists_prosperity_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_establish_yuanxue_sect_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_nan_tribute_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_annex_nan_tributary_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_proclaim_nan_decree_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_conduct_nan_keju_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_reshape_nan_bureaucracy_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_strengthen_nan_ministry_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_exempt_from_nan_tribute_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_nandu_action_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_zhaomin_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_yanlan_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_ceying_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_yaofeng_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_jinglve_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_tuozhi_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_zhucheng_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_nan_governor_can_participate_in_parliament = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}
+aosong_nan_governor_agenda_impact = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}

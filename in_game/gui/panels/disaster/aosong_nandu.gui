@@ -134,10 +134,13 @@ disaster_panel = {
 						}
 					}
 
-										widget = {
+					# ============ 第二行：四段渐变进度条 ============
+					# P = 占领百分比（0~100）
+					#   P = aosong_nandu_progress * 100
+					widget = {
 						layoutpolicy_horizontal = expanding
 						size = { -1 14 }
-						margin = { 4 2 }
+						# 【2026-11-27】原为 margin = { 4 2 }；widget 不吃 margin，引擎报 Property 'margin'(630) not handled，故删去（视觉差 4px，可忽略）
 						using = bg_cabinet_card_frame
 						datacontext = "[DisasterView.GetDisaster.GetOwner]"
 
@@ -213,12 +216,68 @@ disaster_panel = {
 						}
 					}
 
-# ============ 第三行：达标提示 ============
+					# ============ 第三行：达标提示 ============
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						using = Font_Size_Very_Small
 						align = left|nobaseline
 						text = "AOSONG_NANDU_PROGRESS_HINT"
+					}
+				}
+			}
+		}
+
+		# ============ 文教改革卡（2026-11-27：南渡危局第二战线） ============
+		# 进度读国家变量 aosong_wenjiao_steps（0~6），由 on_action 的
+		# aosong_nandu_wenjiao_pulse 每月刷新（灾难 on_start 也先算一次）。
+		disaster_card_common = {
+			blockoverride "common_header_icon_texture" {
+				texture = "gfx/interface/icons/institutions/legalism.dds"
+			}
+			blockoverride "common_header_text" {
+				text = "AOSONG_WENJIAO_TITLE"
+			}
+			blockoverride "common_bottom_content" {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 10 8 }
+					spacing = 6
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						minimumsize = { -1 22 }
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							align = left|nobaseline
+							using = Font_Size_Small
+							text = "AOSONG_WENJIAO_HINT"
+						}
+						text_single = {
+							autoresize = yes
+							align = right|nobaseline
+							using = Font_Size_Small
+							raw_text = "[FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue)] / 6"
+							datacontext = "[DisasterView.GetDisaster.GetOwner]"
+						}
+					}
+
+					widget = {
+						layoutpolicy_horizontal = expanding
+						size = { -1 14 }
+						using = bg_cabinet_card_frame
+						datacontext = "[DisasterView.GetDisaster.GetOwner]"
+						progressbar = {
+							size = { 100% 100% }
+							progresstexture = "gfx/interface/progressbars/progress_bar_goldish.dds"
+							noprogresstexture = "gfx/interface/progressbars/progress_bar_grey_alt.dds"
+							texture_density = 2
+							spriteType = Corneredstretched
+							spriteborder = { 12 0 }
+							direction = horizontal
+							min = 0
+							max = 6
+							value = "[FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue)]"
+						}
 					}
 				}
 			}

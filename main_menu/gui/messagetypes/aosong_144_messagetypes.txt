@@ -1,0 +1,1356 @@
+﻿# aosong_144：原 mod 的 interaction / generic_action 都没注册消息类型，
+# 引擎对每个 id 报 message_handler.cpp:448；这里按原版格式补齐。
+# 格式取自原版 main_menu/gui/messagetypes/00_messagetypes.txt。
+
+WE_PERFORM_aosong_annex_nan_tributary_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_annex_nan_tributary_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_annex_nan_tributary_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_promote_member_to_nan_governor_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_promote_member_to_nan_governor_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_promote_member_to_nan_governor_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_demote_nan_governor_to_tributary_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_demote_nan_governor_to_tributary_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_demote_nan_governor_to_tributary_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_demand_nan_tribute_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_demand_nan_tribute_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_demand_nan_tribute_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_nan_transfer_to_middle_kingdom_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_nan_transfer_to_middle_kingdom_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_nan_transfer_to_middle_kingdom_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_nan_transfer_to_nan_tianchao_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_nan_transfer_to_nan_tianchao_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_nan_transfer_to_nan_tianchao_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_grant_duhufu_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_grant_duhufu_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_grant_duhufu_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_grant_xuanweisi_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_grant_xuanweisi_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_grant_xuanweisi_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_grant_xunjiansi_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_grant_xunjiansi_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_grant_xunjiansi_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_grant_tuozhisi_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_grant_tuozhisi_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_grant_tuozhisi_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_nan_cmd_zhaofu_liuyu_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_nan_cmd_zhaofu_liuyu_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_nan_cmd_zhaofu_liuyu_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_nan_cmd_qingli_nanban_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_nan_cmd_qingli_nanban_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_nan_cmd_qingli_nanban_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_nan_cmd_liding_shuize_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_nan_cmd_liding_shuize_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_nan_cmd_liding_shuize_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_nan_cmd_anfu_haiwai_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_nan_cmd_anfu_haiwai_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_nan_cmd_anfu_haiwai_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_nan_cmd_zunchong_tianwei_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_nan_cmd_zunchong_tianwei_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_nan_cmd_zunchong_tianwei_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_proclaim_nan_decree_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_proclaim_nan_decree_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_proclaim_nan_decree_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_start_nan_voyage_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_start_nan_voyage_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_start_nan_voyage_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_conduct_nan_keju_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_conduct_nan_keju_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_conduct_nan_keju_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_reshape_nan_bureaucracy_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_reshape_nan_bureaucracy_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_reshape_nan_bureaucracy_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_strengthen_nan_ministry_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_strengthen_nan_ministry_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_strengthen_nan_ministry_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_exempt_from_nan_tribute_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_exempt_from_nan_tribute_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_zhaofu_liuwang_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_zhaofu_liuwang_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_zhaofu_liuwang_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_qingli_junchen_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_qingli_junchen_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_qingli_junchen_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_anshan_zhoubian_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_anshan_zhoubian_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_anshan_zhoubian_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_literati_education_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_literati_education_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_literati_education_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_literati_meritocracy_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_literati_meritocracy_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_literati_meritocracy_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_sangha_clergy_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_sangha_clergy_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_sangha_clergy_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_sangha_piety_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_sangha_piety_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_sangha_piety_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_daoists_stability_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_daoists_stability_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_daoists_stability_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_daoists_prosperity_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_daoists_prosperity_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_daoists_prosperity_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_establish_yuanxue_sect_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_establish_yuanxue_sect_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_establish_yuanxue_sect_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_zhaomin_liumin_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_zhaomin_liumin_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_zhaomin_liumin_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_yanlan_yimin_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_yanlan_yimin_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_yanlan_yimin_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_ceying_zhongyuan_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_ceying_zhongyuan_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_ceying_zhongyuan_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_jinglve_hainan_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_jinglve_hainan_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_jinglve_hainan_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_yaofeng_zhengshuo_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_yaofeng_zhengshuo_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_tuozhi_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_tuozhi_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_tuozhi_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_qiuyishu_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_fujiangxue_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_guanxiang_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_mingzheng_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_jiuyi_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_jiuliuhuacheng_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_zhucheng_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_zhucheng_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_zhucheng_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+# 【2026-11-28 v2.1.12】人定胜天局势的改天换地行动
+# 缺这三块时引擎报 message_handler.cpp:448
+#   Failed to find message type: PERFORM_aosong_tianren_reclaim_ACTION
+WE_PERFORM_aosong_tianren_reclaim_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_tianren_reclaim_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_tianren_reclaim_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+WE_PERFORM_aosong_nan_ennoble_subject_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_nan_ennoble_subject_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_nan_ennoble_subject_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_nan_civilize_culture_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_nan_civilize_culture_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_nan_civilize_culture_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_nan_civilize_religion_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_nan_civilize_religion_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_nan_civilize_religion_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+
+WE_PERFORM_aosong_nan_adopt_celestial_governor_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_nan_adopt_celestial_governor_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_nan_adopt_celestial_governor_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}

@@ -8,10 +8,15 @@
 # 于是南洋十二国（GSA~GSM，均为 song_culture、释放后常为共和制）会选出
 # 爪哇、马来等非宋文化的统治者，兜底时尤甚。
 #
-# 【改法】
-# 只在最外层加一层 `culture = culture:song_culture` 分支：
-#   · 澳宋系 → 候选人与兜底新造角色一律 `culture = root.culture`（宗教同）
+# 【改法一 · 2026-10 澳宋系】只加一层 `culture = culture:song_culture` 分支：
+#   · 澳宋系 → 候选人与兜底新造角色一律 `culture = root.culture`
 #   · 其余共和制 → 走 else，原版逻辑一字不改
+#
+# 【改法二 · 2026-12-02 羁縻四司】再在最前面加一层「四类属国」分支：
+#   都护府 / 宣慰司 / 巡检司 / 经略司 的无主期，候选人必须**同时**满足
+#   本国当前主流文化 + 主流宗教（默认即宋文化 song_culture、三教 sanjiao；
+#   属国日后自行改宗改俗则按新的那一组）。与继承法
+#   aosong_subject_republic_terms 的 heir_is_allowed 同口径。
 #
 # ⚠️ 为什么不用「另建一个 regency 文件」：
 #    regency 没有注册表，引擎按加载顺序取第一个 allow 通过的；
@@ -29,8 +34,52 @@ republican_election_regency = {
 	}
 
 	start_effect = {
-		# ===== 澳宋系（song_culture）：领袖必须是宋人 =====
+		# ===== 甲 · 羁縻四司：文化 + 宗教都必须是本国当前主流 =====
 		if = {
+			limit = {
+				OR = {
+					is_subject_type = duhufu
+					is_subject_type = xuanweisi
+					is_subject_type = xunjiansi
+					is_subject_type = tuozhisi
+				}
+			}
+			if = {
+				limit = {
+					any_character = {
+						can_become_a_regent = yes
+						has_estate = estate_type:burghers_estate
+						culture = root.culture
+						religion = root.religion
+					}
+				}
+				random_character = {
+					limit = {
+						can_become_a_regent = yes
+						has_estate = estate_type:burghers_estate
+						culture = root.culture
+						religion = root.religion
+					}
+					save_scope_as = new_leader
+				}
+				set_regent = scope:new_leader
+			}
+			else = {
+				hidden_effect = {
+					create_character = {
+						estate = estate_type:burghers_estate
+						age = 35
+						female = no
+						culture = root.culture
+						religion = root.religion
+						save_scope_as = new_leader
+					}
+					set_regent = scope:new_leader
+				}
+			}
+		}
+		# ===== 乙 · 澳宋系（song_culture）：领袖必须是宋人 =====
+		else_if = {
 			limit = { culture = culture:song_culture }
 			if = {
 				limit = {
@@ -64,7 +113,7 @@ republican_election_regency = {
 				}
 			}
 		}
-		# ===== 其余共和制：原版逻辑 =====
+		# ===== 丙 · 其余共和制：原版逻辑 =====
 		else = {
 			if = {
 				limit = {

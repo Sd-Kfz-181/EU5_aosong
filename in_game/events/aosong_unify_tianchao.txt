@@ -43,7 +43,6 @@ aosong_unify_tianchao.1 = {
 
 	option = {
 		name = aosong_unify_tianchao.1.a
-		# 仍称大宋：不改 tag，南天朝典制原样保留（本 mod 的默认路线）
 
 		add_stability = stability_ultimate_bonus
 		add_prestige = prestige_extreme_bonus
@@ -62,7 +61,6 @@ aosong_unify_tianchao.1 = {
 			}
 		}
 	}
-
 }
 
 # ————————————————————————————————————————————

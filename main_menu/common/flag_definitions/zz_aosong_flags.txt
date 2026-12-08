@@ -1,0 +1,87 @@
+﻿# 澳宋：旗章（三选旗 + 通用属国藩旗）
+#
+# 1) 换旗已从「成立南天朝」事件里拆出来，改成常驻决议（2026-11-29 用户定）：
+#    决议 aosong_change_flag_decision → 事件 aosong_flag.1 → 三选一。
+#    三张旗各用一张旗键列表，键由 scripted_effects/AOSONG_flag.txt 的
+#    aosong_apply_country_flag 按国家变量切换：
+#      GSG           —— 开局龙旗（CSO_dragon_0）；两个变量都没有时用它
+#      GSG_hh_gold   —— 皇汉旗 · 金线金盘（变量 aosong_huanghan_flag_gold）
+#      GSG_hh_white  —— 皇汉旗 · 白线白盘（变量 aosong_huanghan_flag_white）
+#    换键即换整张旗面：不靠多个 flag_definition 的 priority 仲裁，也不依赖
+#    「重设同名旗键能不能刷新」这种未确证行为，点完当场生效。
+#    三条定义都不再要求「南天朝存在且本国为领袖」—— 开局即可换。
+#    三张列表都带 subject_canton = GSG_dragon_canton（属国角标固定用开局龙旗）。
+# 2) DEFAULT 规则只给「没有 TAG 旗定义」的动态国家：
+#    - 自定义附属国；
+#    - 通用殖民领（8 个预设殖民领有 rc_colonial_name，被排除；12 南洋按 tag 排除）。
+#    规则 priority = 0，低于所有史实 TAG 定义，所以历史国家附庸后仍用原旗，不改。
+# 3) 属国旗面由 coa = list "aosong_subject_ensign_list" 随机选一，按 country ID 稳定；
+#    名单里放的是「结构模板」——元素数量/位置/排布固定，具体贴图与配色在各自槽位的
+#    素材池里再随机（见 zz_aosong_templates.txt）。
+
+REPLACE:GSG = { # 开局龙旗：默认旗面，也是「仍循旧旗」选回来的那张
+	flag_definition = {
+		coa = CSO_dragon_0
+		subject_canton = GSG_dragon_canton
+		priority = 1
+	}
+}
+
+GSG_hh_gold = { # 皇汉旗 · 金线金盘（变量 aosong_huanghan_flag_gold）
+	flag_definition = {
+		coa = GSG_nantianchao
+		subject_canton = GSG_dragon_canton
+		priority = 1
+	}
+}
+
+GSG_hh_white = { # 皇汉旗 · 白线白盘（变量 aosong_huanghan_flag_white）
+	flag_definition = {
+		coa = GSG_nantianchao_white
+		subject_canton = GSG_dragon_canton
+		priority = 1
+	}
+}
+
+INJECT:DEFAULT = {
+	flag_definition = {
+		coa = list "aosong_subject_ensign_list"
+		allow_overlord_canton = yes
+		priority = 0
+		trigger = {
+			OR = {
+				# 已存在的动态属国
+				AND = {
+					scope:actor ?= {
+						is_subject = yes
+						NOT = { has_variable = rc_colonial_name }
+						NOT = {
+							OR = {
+								tag = GSA
+								tag = GSB
+								tag = GSC
+								tag = GSD
+								tag = GSE
+								tag = GSF
+								tag = GSH
+								tag = GSI
+								tag = GSJ
+								tag = GSK
+								tag = GSL
+								tag = GSM
+							}
+						}
+					}
+					scope:overlord ?= { has_or_had_tag = GSG }
+				}
+				# 释放/创建属国时：actor 与 overlord 都是玩家（GSG）。
+				# 史实 TAG 有自己 priority >= 1 的旗定义，仍会压过本规则（priority 0）；
+				# 只有没有 TAG 旗定义的动态属国会命中这里。
+				AND = {
+					scope:actor ?= { has_or_had_tag = GSG }
+					scope:overlord ?= { has_or_had_tag = GSG }
+				}
+			}
+		}
+	}
+}

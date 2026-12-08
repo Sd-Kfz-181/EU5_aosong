@@ -194,7 +194,8 @@ aosong_overseas_exam = {
 	game_data = {
 		category = country
 	}
-	global_max_literacy = 5
+	# 【2026-11-27 二压】5 → 1：事件选项只留 1 点上限（不再有 5 点的大头）
+	global_burghers_max_literacy = 5	# 【2026-11-27 定值】番籍进士 1 → 5（只加市民）
 	monthly_towards_innovative = 0.03
 	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
 }
@@ -223,7 +224,8 @@ aosong_open_seas = {
 		category = country
 	}
 	trade_range = 150
-	global_monthly_prosperity = 0.002
+	# 【2026-11-27 保守取值】0.002 → 0.001（原版中位 0.001）
+	global_monthly_prosperity = 0.001
 	burghers_estate_target_satisfaction = medium_permanent_target_satisfaction
 }
 
@@ -365,7 +367,7 @@ aosong_recentralize = {
 	global_monthly_control = 0.002
 	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
 	# subject_loyalty = 「属国之忠诚」（宗主侧修正），原版先进项多用 +5
-	subject_loyalty = 10
+	subject_loyalty = 10	# 【2026-11-28 定值】10 → 10
 }
 
 # 藩服离心·因其旧俗而抚之
@@ -375,5 +377,5 @@ aosong_autonomy_accepted = {
 	}
 	global_population_growth = 0.0002
 	monthly_prestige = -0.05
-	subject_loyalty = 25
+	subject_loyalty = 25	# 【2026-11-28 定值】25 → 25
 }

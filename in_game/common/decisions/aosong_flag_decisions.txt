@@ -1,0 +1,48 @@
+﻿# ============================================================
+# 澳宋 · 改定国旗（2026-11-29 用户定）
+#
+# 用户要求：换旗从「成立南天朝」完成事件（aosong_nandu.2）里拆出来，
+#   改成一个常驻决议 —— 开局即可点、可以反复点；点一下弹出换旗事件
+#   aosong_flag.1，由玩家三选一（仍循旧旗 / 金线金盘 / 白线白盘）。
+#
+# 决议只负责开事件，不碰旗键也不碰变量：旗键（change_country_flag）与
+#   国家变量（aosong_huanghan_flag_gold / aosong_huanghan_flag_white）
+#   都在事件选项里改，解析集中在 scripted_effects/AOSONG_flag.txt 的
+#   aosong_apply_country_flag。
+#
+# 门槛只认「宋一系」：has_or_had_tag = GSG —— 变身中华（CHI）后仍可用，
+#   因为 change_tag_cosmetic 会把旗键改回 GSG，国体仍旧是宋。
+#
+# AI 不点（纯外观选项）：ai_will_do = 0 / ai_chance = 0。
+# ============================================================
+
+aosong_change_flag_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	option = {
+		name = aosong_change_flag_decision.a
+		ai_chance = { value = 0 }
+		effect = {
+			# 效果预览只给一句说明；真正的旗面在随后的 aosong_flag.1 里选。
+			custom_tooltip = aosong_change_flag_decision.a_tt
+			trigger_event_non_silently = aosong_flag.1
+		}
+	}
+}

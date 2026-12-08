@@ -33,10 +33,9 @@
  aosong_gtgl_select_stage2: "择一羁縻属国编户齐民"
  aosong_gtgl_select_stage3: "择一羁縻属国置县"
 
- aosong_gtgl_none_stage1: "暂无可派流官的羁縻属国（须为都护府、宣慰司、巡检司、经略司之一，且尚未开始改土归流）"
- aosong_gtgl_none_stage2: "暂无可编户齐民的羁縻属国（须已派流官）"
- aosong_gtgl_none_stage3: "暂无可置县的羁縻属国（须已编户齐民）"
-
+ aosong_gtgl_none_stage1: "@trigger_no! 暂无可派流官的羁縻属国（须为都护府、宣慰司、巡检司、经略司之一，且尚未开始改土归流）"
+ aosong_gtgl_none_stage2: "@trigger_no! 暂无可编户齐民的羁縻属国（须已派流官）"
+ aosong_gtgl_none_stage3: "@trigger_no! 暂无可置县的羁縻属国（须已编户齐民）"
  # ————————————————————————————————
  # 三 · 属国修饰器
  # ————————————————————————————————

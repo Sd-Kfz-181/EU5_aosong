@@ -1,0 +1,76 @@
+﻿# ============================================================
+# 羁縻四司 · 共和执政官制度（2026-12-02 用户定）
+#
+# 四类羁縻属国（都护府 duhufu / 宣慰司 xuanweisi / 巡检司 xunjiansi /
+# 经略司 tuozhisi）一律为共和政体，其「执政官」只能是本国**当前**主流文化
+# 与宗教之人 —— 默认即宋文化 song_culture、三教 sanjiao（subject type 的
+# on_enable 已强制改宗主文化 + has_overlords_religion = yes）。
+# 若属国日后自行改了主流文化/宗教，执政官资格随之改为新的那一组。
+#
+# 两层实现：
+#   一 · 选举法   aosong_subject_republic_terms（heir_selections/zz_aosong_subject_republic.txt）
+#                 候选人过滤 culture/religion = scope:target.culture/religion；
+#                 同时挂在 government_types\00_default.txt 的 republic 列表首位，
+#                 potential 限定为这四类属国（或南天朝改制过的成员国），
+#                 故不会出现在其它共和国的可选列表里。
+#   二 · 摄政      regencies\00_republican_election.txt 覆盖原版：四类属国的
+#                 无主期（摄政）也必须挑本国文化/宗教的市民。
+#
+# 【2026-12-02 用户定：不设兜底换人】偶发出现异端/异文化的执政官不必处理，
+#   任期届满后的正常选举会按 heir_is_allowed 选出合资格者。故原先第五节的
+#   「月度换人」与 on_action\zz_aosong_subject_ruler.txt 的即时校验已整份删除。
+#
+# 本文件的 monthly 维护仍按月复查「政体 / 天朝总督改革 / 选举法」三者是否在位，
+#   缺失即补回 —— 它不碰现任统治者，只保制度骨架（老存档、事件改政府等情形）。
+#
+# 注意：subject type 的 government 字段只在「建立时」生效（readme:
+#   "# government = <government key> government type for the subject on creation"），
+#   所以用 change_subject_type 把旧附庸转成四司时不一定改政府，必须在这两层
+#   各补一次 change_government_type。
+# ============================================================
+
+# ---- 建立时：共和 + 天朝总督改革 + 宋制选举 ----
+aosong_subject_republic_on_enable = {
+	if = {
+		limit = { NOT = { government_type = government_type:republic } }
+		change_government_type = government_type:republic
+	}
+	if = {
+		limit = { NOT = { has_reform = government_reform:aosong_celestial_governor } }
+		add_reform = government_reform:aosong_celestial_governor
+	}
+	change_heir_selection = heir_selection:aosong_subject_republic_terms
+}
+
+# ---- 每月维护：政体 / 改革 / 选举法 三者不在位就补回（不换人）----
+aosong_subject_republic_maintain = {
+	# 一 · 政体必须是共和
+	if = {
+		limit = { NOT = { government_type = government_type:republic } }
+		change_government_type = government_type:republic
+	}
+	# 二 · 默认自带「天朝总督」政府改革
+	if = {
+		limit = { NOT = { has_reform = government_reform:aosong_celestial_governor } }
+		add_reform = government_reform:aosong_celestial_governor
+	}
+	# 三 · 选举法只能是宋制（候选人 = 本国文化 + 本国宗教）
+	if = {
+		limit = {
+			NOT = { succession_law = heir_selection:aosong_subject_republic_terms }
+		}
+		change_heir_selection = heir_selection:aosong_subject_republic_terms
+	}
+}
+
+# ---- 解除时：收掉本制度给的东西 ----
+aosong_subject_republic_on_disable = {
+	if = {
+		limit = { has_reform = government_reform:aosong_celestial_governor }
+		remove_reform = government_reform:aosong_celestial_governor
+	}
+	if = {
+		limit = { succession_law = heir_selection:aosong_subject_republic_terms }
+		set_to_default_heir_selection = yes
+	}
+}

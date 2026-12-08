@@ -1,0 +1,125 @@
+﻿# ===== 大宋局势「人定胜天」唯一行动：改天换地 =====
+# 设计稿 §2（tools/_staging/aosong_tianren_plan.md）
+#
+# 结构照抄原版 generic_actions/columbian_exchange.txt 的 move_ow_good_to_new_location：
+#   ① 选局势（本局势唯一，自动选中）
+#   ② 选目标原产（18 种白名单，见 scripted_triggers/aosong_tianren_triggers.txt）
+#   ③ 选大区（锁死 region:australia_region，不可跨区）
+#   ④ 选地块（本国或属国所有、非矿产、水土与劳力都过关）
+# 换地后效与原版逐字一致：繁荣受损、最大 RGO 劳力 −1（最低 0）、换成目标原产。
+#
+# 计数：每次 +1 记在局势变量 aosong_tianren_count 上（里程碑与面板都读这一份）。
+
+aosong_tianren_reclaim = {
+	type = situation
+
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	maximum_targets_in_one_tick = 20
+	disallowed_duplicates_of_targets_for_ai = { target_location }
+
+	potential = {
+		always = yes
+	}
+
+	allow = {
+		always = yes
+	}
+
+	price = price:aosong_tianren_price
+
+	cooldown = {
+		type = aosong_tianren_reclaim
+		years = 1
+	}
+
+	# ① 局势：本局势对澳宋唯一，选单自动锁定
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+
+	# ② 目标原产：18 种白名单（15 种旧大陆农畜 + 丝绸/茶/染料）
+	select_trigger = {
+		looking_for_a = goods
+		target_flag = target_good
+		name = "spread_select_goods"
+		none_available_msg_key = "aosong_tianren_no_good"
+		column = { data = name }
+		visible = {
+			aosong_tianren_good_allowed = yes
+		}
+	}
+
+	# ③ 大区：只开放澳洲
+	select_trigger = {
+		looking_for_a = region
+		source = actor
+		target_flag = target_region
+		name = "choose_a_region"
+		none_available_msg_key = "no_regions_available"
+		column = { data = name }
+		visible = {
+			this = region:australia_region
+			scope:actor = { owns_or_has_subject_in = prev }
+		}
+	}
+
+	# ④ 地块：本国或属国所有、在澳洲、非矿产、水土与劳力过关
+	select_trigger = {
+		looking_for_a = location
+		source = target_region
+		source_flags = only_actual_locations
+		target_flag = target_location
+		name = "choose_location"
+		none_available_msg_key = "aosong_tianren_no_location"
+		column = { data = name }
+		column = { data = raw_material }
+		column = { data = population }
+		visible = {
+			is_ownable = yes
+			has_owner = yes
+			OR = {
+				owner ?= scope:actor
+				top_owner ?= scope:actor
+			}
+			region = region:australia_region
+			NOT = { raw_material ?= scope:target_good }
+			NOT = { aosong_tianren_is_mineral = yes }
+			aosong_tianren_location_ok = yes
+		}
+	}
+
+	effect = {
+		# 与原版 move_ow_good_to_new_location:361-372 逐字一致
+		scope:target_location ?= {
+			change_max_raw_material_workers = {
+				value = rgo_workers
+				subtract = 1
+				min = 0
+				multiply = -1
+			}
+			change_prosperity = prosperity_weak_penalty
+			change_raw_material = scope:target_good
+		}
+		# 计数记在局势身上（面板表头与 5/15/30 里程碑共用）
+		scope:actor = {
+			situation:aosong_tianren = {
+				change_variable = { name = aosong_tianren_count add = 1 }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = 0
+	}
+}

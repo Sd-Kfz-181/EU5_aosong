@@ -1,0 +1,31 @@
+﻿# ============================================================
+# 澳宋 · 旗键解析（2026-11-29 用户定：换旗改常驻决议）
+#
+# 变量 → 旗键：
+#   aosong_huanghan_flag_gold  → GSG_hh_gold   皇汉旗 · 金线金盘
+#   aosong_huanghan_flag_white → GSG_hh_white  皇汉旗 · 白线白盘
+#   两个都没有                  → GSG           开局龙旗
+#
+# 三张旗键各对应 main_menu/common/flag_definitions/zz_aosong_flags.txt
+#   里的一张列表；换键即换整张旗面，所以玩家点完选项当场就变。
+#
+# 调用点（三处，一律走这里，别各写一份）：
+#   ① in_game/events/aosong_flag.txt    换旗事件三个选项
+#   ② in_game/events/aosong_become_china.txt  变身中华后（change_tag_cosmetic
+#      会把旗键重置回 GSG）按变量刷回来
+#   ③ in_game/events/aosong_nandu.txt   成立南天朝（历史上只在此换旗，现已解耦）
+# ============================================================
+
+aosong_apply_country_flag = {
+	if = {
+		limit = { has_variable = aosong_huanghan_flag_gold }
+		change_country_flag = GSG_hh_gold
+	}
+	else_if = {
+		limit = { has_variable = aosong_huanghan_flag_white }
+		change_country_flag = GSG_hh_white
+	}
+	else = {
+		change_country_flag = GSG
+	}
+}

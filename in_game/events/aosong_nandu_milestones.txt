@@ -79,7 +79,15 @@ aosong_nandu.12 = {
 	option = {
 		name = aosong_nandu.12.a
 		change_gold_effect = { scale = -1 }
-		add_pop_satisfaction = pop_satisfaction_weak_penalty
+		# 【2026-11-27 修：tooltip 爆炸】every_owned_location→every_pop 写在外层时，
+		#   引擎会为每一处人口各生成一行满意度减益，全宋百余地×数万 pop 足以卡死面板。
+		#   与「招抚流亡」同一修法：hidden_effect 干活 + 一句话 custom_tooltip。
+		hidden_effect = {
+			every_owned_location = {
+				every_pop = { add_pop_satisfaction = pop_satisfaction_weak_penalty }
+			}
+		}
+		custom_tooltip = aosong_nandu_12_effect_tt
 	}
 }
 
@@ -109,7 +117,11 @@ aosong_nandu.14 = {
 	option = {
 		name = aosong_nandu.14.a
 		change_gold_effect = { scale = -2 }
-		change_province_food_percentage = -0.1
+		# 【2026-11-27 修：tooltip 爆炸】同 .12：every_province 逐省展开会把面板撑爆。
+		hidden_effect = {
+			every_province = { change_province_food_percentage = -0.1 }
+		}
+		custom_tooltip = aosong_nandu_14_effect_tt
 	}
 }
 
@@ -266,7 +278,7 @@ aosong_nandu.23 = {
 		# aosong_start_gate —— 开局快照打完后才开始判定（快照见 aosong_nandu_snapshot_start）
 		has_variable = aosong_start_snapshot_done
 		has_variable = aosong_nandu_progress
-		var:aosong_nandu_progress >= 0.5
+		var:aosong_nandu_progress >= 0.25
 	}
 
 	option = {

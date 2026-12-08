@@ -12,7 +12,9 @@ aosong_civil_service = {
 
 	requires = written_alphabet
 
-	global_max_literacy = 5
+	# 【2026-11-27 再平衡】把识字上限整条移出本条革新（农民上限封在 40）：
+	#   三条革新各 +2 上限从不进弹窗（研究前不显示、研究后叠加到 51.68），
+	#   现统一交给文庙 / 三舍法 / 科举信条这几条玩家看得见的来源。
 	country_cabinet_efficiency = 0.05
 }
 
@@ -23,7 +25,7 @@ aosong_academies = {
 
 	requires = legalism_advance
 
-	global_max_literacy = 5
+	# 【2026-11-27 再平衡】识字上限移出本条革新（见 aosong_civil_service 说明）
 	monthly_religious_influence = 0.05
 }
 
@@ -63,7 +65,7 @@ aosong_grand_unity = {
 	requires = aosong_neo_confucian
 
 	monthly_legitimacy = 0.1
-	global_crown_estate_power = 0.1
+	global_crown_estate_power = 0.05
 }
 
 ############################
@@ -77,5 +79,5 @@ aosong_tianxia = {
 	requires = aosong_grand_unity
 
 	monthly_prestige = 0.1
-	global_max_literacy = 5
+	# 【2026-11-27 再平衡】识字上限移出本条革新（见 aosong_civil_service 说明）
 }

@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # 南天朝（southern_middle_kingdom）组织面板主题
 #
 # 一比一复刻原版 middle_kingdom.gui：装饰、卡背、旗帜框、分隔线、
@@ -12,7 +12,7 @@
 #      受款方本就是天子，用 panels/organization 的默认块即为正解。
 #   3. 「探索」页签不再用原版天朝的宝船巡行（那套写死 middle_kingdom），
 #      改挂澳宋自家的远航：可见性由天子身上的 enabled_aosong_voyages 变量控制，
-#      内容显示 aosong_voyage_running 全局量所代表的状态。
+#      内容显示 chinese_treasure_voyage_running 全局量（原版宝船远征的在场国）所代表的状态。
 # ============================================================
 organization_geodiplomatic_theme = {
 	blockoverride "organization_laws_tab_text" {
@@ -228,11 +228,11 @@ organization_geodiplomatic_theme = {
 
 		# 有远航在途
 		info_list_dump_card = {
-			visible = "[GetGlobalVariable('aosong_voyage_running').IsSet]"
+			visible = "[GetGlobalVariable('chinese_treasure_voyage_running').IsSet]"
 			blockoverride bg_sit_info_list_color {
 				using = bg_card_header_01_geopolitics
 				background = {
-					texture = "	gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
+					texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
 					texture_density = 2
 					spriteType = corneredstretched
 					spriteborder = {20 20}
@@ -257,11 +257,11 @@ organization_geodiplomatic_theme = {
 
 		# 无远航在途
 		info_list_dump_card = {
-			visible = "[Not(GetGlobalVariable('aosong_voyage_running').IsSet)]"
+			visible = "[Not(GetGlobalVariable('chinese_treasure_voyage_running').IsSet)]"
 			blockoverride bg_sit_info_list_color {
 				using = bg_card_header_01_geopolitics
 				background = {
-					texture = "	gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
+					texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
 					texture_density = 2
 					spriteType = corneredstretched
 					spriteborder = {20 20}

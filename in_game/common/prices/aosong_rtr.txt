@@ -2,9 +2,10 @@
 #
 # 原版参照：rtr_grant_titles / rtr_appease_the_court 等局势行动都收一笔金币，
 # 这里按「代价越大、收益越猛」排序：招纳流民最便宜，遥奉正朔最贵。
+# 2026-11-26 平衡复审：招纳流民原先 60 金，但它按地块数放大收益，故提到 150。
 
 aosong_zhaomin_price = {
-	gold = 60
+	gold = 150
 }
 
 aosong_yanlan_price = {

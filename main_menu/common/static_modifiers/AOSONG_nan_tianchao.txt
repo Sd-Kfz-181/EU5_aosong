@@ -7,7 +7,7 @@ nan_expanded_palace_bureaucracy = { #若改此修正，南天朝律令 aosong_na
 	game_data = {
 		category = country
 	}
-	country_cabinet_efficiency = 0.15
+	country_cabinet_efficiency = 0.1	# 【2026-11-28 定值】0.15 → 0.1
 }
 
 nan_conducted_population_census = { #若改此修正，南天朝律令 aosong_nan_chiling 里的对应政策也要改

@@ -1,7 +1,6 @@
-
+﻿
 peasants_GSG = {
 	estate = peasants_estate
-	icon = agricultural_cultivation
 	# ⚠️ 原版 estate_privileges 的门控一律用 has_or_had_tag（全库 0 个 `tag =` 用例），
 	#    此处亦从之：大宋入主中原变身 CHI 后仍可颁行此特权。
 	#    另：曾误写为 `tag = GSG = GSG`（脚本裸子串替换所致），已修正。
@@ -16,16 +15,22 @@ peasants_GSG = {
 
 	country_modifier = {
 		rural_migration_attraction = 0.1
-		global_monthly_food_modifier = 0.1
-		peasants_estate_levy_size = -0.25
+		# 【2026-11-26 用户定案】休养生息 = 以兵源换粮产：
+		#   农民征召 −35% → −50%（原版 peasant_levies 法条本身才 +10%，−50% 已是半个兵源）
+		#   粮食产出 +10% → +20%（粮产翻倍的那部分代价由贵族/教士承担）
+		#   贵族、教士各 −3% 目标满意度（原版同类「轻微不满」取值区间 −0.02 ~ −0.03）
+		global_monthly_food_modifier = 0.2
+		peasants_estate_levy_size = -0.50
 		global_food_capacity_modifier = 0.25
 		global_peasants_estate_power = 0.25
 		peasants_estate_target_satisfaction = medium_privilege_target_satisfaction
+		nobles_estate_target_satisfaction = -0.03
+		clergy_estate_target_satisfaction = -0.03
 	}
 	location_modifier = {
 		potential_trigger = {
 		is_city = no
 		}
-		local_population_growth = 0.002
+		local_population_growth = 0.003
 	}
 }

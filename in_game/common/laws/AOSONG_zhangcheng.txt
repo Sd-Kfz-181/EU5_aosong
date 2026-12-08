@@ -20,6 +20,7 @@ aosong_zhangcheng_law = {
 			stability_investment = 0.05
 			country_cabinet_efficiency = 0.05
 			monthly_prestige = 0.02
+			monthly_political_influence_gain_modifier = 0.10 # 议院开而士论归一
 		}
 	}
 
@@ -30,6 +31,7 @@ aosong_zhangcheng_law = {
 		country_modifier = {
 			stability_investment = 0.05
 			global_estate_target_satisfaction = 0.025
+			monthly_political_influence_gain_modifier = 0.05 # 谘议备顾问而已
 		}
 	}
 
@@ -38,9 +40,10 @@ aosong_zhangcheng_law = {
 		years = 2
 
 		country_modifier = {
-			global_crown_estate_power = 0.1
+			global_crown_estate_power = 0.05	# 【2026-11-28 定值】0.06 → 0.05
 			country_cabinet_efficiency = 0.05
 			global_estate_power = -0.1
+			monthly_political_influence_gain_modifier = 0.10 # 严禁朋党，权归朝廷
 		}
 	}
 }

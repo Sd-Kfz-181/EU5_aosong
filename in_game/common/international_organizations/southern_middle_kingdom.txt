@@ -7,16 +7,19 @@
 #   · 领袖国 = 皇帝（大宋），成员 = 朝贡藩属
 #   · 成员受侵时皇帝可自动应援（only_leader_country_joins_defensive_wars）
 #
-# 与原版天朝的三处差异（即「殖民特化」）：
+# 与原版天朝的两处差异（即「殖民特化」）：
 #   1. 入盟资格改为「海外化 + 属国化」：
 #      凡非帝国级者，只要是大宋藩属、或都城不在欧亚大陆本土（即海外之国）、
 #      或属中华文化圈/亚洲宗教者，皆可入盟 —— 去掉原版的「都城必须在亚洲」硬门槛。
-#   2. 朝贡方向反转：原版 middle_kingdom_tribute 是皇帝给属国钱换天命，
-#      南天朝改为属国向天子纳贡（aosong_nan_tribute），海外殖民属国加倍。
-#   3. 特殊地位改为「南天朝巡抚」（aosong_nan_governor），名额仍为 4。
+#   2. 特殊地位改为「南天朝巡抚」（aosong_nan_governor），名额仍为 4。
+#
+# 【2026-11-28 v2.1.13】朝贡付款改回原版方向：
+#   天子每月向朝贡国回赐钱款（aosong_nan_stipend），经济界面有维护拉条；
+#   回赐不足则天朝威仪每月下降。旧的自定义「属国纳贡」付款、定贡率行动、
+#   贡率变量已整套删除，不再有「属国付钱给天子」的一层。
 #
 # 配套文件：
-#   international_organization_payments/aosong_nan_tribute.txt      —— 属国纳贡
+#   international_organization_payments/aosong_nan_stipend.txt      —— 天子回赐（原版方向）
 #   international_organization_special_statuses/aosong_nan_governor.txt —— 南天朝巡抚
 #   laws/20_nan_tianchao.txt                                        —— 南天朝律令
 #   country_interactions/aosong_*                                   —— 吞并属国、升降巡抚、索取贡银
@@ -62,11 +65,23 @@ southern_middle_kingdom = {
 	}
 	non_leader_modifier = {
 		block_from_change_to_empire_rank = yes
+		# 2026-11-28 v2.1.13：加入南天朝的好处（只给非领袖的朝贡国）
+		#   引擎没有「即时识字率」修正，用最大识字率 +5；正统性每月 +0.05；
+		#   稳定度投资 +0.01（即每月稳定度小幅增加）。
+		global_max_literacy = 5
+		monthly_legitimacy = 0.05
+		stability_investment = 0.01
 	}
 
-	#If any Tributary is attacked, the Emperor gets the option to join.
-	only_leader_country_joins_defensive_wars = yes
+	# 原版：朝贡国受侵时只有天子会被考虑参战。
+	# v2.1.13：改为「天子受侵时朝贡国可应召」，具体挡位由新律「参战义务」的四条政策决定。
+	#   必须先关掉 only_leader_country_joins_defensive_wars，否则成员永远不会被召唤。
+	only_leader_country_joins_defensive_wars = no
 	join_defensive_wars_auto_call = {
+		# 朝贡国受外敌攻击时，天子自动收到应援召唤（原版行为，始终保留）。
+		scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+		scope:actor = { NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom } }
+		scope:recipient = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
 		scope:target ?= {
 			NOT = {
 				is_member_of_international_organization = root
@@ -90,7 +105,7 @@ southern_middle_kingdom = {
 	#Being the Emperor of the Southern Celestial Court is prestigious.
 	leader_modifier = {
 		monthly_prestige = 0.1
-		cultures_capacity = 50
+		cultures_capacity = 50	# 【2026-11-28 定值】50 → 50
 		diplomatic_capacity_modifier = 0.5
 		allow_tributary_subject = yes
 		government_size = 1
@@ -175,6 +190,10 @@ southern_middle_kingdom = {
 				type = relation_type:exclusive_trade_rights_with_isolated
 			}
 		}
+		# 入会满 50 年钟：nan_member_since 到期自动消失；
+		# 「有 nan_member_clock、无 nan_member_since」= 已满 50 年（「转为附庸」行动的判据）。
+		set_variable = { name = nan_member_clock value = yes }
+		set_variable = { name = nan_member_since value = yes years = 50 }
 	}
 
 	on_left = {
@@ -189,6 +208,9 @@ southern_middle_kingdom = {
 				type = relation_type:exclusive_trade_rights_with_isolated
 			}
 		}
+		# 离会即重置 50 年钟；再入会时重新起算。
+		remove_variable = nan_member_clock
+		remove_variable = nan_member_since
 	}
 	
 	monthly_effect = {
@@ -224,18 +246,42 @@ southern_middle_kingdom = {
 				set_variable = { name = num_of_nan_governors value = 0 }
 			}
 		}
+
+		# —— 旧存档补挂 50 年钟（一次性） ——
+		# 旧档没有入会时间记录，从本轮起算；已有 nan_member_clock 的国家不会重置。
+		every_international_organization_member = {
+			limit = {
+				NOT = { has_variable = nan_member_clock }
+				NOT = { is_leader_of_international_organization = root }
+			}
+			set_variable = { name = nan_member_clock value = yes }
+			set_variable = { name = nan_member_since value = yes years = 50 }
+		}
+
+		# —— 加入南天朝的好处：首都缓慢吸收天子已接纳的思潮 ——
+		# 对每个非领袖成员，遍历天子已接纳的思潮，在成员首都每月 +1 进度。
+		every_international_organization_member = {
+			limit = {
+				NOT = { is_leader_of_international_organization = root }
+			}
+			save_scope_as = nan_member_country
+			root = {
+				leader_country ?= {
+					every_institutions_embraced = {
+						save_scope_as = nan_embraced_institution
+						scope:nan_member_country.capital ?= {
+							change_institution_progress = {
+								type = scope:nan_embraced_institution
+								value = 1
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 	
 	variables = {
-		# 南天朝贡率：天子定之（0~100，意为取藩属贸易与税收岁入之百分之几为贡）。
-		# 由 generic_actions/aosong_nan_tianchao.txt 的 aosong_set_nan_tribute_rate 调整，
-		# 并作为 international_organization_payments/aosong_nan_tribute.txt 的计价乘数。
-		nan_tribute_rate = {
-			min = 0
-			max = 100
-			start = 20
-			monthly_change_hidden = yes
-		}
 		num_of_nan_governors = {
 			min = 0
 			max = 4
@@ -248,7 +294,7 @@ southern_middle_kingdom = {
 		}
 		celestial_authority = {
 			format = "celestial_authority_DISPLAY"
-			change_format = "VARIABLE_CHANGE_FORMAT"
+			change_format = "CELESTIAL_AUTHORITY_CHANGE_FORMAT"
 			min = 0
 			max = 100
 			start = 70
@@ -313,45 +359,6 @@ southern_middle_kingdom = {
 						}
 					}
 
-				# ======== 朝贡之威 ========
-				# 诸藩实纳之贡，化为天子威仪。厚薄取决于三事：
-				#   天子所定之贡率（nan_tribute_rate，0~100）、属国恭顺与否（好感）、属国体量。
-				# 故「定贡率」不再只是改个数字，而是直接关系到威仪涨落。
-				add = {
-					desc = "AOSONG_NAN_TRIBUTE_AUTHORITY"
-					value = 0
-					every_international_organization_member = {
-						limit = {
-							NOT = { is_leader_of_international_organization = root }
-							root = {
-								NOT = {
-									country_has_special_status = {
-										type = special_status:aosong_nan_governor
-										country = prev
-									}
-								}
-							}
-						}
-						add = {
-							value = 0.04
-							multiply = {
-								value = root.var:nan_tribute_rate
-								divide = 100
-							}
-							if = {
-								limit = { exists = root.leader_country }
-								multiply = {
-									value = "opinion(root.leader_country)"
-									divide = 200
-								}
-							}
-							multiply = {
-								value = country_economical_base
-								divide = 1000
-							}
-						}
-					}
-				}
 				}
 				if = {
 					limit = { 
@@ -369,7 +376,7 @@ southern_middle_kingdom = {
 	}
 
 	payments_implemented = {
-		aosong_nan_tribute
+		aosong_nan_stipend
 	}
 
 	special_statuses_implemented = {

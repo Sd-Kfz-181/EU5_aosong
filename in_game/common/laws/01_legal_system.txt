@@ -509,6 +509,23 @@ legal_code_law = {
 		years = 2
 	}
 
+	mll_leges_palatinae = { 
+		unique = yes
+		potential = {
+			has_or_had_tag = MLL
+			has_unlocked_policy_trigger = { type = mll_leges_palatinae }
+		}
+		country_modifier = {
+			global_crown_estate_power = 0.10
+			monthly_legitimacy = 0.1
+			country_cabinet_efficiency = 0.20
+		}
+		estate_preferences = {
+			crown_estate
+		}
+		years = 2
+	}
+
 	scottish_civil_law = { #unlocked with found_college_of_justice
 		unique = yes
 		potential = {
@@ -1089,7 +1106,7 @@ sharia_law = {
 		}
 
 		country_modifier = {
-			selling_efficiency = small_trade_efficiency_bonus
+			selling_efficiency = small_selling_efficiency_bonus
 			monthly_towards_free_trade = societal_value_minor_monthly_move
 		}
 		years = 2

@@ -1,0 +1,70 @@
+﻿###############################################################
+# 人定胜天 · 局势兜底与老存档迁移（2026-11-28）
+#
+# 两条月度脉冲，都是极便宜的判据，正常路径下一个月就永不再进：
+#
+#  ① aosong_tianren_migrate_pulse —— 老存档迁移
+#     本局势是 2026-11-28 才加进 mod 的。在此之前已经打完南渡危局的存档里，
+#     事件 aosong_nandu.2 早就跑过了，immediate 里的解锁接线不会再执行，
+#     局势永远不会出现。这里按「南渡功成的两个既存凭据」补发解锁变量：
+#       · enabled_aosong_voyages         —— .2 里与南天朝同时打在澳宋身上的变量
+#       · 南天朝（southern_middle_kingdom）的领袖国是本国
+#     两者任一成立即视为「南渡已功成」，补变量 + 起局势 + 弹解锁事件。
+#
+#  ② aosong_tianren_reactivate_pulse —— 局势丢失兜底
+#     已经持有解锁变量、但局势当前不活跃（读档异常等），重新 activate。
+#
+# 【挂法】照 on_action\AOSONG_meritocracy_europe.txt 的教训：
+#   monthly_country_pulse 的 on_actions 是跨文件累加的，本体**不得**加 trigger，
+#   闸门写在子 on_action，并在 effect 内再兜一层 if 守卫。
+###############################################################
+
+monthly_country_pulse = {
+	on_actions = {
+		aosong_tianren_migrate_pulse
+		aosong_tianren_reactivate_pulse
+	}
+}
+
+# ① 老存档迁移：南渡已功成但还没有解锁变量
+aosong_tianren_migrate_pulse = {
+	trigger = {
+		NOT = { has_variable = aosong_tianren_unlocked }
+		OR = {
+			has_variable = enabled_aosong_voyages
+			# 写法对照原版 casus_belli\high_kingship_reclamation.txt:53 的
+			#   leader_country ?= prev —— 外层是本国，进组织后 prev 即本国。
+			international_organization:southern_middle_kingdom ?= { leader_country ?= prev }
+		}
+	}
+
+	effect = {
+		# 内层兜底闸门（跨文件合并后子块 trigger 可能不被评估）
+		if = {
+			limit = {
+				NOT = { has_variable = aosong_tianren_unlocked }
+			}
+			set_variable = { name = aosong_tianren_unlocked value = yes }
+			activate_situation = situation:aosong_tianren
+			trigger_event_non_silently = aosong_tianren.1
+		}
+	}
+}
+
+# ② 局势丢失兜底：有变量但局势没在跑
+aosong_tianren_reactivate_pulse = {
+	trigger = {
+		has_variable = aosong_tianren_unlocked
+		NOT = { is_situation_active = situation:aosong_tianren }
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_variable = aosong_tianren_unlocked
+				NOT = { is_situation_active = situation:aosong_tianren }
+			}
+			activate_situation = situation:aosong_tianren
+		}
+	}
+}
