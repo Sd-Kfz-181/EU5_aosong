@@ -32,6 +32,11 @@
 
 ## 分支与提交
 
+> **协作者分两种走法**：有 **Write** 权限的可以直接在本仓库开分支推；只有 **Read**
+> （或拿不到 Write）的请走下面的 **fork + PR**，效果一样。
+
+### 有 Write：本仓库开分支
+
 ```bash
 git switch -c feat/<主题>        # 或 fix/<主题>
 # …改…
@@ -40,6 +45,28 @@ git add <具体文件>
 git commit -m "feat(voyage): 宝船远航增加返航结算提示"
 git push -u origin feat/<主题>
 ```
+
+### 只有 Read：fork + PR
+
+```bash
+# 1. 在 GitHub 上 fork 本仓库到自己的账号（网页右上角 Fork）
+git clone git@github.com:<你的账号>/EU5_aosong.git
+cd EU5_aosong
+git remote add upstream git@github.com:Sd-Kfz-181/EU5_aosong.git
+
+# 2. 从最新主干开分支
+git fetch upstream
+git switch -c fix/<主题> upstream/main
+# …改…
+git add <具体文件>
+git commit -m "fix(loc): 补 12 条兵种维护名"
+
+# 3. 推到自己的 fork，在网页上开 PR 指向 Sd-Kfz-181/EU5_aosong:main
+git push -u origin fix/<主题>
+```
+
+后续跟进上游：`git fetch upstream && git rebase upstream/main`，再 `git push -f` 到**你自己的
+fork**（这条 force 只作用于你的 fork，安全）。
 
 - 提交信息用 **Conventional Commits**：`type(scope): 中文说明`，正文写「为什么；
   复现步骤、权衡、未验证项放这里」。
