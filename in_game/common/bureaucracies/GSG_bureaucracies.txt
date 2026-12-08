@@ -5,7 +5,7 @@ zhongshumenxia_bureaucracy = {
 	removal_price = price:remove_bureaucracy_price
 	maintenance_price_modifier = {
 		value = country_economical_base
-		multiply = 0.001
+		multiply = 0.004		# 【平衡修】作者底本 0.001，与原版中书省/六部同档（0.004）对齐
 	}
 
 	potential = {
@@ -66,7 +66,7 @@ shumiyuan_bureaucracy = {
 	removal_price = price:remove_bureaucracy_price
 	maintenance_price_modifier = {
 		value = country_economical_base
-		multiply = 0.001
+		multiply = 0.004		# 【平衡修】作者底本 0.001，与原版中书省/六部同档（0.004）对齐
 	}
 
 	potential = {

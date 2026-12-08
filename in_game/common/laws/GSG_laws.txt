@@ -16,6 +16,9 @@
 			research_speed_modifier =0.2
 			global_crown_estate_power = 0.05	# 【2026-11-28 定值】0.06 → 0.05
 			monthly_political_influence_gain_modifier = 0.10 # 新党变法，事权归一
+			# 【2026-12-07 平衡】新法设局、清丈扰民：冗官 + 士绅免税
+			global_bureaucracy_maintenance_efficiency = -0.03
+			nobles_estate_max_tax = -0.05
 		}
 	}
 	
@@ -49,6 +52,8 @@ aosongzhiming = {
 			colonial_range_modifier=0.25
 			exploration_preparation_time_modifier=-0.5
 			exploration_mission_speed_modifier=0.5	# 【2026-11-28 定】+100% → +50%
+			# 【2026-12-07 平衡】远探重洋，水师糜费
+			navy_maintenance_efficiency = -0.03
 
 		}
 	}
