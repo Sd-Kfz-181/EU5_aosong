@@ -1,0 +1,1251 @@
+﻿# ============================================================
+# 南天朝 · 颁行敕令（aosong_proclaim_nan_decree）
+#
+# 一比一搬自原版 generic_actions/middle_kingdom.txt 的 proclaim_decree。
+#
+# 为什么要搬它：
+#   1. 组织面板的「概览」页签可见条件是
+#        Or(InternationalOrganizationsView.HasOverview, InternationalOrganizationsView.HasActions)
+#      —— 南天朝原本一个 generic action 都没有，所以概览页签根本不出现。
+#      有了这个行动，HasActions 为真，概览页签就有了。
+#   2. laws/20_nan_tianchao.txt 里的 aosong_nan_chiling（南天朝敕令）
+#      potential 是 always = no（原版亦然），六条敕令政策只能靠行动触发；
+#      不搬这个行动，那六条政策永远用不上。
+#
+# 与原版的三处差异：
+#   · 换到 southern_middle_kingdom
+#   · 六条政策换成本方的 nan_*_decree
+#   · 六个落地修正换成本方的 nan_*（见 static_modifiers/AOSONG_nan_tianchao.txt），
+#     文案改成澳宋口气
+# ============================================================
+aosong_proclaim_nan_decree = {
+	type = internationalorganization
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	automation_tick = monthly
+	automation_tick_frequency = 3
+	player_automated_category = diplomacy
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	allow = {
+		international_organization:southern_middle_kingdom = { 
+			var:celestial_authority > 10
+		}
+		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+	
+	price = price:aosong_proclaim_nan_decree
+
+	# 原版 proclaim_decree 是 5 年；南天朝初立若还压 5 年，天子建号后数年内无敕可颁。
+	# 权威损耗与 allow（权威 > 10）本身已足以限制滥用，故放宽到一年。
+	cooldown = {
+		type = aosong_proclaim_nan_decree
+		years = 1
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:southern_middle_kingdom
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = policy
+		target_flag = target_policy
+		name = "nan_select_decree"
+		none_available_msg_key = "nan_no_decrees"
+		column = {
+			data = policy_name_desc
+		}
+		visible = {
+			OR = {
+				this = policy:nan_expand_palace_bureaucracy_decree
+				this = policy:nan_conduct_population_census_decree
+				this = policy:nan_increase_tariff_control_decree
+				this = policy:nan_issue_great_warnings_decree
+				this = policy:nan_commence_infrastructure_works_decree
+				this = policy:nan_reinforce_fortifications_decree
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target_policy }
+			scope:actor = {
+				change_nan_celestial_authority = { value = celestial_authority_mild_penalty }
+				add_decree_monthly_celestial_authority_loss = yes
+				if = {
+					limit = { modifier:allow_righteousness = yes }
+					add_righteousness = righteousness_mild_bonus
+				}
+				if = {
+					limit = { scope:target_policy = policy:nan_expand_palace_bureaucracy_decree }
+					add_country_modifier = {
+						modifier = nan_expanded_palace_bureaucracy
+						years = 5
+						size = {
+							value = 1
+							add = {
+								desc = southern_middle_kingdom
+								value = {
+									add = international_organization:southern_middle_kingdom.total_members
+									divide = 100
+								}
+							}
+							add = {
+								value = modifier:country_cabinet_efficiency
+								divide = 2
+							}
+						}
+					}
+				}
+				if = {
+					limit = { scope:target_policy = policy:nan_conduct_population_census_decree }
+					add_country_modifier = {
+						modifier = nan_conducted_population_census
+						years = 5
+						size = {
+							value = 1
+							add = {
+								value = {
+									add = international_organization:southern_middle_kingdom.total_members
+									divide = 100
+								}
+							}
+							add = {
+								value = modifier:country_cabinet_efficiency
+								divide = 2
+							}
+							if = {
+								limit = {
+									scope:actor = { has_country_modifier = strengthened_ministry_of_revenue }
+								}
+								add = 0.5
+							}
+						}
+					}
+				}
+				if = {
+					limit = { scope:target_policy = policy:nan_increase_tariff_control_decree }
+					add_country_modifier = {
+						modifier = nan_increased_tariff_control
+						years = 5
+						size = {
+							value = 1
+							add = {
+								value = {
+									add = international_organization:southern_middle_kingdom.total_members
+									divide = 100
+								}
+							}
+							add = {
+								value = modifier:country_cabinet_efficiency
+								divide = 2
+							}
+						}
+					}
+				}
+				if = {
+					limit = { scope:target_policy = policy:nan_issue_great_warnings_decree }
+					add_country_modifier = {
+						modifier = nan_issued_great_warnings
+						years = 5
+						size = {
+							value = 1
+							add = {
+								value = {
+									add = international_organization:southern_middle_kingdom.total_members
+									divide = 100
+								}
+							}
+							add = {
+								value = modifier:country_cabinet_efficiency
+								divide = 2
+							}
+							if = {
+								limit = {
+									scope:actor = { has_country_modifier = strengthened_ministry_of_justice }
+								}
+								add = 0.1
+							}
+						}
+					}
+				}
+				if = {
+					limit = { scope:target_policy = policy:nan_commence_infrastructure_works_decree }
+					add_country_modifier = {
+						modifier = nan_commenced_infrastructure_works
+						years = 5
+						size = {
+							value = 1
+							add = {
+								value = {
+									add = international_organization:southern_middle_kingdom.total_members
+									divide = 100
+								}
+							}
+							add = {
+								value = modifier:country_cabinet_efficiency
+								divide = 2
+							}
+							if = {
+								limit = {
+									scope:actor = { has_country_modifier = strengthened_ministry_of_works }
+								}
+								add = 0.1
+							}
+						}
+					}
+				}
+				if = {
+					limit = { scope:target_policy = policy:nan_reinforce_fortifications_decree }
+					add_country_modifier = {
+						modifier = nan_reinforced_fortifications
+						years = 5
+						size = {
+							value = 1
+							add = {
+								value = {
+									add = international_organization:southern_middle_kingdom.total_members
+									divide = 100
+								}
+							}
+							add = {
+								value = modifier:country_cabinet_efficiency
+								divide = 2
+							}
+							if = {
+								limit = {
+									scope:actor = { has_country_modifier = strengthened_ministry_of_war }
+								}
+								add = 0.1
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { exists = scope:target_policy }
+			if = {
+				limit = { scope:target_policy = policy:nan_expand_palace_bureaucracy_decree }
+				add = "scope:actor.add_static_modifier_utility(nan_expanded_palace_bureaucracy)"
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_conduct_population_census_decree }
+				add = "scope:actor.add_static_modifier_utility(nan_conducted_population_census)"
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_increase_tariff_control_decree }
+				add = "scope:actor.add_static_modifier_utility(nan_increased_tariff_control)"
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_issue_great_warnings_decree }
+				add = "scope:actor.add_static_modifier_utility(nan_issued_great_warnings)"
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_commence_infrastructure_works_decree }
+				add = "scope:actor.add_static_modifier_utility(nan_commenced_infrastructure_works)"
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_reinforce_fortifications_decree }
+				add = "scope:actor.add_static_modifier_utility(nan_reinforced_fortifications)"
+			}
+		}
+		add = {
+			desc = "CAN_EASILY_AFFORD"
+			if = {
+				limit = {
+					scope:actor = {
+						gold >= {
+							value = scope:actor.monthly_income_trade_and_tax
+							multiply = 6
+						}
+					}
+				}
+				value = 50
+			}
+		}
+		add = {
+			desc = "IS_BANKRUPT_TOOLTIP"
+			if = {
+				limit = {	
+					scope:actor = { 
+						is_during_bankruptcy = yes
+					}
+				}
+				value = -1000
+			}
+		}
+		add = {
+			desc = "IS_AT_WAR"
+			if = {
+				limit = {	
+					scope:actor = { 
+						at_war = yes
+					}
+				}
+				value = -25
+			}
+		}
+		add = {
+			desc = "CAN_NOT_AFFORD"
+			if = {
+				limit = {
+					scope:actor = {
+						gold <= {
+							value = scope:actor.monthly_income_trade_and_tax
+							multiply = 6
+						}
+					}
+				}
+				value = -60
+			}
+		}
+	}
+}
+
+# ============================================================
+# 南天朝 · 定贡率（aosong_set_nan_tribute_rate）
+#
+# 天子定「南天朝贡率」—— 取藩属贸易与税收岁入的百分之几为贡。
+# 该率存入 southern_middle_kingdom 的变量 nan_tribute_rate（0~100），
+# 由 international_organization_payments/aosong_nan_tribute.txt 的
+# price_multiplier 读取并乘入贡额。
+#
+# 属国一侧则由 uses_maintenance 决定：每个付款国各有自己的
+# payment scale（缴付比例），足额则天子天命权威日增，缺额则日损。
+# 故「税率在天子、缴付在属国」，两下分权。
+# ============================================================
+aosong_set_nan_tribute_rate = {
+	type = internationalorganization
+
+	ai_tick = monthly
+	ai_tick_frequency = 12
+
+	automation_tick = never
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	allow = {
+		international_organization:southern_middle_kingdom = {
+			var:celestial_authority > 10
+		}
+	}
+
+	# 贡率是天子的日常政务，一年只能改一次太死板；放宽到一个月。
+	cooldown = {
+		type = aosong_set_nan_tribute_rate
+		months = 1
+	}
+
+	select_trigger = {
+		looking_for_a = value
+		target_flag = target_value
+		name = "aosong_select_nan_tribute_rate"
+		min = 0
+		max = 100
+		step = 5
+		# 【踩坑】generic_action 里的 root 是 scope:actor（国家），不是组织；
+		# nan_tribute_rate 存在国际组织身上，写 root.var: 恒为 0，滑块每次都归零。
+		# 必须显式指到组织上。
+		default = {
+			value = international_organization:southern_middle_kingdom.var:nan_tribute_rate
+		}
+	}
+
+	effect = {
+		international_organization:southern_middle_kingdom = {
+			# 【踩坑】change_variable 没有 value 字段（只有 add/subtract/multiply/divide/min/max），
+			# 写 value = 会被静默忽略 —— 贡率永远停在起始值 20。必须用 set_variable。
+			set_variable = {
+				name = nan_tribute_rate
+				value = scope:target_value
+			}
+		}
+		custom_tooltip = {
+			text = aosong_set_nan_tribute_rate_tt
+			change_nan_celestial_authority = { value = celestial_authority_weak_penalty }
+		}
+	}
+
+	ai_will_do = {
+		add = -20
+		if = {
+			limit = { scope:target_value < international_organization:southern_middle_kingdom.var:nan_tribute_rate }
+			add = 30
+		}
+		add = {
+			desc = "IS_AT_WAR"
+			if = {
+				limit = { scope:actor = { at_war = yes } }
+				value = 40
+			}
+		}
+	}
+}
+
+# ============================================================
+# 南天朝 · 遣宝船远航（aosong_start_nan_voyage）
+#
+# 原版的 start_a_treasure_voyage 整条链（flavor_chi.2002 起的一串事件、
+# treasure_voyage_areas 全局表、chinese_treasure_* 变量）都写死 middle_kingdom，
+# 无法借给南天朝用，故另起一套自足的「澳宋远航」：
+#   · 本行动设定全局量 aosong_voyage_running，并触发 aosong_nan_voyage.1
+#   · 事件归来后清掉该全局量，并给声望、正统、市舶之益
+#   · 组织面板的「探索」页签由 gui 里的 enabled_aosong_voyages 变量开关控制
+# ============================================================
+aosong_start_nan_voyage = {
+	type = internationalorganization
+
+	ai_tick = monthly
+	ai_tick_frequency = 12
+
+	automation_tick = never
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = {
+			is_leader_of_international_organization = international_organization:southern_middle_kingdom
+			has_variable = enabled_aosong_voyages
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			has_ports = yes
+			NOT = { has_global_variable = aosong_voyage_running }
+		}
+	}
+
+	# 不设冷却：远航本身已由全局变量 aosong_voyage_running 串行化，
+	# 一趟要走一到两年，无需再叠一层冷却。（空块 = 无冷却，同原版 exempt_from_tribute）
+	cooldown = {
+	}
+
+	select_trigger = {
+		looking_for_a = area
+		target_flag = target_area
+		name = "aosong_select_voyage_area"
+		none_available_msg_key = "aosong_select_voyage_no_areas"
+		column = {
+			data = name
+		}
+		visible = {
+			NOT = { any_location_in_area = { is_owned_by = scope:actor } }
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = character
+		source = actor
+		target_flag = target_character
+		pre_evaluation_sort_value = {
+			value = total_abilities
+		}
+		pre_evaluation_number_to_evaluate_fully = 5
+		cache_targets = yes
+		name = "aosong_select_voyage_character"
+		none_available_msg_key = "aosong_select_voyage_no_characters"
+		column = {
+			data = character_info
+		}
+		visible = {
+			is_adult = yes
+			is_alive = yes
+			is_ruler = no
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = value
+		target_flag = target_value
+		name = "aosong_select_voyage_gifts"
+		min = {
+			value = scope:actor.yearly_gold
+			divide = 10
+		}
+		max = {
+			value = scope:actor.yearly_gold
+			divide = 2
+		}
+		step = {
+			value = scope:actor.yearly_gold
+			divide = 20
+		}
+		default = {
+			value = scope:actor.yearly_gold
+			divide = 10
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			set_global_variable = aosong_voyage_running
+			trigger_event_non_silently = { id = aosong_nan_voyage.1 }
+		}
+	}
+
+	ai_will_do = {
+		add = -30
+		add = {
+			desc = "CAN_EASILY_AFFORD"
+			if = {
+				limit = {
+					scope:actor = {
+						gold >= {
+							value = scope:actor.monthly_income_trade_and_tax
+							multiply = 12
+						}
+					}
+				}
+				value = 40
+			}
+		}
+	}
+}
+
+# ============================================================
+# 南天朝 · 开科取士 / 整饬铨选 /  strengthen 六部 / 免贡
+#
+# 一比一搬自原版 generic_actions/middle_kingdom.txt，改动如下：
+#   · 换到 southern_middle_kingdom
+#   · change_celestial_authority → change_nan_celestial_authority（原版那个写死天朝）
+#   · 政策键换成本方 nan_*；提示键换成本方 nan_*_tt（原版键内写死原版行动名）
+#   · 科举事件原版按 tag = CHI 抽历史人物（刘基、于谦等），与澳宋无涉，
+#     改为一律触发自撰的 aosong_keju_events.1
+# ============================================================
+aosong_conduct_nan_keju = {
+	type = internationalorganization
+	
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	automation_tick = monthly
+	automation_tick_frequency = 3
+	player_automated_category = diplomacy
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	allow = {
+		international_organization:southern_middle_kingdom = { 
+			var:celestial_authority > 5
+			NOT = { international_organization_has_policy = policy:nan_direct_appointment }
+		}
+		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+	
+	price = price:aosong_conduct_nan_keju
+
+	cooldown = {
+		type = aosong_conduct_nan_keju
+		years = 3
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:southern_middle_kingdom
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			# 澳宋新增：开科取士本是「文治光昌」之象，原版是扣威仪（−3），
+			# 而南天朝别无回血之法（律令每条 −20），故改为**增益**威仪 +10。
+			change_nan_celestial_authority = { value = celestial_authority_mild_bonus }
+			if = {
+				limit = { modifier:allow_righteousness = yes }
+				add_righteousness = righteousness_weak_bonus
+			}
+			custom_tooltip = {
+				text = aosong_conduct_nan_keju_tt
+				if = {
+					limit = { tag = CHI }
+					random_list = {
+						1 = { trigger_event_silently = imperial_examination_events.1 }
+						1 = {
+							trigger = { current_year < 1375 }	#Liu Bowen
+							trigger_event_silently = imperial_examination_events.2
+						}
+						1 = {
+							trigger = { 
+								current_year > 1418 
+								current_year < 1457 
+							}	#Yu Qian
+							trigger_event_silently = imperial_examination_events.3
+						}
+						1 = {
+							trigger = { 
+								current_year > 1441 
+								current_year < 1478 
+							}	#Han Yong
+							trigger_event_silently = imperial_examination_events.4
+						}
+						1 = {
+							trigger = { 
+								current_year > 1449 
+								current_year < 1499 
+							}	#Xu Pu
+							trigger_event_silently = imperial_examination_events.5
+						}
+						1 = {
+							trigger = { 
+								current_year > 1491 
+								current_year < 1529
+							}	#Wang Yangming
+							trigger_event_silently = imperial_examination_events.6
+						}
+					}
+				}
+				else = { trigger_event_silently = imperial_examination_events.1 }			
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+		add = {
+			desc = "CAN_EASILY_AFFORD"
+			if = {
+				limit = {
+					scope:actor = {
+						gold >= {
+							value = scope:actor.monthly_income_trade_and_tax
+							multiply = 6
+						}
+					}
+				}
+				value = 50
+			}
+		}
+		add = {
+			desc = "NEEDS_COMPETENT_CABINET_MEMBERS"
+			if = {
+				limit = {
+					scope:actor = {
+						NOT = {
+							any_cabinet_character = { total_abilities > 80 }
+						}
+					}
+				}
+				value = 10
+			}
+		}
+		add = {
+			desc = "celestial_authority_HIGH"
+			if = {
+				limit = {
+					international_organization:southern_middle_kingdom.var:celestial_authority > 75
+				}
+				value = 10
+			}
+		}
+		add = {
+			desc = "PASSED_KEJU_POLICY"
+			if = {
+				limit = {
+					international_organization:southern_middle_kingdom = { 
+						international_organization_has_policy = policy:nan_new_keju_formats_policy 
+					}
+				}
+				value = 5
+			}
+		}
+		add = {
+			desc = "NEEDS_MORE_CABINET_CANDIDATES"
+			if = {
+				limit = {
+					scope:actor = {
+						OR = {
+							AND = {
+								modifier:government_size >= 5
+								any_character = {
+									count < 10
+								}
+							}
+							AND = {
+								modifier:government_size = 4
+								any_character = {
+									count < 8
+								}
+							}
+							AND = {
+								modifier:government_size = 3
+								any_character = {
+									count < 6
+								}
+							}
+							AND = {
+								modifier:government_size = 2
+								any_character = {
+									count < 4
+								}
+							}
+							AND = {
+								modifier:government_size = 1
+								any_character = {
+									count < 3
+								}
+							}
+						}
+					}
+				}
+				value = 20
+			}
+		}
+		add = {
+			desc = "IS_BANKRUPT_TOOLTIP"
+			if = {
+				limit = {	
+					scope:actor = { 
+						is_during_bankruptcy = yes
+					}
+				}
+				value = -1000
+			}
+		}
+		add = {
+			desc = "IS_AT_WAR"
+			if = {
+				limit = {	
+					scope:actor = { 
+						at_war = yes
+					}
+				}
+				value = -25
+			}
+		}
+		add = {
+			desc = "CAN_NOT_AFFORD"
+			if = {
+				limit = {
+					scope:actor = {
+						gold <= {
+							value = scope:actor.monthly_income_trade_and_tax
+							multiply = 6
+						}
+					}
+				}
+				value = -60
+			}
+		}
+		add = {
+			desc = "celestial_authority_LOW"
+			if = {
+				limit = {
+					international_organization:southern_middle_kingdom.var:celestial_authority < 75
+				}
+				value = -100
+			}
+		}
+	}
+}
+			custom_tooltip = {
+				text = aosong_conduct_nan_keju_tt
+				trigger_event_silently = aosong_keju_events.1
+			}
+
+aosong_reshape_nan_bureaucracy = {
+	type = internationalorganization
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	automation_tick = monthly
+	automation_tick_frequency = 3
+	player_automated_category = diplomacy
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	allow = {
+		international_organization:southern_middle_kingdom = { 
+			var:celestial_authority > 10
+		}
+		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+	
+	price = price:aosong_reshape_nan_bureaucracy
+
+	cooldown = {
+		type = aosong_reshape_nan_bureaucracy
+		years = 20
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:southern_middle_kingdom
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			change_nan_celestial_authority = { value = celestial_authority_mild_penalty }
+			remove_decree_monthly_celestial_authority_loss = yes
+			if = {
+				limit = { modifier:allow_righteousness = yes }
+				add_righteousness = righteousness_mild_bonus
+			}
+			add_country_modifier = { modifier = reshaped_bureaucracy years = 10 }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+		add = {
+			desc = "CAN_EASILY_AFFORD"
+			if = {
+				limit = {
+					scope:actor = {
+						gold >= {
+							value = scope:actor.monthly_income_trade_and_tax
+							multiply = 6
+						}
+					}
+				}
+				value = 50
+			}
+		}
+		add = {
+			desc = "celestial_authority_HIGH"
+			if = {
+				limit = {
+					international_organization:southern_middle_kingdom.var:celestial_authority > 75
+				}
+				value = 10
+			}
+		}
+		add = {
+			desc = "IS_BANKRUPT_TOOLTIP"
+			if = {
+				limit = {	
+					scope:actor = { 
+						is_during_bankruptcy = yes
+					}
+				}
+				value = -1000
+			}
+		}
+		add = {
+			desc = "IS_AT_WAR"
+			if = {
+				limit = {	
+					scope:actor = { 
+						at_war = yes
+					}
+				}
+				value = -25
+			}
+		}
+		add = {
+			desc = "CAN_NOT_AFFORD"
+			if = {
+				limit = {
+					scope:actor = {
+						gold <= {
+							value = scope:actor.monthly_income_trade_and_tax
+							multiply = 6
+						}
+					}
+				}
+				value = -60
+			}
+		}
+		add = {
+			desc = "celestial_authority_LOW"
+			if = {
+				limit = {
+					international_organization:southern_middle_kingdom.var:celestial_authority < 75
+				}
+				value = -100
+			}
+		}
+	}
+}
+
+aosong_strengthen_nan_ministry = {
+	type = internationalorganization
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	automation_tick = monthly
+	automation_tick_frequency = 3
+	player_automated_category = diplomacy
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	# 原版只要求 has_reform = government_reform:three_departments_system （三省六部制）。
+	# 该改革是原版 country_specific 里的中国专属改革，门控之一是
+	# 「为 international_organization:middle_kingdom 之领袖」—— 澳宋并非其领袖，
+	# 若照搬则按钮可能永远不出现。故改为：南天朝天子即可加强六部；
+	# 已行三省六部制者亦同（两项满足其一即可）。
+	allow = {
+		scope:actor = {
+			OR = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom
+				has_reform = government_reform:three_departments_system
+			}
+		}
+	}
+	
+	price = price:aosong_strengthen_nan_ministry
+
+	cooldown = {
+		type = aosong_strengthen_nan_ministry
+		years = 20
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:southern_middle_kingdom
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = policy
+		target_flag = target_policy
+		name = "nan_select_ministry"
+		none_available_msg_key = "nan_no_ministries"
+		column = {
+			data = policy_name_desc
+		}
+		visible = {
+			OR = {
+				this = policy:nan_ministry_of_rites
+				this = policy:nan_ministry_of_personnel
+				this = policy:nan_ministry_of_revenue
+				this = policy:nan_ministry_of_war
+				this = policy:nan_ministry_of_justice
+				this = policy:nan_ministry_of_works
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target_policy }
+			scope:actor = {
+				if = {
+					limit = { modifier:allow_righteousness = yes }
+					add_righteousness = righteousness_mild_bonus
+				}
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_rites }
+				scope:actor = {
+					add_country_modifier = { modifier = strengthened_ministry_of_rites years = 20 }
+					custom_tooltip = countries_more_likely_to_accept_invite_to_sect_tt
+				}
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_personnel }
+				scope:actor = {
+					add_country_modifier = { modifier = strengthened_ministry_of_personnel years = 20 }
+					if = {
+						limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+						custom_tooltip = nan_better_exams_results_tt
+					}
+				}
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_revenue }
+				scope:actor = {
+					add_country_modifier = { modifier = strengthened_ministry_of_revenue years = 20 }
+					if = {
+						limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+						custom_tooltip = nan_better_census_results_tt
+					}
+				}
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_war }
+				scope:actor = {
+					add_country_modifier = { modifier = strengthened_ministry_of_war years = 20 }
+					if = {
+						limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+						custom_tooltip = nan_better_reinforce_fortification_results_tt
+					}
+				}
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_justice }
+				scope:actor = {
+					add_country_modifier = { modifier = strengthened_ministry_of_justice years = 20 }
+					if = {
+						limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+						custom_tooltip = nan_better_warning_results_tt
+					}
+				}
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_works }
+				scope:actor = {
+					add_country_modifier = { modifier = strengthened_ministry_of_works years = 20 }
+					if = {
+						limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+						custom_tooltip = nan_better_infrastructure_works_results_tt
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { exists = scope:target_policy }
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_rites }
+				add = "scope:actor.add_static_modifier_utility(strengthened_ministry_of_rites)"
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_personnel }
+				add = "scope:actor.add_static_modifier_utility(strengthened_ministry_of_personnel)"
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_revenue }
+				add = "scope:actor.add_static_modifier_utility(strengthened_ministry_of_revenue)"
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_war }
+				add = "scope:actor.add_static_modifier_utility(strengthened_ministry_of_war)"
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_justice }
+				add = "scope:actor.add_static_modifier_utility(strengthened_ministry_of_justice)"
+			}
+			if = {
+				limit = { scope:target_policy = policy:nan_ministry_of_works }
+				add = "scope:actor.add_static_modifier_utility(strengthened_ministry_of_works)"
+			}
+		}
+		add = {
+			desc = "CAN_EASILY_AFFORD"
+			if = {
+				limit = {
+					scope:actor = {
+						gold >= {
+							value = scope:actor.monthly_income_trade_and_tax
+							multiply = 6
+						}
+					}
+				}
+				value = 50
+			}
+		}
+		add = {
+			desc = "IS_BANKRUPT_TOOLTIP"
+			if = {
+				limit = {	
+					scope:actor = { 
+						is_during_bankruptcy = yes
+					}
+				}
+				value = -1000
+			}
+		}
+		add = {
+			desc = "IS_AT_WAR"
+			if = {
+				limit = {	
+					scope:actor = { 
+						at_war = yes
+					}
+				}
+				value = -25
+			}
+		}
+		add = {
+			desc = "CAN_NOT_AFFORD"
+			if = {
+				limit = {
+					scope:actor = {
+						gold <= {
+							value = scope:actor.monthly_income_trade_and_tax
+							multiply = 6
+						}
+					}
+				}
+				value = -60
+			}
+		}
+	}
+}
+
+aosong_exempt_from_nan_tribute = {
+	type = internationalorganization
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	automation_tick = monthly
+	automation_tick_frequency = 3
+	player_automated_category = diplomacy
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	allow = {
+	}
+	
+	price = price:aosong_exempt_from_nan_tribute
+
+	cooldown = {
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:southern_middle_kingdom
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target
+		name = "choose_country"
+		none_available_msg_key = "no_valid_countries"
+		column = {
+			data = name
+		}
+		interaction_source_list = {
+			international_organization:southern_middle_kingdom = {
+				every_international_organization_member = {
+					limit = {
+						this != scope:actor
+					}
+					add_to_list = source
+				}
+			}
+		}
+		visible = {
+		}
+		enabled = {
+			OR = {
+				NOT = { is_subject_of = scope:actor }
+				is_subject_type = tributary
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:recipient = { remove_country_from_international_organization = scope:target }
+			scope:target ?= {
+				if = {
+					limit = {
+						is_subject_of = scope:actor
+						is_subject_type = tributary
+					}
+					scope:actor = { cancel_subject = prev }
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = -1000
+		add = {
+			desc = "IS_BANKRUPT_TOOLTIP"
+			if = {
+				limit = {	
+					scope:actor = { 
+						is_during_bankruptcy = yes
+					}
+				}
+				value = 1000
+			}
+		}
+		add = {
+			desc = "game_concept_opinion"
+			scope:actor = {
+				value = "opinion(scope:target)"
+				divide = -5
+			}
+		}
+		add = {
+			desc = "game_concept_trust"
+			scope:actor = {
+				value = "trust(scope:target)"
+				divide = -5
+			}
+		}
+
+		add = {
+			desc = "RELATIVE_INCOME"
+			value = {
+				value = scope:target.monthly_income_trade_and_tax
+				multiply = {
+					value = 1
+					add = "scope:target.modifier:tribute_payment_received_modifier"
+				}
+			}
+			divide = {
+				value = scope:actor.monthly_income_trade_and_tax
+				min = 1 
+			}
+
+		}
+	}
+}

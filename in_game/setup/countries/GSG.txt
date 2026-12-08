@@ -1,0 +1,99 @@
+﻿GSG = { #大宋
+	color = map_GSG
+	color2 = rgb { 155 50 50 }
+
+
+
+	culture_definition = song_culture
+	religion_definition = sanjiao
+
+	description_category = diplomatic
+	difficulty = 5
+}
+
+GSA = {	#爪哇
+	color = map_CHE
+	color2 = rgb { 239 228 176 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+GSB = {	#Míng
+	color = map_MNG
+	color2 = rgb { 179 128 104 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+GSC = {	#Guō
+	color = map_CGU
+	color2 = rgb { 70 239 160 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+GSD = {	#Song
+	color = map_CSO
+	color2 = rgb { 153 51 51 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+GSE = {	#Māo
+	color = map_CMO
+	color2 = rgb { 239 67 70 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+GSF = {	#Lǐ
+	color = map_CSI
+	color2 = rgb { 227 255 160 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+GSH = {	#Tiānwán
+	color = map_CTW
+	color2 = rgb { 31 150 153 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+GSI = {	#Tiānwán
+	color = rgb { 31 70 153 }
+	color2 = rgb { 31 70 153 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+GSJ = {	#Tiānwán
+	color = rgb { 153 150 153 }
+	color2 = rgb { 153 150 153 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+GSK = {	#Tiānwán
+	color = map_CTW
+	color2 = rgb { 239 150 153 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+
+	GSL = {	#大洋
+	color = map_GSL
+	color2 = rgb { 36 96 148 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes	 
+}
+
+GSM = {	#琼台琉
+	color = map_GSM
+	color2 = rgb { 30 130 120 }
+	culture_definition = song_culture
+	religion_definition = sanjiao
+	is_historic = yes
+}

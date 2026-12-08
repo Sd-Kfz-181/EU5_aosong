@@ -1,0 +1,392 @@
+﻿l_simp_chinese:
+
+ # ============================================================
+ # 南天朝（southern_middle_kingdom）
+ #   international_organizations/southern_middle_kingdom.txt
+ #   international_organization_payments/aosong_nan_tribute.txt
+ #   international_organization_special_statuses/aosong_nan_governor.txt
+ #   laws/20_nan_tianchao.txt
+ # 原版对照：international_organizations_l_simp_chinese.yml（天朝）
+ #           laws_and_policies_l_simp_chinese.yml（天朝律令）
+ # ============================================================
+
+ # ---- 国际组织本体 ----
+ southern_middle_kingdom: "南天朝"
+ southern_middle_kingdom_desc: "崖山之后，赵氏浮海而南，再造天朝于沧溟之外，号曰南天朝。其制一仍中土天朝之旧：天子受命于天，藩属四面朝贡，册封、巡抚、纳贡诸礼俱在；然其属国多在海外，市舶、殖民、开荒、拓土之事为重，故又与旧日天朝大异其趣 —— 是以南天朝者，实一「殖民之天朝」也。"
+ EMPEROR_NAN_TIANCHAO_MALE: "南天朝天子"
+ EMPEROR_NAN_TIANCHAO_FEMALE: "南天朝天子"
+
+ # ---- 南天朝贡（成员纳贡于天子） ----
+ aosong_nan_tribute: "南天朝贡"
+ aosong_nan_tribute_desc: "诸藩岁奉金币商货于天子，以成君臣之礼；海外属国与殖民属国，其贡加倍的。贡足则天命权威日隆，贡缺则权威日损。"
+ aosong_nan_tribute_price_modifier: "南天朝贡赋"
+ nan_tianchao_emperor: "南天朝天子"
+
+ # ---- 特殊地位 ----
+ aosong_nan_governor: "南天朝巡抚"
+ aosong_nan_governor_desc: "天子特简之疆臣，代天子巡抚一方海外之地。同域或同为海外之国者，方可封疆；名额凡四。"
+
+ # ============================================================
+ # 南天朝律令（五条）
+ # ============================================================
+
+ # ---- 一 · 渡海户版（原：编户齐民） ----
+ aosong_nan_huji: "渡海户版"
+ aosong_nan_huji_desc: "南渡以来，番汉杂居、新附之民日众，户版之制不可不讲：或委番酋自造其籍，或朝廷遣官统管总籍。"
+ nan_delegated_civil_registration_policy: "委任番酋造籍"
+ nan_delegated_civil_registration_policy_desc: "委番部酋长自造户口之籍，朝廷不遣官、不究其详。省费而速，然朝廷不得其实。"
+ nan_centralized_civil_registration_policy: "朝廷统管总籍"
+ nan_centralized_civil_registration_policy_desc: "遣官分行海外，一一登籍，番汉同版。朝廷得其实而费帑藏、费时日。"
+
+ # ---- 二 · 海舶税则（原：赋役制度） ----
+ aosong_nan_shuiji: "海舶税则"
+ aosong_nan_shuiji_desc: "海外之国，田少而舶多，故赋役之制当以海舶商货为本：或征本色米粮，或并诸税为一，计亩征银。"
+ nan_rice_based_tax: "本色征米"
+ nan_rice_based_tax_desc: "仍旧贯，税以米粮本色征之。民安其俗，而商舶之利不入度支。"
+ nan_single_whip_policy: "一条鞭法"
+ nan_single_whip_policy_desc: "并赋役为一，计亩征银，商舶市舶之税亦附焉。国库日充，而豪右不无怨望。"
+
+ # ---- 三 · 海外行省（原：督抚制度） ----
+ aosong_nan_xingsheng: "海外行省"
+ aosong_nan_xingsheng_desc: "南天朝既有海外之地，则当置行省以治之：或简任巡抚以省费，或实授巡抚以重其权，或设总督以统数省，或改土归流以置郡县，或别立理藩之院以处番部。"
+ nan_curtailed_governors_policy: "简任海疆巡抚"
+ nan_curtailed_governors_policy_desc: "巡抚权轻、员少，朝廷易于制之。省费而号令不逮远。"
+ nan_established_provincial_governors: "实授海疆巡抚"
+ nan_established_provincial_governors_desc: "实授巡抚以地方之权，海疆治而朝廷之柄稍分。"
+ nan_zongdu_policy: "海外总督"
+ nan_zongdu_policy_desc: "设总督以统数省之军政，事权归一，便于经略海外；然权太重，尾大不掉之患随之。"
+ nan_introduce_gaituguiliu_policy: "改土归流·番部置县"
+ nan_introduce_gaituguiliu_policy_desc: "废番部世袭之酋，改置流官、列为郡县。化外之地渐入版籍，而番酋多有叛者。"
+ nan_lifan_yuan_policy: "理藩院·海外番部"
+ nan_lifan_yuan_policy_desc: "别立理藩之院以处海外番部，因其俗而治之。番部安而郡县之制不行。"
+
+ # ---- 四 · 册封番邦（原：册封体制） ----
+ aosong_nan_cefeng: "册封番邦"
+ aosong_nan_cefeng_desc: "天子册封四方之君长，授以印绶、赐以冠服，使世世为南天朝之藩。或听其自相往来而泛封之，或定为典制、按等而封。"
+ nan_free_cefeng_tizhi_policy: "泛封番邦"
+ nan_free_cefeng_tizhi_policy_desc: "凡奉正朔、通朝贡者，皆许封之，不立等第。藩属日广而名器日滥。"
+ nan_codified_cefeng_tizhi_policy: "典制册封"
+ nan_codified_cefeng_tizhi_policy_desc: "册封定以典制、分以等第，贡期、印绶、冠服各有差。名器重而远方之君或以为辱。"
+
+ # ---- 五 · 南天朝敕令（原：天朝敕令） ----
+ aosong_nan_chiling: "南天朝敕令"
+ aosong_nan_chiling_desc: "天子颁敕以行一时之政，皆以海外殖民为本：增置职官、攒造黄册、严课关税、颁行大诰、大兴驰道、缮防诸港。"
+ nan_expand_palace_bureaucracy_decree: "增置海外职官"
+ nan_expand_palace_bureaucracy_decree_desc: "增置职官以理海外之务，内阁之效随藩属之数而增。"
+ nan_conduct_population_census_decree: "攒造渡海黄册"
+ nan_conduct_population_census_decree_desc: "攒造黄册以括渡海之民与番部之口，赋役之入增而控制渐广。"
+ nan_increase_tariff_control_decree: "严课市舶关税"
+ nan_increase_tariff_control_decree_desc: "严课市舶之关税，商舶之利尽归度支，然海商不无怨言。"
+ nan_issue_great_warnings_decree: "颁行南天大诰"
+ nan_issue_great_warnings_decree_desc: "颁大诰于海外诸藩，明律令、正风俗，使遐荒知朝廷之法。"
+ nan_commence_infrastructure_works_decree: "大兴海疆驰道"
+ nan_commence_infrastructure_works_decree_desc: "兴驰道、开海路，海外诸地之发展与移民皆便。"
+ nan_reinforce_fortifications_decree: "缮防海疆诸港"
+ nan_reinforce_fortifications_decree_desc: "缮治海疆诸港之防，城守坚而海寇不敢犯。"
+
+ # ============================================================
+ # 面板 / 变量 / 价格
+ # ============================================================
+ NAN_TIANCHAO_LAWS: "南天朝律令"
+ nan_tianchao_members: "[GetUniqueInternationalOrganization('southern_middle_kingdom').GetName]的全部[members|e]"
+
+ # 巡抚名额变量（原版 num_of_celestial_governors 显示「天朝总督」，故此改南天朝自用名）
+ num_of_nan_governors: "南天朝巡抚"
+ num_of_nan_governors_desc: "这是[GetInternationalOrganizationType('southern_middle_kingdom').GetName]中被任命为[ShowSpecialStatusName('aosong_nan_governor')]的国家数量。"
+
+ aosong_nan_tribute_price: "南天朝贡品"
+ aosong_annex_nan_tributary_price: "并属之费"
+
+ # ============================================================
+ # 好感修正（biases/AOSONG_rtr_biases.txt）
+ # ============================================================
+ opinion_aosong_annexed_by_colony: "为其所并"
+ opinion_aosong_elevated_to_nan_governor: "册封为$aosong_nan_governor$"
+ opinion_aosong_demoted_to_member: "剥夺了$aosong_nan_governor$地位"
+
+ # ============================================================
+ # 国策互动（country_interactions/aosong_nan_tianchao.txt）
+ # 键集合照原版 promote/demote/demand_silver_tribute 与 merge_colonies 全数配齐
+ # ============================================================
+
+ # ---- 一 · 藩领并属（大宋殖民领吞并其宣称范围内的南天朝属国）----
+ aosong_annex_nan_tributary: "藩领并属"
+ aosong_annex_nan_tributary_desc: "南天朝诸藩星散海外。凡奉正朔之属国，落在我（或我殖民领）核心所及之处者，朝廷径行并之，以广疆土；殖民领亦可就近并之，一如英联邦诸领之相兼并。"
+ aosong_annex_nan_tributary_act: "并$RECIPIENT$入我疆。"
+ aosong_annex_nan_tributary_select: "可并之属国"
+ aosong_annex_nan_tributary_none: "眼下并无落在我（或我殖民领）核心范围之内的南天朝属国。"
+ aosong_annex_nan_tributary_effect_tt: "并之者得威望增益；若并之者为殖民领，则天子威望亦增。被并之国对我好感大损。"
+ PROPOSE_aosong_annex_nan_tributary: "要吞并南天朝属国$RECIPIENT$吗？\n\n$INFO$"
+ aosong_annex_nan_tributary_effect_text: "$ACTOR$吞并$RECIPIENT$。"
+ aosong_annex_nan_tributary_effect_text_past: "$ACTOR$吞并了$RECIPIENT$。"
+ aosong_annex_nan_tributary_reject_effect_text: "$generic_reject_effect_string$"
+ aosong_annex_nan_tributary_reject_effect_text_past: "$generic_reject_effect_string_past$"
+ INCOMING_OFFER_TITLE_aosong_annex_nan_tributary: "藩领并属"
+ INCOMING_OFFER_aosong_annex_nan_tributary: "$ACTOR$请并入其疆。我们要同意吗？\n\n$INFO$"
+
+ # ---- 二 · 册封南天朝巡抚 ----
+ promote_member_to_nan_governor: "册封为$aosong_nan_governor$"
+ promote_member_to_nan_governor_desc: "其为我麾下恭顺可信之属国。当进其位于[GetUniqueInternationalOrganization('southern_middle_kingdom').GetName]，以旌其忠，以劝来者。"
+ PROPOSE_promote_member_to_nan_governor: "是否将$RECIPIENT$册封为$aosong_nan_governor$？此举可结其欢心，然须耗$celestial_authority$。"
+ promote_member_to_nan_governor_effect_text: "$ACTOR$册封$RECIPIENT$为$aosong_nan_governor$。"
+ promote_member_to_nan_governor_effect_text_past: "$ACTOR$册封$RECIPIENT$为$aosong_nan_governor$。"
+ INCOMING_OFFER_TITLE_promote_member_to_nan_governor: "册封之议"
+ INCOMING_OFFER_promote_member_to_nan_governor: "$ACTOR$欲册封我为$aosong_nan_governor$。我们要领受吗？\n\n$INFO$"
+
+ # ---- 三 · 削去巡抚名号 ----
+ demote_nan_governor_to_tributary: "削去$aosong_nan_governor$名号"
+ demote_nan_governor_to_tributary_desc: "其不堪再领$aosong_nan_governor$之任。当削其名号，退为常藩，以免尾大不掉、危及朝廷。"
+ PROPOSE_demote_nan_governor_to_tributary: "要削去$RECIPIENT$的$aosong_nan_governor$名号吗？此举伤其欢心，亦须耗$celestial_authority$。"
+ demote_nan_governor_to_tributary_effect_text: "$ACTOR$削去$RECIPIENT$的$aosong_nan_governor$名号。"
+ demote_nan_governor_to_tributary_effect_text_past: "$ACTOR$削去了$RECIPIENT$的$aosong_nan_governor$名号。"
+ INCOMING_OFFER_TITLE_demote_nan_governor_to_tributary: "削号之议"
+ INCOMING_OFFER_demote_nan_governor_to_tributary: "$ACTOR$欲削去我的$aosong_nan_governor$名号。我们要忍受吗？\n\n$INFO$"
+
+ # ---- 四 · 索取贡银 ----
+ aosong_demand_nan_tribute: "索取贡银"
+ aosong_demand_nan_tribute_desc: "南天朝属国岁奉金币，然缓急之际，天子可另行征索。取其一岁商税之入，以济度支。"
+ aosong_demand_nan_tribute_effect_tt: "天子得其属国一岁商税之入（倍之），属国则失此数，且离心日甚。"
+ PROPOSE_aosong_demand_nan_tribute: "要向$RECIPIENT$索取贡银吗？此举取其商税之入，而损其欢心、增其离心。"
+ aosong_demand_nan_tribute_effect_text: "$ACTOR$向$RECIPIENT$索取贡银。"
+ aosong_demand_nan_tribute_effect_text_past: "$ACTOR$向$RECIPIENT$索取了贡银。"
+ aosong_demand_nan_tribute_reject_effect_text: "$generic_reject_effect_string$"
+ aosong_demand_nan_tribute_reject_effect_text_past: "$generic_reject_effect_string_past$"
+ INCOMING_OFFER_TITLE_aosong_demand_nan_tribute: "索取贡银"
+ INCOMING_OFFER_aosong_demand_nan_tribute: "$ACTOR$欲向我索取贡银。我们要应命吗？\n\n$INFO$"
+
+ # ============================================================
+ # 颁行南天朝敕令（generic_actions/aosong_nan_tianchao.txt）
+ # 键集合照原版 proclaim_decree：<键> / _desc / WE_PERFORM_<键>_ACTION_*
+ # ============================================================
+ aosong_proclaim_nan_decree: "颁行南天朝敕令"
+ aosong_proclaim_nan_decree_desc: "$aosong_nan_chiling_desc$"
+ nan_select_decree: "选择敕令"
+ nan_no_decrees: "@trigger_no!无可用敕令"
+ WE_PERFORM_aosong_proclaim_nan_decree_ACTION_SETUP: "天子降敕，颁行海外。"
+ WE_PERFORM_aosong_proclaim_nan_decree_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_proclaim_nan_decree_ACTION_TITLE: "敕命到！"
+ WE_PERFORM_aosong_proclaim_nan_decree_ACTION_DESC: "天子决意颁行[SCOPE.sPolicy('target_policy').GetName]一敕。"
+ WE_PERFORM_aosong_proclaim_nan_decree_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_proclaim_nan_decree_ACTION_LOG: "天子决意颁行[SCOPE.sPolicy('target_policy').GetName]一敕。"
+ WE_PERFORM_aosong_proclaim_nan_decree_ACTION_BTN1: "领旨"
+ WE_PERFORM_aosong_proclaim_nan_decree_ACTION_BTN2: "领旨"
+
+ # ============================================================
+ # 六道敕令的落地修正（static_modifiers/AOSONG_nan_tianchao.txt）
+ # ============================================================
+ STATIC_MODIFIER_NAME_nan_expanded_palace_bureaucracy: "增置海外职官"
+ STATIC_MODIFIER_NAME_nan_conducted_population_census: "渡海黄册已成"
+ STATIC_MODIFIER_NAME_nan_increased_tariff_control: "市舶关税已严"
+ STATIC_MODIFIER_NAME_nan_issued_great_warnings: "南天大诰已颁"
+ STATIC_MODIFIER_NAME_nan_commenced_infrastructure_works: "海疆驰道大兴"
+ STATIC_MODIFIER_NAME_nan_reinforced_fortifications: "海疆诸港缮防"
+
+ # ============================================================
+ # 定贡率（generic_actions/aosong_nan_tianchao.txt）
+ # ============================================================
+ aosong_set_nan_tribute_rate: "定南天朝贡率"
+ aosong_set_nan_tribute_rate_desc: "天子定诸藩岁贡之率：取其贸易与税收岁入百分之几以为贡。率重则度支日充而藩属离心，率轻则藩属归心而国用不足。现行之率为百分之[GetUniqueInternationalOrganization('southern_middle_kingdom').MakeScope.GetVariable('nan_tribute_rate').GetValue|0]。"
+ aosong_select_nan_tribute_rate: "定贡率（百分之）"
+ aosong_set_nan_tribute_rate_tt: "改定贡率须耗$celestial_authority$；新率自本月起行于南天朝诸藩，并计入「朝贡之威」"
+ WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_SETUP: "天子更定诸藩岁贡之率。"
+ WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_TITLE: "更定贡率"
+ WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_DESC: "天子更定南天朝诸藩岁贡之率为百分之[SCOPE.sValue('target_value').GetValue|0]。"
+ WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_LOG: "天子更定南天朝诸藩岁贡之率。"
+ WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_BTN1: "领旨"
+ WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_BTN2: "领旨"
+
+ # ---- 贡率变量与计价描述符 ----
+ nan_tribute_rate: "南天朝贡率"
+ nan_tribute_rate_desc: "天子所定之贡率，取南天朝诸藩贸易与税收岁入之百分之几以为贡。率由天子更定，缴付多寡则在诸藩。"
+ AOSONG_NAN_TRIBUTE_RATE: "南天朝贡率（天子所定）"
+
+ # ============================================================
+ # 遣宝船远航（generic_actions/aosong_nan_tianchao.txt）
+ # ============================================================
+ aosong_start_nan_voyage: "遣宝船远航"
+ aosong_start_nan_voyage_desc: "南海之外，尚有未经之境。遣宝船赍金币以往，宣扬天朝威德，通市舶、来远人；船归则载方物与图籍而还。"
+ aosong_select_voyage_area: "择远航所至之境"
+ aosong_select_voyage_no_areas: "@trigger_no!眼下并无可遣宝船前往之境"
+ aosong_select_voyage_character: "择提督宝船之人"
+ aosong_select_voyage_no_characters: "@trigger_no!朝中无可用之提督"
+ aosong_select_voyage_gifts: "择赍往之金币"
+ WE_PERFORM_aosong_start_nan_voyage_ACTION_SETUP: "天子遣宝船浮海。"
+ WE_PERFORM_aosong_start_nan_voyage_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_start_nan_voyage_ACTION_TITLE: "宝船启航"
+ WE_PERFORM_aosong_start_nan_voyage_ACTION_DESC: "天子遣宝船一队浮海而往，赍金币以通远人。"
+ WE_PERFORM_aosong_start_nan_voyage_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_start_nan_voyage_ACTION_LOG: "天子遣宝船一队浮海而往。"
+ WE_PERFORM_aosong_start_nan_voyage_ACTION_BTN1: "恭送"
+ WE_PERFORM_aosong_start_nan_voyage_ACTION_BTN2: "恭送"
+
+ # ---- 远航事件（events/aosong_nan_voyage.txt）----
+ aosong_nan_voyage.1.title: "宝船启航"
+ aosong_nan_voyage.1.desc: "楼船百尺，帆樯连云。天子遣宝船赍金币浮海，宣扬威德于未至之境。此一去，风涛万里，归期未卜。"
+ aosong_nan_voyage.1.a: "望其早归"
+ aosong_nan_voyage.2.title: "宝船归来"
+ aosong_nan_voyage.2.desc: "历数载风涛，宝船载方物、图籍与远人之使而还。天子受其献，颁赏有差；市舶之利自此益广，海外诸国始知南天朝之盛 —— 四夷来朝，朝廷威仪因之益隆。"
+ aosong_nan_voyage.2.a: "厚赏来使，颁示四方"
+ STATIC_MODIFIER_NAME_aosong_voyage_returns: "宝船归来·市舶益广"
+
+ # ---- 组织面板「探索」页签（gui/panels/organization/southern_middle_kingdom.gui）----
+ AOSONG_NAN_EXPEDITION: "探索"
+ AOSONG_NAN_EXPEDITION_TT_TEXT: "显示当前南天朝宝船远航的相关信息。"
+ AOSONG_NAN_EXPEDITION_TT_FLAVOR: "“涉沧溟十万余里，观夫海洋，洪涛接天，巨浪如山。”"
+ AOSONG_NAN_EXPEDITION_RUNNING: "有宝船在途"
+ AOSONG_NAN_NO_EXPEDITION: "当前没有在途的宝船"
+ AOSONG_NAN_EXPEDITION_HOW_TO: "可通过$OVERVIEW$面板中的[ShowGenericActionName('aosong_start_nan_voyage')][action|e]遣宝船出海。"
+ AOSONG_NAN_EXPEDITIONS_INFO: "宝船将赍金币以往，历风涛而归。归来之日，天子得声望与正统之益，市舶之利亦随之而广。"
+
+ # ---- 自建 modifier type（main_menu/common/modifier_type_definitions/aosong_nan_tianchao.txt）----
+ MODIFIER_TYPE_NAME_may_convert_vassals_to_nan_governors: "可以册封南天朝巡抚"
+
+ # ---- 册封/削号：无可选对象时的提示（南天朝刚立时只有天子一人，最易卡在此处）----
+ aosong_promote_nan_governor_none: "@trigger_no!南天朝现无尚未封疆之成员。须先令海外诸国称藩纳贡（朝贡属国或附庸），彼辈入南天朝之后，方可册为巡抚。"
+ aosong_demote_nan_governor_none: "@trigger_no!南天朝现无已封疆之巡抚。"
+
+ # ---- 权威明细（原版 IO_MONTHLY_CELESTIAL_AUTHORITY 写死 middle_kingdom，故另起一键）----
+ AOSONG_NAN_MONTHLY_CELESTIAL_AUTHORITY: "基础[ShowModifierTypeNameWithBreakdown('monthly_celestial_authority', GetUniqueInternationalOrganization('southern_middle_kingdom').GetLeaderCountry.Self)]"
+ AOSONG_NAN_TRIBUTE_AUTHORITY: "朝贡之威（贡率·恭顺·体量）"
+
+ # ============================================================
+ # 南天朝律目（填肉）：科举 / 通商海禁 / 天下 / 军制 / 六部
+ # ============================================================
+
+ # ---- 律目 ----
+ aosong_nan_keju: "科举取士"
+ aosong_nan_keju_desc: "南渡以来，士人随驾浮海，取士之法不可偏废。或改制科场以广才路，或专尚经义以守旧章，或直授专才以应急务，或增设武科以储将材。"
+ aosong_nan_huayi: "通商海禁"
+ aosong_nan_huayi_desc: "南海诸番辐辏而来，或开市舶以通有无，或申海禁以防奸宄。二者皆系国本，不可不察。"
+ aosong_nan_tianxia: "天下"
+ aosong_nan_tianxia_desc: "天子受命于天，代天牧民。或以天下为大同，广纳诸蕃；或以天下归一，独揽威福。"
+ aosong_nan_junzhi: "海外军制"
+ aosong_nan_junzhi_desc: "澳宋孤悬海外，舟楫即藩垣。或设水师提督以总舟师、通绝域，或置班直宿卫以重根本、固城壁。"
+ aosong_nan_liubu: "六部"
+ aosong_nan_liubu_desc: "$aosong_nan_liubu$是[GetUniqueInternationalOrganization('southern_middle_kingdom').GetName]的六个行政部门，各司其职，各尽其责。"
+
+ # ---- 科举政策 ----
+ nan_new_keju_formats_policy: "改制科场"
+ nan_new_keju_formats_policy_desc: "更定考试程式、提高入选之格，以简拔真才。行政之效随之而增。"
+ nan_new_keju_formats_policy.tt: "[ShowGenericActionName('aosong_conduct_nan_keju')]将遴选出更优秀的人才"
+ nan_focus_on_classics: "专尚经义"
+ nan_focus_on_classics_desc: "[ShowPolicyName('confucianism_policy')]与[ShowPolicyName('daoism_policy')]的经典文献几百年来一直是$aosong_nan_keju$的根本。此传统不可轻弃。"
+ nan_direct_appointment: "直授专才"
+ nan_direct_appointment_desc: "博学的人才不一定能适应朝堂。直接任命适合此项专务的人员将更为高效。"
+ nan_direct_appointment.tt: "禁用[action|e][ShowGenericActionName('aosong_conduct_nan_keju')]"
+ nan_military_examination: "增设武科"
+ nan_military_examination_desc: "科举应试者除治国韬略外，尚需通晓骑射之术。弓马娴熟将与经义策论同列考校要目。"
+
+ # ---- 通商海禁政策 ----
+ nan_allow_trade: "开市舶"
+ nan_allow_trade_desc: "南海商舶给[GetUniqueInternationalOrganization('southern_middle_kingdom').GetName]带来的繁荣绝非偶然，通过贸易与交流，国家方能受益。"
+ nan_haijin_policy: "申严海禁"
+ nan_haijin_policy_desc: "禁私舶、罢市舶，寸板不许下海。虽失商舶之利，然奸宄无所容、海疆得以肃清。"
+
+ # ---- 天下政策 ----
+ nan_expand_the_tianxia_policy: "$aosong_nan_tianxia$大同"
+ nan_expand_the_tianxia_policy_desc: "只要我们履行代天牧民的使命，[GetUniqueInternationalOrganization('southern_middle_kingdom').GetName]的主权与治理权便无可争议。普天之下的百姓都应当作为我强大王朝的子民接受国朝的庇护。"
+ nan_restrict_the_tianxia_policy: "$aosong_nan_tianxia$归一"
+ nan_restrict_the_tianxia_policy_desc: "唯有[GetUniqueInternationalOrganization('southern_middle_kingdom').GetName]的直接权威才可受托统治天下。龙座若将权威委于次等国家，便是自降身份。"
+
+ # ---- 军制政策 ----
+ nan_shuishi_tidu_policy: "设水师提督"
+ nan_shuishi_tidu_policy_desc: "设提督一员总领舟师，沿海置卫、造舰通番。朝廷得舟楫之利，而藩属各分海道巡守。"
+ nan_shuishi_tidu_policy.tt: "沿海诸卫与水师提督衙门将次第设立"
+ nan_banzhi_suwei_policy: "置班直宿卫"
+ nan_banzhi_suwei_policy_desc: "选诸军精锐为班直，宿卫宫禁、屯戍要害。根本既固，威令乃行。"
+ nan_banzhi_suwei_policy.tt: "班直宿卫与屯戍诸军将次第设立"
+
+ # ---- 六部政策 ----
+ nan_ministry_of_rites: "礼部"
+ nan_ministry_of_rites_desc: "礼部负责宗教与宫廷事务，其职责极为敏感且重要。建立一个执行得当、运作良好的礼部，可确保礼制的保存与展示始终维持在高标准。"
+ nan_ministry_of_personnel: "吏部"
+ nan_ministry_of_personnel_desc: "吏部负责所有政府官员的人事任命，是我国政体的基石。只要该部门运作顺畅，便能确保各级政府职位人员充足。"
+ nan_ministry_of_revenue: "户部"
+ nan_ministry_of_revenue_desc: "户部主管一切与货币、财政相关事务，从人口普查、税收征集到货币制度管理。维持其正常运作对国家繁荣至关重要。"
+ nan_ministry_of_war: "兵部"
+ nan_ministry_of_war_desc: "兵部负责一切军事事务，不仅掌管军队征募与维护，还管理所有军用建筑、装备与军需。要想在战争中获胜，必须确保该部门编制健全。"
+ nan_ministry_of_justice: "刑部"
+ nan_ministry_of_justice_desc: "刑部主管整个司法系统，从轻微犯罪到严重刑事案件，尽管其无权干预政府高层事务。保持其良好运作将确保国家社会安定。"
+ nan_ministry_of_works: "工部"
+ nan_ministry_of_works_desc: "工部负责全国工程建设，涵盖基础设施的建设与维护，从建筑、道路到运河，亦管理资源分配及度量衡标准。确保该部顺畅运行，将为国家提供坚实的基础设施保障。"
+
+ # ---- 六部提示（原版 *_tt 键内的行动/政策名写死，故另起 nan_ 键）----
+ nan_better_exams_results_tt: "在[ShowGenericActionName('aosong_conduct_nan_keju')][action|e]中将获得更优秀的人才。"
+ nan_better_census_results_tt: "在我们[ShowGenericActionName('aosong_proclaim_nan_decree')][ShowPolicyName('nan_conduct_population_census_decree')]时将获得更好效果。"
+ nan_better_reinforce_fortification_results_tt: "在我们[ShowGenericActionName('aosong_proclaim_nan_decree')][ShowPolicyName('nan_reinforce_fortifications_decree')]时将获得更好效果。"
+ nan_better_warning_results_tt: "在我们[ShowGenericActionName('aosong_proclaim_nan_decree')][ShowPolicyName('nan_issue_great_warnings_decree')]时将获得更好效果。"
+ nan_better_infrastructure_works_results_tt: "在我们[ShowGenericActionName('aosong_proclaim_nan_decree')][ShowPolicyName('nan_commence_infrastructure_works_decree')]时将获得更好效果。"
+
+ # ============================================================
+ # 南天朝行动（填肉）：开科取士 / 整饬铨选 / 加强六部 / 免除朝贡
+ # ============================================================
+
+ aosong_conduct_nan_keju: "开科取士"
+ aosong_conduct_nan_keju_desc: "$aosong_nan_keju_desc$"
+ WE_PERFORM_aosong_conduct_nan_keju_ACTION_SETUP: "天子下诏开科，取士于海滨。"
+ WE_PERFORM_aosong_conduct_nan_keju_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_conduct_nan_keju_ACTION_TITLE: "贡院放榜"
+ WE_PERFORM_aosong_conduct_nan_keju_ACTION_DESC: "天子决意开科取士，以$aosong_nan_keju$之法简拔真才。"
+ WE_PERFORM_aosong_conduct_nan_keju_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_conduct_nan_keju_ACTION_LOG: "天子决意开科取士。"
+ WE_PERFORM_aosong_conduct_nan_keju_ACTION_BTN1: "领旨"
+ WE_PERFORM_aosong_conduct_nan_keju_ACTION_BTN2: "领旨"
+ aosong_reshape_nan_bureaucracy: "整饬铨选"
+ aosong_reshape_nan_bureaucracy_desc: "铨选既久，官常日坏。天子得大汰冗员、更定铨法，以清仕途。"
+ WE_PERFORM_aosong_reshape_nan_bureaucracy_ACTION_SETUP: "天子下诏整饬铨选，大汰冗员。"
+ WE_PERFORM_aosong_reshape_nan_bureaucracy_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_reshape_nan_bureaucracy_ACTION_TITLE: "整饬铨选"
+ WE_PERFORM_aosong_reshape_nan_bureaucracy_ACTION_DESC: "天子决意整饬铨选，大汰冗员、更定铨法，以清仕途。"
+ WE_PERFORM_aosong_reshape_nan_bureaucracy_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_reshape_nan_bureaucracy_ACTION_LOG: "天子决意整饬铨选。"
+ WE_PERFORM_aosong_reshape_nan_bureaucracy_ACTION_BTN1: "领旨"
+ WE_PERFORM_aosong_reshape_nan_bureaucracy_ACTION_BTN2: "领旨"
+ aosong_strengthen_nan_ministry: "加强六部"
+ aosong_strengthen_nan_ministry_desc: "$aosong_nan_liubu_desc$"
+ WE_PERFORM_aosong_strengthen_nan_ministry_ACTION_SETUP: "天子下诏加强一部。"
+ WE_PERFORM_aosong_strengthen_nan_ministry_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_strengthen_nan_ministry_ACTION_TITLE: "六部承旨"
+ WE_PERFORM_aosong_strengthen_nan_ministry_ACTION_DESC: "天子决意加强[SCOPE.sPolicy('target_policy').GetName]。"
+ WE_PERFORM_aosong_strengthen_nan_ministry_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_strengthen_nan_ministry_ACTION_LOG: "天子决意加强一部。"
+ WE_PERFORM_aosong_strengthen_nan_ministry_ACTION_BTN1: "领旨"
+ WE_PERFORM_aosong_strengthen_nan_ministry_ACTION_BTN2: "领旨"
+ aosong_exempt_from_nan_tribute: "免除朝贡"
+ aosong_exempt_from_nan_tribute_desc: "藩属或已不奉正朔，天子可下诏免其岁贡、削其藩籍。"
+ WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_SETUP: "天子下诏免其岁贡、削其藩籍。"
+ WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_TITLE: "免贡之诏"
+ WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_DESC: "天子决意免除[SCOPE.sCountry('target').GetName]的岁贡。"
+ WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_LOG: "天子决意免除一藩之岁贡。"
+ WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_BTN1: "领旨"
+ WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_BTN2: "领旨"
+
+ aosong_conduct_nan_keju_tt: "#Y 一位进士将被传召至宫廷#!"
+ nan_select_ministry: "选择某部加强"
+ nan_no_ministries: "@trigger_no!无可用部门"
+
+ # ---- 科举事件（in_game/events/aosong_keju_events.txt）----
+ aosong_keju_events.1.title: "进士及第"
+ aosong_keju_events.1.desc: "本朝虽浮海万里，取士之法未尝稍废。今岁贡院放榜，一位寒俊以经义策论见拔，赐进士出身。传胪之日，[target_character.GetName]当诣阙谢恩。"
+ aosong_keju_events.1.a: "本朝将注视你的仕途，[target_character.GetShortNameWithNoTooltip]！"
+
+ # ============================================================
+ # 南天朝 · 改土归流内阁行动（cabinet_actions/aosong_nan_gaituguiliu.txt）
+ #   原版 gaituguiliu_policy 一组 9 个键，此处一比一照搬并改为 nan_ 前缀
+ # ============================================================
+ nan_gaituguiliu_policy: "改土归流"
+ nan_gaituguiliu_policy_desc: "废番部世袭之酋，改置流官、列为郡县。异族[culture|e]同化加速，兼并亦速，兼得天朝威仪之益。"
+ nan_gaituguiliu_policy_action: "$nan_gaituguiliu_policy$"
+ nan_gaituguiliu_policy_active: "推行改土归流"
+ nan_gaituguiliu_policy_action_progress: "$nan_gaituguiliu_policy$生效"
+ nan_gaituguiliu_policy_action_progress_wordier: "$nan_gaituguiliu_policy$生效"
+ nan_gaituguiliu_policy_action_progress_tooltip: "$nan_gaituguiliu_policy$生效"
+ nan_gaituguiliu_policy_wordier: "$nan_gaituguiliu_policy$生效"
+ nan_gaituguiliu_policy_tooltip: "$nan_gaituguiliu_policy$生效"
+
+ # 律目「改土归流·番部置县」的解锁提示
+ # （原版 unlock_gaituguiliu_tt 内写死 middle_kingdom，故另起一键）
+ nan_unlock_gaituguiliu_tt: "为[GetUniqueInternationalOrganization('southern_middle_kingdom').GetName]的领袖解锁[ShowCabinetActionName('nan_gaituguiliu_policy')][cabinet_action|e]"

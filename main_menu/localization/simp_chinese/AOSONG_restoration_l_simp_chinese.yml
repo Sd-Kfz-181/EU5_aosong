@@ -1,0 +1,102 @@
+﻿l_simp_chinese:
+ # ===== 澳宋中兴系列：事件名录用名（必需，缺了会显示成代码串） =====
+ aosong_restoration.1.entry: "$aosong_restoration.1.title$"
+ aosong_restoration.2.entry: "$aosong_restoration.2.title$"
+ aosong_restoration.3.entry: "$aosong_restoration.3.title$"
+ aosong_restoration.4.entry: "$aosong_restoration.4.title$"
+ aosong_restoration.5.entry: "$aosong_restoration.5.title$"
+ aosong_restoration.6.entry: "$aosong_restoration.6.title$"
+ aosong_restoration.7.entry: "$aosong_restoration.7.title$"
+ aosong_restoration.8.entry: "$aosong_restoration.8.title$"
+ aosong_restoration.9.entry: "$aosong_restoration.9.title$"
+ aosong_restoration.10.entry: "$aosong_restoration.10.title$"
+ aosong_restoration.11.entry: "$aosong_restoration.11.title$"
+
+ # ===== 标题 =====
+ aosong_restoration.1.title: "枢密院之复"
+ aosong_restoration.2.title: "中书门下之复"
+ aosong_restoration.3.title: "大宋律之定"
+ aosong_restoration.4.title: "六部之序"
+ aosong_restoration.5.title: "三舍取士"
+ aosong_restoration.6.title: "州府之制"
+ aosong_restoration.7.title: "三司之立"
+ aosong_restoration.8.title: "官山海"
+ aosong_restoration.9.title: "新旧之议"
+ aosong_restoration.10.title: "澳州行在"
+ aosong_restoration.11.title: "澳宋之命"
+
+ # ===== 正文（纯古风叙述；解锁/颁行的差异一律交给效果栏显示，正文不再复述） =====
+ aosong_restoration.1.desc: "渡海之初，军政皆决于御前，文书填委，缓急无所禀承。有司言：宜复置枢密院，使掌兵籍虎符，与中书对持文武二柄，事体方称。"
+ aosong_restoration.2.desc: "朝廷虽僻在海外，百官犹存其名，而政出一门，事无留滞者鲜矣。群臣请复中书门下之旧，以宰相总庶务，先议可否而后行于外。"
+ aosong_restoration.3.desc: "新民新土，讼狱日滋，所引律令或参中原旧典，或杂番部夷风，同罪异罚，民不服其平。刑部请删定为一编，颁之境内。"
+ aosong_restoration.4.desc: "六曹之事，旧各有所隶。今或以一人兼领数司，或数人共治一事，考课无所施，奸吏缘为轻重。议者以为当总于尚书省。"
+ aosong_restoration.5.desc: "渡海以来，士人多由荐引得官，学校之制久废。礼部言：宜仿祖宗三舍之法，令州县学养士而贡于朝，使科目有自。"
+ aosong_restoration.6.desc: "南土日辟，道里绝远，一州所辖或兼数千里，赋役踰时而不至。宰臣请画野分州，置牧守、定期会。"
+ aosong_restoration.7.desc: "军兴以来，钱谷之入多纳于内库，有司不得稽其数，度支惟取办而已。三司使阙而复置之议遂起。"
+ aosong_restoration.8.desc: "澳中之利，山有矿，海有盐，向听民自取，豪右因以富强，而公家未得其毫末。户部请收其利。"
+ aosong_restoration.9.desc: "国势稍定，士大夫遂分朋党：一派欲变法以图强，一派欲循旧以安民。两议相持，久而未决。"
+ aosong_restoration.10.desc: "初至澳州，百事草创，宫室卑陋，官司皆寄居佛寺民舍。及今生齿日繁、贡赋有常，礼部请定行在之制，以明朝廷体统。"
+ aosong_restoration.11.desc: "朝廷终岁坐守一隅，则有司无所用其才，海外之民亦不知朝廷所在。枢臣进言：宜明定经略之任，使人知所趋向。"
+
+ # ===== 选项 =====
+ aosong_restoration.1.a: "依祖宗故事，设枢密院掌军政"
+ aosong_restoration.1.b: "权以幕府领军事，岁省经费"
+ aosong_restoration.2.a: "复置中书门下，政出二府"
+ aosong_restoration.2.b: "事从简易，权归内廷"
+ aosong_restoration.3.a: "颁《宋律》，一断于法"
+ aosong_restoration.3.b: "治新附之民，宜用轻典"
+ aosong_restoration.4.a: "设尚书省总领六部"
+ aosong_restoration.4.b: "六部径达御前，不设总领"
+ aosong_restoration.5.a: "行三舍法，学校养士"
+ aosong_restoration.5.b: "海外地广人稀，取士不必拘文法"
+ aosong_restoration.6.a: "画野分州，置牧守以治之"
+ aosong_restoration.6.b: "地远难以遥制，许其自便"
+ aosong_restoration.7.a: "分盐铁、度支、户部为三司"
+ aosong_restoration.7.b: "事权宜一，并归官中不复分领"
+ aosong_restoration.8.a: "山泽之利，皆归王府"
+ aosong_restoration.8.b: "弛山泽之禁，听民自采而取税"
+ aosong_restoration.9.a: "用绍述新党，行新法以图强"
+ aosong_restoration.9.b: "用元祐旧党，守成宪以安民"
+ aosong_restoration.10.a: "定澳州为行在，衙署百司悉如旧京"
+ aosong_restoration.10.b: "仍称行朝，示不忘中原"
+ aosong_restoration.11.a: "穷极四海，专事探察"
+ aosong_restoration.11.b: "辟疆拓土，广置新邑"
+
+ # ===== 效果栏提示（数值一律交给富文本 tooltip，本地化只留动宾 + 链接） =====
+
+ # 乙案：只解锁、暂不颁行，说明去哪里自己改
+ aosong_restoration.2.later_tt: "[ShowPolicyName('erfusansi')]暂不颁行，日后仍可自行改行"
+ aosong_restoration.3.later_tt: "[ShowPolicyName('dasonglv')]暂不颁行，日后仍可自行改行"
+ aosong_restoration.4.later_tt: "[ShowPolicyName('shangshusheng')]暂不颁行，日后仍可自行改行"
+ aosong_restoration.5.later_tt: "[ShowPolicyName('sanshefa')]暂不颁行，日后仍可自行改行"
+ aosong_restoration.6.later_tt: "[ShowPolicyName('zhoufuzhi')]暂不颁行，日后仍可自行改行"
+ aosong_restoration.8.later_tt: "[ShowPolicyName('guanshanhai')]暂不颁行，日后仍可自行改行"
+ aosong_restoration.10.later_tt: "[ShowPolicyName('aozhouxingzai')]暂不颁行，日后仍可自行改行"
+
+ # 甲案：立即颁行某法，说明该法实际数值（现代文 · 一律写实）
+ aosong_restoration.3.effect_tt: "[ShowLawName('legal_code_law')]改行[ShowPolicyName('dasonglv')]"
+ aosong_restoration.4.effect_tt: "[ShowLawName('six_ministries_overseer_law')]改行[ShowPolicyName('shangshusheng')]"
+ aosong_restoration.5.effect_tt: "[ShowLawName('imperial_examination_law')]改行[ShowPolicyName('sanshefa')]"
+ aosong_restoration.6.yamen_tt: "解锁[ShowBuildingTypeName('yamen')]，许于州县自建"
+ aosong_restoration.6.effect_tt: "[ShowLawName('administrative_system')]改行[ShowPolicyName('zhoufuzhi')]"
+ aosong_restoration.8.effect_tt: "[ShowLawName('mining_law')]改行[ShowPolicyName('guanshanhai')]"
+ aosong_restoration.10.building_tt: "于[capital|e]起造[ShowBuildingTypeName('huangcheng')]，此次不计建造费用"
+ aosong_restoration.10.effect_tt: "[ShowLawName('royal_court_customs_law')]改行[ShowPolicyName('aozhouxingzai')]"
+
+ # 新旧之议 / 澳宋之命：两案各择一法（整条律已解锁，另一法日后仍可自行改行）
+ aosong_restoration.9.a_tt: "[ShowLawName('xinjiudang_law')]改行[ShowPolicyName('xindang')]"
+ aosong_restoration.9.b_tt: "[ShowLawName('xinjiudang_law')]改行[ShowPolicyName('jiudang')]"
+ aosong_restoration.11.a_tt: "[ShowLawName('aosongzhiming')]改行[ShowPolicyName('tansuo')]"
+ aosong_restoration.11.b_tt: "[ShowLawName('aosongzhiming')]改行[ShowPolicyName('kuozhang')]"
+
+ # 甲案附带的京畿衙署（仅首都可建，迁都后旧京的会自动拆除）
+ aosong_restoration.1.building_tt: "于[capital|e]建造[ShowBuildingTypeName('shumiyuanfu')]"
+ aosong_restoration.2.building_tt: "于[capital|e]建造[ShowBuildingTypeName('zhengshitang')]"
+ aosong_restoration.3.building_tt: "于[capital|e]建造[ShowBuildingTypeName('dalisi')]"
+ aosong_restoration.4.building_tt: "于[capital|e]建造[ShowBuildingTypeName('liubuyamen')]"
+ aosong_restoration.7.building_tt: "于[capital|e]建造[ShowBuildingTypeName('sansiyuan')]"
+
+# 甲案：撤权宜之制、改正制衙署（政府改革，现代文 · 写实数值）
+ aosong_restoration.1.reform_tt: "撤[ShowGovernmentReformName('xing_shumiyuan')]，改设[ShowGovernmentReformName('shumiyuan')]"
+ aosong_restoration.2.reform_tt: "撤[ShowGovernmentReformName('xing_zhongshumengxia')]，改设[ShowGovernmentReformName('zhongshumengxia')]"
+ aosong_restoration.7.reform_tt: "设立[ShowGovernmentReformName('sansi')]"

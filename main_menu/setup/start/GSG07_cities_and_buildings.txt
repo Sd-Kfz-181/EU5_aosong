@@ -1,0 +1,23 @@
+locations={
+
+larrakia =  { rank = city town_setup = korean_city_port}
+koko_bera = { rank = city town_setup = korean_city_port }
+warwa =  { rank = city town_setup = korea_town }
+kadjerong =  { rank = city town_setup = korea_town }
+maung = { rank = megalopolis town_setup = korean_city_port }
+mangarayi =  { rank = city town_setup = korea_town }
+yolngu =  { rank = city town_setup = korean_city_port }
+mara =  { rank = city town_setup = korea_town }
+anguthimri =  { rank = city town_setup = korea_town }
+nimanburu =  { rank = city town_setup = korean_city_port }
+
+}
+
+building_manager = {
+	royal_court = { tag = GSG level = 1 location = maung }
+	royal_garden = { tag = GSG level = 1 location = maung }
+	chancery = { tag = GSG level = 1 location = maung }
+	sergeantry = { tag = GSG level = 1 location = maung }
+
+
+}

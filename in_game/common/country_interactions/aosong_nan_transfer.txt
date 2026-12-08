@@ -1,0 +1,187 @@
+﻿# ============================================================
+# 改隶两朝（aosong_nan_transfer_*）
+#
+# 【设计定位】
+# 用户提出的新思路：不再搞「合并」，而是
+#   大宋天子**兼任**天朝与南天朝两朝天子，
+#   两朝成员**满足条件即可自由转换**。
+# 理由很实在：原版天朝的 can_join_trigger 只收
+#   都城在亚洲 或 中华文化圈/儒家 或 亚洲宗教之国
+#   （international_organizations/middle_kingdom.txt:95-109），
+#   而南天朝收的是「都城不在欧洲 或 中华文化圈 或 亚洲宗教」
+#   （southern_middle_kingdom.txt:127-149）—— 范围宽得多。
+# 故两朝的分工应是：
+#   **天朝 = 亚洲旧有的朝贡体系；南天朝 = 海外新辟的朝贡体系。**
+# 玩家打赢「夺取天命」入主天朝后，仍可把海外的藩属留在南天朝，
+# 把亚洲的藩属拨归天朝。
+#
+# 【两个互动】
+#   aosong_nan_transfer_to_middle_kingdom  南天朝 → 天朝（改隶天朝）
+#   aosong_nan_transfer_to_nan_tianchao    天朝 → 南天朝（改隶南天朝）
+#
+# 【potential = 兼任】
+# 两个互动只在 scope:actor **同时是两朝领袖**时才出现 ——
+# 这正是「兼任」的门控，也保证了这两个按钮不会在普通情况下冒出来。
+#
+# 【★ 为什么「先入新朝，再出旧朝」】
+# 两个组织的 can_leave_trigger 都写着
+#   NOT = { is_subject_of = scope:recipient.leader_country }
+# 即**宗主的属国不得离朝**。而南天朝成员多半正是大宋的属国，
+# 若先 remove 再 add，remove 这一步可能被 can_leave_trigger 挡下，
+# 结果「旧朝也出不去、新朝也没进成」，玩家只看到按钮点了没反应。
+# 反过来先 add 后 remove，至少「加入新朝」一定成功；
+# 万一 remove 被挡，也只是暂时两朝都在，不会什么都没发生。
+#
+# 【威仪用哪个脚本】
+#   改隶天朝  → change_celestial_authority（原版脚本，写死 middle_kingdom，正合用）
+#   改隶南天朝 → change_nan_celestial_authority（本 mod 自建，作用于 southern_middle_kingdom）
+# ============================================================
+
+# ————————————————————————————————————————————
+# 一 · 改隶天朝（南天朝 → 天朝）
+# ————————————————————————————————————————————
+aosong_nan_transfer_to_middle_kingdom = {
+	category = CATEGORY_CHINA_ACTIONS
+	type = diplomacy
+
+	ai_tick = never
+
+	# 【兼任】须同时为两朝天子，此按钮才出现
+	potential = {
+		exists = international_organization:middle_kingdom
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = {
+			is_leader_of_international_organization = international_organization:southern_middle_kingdom
+			is_leader_of_international_organization = international_organization:middle_kingdom
+		}
+	}
+
+	allow = {
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "aosong_nan_transfer_to_middle_kingdom_select"
+		none_available_msg_key = "aosong_nan_transfer_to_middle_kingdom_none"
+		column = {
+			data = name
+		}
+		visible = {
+			# 现为南天朝之属，且非南天朝天子本人
+			is_member_of_international_organization = international_organization:southern_middle_kingdom
+			NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			# 尚未隶于天朝
+			NOT = { is_member_of_international_organization = international_organization:middle_kingdom }
+			# —— 天朝的收纳之限（照抄 middle_kingdom.txt:82、87、95-109） ——
+			at_war = no
+			NOT = { country_rank = country_rank:rank_empire }
+			OR = {
+				capital ?= { continent = continent:asia }
+				culture = {
+					OR = {
+						has_culture_group = culture_group:chinese_group
+						has_culture_group = culture_group:confucian_group
+					}
+				}
+				religion = {
+					OR = {
+						group = religion_group:folk_asian_group
+						group = religion_group:buddhist
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		# 先入新朝（见文件头「先入新朝，再出旧朝」一节）
+		international_organization:middle_kingdom = {
+			add_country_to_international_organization = scope:recipient
+		}
+		international_organization:southern_middle_kingdom = {
+			remove_country_from_international_organization = scope:recipient
+		}
+		# 改隶须费天朝之威仪
+		change_celestial_authority = { value = celestial_authority_weak_penalty }
+		scope:actor = {
+			add_prestige = prestige_weak_penalty
+		}
+		custom_tooltip = aosong_nan_transfer_to_middle_kingdom_tt
+	}
+}
+
+# ————————————————————————————————————————————
+# 二 · 改隶南天朝（天朝 → 南天朝）
+# ————————————————————————————————————————————
+aosong_nan_transfer_to_nan_tianchao = {
+	category = CATEGORY_CHINA_ACTIONS
+	type = diplomacy
+
+	ai_tick = never
+
+	potential = {
+		exists = international_organization:middle_kingdom
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = {
+			is_leader_of_international_organization = international_organization:southern_middle_kingdom
+			is_leader_of_international_organization = international_organization:middle_kingdom
+		}
+	}
+
+	allow = {
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "aosong_nan_transfer_to_nan_tianchao_select"
+		none_available_msg_key = "aosong_nan_transfer_to_nan_tianchao_none"
+		column = {
+			data = name
+		}
+		visible = {
+			# 现为天朝之属，且非天朝天子本人
+			is_member_of_international_organization = international_organization:middle_kingdom
+			NOT = { is_leader_of_international_organization = international_organization:middle_kingdom }
+			# 尚未隶于南天朝
+			NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+			# —— 南天朝的收纳之限（照抄 southern_middle_kingdom.txt:119、124、127-149） ——
+			at_war = no
+			NOT = { country_rank = country_rank:rank_empire }
+			OR = {
+				# 海外之国：都城不在欧洲
+				NOR = {
+					capital ?= { continent = continent:europe }
+				}
+				culture = {
+					OR = {
+						has_culture_group = culture_group:chinese_group
+						has_culture_group = culture_group:confucian_group
+					}
+				}
+				religion = {
+					OR = {
+						group = religion_group:folk_asian_group
+						group = religion_group:buddhist
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		international_organization:southern_middle_kingdom = {
+			add_country_to_international_organization = scope:recipient
+		}
+		international_organization:middle_kingdom = {
+			remove_country_from_international_organization = scope:recipient
+		}
+		# 改隶须费南天朝之威仪
+		change_nan_celestial_authority = { value = celestial_authority_weak_penalty }
+		scope:actor = {
+			add_prestige = prestige_weak_penalty
+		}
+		custom_tooltip = aosong_nan_transfer_to_nan_tianchao_tt
+	}
+}

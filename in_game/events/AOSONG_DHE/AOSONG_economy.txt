@@ -1,0 +1,480 @@
+﻿namespace = aosong_economy
+
+###############################################################
+# 澳宋·生计与拓殖
+#
+# 说明 aosong_economy.4 / .5 这对连环：
+#   location_event 不能用 dynamic_historical_event 触发 —— 原版 20 个 location_event
+#   分布在 6 个文件里（earthquake / volcano / hre / miaphysite / conquistador /
+#   autocephalous_patriarchates / rise_of_the_ottomans），**没有一个**带 DHE 块；
+#   DHE 是按 tag 发给国家的。所以 .4 做成国家事件（DHE），选一个沿海地点后
+#   用 trigger_event_non_silently 把 .5 派发到该地点上，这样类型多样又不失可靠。
+#   days = { 15 45 } 让它在半月至一个半月后弹出，不像同一次弹窗那样生硬。
+###############################################################
+
+
+###############################################################
+# 一、南洋商路
+###############################################################
+aosong_economy.1 = { # 通南洋之舶
+	type = country_event
+	title = aosong_economy.1.title
+	desc = aosong_economy.1.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1340.1.1
+		to = 1520.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1340.1.1
+		current_date < 1520.1.1
+		has_ruler = yes
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
+			is_coastal = yes
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = happy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 设市舶之司，听番舶往来
+		name = aosong_economy.1.a
+		historical_option = yes
+		add_country_modifier = {
+			modifier = aosong_nanyang_trade
+			years = 20
+			mode = add_and_extend
+		}
+		change_gold_effect = { scale = 1 }
+		set_variable = aosong_unlock_shibosi
+		custom_tooltip = {
+			text = aosong_economy.1.a_tt
+			capital ?= {
+				construct_building = {
+					building_type = building_type:shibosi
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+		}
+		ai_chance = {
+			base = 75
+		}
+	}
+
+	option = { # 海路未靖，禁民下番
+		name = aosong_economy.1.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_shibosi
+		}
+		add_stability = stability_weak_bonus
+		add_government_power = government_power_weak_bonus
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+
+###############################################################
+# 二、军屯
+###############################################################
+aosong_economy.2 = { # 兵士且耕且守
+	type = country_event
+	title = aosong_economy.2.title
+	desc = aosong_economy.2.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1339.1.1
+		to = 1480.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1339.1.1
+		current_date < 1480.1.1
+		has_ruler = yes
+		max_manpower >= 50
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_poptype_effect = {
+			foreground = pop_type:peasants
+			background = pop_type:soldiers
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 分兵就田，且耕且守
+		name = aosong_economy.2.a
+		historical_option = yes
+		add_country_modifier = {
+			modifier = aosong_military_colony
+			years = 20
+			mode = add_and_extend
+		}
+		set_variable = aosong_unlock_gongsuo
+		# 解甲归田：立即获得与常备军等额的人口（入都城）
+		capital ?= {
+			add_pop = {
+				culture = root.culture
+				religion = root.religion
+				type = pop_type:peasants
+				size = { value = root.army_size }
+			}
+		}
+		custom_tooltip = aosong_economy.2.a_tt
+		add_army_tradition = army_tradition_weak_penalty
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 专肄武事，不以耕妨战
+		name = aosong_economy.2.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_gongsuo
+		}
+		add_manpower = { value = army_size }
+		custom_tooltip = aosong_economy.2.b_tt
+		add_army_tradition = army_tradition_weak_bonus
+		change_gold_effect = { scale = -1 }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+
+###############################################################
+# 三、钱荒
+###############################################################
+aosong_economy.3 = { # 铜钱不足，市易为梗
+	type = country_event
+	title = aosong_economy.3.title
+	desc = aosong_economy.3.desc
+	outcome = negative
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1350.1.1
+		to = 1650.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1350.1.1
+		current_date < 1650.1.1
+		has_ruler = yes
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 敕所在铸钱，新旧兼行
+		name = aosong_economy.3.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = {
+			modifier = aosong_coin_reform
+			years = 20
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # 行交子：造楮券以通有无
+		name = aosong_economy.3.b
+		change_gold_effect = { scale = -1 }
+		# 交子须先解锁而后颁行；与中兴诸律同例（unlock_policy_effect → add_policy）
+		unlock_policy_effect = { type = aosong_jiaozi }
+		add_policy = policy:aosong_jiaozi
+		custom_tooltip = aosong_economy.3.b_tt
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # 权令以物易物，徐图之
+		name = aosong_economy.3.c
+		add_country_modifier = {
+			modifier = aosong_coin_famine
+			years = 10
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+
+###############################################################
+# 四、港务繁剧（引子，负责把 .5 派发到具体地点）
+###############################################################
+aosong_economy.4 = { # 择一海口经理其事
+	type = country_event
+	title = aosong_economy.4.title
+	desc = aosong_economy.4.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1344.1.1
+		to = 1650.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1344.1.1
+		current_date < 1650.1.1
+		has_ruler = yes
+		# 只就「天然良港」之处经理：须其地本有港口之宜（harbor_suitability > 0），
+		# 仿原版 rise_of_the_ottomans 择港之法（modifier:harbor_suitability 读地点修正值）
+		any_owned_location = {
+			is_coastal = yes
+			has_owner = yes
+			modifier:harbor_suitability > 0
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 命有司就海口经理
+		name = aosong_economy.4.a
+		historical_option = yes
+		random_owned_location = {
+			limit = {
+				is_coastal = yes
+				has_owner = yes
+				# 择其本有港口之宜者（良港），与上面的触发条件保持一致
+				modifier:harbor_suitability > 0
+			}
+			trigger_event_non_silently = { id = aosong_economy.5 days = { 15 45 } }
+		}
+		ai_chance = {
+			base = 65
+		}
+	}
+
+	option = { # 民力方蘇，不宜再兴役作
+		name = aosong_economy.4.b
+		add_stability = stability_weak_bonus
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+
+###############################################################
+# 五、海口修造（地点事件，由 .4 派发，本身不带 DHE）
+#
+# root = location。凡「国家的」效果一律写进 owner = { }，
+# 这是原版 religion/miaphysite_flavor.txt:36 的既定写法。
+###############################################################
+aosong_economy.5 = { # 就该海口修泊造船
+	hide_portraits = yes
+	type = location_event
+	title = aosong_economy.5.title
+	desc = aosong_economy.5.desc
+	outcome = neutral
+
+	trigger = {
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1340.1.1
+		current_date < 1560.1.1
+		is_coastal = yes
+		has_owner = yes
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
+		}
+	}
+
+	# 甲：官修其泊 —— 仿「凤凰的命运」士麦那之例，予其地发展度与港口之益
+	option = { # 官给其费，修泊造船
+		name = aosong_economy.5.a
+		historical_option = yes
+		owner = {
+			change_gold_effect = { scale = -1 }
+			set_variable = aosong_unlock_shibogang
+		}
+		construct_building = {
+			building_type = building_type:shibogang
+			cost_multiplier = 0
+			cost_multiplier_reason = "game_concept_event"
+		}
+		custom_tooltip = aosong_economy.5.a_tt
+		change_development = development_weak_bonus
+		add_location_modifier = {
+			modifier = aosong_harbour_works
+			years = 15
+			mode = add_and_extend
+		}
+		add_location_modifier = {
+			modifier = aosong_port_charter
+			years = 15
+			mode = add_and_extend
+		}
+		every_pop = {
+			add_pop_satisfaction = pop_satisfaction_weak_bonus
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	# 乙：不烦帑藏，招商贾自为 —— 就其海口立商人会馆（十级），并予贸易之益
+	option = { # 听海商自置会馆，官第取其税
+		name = aosong_economy.5.b
+		owner = {
+			custom_tooltip = {
+				text = aosong_building_unlocked_later_tt
+				set_variable = aosong_unlock_shibogang
+			}
+		}
+		# 商人会馆须镇邑以上方可营造，故先判等级
+		if = {
+			limit = {
+				OR = {
+					location_rank = location_rank:town
+					location_rank = location_rank:city
+					location_rank = location_rank:megalopolis
+				}
+			}
+			construct_building = {
+				building_type = building_type:merchants_quarters
+				cost_multiplier = 0
+				cost_multiplier_reason = "game_concept_event"
+			}
+			# 会馆一并起到十级（起造为 1 级，再加 9 级），受建筑等级上限约束，超出部分自动截断
+			change_building_level_in_location = {
+				building = building_type:merchants_quarters
+				value = 9
+			}
+		}
+		custom_tooltip = aosong_economy.5.b_tt
+		add_location_modifier = {
+			modifier = aosong_merchant_hall
+			years = 20
+			mode = add_and_extend
+		}
+		owner = {
+			change_gold_effect = { scale = 0.5 }
+			add_stability = stability_weak_bonus
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}

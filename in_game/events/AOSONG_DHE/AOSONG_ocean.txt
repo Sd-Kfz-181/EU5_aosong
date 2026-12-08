@@ -1,0 +1,344 @@
+﻿namespace = aosong_ocean
+
+###############################################################
+# 澳宋·两洋航路
+#
+# 时间上接续 AOSONG_flavor / society / economy / religion / military 之后，
+# 讲「大宋由南洋一隅，发展为横跨太平洋与印度洋的海上帝国」的过程。
+#
+# 判定用的两块地理见 scripted_geography/AOSONG_two_oceans.txt：
+#   aosong_new_world_geography    —— 太平洋东岸（新大陆西岸）
+#   aosong_indian_ocean_geography —— 印度洋航路诸港
+#
+# 文案分工（沿用本 mod 既有约定）：
+#   desc   —— 古风叙述
+#   选项名 —— 可读的动作
+#   效果数值 —— 一律阿拉伯数字，由引擎自动生成 tooltip，不写在正文里
+###############################################################
+
+
+###############################################################
+# 一、横绝东海
+###############################################################
+
+aosong_ocean.1 = { # 横绝东海
+	type = country_event
+	title = aosong_ocean.1.title
+	desc = aosong_ocean.1.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1470.1.1
+		to = 1780.1.1
+		monthly_chance = 12
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1470.1.1
+		current_date < 1780.1.1
+		has_ruler = yes
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 置东海市舶司，徙民实之
+		name = aosong_ocean.1.a
+		historical_option = yes
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_weak_bonus
+		add_country_modifier = {
+			modifier = aosong_transpacific_route
+			years = 40
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 但置戍堠，不必远略其人
+		name = aosong_ocean.1.b
+		add_stability = stability_weak_bonus
+		add_country_modifier = {
+			modifier = aosong_eastern_outpost
+			years = 30
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+
+###############################################################
+# 二、大帆船航路
+###############################################################
+
+aosong_ocean.2 = { # 两洋之间的大舶
+	type = country_event
+	title = aosong_ocean.2.title
+	desc = aosong_ocean.2.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1520.1.1
+		to = 1800.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1520.1.1
+		current_date < 1800.1.1
+		has_ruler = yes
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+		}
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 官自造船，岁一再往返
+		name = aosong_ocean.2.a
+		change_gold_effect = { scale = -4 }
+		add_country_modifier = {
+			modifier = aosong_state_galleon
+			years = 45
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # 听海商自造巨舶，官第取其税
+		name = aosong_ocean.2.b
+		historical_option = yes
+		add_prestige = prestige_weak_bonus
+		change_gold_effect = { scale = 2 }
+		add_country_modifier = {
+			modifier = aosong_private_shipping
+			years = 45
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+
+###############################################################
+# 三、西出满剌加：印度洋航路
+###############################################################
+
+aosong_ocean.3 = { # 印度洋航路
+	type = country_event
+	title = aosong_ocean.3.title
+	desc = aosong_ocean.3.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1480.1.1
+		to = 1800.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1480.1.1
+		current_date < 1800.1.1
+		has_ruler = yes
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_indian_ocean_geography
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 置市舶于诸港，与番贾争利
+		name = aosong_ocean.3.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		add_prestige = prestige_weak_bonus
+		add_country_modifier = {
+			modifier = aosong_indian_emporium
+			years = 40
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 不与争利，但令其修贡而已
+		name = aosong_ocean.3.b
+		aosong_righteousness_weak_bonus = yes
+		add_country_modifier = {
+			modifier = aosong_tribute_sea
+			years = 40
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+
+###############################################################
+# 四、两洋之枢：兼有太平洋与印度洋
+###############################################################
+
+aosong_ocean.4 = { # 地跨两洋
+	type = country_event
+	title = aosong_ocean.4.title
+	desc = aosong_ocean.4.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1560.1.1
+		to = 1800.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1560.1.1
+		current_date < 1800.1.1
+		has_ruler = yes
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+		}
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_indian_ocean_geography
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 勒石纪功，正号两洋
+		name = aosong_ocean.4.a
+		historical_option = yes
+		add_prestige = prestige_mild_bonus
+		add_legitimacy = legitimacy_mild_bonus
+		add_country_modifier = {
+			modifier = aosong_two_oceans
+			years = 50
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+
+	option = { # 名不足恃，且先实其内
+		name = aosong_ocean.4.b
+		add_stability = stability_weak_bonus
+		add_country_modifier = {
+			modifier = aosong_consolidate_core
+			years = 50
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+}

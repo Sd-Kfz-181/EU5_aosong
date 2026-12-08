@@ -1,0 +1,15 @@
+﻿# ===== 大宋「拓殖 / 筑城」的价目 =====
+# 字段照抄原版 prices/00_hardcoded.txt（gold 为固定金币数，语义最直白；
+# 原版 create_colonial_charter 用的是 scaled_gold，会随国势缩放，不好预期）
+#
+# 数值仅为初值，可按手感自行增减。
+
+# 拓殖：全省每处可居之地各增农户千人、发展五点
+aosong_tuozhi_price = {
+	gold = 100
+}
+
+# 筑城：省会立镇，得劳工五千、发展五点
+aosong_zhucheng_price = {
+	gold = 200
+}

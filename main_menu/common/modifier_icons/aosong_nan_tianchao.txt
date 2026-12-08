@@ -1,0 +1,4 @@
+﻿# 南天朝自建 modifier 的图标（沿用原版「册封之权」那张，语义相同）
+may_convert_vassals_to_nan_governors = {
+	positive = "gfx/interface/icons/modifier_types/may_convert_vassals_to_celestial_governors.dds"
+}

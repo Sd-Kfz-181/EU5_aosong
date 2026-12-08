@@ -1,0 +1,241 @@
+﻿
+
+
+
+CSO_dragon_0 = { # Great Song - Imperial
+	pattern="pattern_solid.dds"
+	color1=black
+	color2=yellow
+	color3=red
+	colored_emblem={
+		color1=white
+		texture="ce_constellation.dds"
+		instance={
+			position={ 0.175000 0.5000 }
+			scale={ 0.175 0.175 }
+		}
+	}
+	colored_emblem={
+		color1=red
+		color2=white
+		texture="ce_celestial_body.dds"
+		instance={
+			position={ 0.220000 0.2500000 }
+			scale={ 0.4 0.4 }
+		}
+	}
+	colored_emblem={
+		color1=yellow
+		color2=white
+		color3=red
+		texture="ce_imperial_dragon.dds"
+		instance={
+			position={ 0.610000 0.500000 }
+			scale={ 0.75 0.75 }
+		}
+	}
+	colored_emblem={
+		color1=white
+		color2=white
+		texture="ce_celestial_body.dds"
+		instance={
+			position={ 0.22000 0.8000 }
+			scale={ 0.3 0.3 }
+		}
+	}
+}
+
+GSA_dragon = { # 爪哇旗
+	pattern = "pattern_solid.dds"
+	color1 = "orange"
+	color2 = "white_secondary"
+	color3 = "black_secondary"
+
+	colored_emblem = {
+		texture = "ce_border_thin_line_inner.dds"
+		color1 = color2
+		color2 = color3
+	}
+	textured_emblem = {
+		texture = "GSA.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.8 } }
+	}
+}
+
+GSB_dragon = { # China - Dragon chasing the flaming pearl
+	pattern = "pattern_solid.dds"
+	color1 = hsv360 	{	40	75	88	}	
+	color2 = hsv360 	{	358 	80	60	}	
+			
+	colored_emblem = {
+		texture = "ce_border_thin.dds"
+		color1 = color2
+		color2 = color2
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}				
+	textured_emblem = {
+		texture = "GSB.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.8 } }						
+	}		
+}
+GSC_dragon = { # Guo - Imperial
+	pattern = "pattern_solid.dds"
+	color1 = "purple_mid"	
+	color2 = hsv360 	{	205	65	50	}	
+
+	colored_emblem = {
+		texture = "ce_border_fringe.dds"
+		color1 = color2
+		color2 = color2
+	}
+	textured_emblem = {
+		texture = "GSC.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.88 0.82 } }
+	}
+}
+GSD_dragon = { # Great Song - Imperial
+	pattern = "pattern_solid.dds"
+	color1 = hsv360 	{	04 	82	66	}
+	color2 = hsv360 	{	08 	75	70	}	
+	color3 = "black_secondary"
+
+	colored_emblem = {
+		texture = "ce_border_fringe.dds"
+		color1 = color2
+		color2 = color2
+	}
+	textured_emblem = {
+		texture = "GSD.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.88 0.82 } }
+	}
+}
+GSE_dragon = { # Mao - Imperial
+	pattern = "pattern_solid.dds"
+	color1 = hsv360 	{	200	65	45	}
+	color2 = "white_secondary"
+	color3 = "black_secondary"
+
+	colored_emblem = {
+		texture = "ce_border_thin.dds"
+		color1 = color3
+		color2 = color3
+	}
+	textured_emblem = {
+		texture = "GSE.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.8 } }
+	}
+}
+GSF_dragon = { # Li Siqi - Imperial
+	pattern = "pattern_solid.dds"
+	color1 = "green_light"
+	color2 = "white_secondary"
+	color3 = "black_secondary"
+
+	colored_emblem = {
+		texture = "ce_border_thin.dds"
+		color1 = color3
+		color2 = color3
+	}
+	textured_emblem = {
+		texture = "GSF.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.8 } }
+	}
+}
+GSH_dragon = { # Tianwan - Imperial
+	pattern = "pattern_solid.dds"
+	color1 = "blue_light"
+	color2 = hsv360 	{	04 	80	55	}
+	color3 = hsv360 	{	40	75	88	}
+
+	colored_emblem = {
+		texture = "ce_border_thin_line_inner.dds"
+		color1 = color3
+		color2 = color2
+	}
+	textured_emblem = {
+		texture = "GSH.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.8 } }
+	}
+}
+GSI_dragon = { # Tianwan - Imperial
+	pattern = "pattern_solid.dds"
+	color1 = "red_mid"
+	color2 = hsv360 	{	04 	80	55	}
+	color3 = hsv360 	{	40	75	88	}
+
+	colored_emblem = {
+		texture = "ce_border_thin_line_inner.dds"
+		color1 = color3
+		color2 = color2
+	}
+	textured_emblem = {
+		texture = "GSC.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.8 } }
+	}
+}
+GSJ_dragon = { # Tianwan - Imperial
+	pattern = "pattern_solid.dds"
+	color1 = "blue_mid"
+	color2 = hsv360 	{	04 	80	55	}
+	color3 = "white_secondary"
+
+	colored_emblem = {
+		texture = "ce_border_thin_line_inner.dds"
+		color1 = color3
+		color2 = color2
+	}
+	textured_emblem = {
+		texture = "GSD.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.8 } }
+	}
+}
+GSK_dragon = { # Tianwan - Imperial
+	pattern = "pattern_solid.dds"
+	color1 = "cream"
+	color2 = hsv360 	{	04 	80	55	}
+	color3 = "white_secondary"
+
+	colored_emblem = {
+		texture = "ce_border_thin_line_inner.dds"
+		color1 = color3
+		color2 = color2
+	}
+	textured_emblem = {
+		texture = "GSA.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.8 } }
+	}
+}
+
+GSL_dragon = { # 大洋 - 海国
+	pattern = "pattern_solid.dds"
+	color1 = hsv360 	{	205	85	40	}	
+	color2 = hsv360 	{	40	78	88	}	
+
+	colored_emblem = {
+		texture = "ce_border_thin.dds"
+		color1 = color2
+		color2 = color2
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	textured_emblem = {
+		texture = "GSL.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.8 } }
+	}
+}
+
+GSM_dragon = { # 琼台琉 - 海国（属国风）
+	pattern = "pattern_solid.dds"
+	color1 = hsv360 	{	175	70	45	}	# 海青底
+	color2 = hsv360 	{	45	80	90	}	# 边金
+
+	colored_emblem = {
+		texture = "ce_border_thin.dds"
+		color1 = color2
+		color2 = color2
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	textured_emblem = {
+		texture = "GSM.dds"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.8 } }
+	}
+}

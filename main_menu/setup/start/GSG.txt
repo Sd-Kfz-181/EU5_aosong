@@ -1,0 +1,512 @@
+current_age = age_1_traditions
+countries = {
+	countries = {
+	GSG = { #大宋
+		own_control_core = {
+			#warwa
+			warwa unggarangi umida unggami worora wilinggin wunambui gamberre
+
+            #nagrinyin
+             ngarinyin balanggarra miwa kwini bagu yiiji kadjerong jarrakan
+
+            #jaminjung_province 
+
+            jaminjung alura nagor murrinh_patha malak_malak marrithiyel kuwena kungarakany larrakia
+            #tiwi_province 
+            tiwi woolna maung konbudj kundjeymi gunbalang dangbon nakara 
+				#ongkakaringa_province
+            ongkakaringa kamor wardaman jawoyn wagiman limilngan gunwinggu mangarayi
+             #ngalakan_province 
+             ngalakan ngandi ngalkbun nunggubuyu warnindilyakwa rembarnga yolngu burara
+             #wilingura_province 
+             wilingura mara anula yanyuwa manangoora gananggalinda gayardilt mingin_australia lardil
+
+            yadhaigana anggamudi tjungundji wuthathi anguthimri awngthim winda_winda
+
+             kukatj kuthant koknar bakanh yir_yoront koko_bera wiknatanja
+			 nyikina yawuru jukun ngumbari jabirrjabirr bardi_australia nimanburu
+		}
+
+	
+        include = "expl_mongols"
+         include = "expl_GSG"
+		include = "GSG_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			
+
+			
+
+			
+			ruler = GSG_zhaojun
+            ruler_term = { character = GSG_zhaoqi start_date = 1264.11.16 end_date = 1274.8.12 }
+			ruler_term = { character = GSG_zhaoxian start_date = 1274.8.13 end_date = 1276.6.13 }
+			ruler_term = { character = GSG_zhaoshi start_date = 1276.6.14 end_date = 1328.5.8 }
+			ruler_term = { character = GSG_zhaojun start_date = 1328.5.9 }
+			
+
+			
+		}
+		court_language = song_mandarin_dialect
+		
+		
+		capital = maung
+		country_rank = rank_empire
+		flag = "GSG"
+		country_name = "GSG"
+	}
+	GSA = { #爪哇
+	    our_cores_conquered_by_others = {
+            banten cianjur pakuan pangguyangan pulasari sunda_kelapa christmas_island cirebon cibuaya cimanuk sindangkasih sumedang tegal wangung demak jepara pandansalas pati pekalongan semarang kawali cibadak kandangwesi pangandaran mataram bagaluhan borobudur dieng pacitan purwalingga pajang daha jagaraga matahun tulungagung wengker surabaya bangkalan bawean gresik kangean sugeneb tuban_java trowulan bajrajinaparamitapura balambangan lumajang malang pakembangan sadeng
+        }
+	    include = "expl_mongols"
+        include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = trowulan
+		flag = "GSA"
+		country_name = "GSA"
+	}
+	GSB = { #渤泥
+	    our_cores_conquered_by_others = {
+		banjar banua_lawas martapura muara_bahan nagara_borneo pelaihari tanjungpuri 
+		kuripan hulu_kahayan hulu_kapuas kahayan kapuas rungan
+		kotawaringin_lama air_hitam bulik hulu_jelai hulu_lamandau jelai
+		pontianak kubu sanggau sekadau sekayam tayan
+		sepauk hulu_melawai kayan_melawai pinoh sintang
+		mendawai hulu_mendawai kahayan_hilir katingan sabangau samba
+		paser bangkalan_borneo cantung hulu_paser pagatan sigam
+		sambas hulu_sambas mandor mempawah monterado ngabang
+		sampit arut cempaga hulu_mentaya hulu_seruyan kumai seruyan
+		sukadana hulu_pawan kendawangan pesaguan tanjungpura teluk_melano
+		karau barito hulu_barito lahei laung teweh
+		tutong baram barulo hulu_baram niah tinjar
+		sambaliung kayan kelay segah sungai_lati tanjung_palas
+		berune api_api padas
+		hulu_limbang hulu_padas pegalan trusan
+		karangan bengalon sandaran sangata sepinang
+		kinabatangan hulu_kinabatangan hulu_segama kuamut lahad_datu lokan
+		kudat hulu_labuk kota_marudu sandakan sibumbong mapun sugut
+		kutai_lama jembayan julau_kutai kedang_pahu tenggarong tuyuk
+		igan julau mukah sarikei tatau
+		santubong samarahan saribas sebuyau tandang_sari
+		tarakan hulu_sembakung sebuku sesayap tawau tong_talun
+		silat bunut jongkong ketungau selimbau lake_sentarum
+		muarakaman belayan hulu_mahakam hulu_telen kelinjau mahakam telen 
+		rejang baleh balui belaga katibas plieran
+
+        }
+	    include = "expl_mongols"
+        include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = pontianak
+		flag = "GSB"
+		country_name = "GSB"
+	}
+	GSC = { #吕宋
+	    our_cores_conquered_by_others = {
+		balbalan mallig tobog kiyyangan 
+		ibalong binawangan daet naga_bikol sawangan vidak
+		tondo maynila kainta bay kalilayan kumintang mulanay pakil tayabas pulilu binangonan
+		aparri babuyan_islands batanes pudtol lal_lo gattaran tubigarao
+		mamburao basud kalapang mangarin lake_naujan
+		taytay aborlan babuyan balabak busuanga
+		pantabangan baler bayambang magalo botolan hubek pulilan
+		agno agoo binalatongan bolinao kandong tagudin bigan malukkit
+		bolo ajanas camarag casiguran maddela
+		binalbagan bago_negros ilog tanjay
+		singhapala bool kangdaya talibon
+		masbate malindig matandang_nayon parpagoha
+		irong_irong aklan batan araut malandog
+		borongan basey catarman makarato tinago
+		kankabatok pangasugan limasawa mairete
+		malabang himologan hingoog initao sumilao tukuran
+		butuan cantilan cateel langan bislig cabadbaran surigao talacogon
+		kuta_watu buluan buayan kabacan kalalaw kalamansig minduso silae tboli
+		maimbung bongao lamitan
+		tagloc ata_mindanao makar caraga dibabawon kalagan mansaka sarangani
+		samboangan dapitan panaon sibugay sindangan siocon
+
+        }
+	    include = "expl_mongols"
+        include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = maynila
+		flag = "GSC"
+		country_name = "GSC"
+	}
+	GSD = {# 旧港
+	    our_cores_conquered_by_others = {
+		kota_kapur badau koba pangkalpinang
+		bengkulu manna mukomuko topos
+		lampung kalianda krui liwa_lampung palas_pasemah sukadana_lampung
+		jambi batang_tembesi berbak muara_sabak rantau_benar tungkal
+		musi_hilir buluranriding lalan lebonghitam lumpur perbatasan tenggulang
+		palembang bumi_ayu komering lematang lubai pesagi prabumulih 
+		pagaruyung inderapura padang pariaman pasaman solok sontang 
+		rengat baru kuantan_riau peranap talang_mamak
+		tanjungpinang anambas_islands daik natuna_islands subi_islands
+		pangkalan_kerinci gunung_sahilan kampar kuala_kampar pelalawan singingi 
+		luaha batu enggano sipura pagai siberut simeulue
+		menggala gunung_sugih hulu_mesuji kotabumi mesuji tiyuh_tuha
+		dharmasraya batang_tabir batang_tebo karang_brahi sungai_penuh sungai_jujuhan tembesi 
+		bingin hulu_musi lakitan leko musi tingkip
+		barren_island north_andaman nicobar car_nicobar south_andaman
+		barus natal panyabungan sibolga sionomhudon sorkam
+		deli asahan karo kota_rentang pakpak perbaungan silou
+		bandar_aceh linge pasai peureulak semerlanga sigli tamiang 
+		pannai bahal balige bilah kota_pinang kualuh tanjung_balai
+		bagansiapipi kubu_rokan kunto rokan tambusai tanah_putih
+		siak bengkalis buantan dumai sakai_riau senapelan
+		daya calang gayo_lues meulaboh singkil susoh tapaktuan
+
+
+        }
+	    include = "expl_mongols"
+        include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = palembang
+		flag = "GSD"
+		country_name = "GSD"
+	}
+	GSE = { # 海峡
+	    our_cores_conquered_by_others = {
+		chaiya ko_samui sichon tha_tong wiang_sa
+		gelanggi johor_lama malacca muar rantau_panjang temasek
+		kedah bujang perlis
+		pattani kelantan menara pulai yala
+		pahang bera jerantut kuala_lipis kuantan
+		klang beruas gerik manjung kajang
+		thammarat mardelong satingpura singgora trang
+		dungun kampung_buloh paka trengganu
+		thalang kraburi krabi prasong takua_pa
+
+        }
+	    include = "expl_mongols"
+        include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = johor_lama
+		flag = "GSE"
+		country_name = "GSE"
+	}
+	GSF = { #林海
+	    our_cores_conquered_by_others = {
+		banggai bulakan gori_gori lingketeng tojo una_una 
+		bone bantayan buki tanahjampea cenrana tosora 
+		bungku kendari mori_celebes sambandete unaaha
+		butung tukangbesi_islands andolo kalisusu kolumba kotano_muna taubonto
+		donggala kulawi loree parigi pendau poso sigi 
+		gorontalo atinggola boalemo guamonial paguat toli_toli tomini 
+		gowa barru bungi sengkae sidenreng tinco
+		mamudju balanipa kalumpang kurri_kurri managalang toraja
+		manado amurang belang karatung_island karakaralong_islands solimandungan sangihe_islands tabukan
+		palopo luwu malangke malili matano
+		samprangan julah lombok melara sasak
+		babar bungabali damar leti sangliat_dol wetar yamdena
+		larantuka bajo_flores cibal lamakera ngada sikka
+		bima banta_island_wasteland dompu mamboro sabu sumba sumbawa taliwang waingapo
+		laran balibo kupang lifau likusaen nunkolo sombai tutuala
+		banda_island kobroor ohoi_ewur trangan wokam
+		bara_buru kayeli obi sanana taliabu tifu
+		bula hitu huamual latu nunusaku sahulau saparua werinama
+		ternate daratan jailolo loloda moro wasilei
+		tidore amassing gane maba_celebes misool waigeo weda
+
+        }
+	    include = "expl_mongols"
+        include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = hitu
+		flag = "GSF"
+		country_name = "GSF"
+	}
+	GSH = { #东洲
+	    our_cores_conquered_by_others = {
+		waitangi tamaki whangarei aupouri manukau
+		whakatane hauraki tauranga te_tairawhiti wairoa urewera taupo
+		ahurei ngamotu patea ruapehu taranaki
+		whanganui wellington manawatu heretaunga wairarapa tararua
+		tauihu kahurangi kaikoura whakatu te_tai_aorere
+		timaru puari rakaia kaiapoi akaroa
+		otakou rakiura kaitangata otepoti waihopai motupohue macquarie
+		okarito hurunui taramakau mahitahi mawhera
+		southern_alps rekohu lord_howe_island norfolk motu_maha
+		
+
+        }
+	    include = "expl_mongols"
+        include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = wellington
+		flag = "GSH"
+		country_name = "GSH"
+	}
+	GSI = { #东海
+	    our_cores_conquered_by_others = {
+		wamesa moskona sougb hatam meyah arandai maybrat abun moi maden irarutu kaimana buruwai sumuri baham iresim yaur roon
+		yapen biak gresi kwerba bauzi kwesten nisa waropen fas_papua maia_papua olo abau kwomtari awyi
+		yaqay asmat sempan kamoro yamur kayagar kaweinag aekyom kaeti muyu iwur tsaukambo kombai bayono awyu marlew yelmek kimaama riantana ndom marind yei bian_marind kanum
+		mamusi lamogai bola kaulong melamela mengen_papua kol_papua baining lavongai mussau manus tangga kavieng kuot patpatar kandas siar
+		kate awad_bing amaimon rawa_papua umboi arop melpa rao mum barem aruamu karkar banaro angoram boiken bukiyip wogamusin adzera bukawa wampar iwal kumalu
+		suki bife wipi bitur agob nambu badhu gogodala mubami bamu hamtai namau kerewo rumu namo_me beami toaripi 
+		manubara sinaugoro koiali waima yareba nidula daga_papua maiwa_papua suau moratau duau tagula misima kilivila muyua yela baruga orokaiva binandere suena
+	
+
+		
+
+        }
+	    include = "expl_mongols"
+        include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = yelmek
+		flag = "GSI"
+		country_name = "GSI"
+	}
+	GSJ = { #西洋
+	    our_cores_conquered_by_others = {
+		jaffna mullaitivu trincomalee vavuniya mahatittha medawachchiya yapavu anuradhapura salavata kurunegala polonnaruva madakalapu hatthigiripura 
+		kotte negombo sitavaka kandy gampola ratnapura_LKA alle hambantota badulla devanagara digavapi tissamaharama
+		amini_atoll andrott_atoll kavaratti_atoll minicoy_atoll thiladhunmathi_atoll male_atoll nilandhe_atoll addu_atoll chagos_archipelago
+	
+
+		
+
+        }
+	    include = "expl_mongols"
+        include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = kotte
+		flag = "GSJ"
+		country_name = "GSJ"
+	}
+	GSK = { #昆仑
+	    our_cores_conquered_by_others = {
+		andranosoa ambovontany fort_dauphin manambato talaky tsiveri vohipeno ikongo manabondro masindrano rasanga maroantsetra antalaha bemanevika fahambahy fenoarivo_east sandrakatsy tintingue toamasina manahoro andevoranto mahaela vatomandry
+		fianarantsoa ambositra ikalamavony midongy ambatondrazaka ambohidray moramanga tsilalanarivo ihosy betroka ivohibe ranohira teniky antananarivo ambatomanoina ankazobe antsiroamandidy fenoarivo kavitaha vohimasina
+		nosy_bali andranomavo besalampy vilamatsa vohemar ambilobe irodo boeny andranoboka antetikala antsohihy kingany mahilaka mahajanga marovoay nosy_be sada maevatanana ambalanjakomby ambolosy ampotaka manoninerina tsarahafatra manditsara bealanana befandriana bengoala tsaratanana
+		sahadia ankavandra beanka maintirano toliara andasy_merine enijo soalara taolambiby maneva bengy mahabo malaimbandy miandrivazo nosy_ampela rezoky tsimanandrafozana mauritius rodrigues reunion
+	
+
+		
+
+        }
+	    include = "expl_mongols"
+        include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = manahoro
+		flag = "GSK"
+		country_name = "GSK"
+	}
+		GSL = { # 大洋
+		our_cores_conquered_by_others = {
+			# ===== 波利尼西亚 polynesia_region =====
+			kohala kona ka_u hilo	#hawaii_province
+			maui lahaina moloka_i o_ahu kaua_i	#maui_province
+			kiritimati tabuaeran tongareva	#aono_raina_province
+			nuku_hiva hiva_oa	#te_henua_enana_province
+			aitutaki_atoll rarotonga_atoll	#kuki_airani_province
+			tahiti	#nia_matai_ma_province
+			havaii manuae_atoll	#raro_matai_ma_province
+			mangareva	#mangareva_province
+			marutea acteon	#tuamotu_province
+			aopuni_atoll	#papakena_province
+			nukutavake	#nukutavake_province
+			haorangi_atoll	#haorangi_province
+			marokau_atoll	#hikueru_province
+			takaroa_atoll manihi_atoll	#king_george_province
+			makemo_atoll raroia_atoll taenga_atoll taunga_tauranga_atoll taungataki_atoll	#raeffsky_province
+			tahanea_atoll nganaa_nui_atoll faaite_atoll motutunga_atoll	#nganaa_nui_province
+			fakarava_atoll raraka_atoll kauehi_atoll aratika_atoll toau_atoll	#fakarava_province
+			arutua_atoll kaukura_atoll apataki_atoll	#arutua_province
+			rangiroa_atoll tikehau_atoll	#rangiroa_province
+			rapa_nui	#rapa_nui_province
+			funafuti_atoll nukufetau_atoll	#tuvalu_province
+			uvea_atoll	#futuna_province
+			tongatapu	#tongatapu_province
+			haapai	#haapai_province
+			vauvau	#vauvau_province
+			niue	#niue_province
+			nukunonu_atoll	#tokelau_province
+			savaii upolu	#samoa_province
+			tutuila	#tutuila_province
+
+			# ===== 密克罗尼西亚 micronesia_region =====
+			mili_atoll arno_atoll majuro_atoll aur_atoll maloelap_atoll erikub_atoll wotje_atoll ailuk_atoll	#ratak_province
+			taka_atoll likiep_atoll
+			jaluit_atoll ailinglaplap_atoll namu_atoll kwajalein_atoll ujae_atoll bikini_atoll rongelap_atoll rongerik_atoll enewetak_atoll	#ralik_province
+			belau	#belau_province
+			woleai_atoll ulithi_atoll yap	#yap_province
+			guahan saipan	#guahan_province
+			chuuk satawan_atoll	#chuuk_province
+			poluwat_atoll pulusuk_atoll	#pattiw_province
+			pohnpei	#pohnpei_province
+			kosrae	#kosrae_province
+			butaritari_atoll abaiang_atoll tarawa_atoll maiana_atoll abemama_atoll nonouti_atoll tabiteuea_atoll onotoa_atoll	#tungaru_province
+
+			# ===== 美拉尼西亚 melanesia_region（东海 GSI 的核心已剔除） =====
+			rotokas bannoni naasioi tinputz mono buka	#tinputz_province
+			makira	#makira_province
+			saa kwaio kwaraae	#malaita_province
+			ghari isatabu	#isatabu_province
+			kolombangara marovo roviana vangunu	#roviana_province
+			cheke_holo	#cheke_holo_province
+			vaghua	#choiseul_province
+			carteret_atoll	#bougainville_province
+			mu_ngava	#mu_ngava_province
+			nendo vanikoro	#temotu_province
+			rendova nggela	#tetepare_province
+			valpei akei tamambo sakao tolomako	#valpei_province
+			ambae maewo vanu_aroaroa malakula ambrym	#ambae_province
+			efate epi erromango tanna aneityum	#efate_province
+			vave	#vava_province
+			vanua_lava gaua	#mwotlap_province
+			kubuna burebasaga yasawa kandavu beqa_lagoon ngau	#viti_levu_province
+			taveuni vanua_levu fulaga_atoll moce_atoll kabara_atoll vanua_balavu_atoll qelelevu_atoll	#vanua_levu_province
+			tiri paici ajie xaracuu cemuhi yuanga numee nyelayu ndrumbea	#kanaky_province
+			fwai
+			nengone drehu ouvea_atoll	#tavuavua_province
+		}
+		include = "expl_mongols"
+		include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = o_ahu
+		flag = "GSL"
+		country_name = "GSL"
+	}
+
+		GSM = { # 琼台琉（海南 + 台湾 + 琉球）
+		our_cores_conquered_by_others = {
+			# ===== 海南（海北海南区：琼州、南宁军、万安军 =====
+			qiongshan shuihui dingan lehui chengmai lingao wenchang	#qiongzhou_province
+			yilun yande ganen changhua	#nanningjun_province
+			wanan_wananjun lingshui ningyuan_wananjun limushan	#wananjun_province
+
+			# ===== 台湾 =====
+			basai kavalan ketagalan kulun pakuali squliq	#north_taiwan_province
+			papora arikun babuza mayrinax seediq taokas xueshan	#west_taiwan_province
+			siraya ishbukun lloa makatao rukai takitudu tsou	#south_taiwan_province
+			amis paiwan takbanuao truku nanhudashan yushan	#east_taiwan_province
+
+			# ===== 琉球 =====
+			urasoe nakijin oozato kumejima	#ryuukyuu_province
+			miyakojima ishigaki iriomote yonaguni tarama	#sakishima_islands_province
+		}
+		include = "expl_mongols"
+		include = "expl_GSG"
+		include = "chinese_monarchy"
+		include = "expl_silk_road_west"
+		include = "expl_silk_road_center"
+		include = "expl_silk_road_east"
+		government = {
+			type = monarchy
+		}
+		court_language = song_mandarin_dialect
+		liturgical_language = classical_chinese_language
+		country_rank = rank_kingdom
+		capital = qiongshan
+		flag = "GSM"
+		country_name = "GSM"
+	}
+
+}
+}

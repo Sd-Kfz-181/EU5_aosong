@@ -1,0 +1,44 @@
+﻿# ===== 大宋「南渡危局」(aosong_nandu) 专用脚本触发器 =====
+
+# 达标判定 —— 直接读灾难面板用的同一个进度变量，详见块内注释。
+aosong_nandu_target_reached = {
+	# ⛔ 2026-10-13 改：原写法用 any_location_in_scripted_geography 的 percent + trigger_if，
+	#   与灾难面板进度条（aosong_nandu_progress）**口径不同** —— 面板算的是
+	#   「可拥有地点中的占比」，percent 算的是「全部地点中的占比」；
+	#   实测表现为「进度条涨到很高，灾难却死活不结束」。
+	# 现改为**直接读面板同一个变量**：玩家看到多少就是多少，绝不会再对不上。
+	# var: 在 scripted_trigger 里的原版用例：disaster_triggers.txt:64
+	#   var:hacw_hook_faction_power >= 10
+	#
+	# 门槛 30%（原 80% → 2026-10-05 改 50% → 2026-10-13 再改 30%）
+	#   —— 南洋+澳洲合计约 1300 个地点，50% 要占 630 个，1437 年前不可能做到。
+	has_variable = aosong_nandu_progress
+	var:aosong_nandu_progress >= 0.3
+}
+
+# 时代已推进到「地理大发现」或之后 → 再没机会达标
+aosong_nandu_age_expired = {
+	OR = {
+		current_age = age_3_discovery
+		current_age = age_4_reformation
+		current_age = age_5_absolutism
+		current_age = age_6_revolutions
+	}
+}
+
+# 结束条件。
+# 两条分支各包一层 custom_tooltip —— 灾难面板「结束条件」一栏靠它渲染可读文案。
+# 写法照抄 game/in_game/common/scripted_triggers/disaster_triggers.txt:678
+# （fate_of_the_phoenix_end_trigger）
+aosong_nandu_end_trigger = {
+	OR = {
+		custom_tooltip = {
+			text = aosong_nandu_success_tt
+			aosong_nandu_target_reached = yes
+		}
+		custom_tooltip = {
+			text = aosong_nandu_fail_tt
+			aosong_nandu_age_expired = yes
+		}
+	}
+}

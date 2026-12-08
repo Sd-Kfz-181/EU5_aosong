@@ -1,0 +1,81 @@
+﻿############################
+# 三教专属宗教进阶 — 澳宋传
+############################
+
+############################
+# age_2_renaissance
+############################
+aosong_civil_service = {
+	age = age_2_renaissance
+
+	potential = { religion = religion:sanjiao }
+
+	requires = written_alphabet
+
+	global_max_literacy = 5
+	country_cabinet_efficiency = 0.05
+}
+
+aosong_academies = {
+	age = age_2_renaissance
+
+	potential = { religion = religion:sanjiao }
+
+	requires = legalism_advance
+
+	global_max_literacy = 5
+	monthly_religious_influence = 0.05
+}
+
+############################
+# age_3_discovery
+############################
+aosong_neo_confucian = {
+	age = age_3_discovery
+
+	potential = { religion = religion:sanjiao }
+
+	requires = aosong_civil_service
+
+	country_cabinet_efficiency = 0.05
+	monthly_legitimacy = 0.05
+}
+
+aosong_rite_system = {
+	age = age_3_discovery
+
+	potential = { religion = religion:sanjiao }
+
+	requires = aosong_academies
+
+	monthly_prestige = 0.05
+	stability_cost_efficiency = 0.1
+}
+
+############################
+# age_4_reformation
+############################
+aosong_grand_unity = {
+	age = age_4_reformation
+
+	potential = { religion = religion:sanjiao }
+
+	requires = aosong_neo_confucian
+
+	monthly_legitimacy = 0.1
+	global_crown_estate_power = 0.1
+}
+
+############################
+# age_5_absolutism
+############################
+aosong_tianxia = {
+	age = age_5_absolutism
+
+	potential = { religion = religion:sanjiao }
+
+	requires = aosong_grand_unity
+
+	monthly_prestige = 0.1
+	global_max_literacy = 5
+}

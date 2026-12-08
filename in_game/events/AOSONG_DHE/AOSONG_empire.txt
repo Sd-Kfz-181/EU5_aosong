@@ -1,0 +1,507 @@
+﻿namespace = aosong_empire
+
+###############################################################
+# 澳宋·两洋帝国的治理难题
+#
+# 承接 AOSONG_ocean：航路既通，版图东至太平洋东岸、西抵印度洋，
+# 于是出现原初中土小朝廷不会遇到的治理问题——
+#   疆域万里而号令不一、经略使坐大、流寓数世的侨民要求同等科举、
+#   开关还是海禁、要不要容 europe 番舶设商馆。
+#
+# 地理判定仍用 scripted_geography/AOSONG_two_oceans.txt 的两块。
+# any_subject 的写法取自原版 common/auto_modifiers/byzantium.txt:558。
+###############################################################
+
+
+###############################################################
+# 一、两都之议
+###############################################################
+
+aosong_empire.1 = { # 两都之议
+	type = country_event
+	title = aosong_empire.1.title
+	desc = aosong_empire.1.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1580.1.1
+		to = 1800.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1580.1.1
+		current_date < 1800.1.1
+		has_ruler = yes
+		OR = {
+			any_owned_location = {
+				is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+			}
+			any_owned_location = {
+				is_in_scripted_geography = scripted_geography:aosong_indian_ocean_geography
+			}
+		}
+		# 须兴海（eora，天然良港）已入版图且已升为城邑，方有「两都」之议
+		owns = location:eora
+		location:eora = {
+			location_rank = location_rank:city
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 迁都兴海，改号东京
+		name = aosong_empire.1.a
+		change_gold_effect = { scale = -6 }
+
+		# 一、迁都：用原版「迁都罗马」的 move_capital_event_effect ——
+		#     先把旧都发展度高出兴海部分的 75% 转入兴海（同时自旧都扣减），
+		#     再设兴海为国都，并起一轮六个月的移民。
+		move_capital_event_effect = {
+			from = root.capital
+			to = location:eora
+		}
+
+		# 二、升兴海为大都会
+		location:eora = {
+			change_location_rank_effect = { location_rank = location_rank:megalopolis }
+		}
+
+		# 三、每年自大梁（旧都）迁民实于新都，凡十年
+		add_migration = {
+			owner = root
+			from = location:maung.province_definition
+			to = location:eora.province_definition
+			culture = root.culture
+			amount = {
+				value = 0.10
+				multiply = 0.5
+			}
+			months = 120
+		}
+
+		# 四、改号东京：原版无「地点改名」脚本接口，故以国家修正与文案体现名号
+		add_country_modifier = {
+			modifier = aosong_dongjing_capital
+			years = 50
+			mode = add_and_extend
+		}
+		custom_tooltip = aosong_empire.1.a_tt
+
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = { # 置行台立于西陲，事从中制
+		name = aosong_empire.1.b
+		historical_option = yes
+		add_country_modifier = {
+			modifier = aosong_western_regency
+			years = 50
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+
+	option = { # 仍都行在，不必纷更
+		name = aosong_empire.1.c
+		add_stability = stability_weak_bonus
+		add_country_modifier = {
+			modifier = aosong_status_quo_court
+			years = 40
+			mode = add_and_extend
+		}
+		# 不迁则于旧都增置衙署：地方总督府（安抚使司）名额 +1，大梁亦得「旧都增缮」之益
+		location:maung = {
+			add_location_modifier = {
+				modifier = aosong_daliang_legacy
+				years = 30
+				mode = add_and_extend
+			}
+		}
+		custom_tooltip = aosong_empire.1.c_tt
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+
+###############################################################
+# 二、经略使坐大
+###############################################################
+
+aosong_empire.2 = { # 海外经略使
+	type = country_event
+	title = aosong_empire.2.title
+	desc = aosong_empire.2.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1600.1.1
+		to = 1800.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1600.1.1
+		current_date < 1800.1.1
+		has_ruler = yes
+		any_subject = {
+			always = yes
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 削其兵权，别置流官
+		name = aosong_empire.2.a
+		add_country_modifier = {
+			modifier = aosong_centralize_colonies
+			years = 45
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # 因其旧任，宠以虚衔而縻之
+		name = aosong_empire.2.b
+		add_country_modifier = {
+			modifier = aosong_entrench_governors
+			years = 45
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = { # 分其壤地，众建而少其力
+		name = aosong_empire.2.c
+		historical_option = yes
+		add_legitimacy = legitimacy_mild_bonus
+		add_country_modifier = {
+			modifier = aosong_divide_provinces
+			years = 45
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+
+###############################################################
+# 三、番籍进士
+###############################################################
+
+aosong_empire.3 = { # 侨籍士子求开科
+	type = country_event
+	title = aosong_empire.3.title
+	desc = aosong_empire.3.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1620.1.1
+		to = 1820.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1620.1.1
+		current_date < 1820.1.1
+		has_ruler = yes
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+		}
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 许流寓之民一体应试
+		name = aosong_empire.3.a
+		historical_option = yes
+		aosong_righteousness_weak_bonus = yes
+		add_country_modifier = {
+			modifier = aosong_overseas_exam
+			years = 50
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # 别立侨籍，定额取中
+		name = aosong_empire.3.b
+		add_country_modifier = {
+			modifier = aosong_exam_quota
+			years = 40
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # 远方士子，不当与中土同科
+		name = aosong_empire.3.c
+		add_country_modifier = {
+			modifier = aosong_exam_refused
+			years = 40
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+
+###############################################################
+# 四、海禁之议
+###############################################################
+
+aosong_empire.4 = { # 或请循海禁之旧
+	type = country_event
+	title = aosong_empire.4.title
+	desc = aosong_empire.4.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1640.1.1
+		to = 1820.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1640.1.1
+		current_date < 1820.1.1
+		has_ruler = yes
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 开关通商，官置市舶以领其事
+		name = aosong_empire.4.a
+		historical_option = yes
+		change_gold_effect = { scale = 2 }
+		add_country_modifier = {
+			modifier = aosong_open_seas
+			years = 50
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 片板不许下海
+		name = aosong_empire.4.b
+		aosong_righteousness_weak_penalty = yes
+		add_country_modifier = {
+			modifier = aosong_maritime_ban
+			years = 50
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+
+###############################################################
+# 五、海外番舶求互市
+###############################################################
+
+aosong_empire.5 = { # 西海贾舶求通市
+	type = country_event
+	title = aosong_empire.5.title
+	desc = aosong_empire.5.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1610.1.1
+		to = 1820.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1610.1.1
+		current_date < 1820.1.1
+		has_ruler = yes
+		OR = {
+			any_owned_location = {
+				is_in_scripted_geography = scripted_geography:aosong_indian_ocean_geography
+			}
+			any_owned_location = {
+				is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
+			}
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 许之，划一岛以处其贾
+		name = aosong_empire.5.a
+		historical_option = yes
+		change_gold_effect = { scale = 2 }
+		add_country_modifier = {
+			modifier = aosong_foreign_factory
+			years = 50
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # 限一处互市，不得入内地
+		name = aosong_empire.5.b
+		add_country_modifier = {
+			modifier = aosong_single_port
+			years = 40
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # 却其使，绝互市之请
+		name = aosong_empire.5.c
+		aosong_righteousness_mild_bonus = yes
+		add_country_modifier = {
+			modifier = aosong_close_doors
+			years = 40
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}

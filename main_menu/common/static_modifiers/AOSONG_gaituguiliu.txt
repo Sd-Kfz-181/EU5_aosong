@@ -1,0 +1,31 @@
+﻿# ============================================================
+# 改土归流 · 属国修饰器
+#
+# 这两个修饰器加在**羁縻属国**身上（不是天子身上），
+# 由 cabinet_actions/aosong_gaituguiliu.txt 的 on_fully_activated 授予，
+# years = -1 即永久（原版 509 处用例，见
+# cabinet_actions/settle_the_frontier.txt:84）。
+#
+# 立场说明：对属国而言，改土归流是**被收权**的过程 ——
+# 政令渐通、渐染华风，但其世官既废、内阁亦受掣肘。
+# 「不满」那一部分不写在这里，改用 add_liberty_desire（行动完成时给），
+# 免得两处重复叠加、数值失控。
+# ============================================================
+
+# 一 · 已派流官
+aosong_gtgl_liuguan_modifier = {
+	# 流官既至，政令始通
+	global_monthly_control = 0.002
+	# 衣冠文物，渐染其俗
+	monthly_towards_sinicized = societal_value_monthly_move
+	# 土酋失职，遇事多掣肘
+	country_cabinet_efficiency = -0.05
+}
+
+# 二 · 已编户齐民
+aosong_gtgl_bianhu_modifier = {
+	# 版籍既登，户口可稽
+	global_monthly_control = 0.003
+	monthly_towards_sinicized = societal_value_monthly_move
+	country_cabinet_efficiency = -0.05
+}

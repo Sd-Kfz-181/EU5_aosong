@@ -1,0 +1,88 @@
+development = {
+
+	
+	#unique locations
+warwa = 21
+unggarangi = 9
+umida = 12
+unggami = 8
+worora = 13
+wilinggin = 10
+wunambui = 11
+gamberre = 12
+ngarinyin = 9
+balanggarra = 13
+miwa = 8
+kwini = 10
+bagu = 11
+yiiji = 12
+kadjerong = 23
+jarrakan = 13
+jaminjung = 8
+alura = 10
+nagor = 11
+murrinh_patha = 12
+malak_malak = 9
+marrithiyel = 13
+kuwena = 8
+kungarakany = 10
+larrakia = 26
+tiwi = 12
+woolna = 9
+maung = 28
+konbudj = 8
+kundjeymi = 10
+gunbalang = 11
+dangbon = 12
+nakara = 9
+ongkakaringa = 13
+kamor = 8
+wardaman = 10
+jawoyn = 11
+wagiman = 12
+limilngan = 9
+gunwinggu = 13
+mangarayi = 21
+ngalakan = 10
+ngandi = 11
+ngalkbun = 12
+nunggubuyu = 9
+warnindilyakwa = 13
+rembarnga = 8
+yolngu = 26
+burara = 11
+wilingura = 12
+mara = 23
+anula = 13
+yanyuwa = 8
+manangoora = 10
+gananggalinda = 11
+gayardilt = 12
+mingin_australia = 9
+lardil = 13
+yadhaigana = 8
+anggamudi = 10
+tjungundji = 11
+wuthathi = 12
+anguthimri = 19
+awngthim = 13
+winda_winda = 8
+kukatj = 10
+kuthant = 11
+koknar = 12
+bakanh = 9
+yir_yoront = 13
+koko_bera = 21
+wiknatanja = 10
+nyikina = 11
+yawuru = 7
+jukun = 8
+ngumbari = 10
+jabirrjabirr = 10
+bardi_australia = 8
+nimanburu= 24
+
+
+
+}
+

@@ -1,0 +1,25 @@
+﻿# 大宋在红巾军局势中四个行动的花费（gold = 固定值，见 prices/00_hardcoded.txt）
+#
+# 原版参照：rtr_grant_titles / rtr_appease_the_court 等局势行动都收一笔金币，
+# 这里按「代价越大、收益越猛」排序：招纳流民最便宜，遥奉正朔最贵。
+
+aosong_zhaomin_price = {
+	gold = 60
+}
+
+aosong_yanlan_price = {
+	gold = 80
+}
+
+aosong_ceying_price = {
+	gold = 120
+}
+
+aosong_yaofeng_price = {
+	gold = 150
+}
+
+# 五 · 经略海南（解锁专属宣战理由，故较贵）
+aosong_jinglve_price = {
+	gold = 180
+}

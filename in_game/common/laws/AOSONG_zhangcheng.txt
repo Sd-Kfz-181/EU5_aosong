@@ -1,0 +1,46 @@
+﻿# ============================================================================
+# 澳宋·章程之制 —— 由 aosong_crisis.3「伏阙请立章程」解锁。
+#   甲 议院（yiyuan）　乙 谘议（ziyi）　丙 严禁朋党（jindang）
+# ============================================================================
+
+aosong_zhangcheng_law = {
+	law_category = administrative
+	icon = imperial_diet_law
+	potential = {
+		has_or_had_tag = GSG
+		has_unlocked_law_trigger = { type = aosong_zhangcheng_law }
+	}
+
+	aosong_yiyuan = {
+	unique = yes
+		years = 2
+
+		country_modifier = {
+			global_estate_target_satisfaction = 0.05
+			stability_investment = 0.05
+			country_cabinet_efficiency = 0.05
+			monthly_prestige = 0.02
+		}
+	}
+
+	aosong_ziyi = {
+	unique = yes
+		years = 2
+
+		country_modifier = {
+			stability_investment = 0.05
+			global_estate_target_satisfaction = 0.025
+		}
+	}
+
+	aosong_jindang = {
+	unique = yes
+		years = 2
+
+		country_modifier = {
+			global_crown_estate_power = 0.1
+			country_cabinet_efficiency = 0.05
+			global_estate_power = -0.1
+		}
+	}
+}

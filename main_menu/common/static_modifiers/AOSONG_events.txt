@@ -1,0 +1,373 @@
+﻿###############################################################
+# 澳宋（GSG）动态历史事件专用修正
+#
+# 只被 in_game/events/AOSONG_DHE/ 下的事件引用，不与原版同名。
+# 键名统一 aosong_ 前缀；显示名见本地化 STATIC_MODIFIER_NAME_<键>。
+# 参数名全部取自原版 main_menu/common/static_modifiers/ 已确证的写法。
+###############################################################
+
+
+###############################################################
+# 一、朝廷法统（AOSONG_flavor）
+###############################################################
+
+# 传国玺·另铸受命之宝
+aosong_seal_recast = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.05
+	monthly_prestige = 0.03
+	diplomatic_reputation = 1
+}
+
+# 传国玺·诏告失玺之实
+aosong_seal_frank = {
+	game_data = {
+		category = country
+	}
+	monthly_righteousness = 0.05
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 二府三司·中书权重
+aosong_zhongshu_ascendant = {
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = 0.05
+	replace_cabinet_member_cost_modifier = -0.1
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 二府三司·枢密权重
+aosong_shumi_ascendant = {
+	game_data = {
+		category = country
+	}
+	monthly_navy_tradition = 0.05
+	global_monthly_control = 0.003
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 开科取士
+aosong_keju_opened = {
+	game_data = {
+		category = country
+	}
+	global_monthly_literacy = 0.01
+	country_cabinet_efficiency = 0.03
+}
+
+# 循门荫之旧
+aosong_menpin_privileged = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+	research_speed_modifier = -0.02
+}
+
+# 移跸新行在
+aosong_new_court_town = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.005
+	monthly_prestige = 0.03
+	# 行宫既在海口，水师亦得增置治所：海军府（沿海制置使司）名额 +1
+	num_naval_governors = 1
+}
+
+
+###############################################################
+# 二、社会族群（AOSONG_society）
+###############################################################
+
+# 禁军民与番部通婚
+aosong_marriage_ban = {
+	game_data = {
+		category = country
+	}
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+	global_population_growth = -0.0001
+}
+
+# 许军民与番部通婚
+aosong_marriage_allow = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = 0.0002
+	global_pop_assimilation_speed_modifier = 0.15
+	pop_join_rebel_threshold = 0.02
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 编户齐民
+aosong_household_registered = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.005
+	country_cabinet_efficiency = 0.025
+}
+
+# 度田抑兼并
+aosong_land_survey = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.005
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+	nobles_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 听诸豪占田
+aosong_land_annex = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = medium_permanent_target_satisfaction
+	peasants_estate_target_satisfaction = medium_permanent_target_satisfaction_penalty
+}
+
+# 闭坊断疫
+aosong_plague_contained = {
+	game_data = {
+		category = country
+	}
+	global_life_expectancy = 1
+	stability_cost_efficiency = 0.1
+}
+
+# 疫气未除之余弊
+aosong_plague_aftermath = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = -0.0002
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+
+###############################################################
+# 三、生计拓殖（AOSONG_economy）
+###############################################################
+
+# 南洋通商之利
+aosong_nanyang_trade = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 1
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+	monthly_prestige = 0.03
+}
+
+# 军屯之法
+aosong_military_colony = {
+	game_data = {
+		category = country
+	}
+	global_monthly_food_modifier = 0.1
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 钱荒
+aosong_coin_famine = {
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = -0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 更造新钱
+aosong_coin_reform = {
+	game_data = {
+		category = country
+	}
+	stability_cost_efficiency = 0.1
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 港市特许（地点）
+aosong_port_charter = {
+	game_data = {
+		category = location
+	}
+	local_monthly_development_modifier = 0.15
+}
+
+# 港务废弛（地点）
+aosong_harbour_neglect = {
+	game_data = {
+		category = location
+	}
+	local_monthly_development_modifier = -0.1
+	local_unrest = 1
+}
+
+# 修泊之役·甲案：官修泊造船（地点）—— 港口之宜 + 发展之益
+aosong_harbour_works = {
+	game_data = {
+		category = location
+	}
+	# harbor_suitability 为原版建筑亦用的地点修正（port_buildings.txt）
+	harbor_suitability = 0.2
+	local_monthly_development_modifier = 0.1
+}
+
+# 修泊之役·乙案：商人会馆既立（地点）—— 贸易之益
+aosong_merchant_hall = {
+	game_data = {
+		category = location
+	}
+	# 市民贸易容量 / 市场吸引力（原版 building 亦用此二键）
+	local_trades_per_burgher = 0.2
+	local_trade_center_power = 0.1
+	local_monthly_development_modifier = 0.05
+}
+
+
+###############################################################
+# 四、三教祠祀（AOSONG_religion）
+###############################################################
+
+# 三教会通
+aosong_sanjiao_open = {
+	game_data = {
+		category = country
+	}
+	global_institution_growth_modifier = 0.1
+	monthly_righteousness = 0.05
+}
+
+# 严辨正邪
+aosong_sanjiao_strict = {
+	game_data = {
+		category = country
+	}
+	stability_cost_efficiency = 0.1
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+	research_speed_modifier = -0.05
+}
+
+# 肇建文庙
+aosong_confucian_temple = {
+	game_data = {
+		category = country
+	}
+	global_max_literacy = 5
+	monthly_righteousness = 0.03
+}
+
+# 译经之业
+aosong_sutra_translation = {
+	game_data = {
+		category = country
+	}
+	monthly_towards_innovative = 0.03
+	global_pop_conversion_speed_modifier = 0.15
+	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 厘定祠祀
+aosong_shrine_regulated = {
+	game_data = {
+		category = country
+	}
+	stability_cost_efficiency = 0.1
+	monthly_righteousness = 0.03
+}
+
+# 从民俗之祀
+aosong_shrine_tolerated = {
+	game_data = {
+		category = country
+	}
+	pop_join_rebel_threshold = 0.03
+	peasants_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+
+###############################################################
+# 五、军务外交（AOSONG_military）
+###############################################################
+
+# 水师朽坏
+aosong_fleet_decayed = {
+	game_data = {
+		category = country
+	}
+	monthly_navy_tradition = -0.05
+}
+
+# 水师重修
+aosong_fleet_rebuilt = {
+	game_data = {
+		category = country
+	}
+	monthly_navy_tradition = 0.1
+	global_monthly_control = 0.003
+}
+
+# 北望中原之志（红巾军起，志在恢复）
+aosong_northern_aspiration = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.05
+	land_morale_modifier = 0.05
+	global_manpower_modifier = 0.10
+	global_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 海疆肃清
+aosong_coast_pacified = {
+	game_data = {
+		category = country
+	}
+	global_monthly_control = 0.005
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 海盗鸱张
+aosong_piracy_rampant = {
+	game_data = {
+		category = country
+	}
+	pop_join_rebel_threshold = -0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+}
+
+# 北探归报·赎买新会立祠崖山：祀十万蹈海之军民
+aosong_yashan_memorial = {
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.05
+	monthly_prestige = 0.05
+	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
+}
+
+# 岛屿之寇·乙案：官给牌照，听其出海为私掠（私掠船存续之力）
+aosong_privateer_patron = {
+	game_data = {
+		category = country
+	}
+	# privateer_durability 见原版 auto_modifiers/country.txt:78
+	privateer_durability = 0.25
+	can_hire_privateers = yes
+	monthly_prestige = -0.02
+}
+
+# 四夷来王
+aosong_tribute_received = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 2
+	monthly_prestige = 0.05
+}

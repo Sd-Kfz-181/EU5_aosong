@@ -1,0 +1,63 @@
+﻿# ===== 澳宋动态历史事件：共用效果封装 =====
+#
+# 为什么要把「加义 / 加和」封成 scripted_effect：
+# 原版儒家事件（in_game/events/religion/confucian_events.txt）每处都写成
+#   if = { limit = { modifier:allow_righteousness = yes } add_righteousness = ... }
+# 因为它面向所有宗派开放，得先问一句「这个宗教有没有这笔货币」。
+# 本 mod 的事件虽由 dynamic_historical_event 限定 tag = GSG（国教三教 sanjiao，本身有义、有和），
+# 但玩家可能改信到没有义/和的宗教，届时裸写 add_righteousness 会失效或报错。
+# 封一层后，事件正文只需写 aosong_righteousness_mild_bonus = yes，不至于漏判。
+#
+#  righteousness_* 的脚本值名取自原版 main_menu/common/script_values/，
+#  量纲：mild < weak < severe（见 confucian_events 各选项的用法）。
+#  harmony_*_towards_equilibrium 是原版 scripted_effects/religious_effects.txt 里已有的名
+#  （朝 50 中和复苏，不会越界），这里同样加 allow 判定后再调用。
+
+aosong_righteousness_mild_bonus = {
+	if = {
+		limit = { modifier:allow_righteousness = yes }
+		add_righteousness = righteousness_mild_bonus
+	}
+}
+
+aosong_righteousness_weak_bonus = {
+	if = {
+		limit = { modifier:allow_righteousness = yes }
+		add_righteousness = righteousness_weak_bonus
+	}
+}
+
+aosong_righteousness_severe_bonus = {
+	if = {
+		limit = { modifier:allow_righteousness = yes }
+		add_righteousness = righteousness_severe_bonus
+	}
+}
+
+aosong_righteousness_mild_penalty = {
+	if = {
+		limit = { modifier:allow_righteousness = yes }
+		add_righteousness = righteousness_mild_penalty
+	}
+}
+
+aosong_righteousness_weak_penalty = {
+	if = {
+		limit = { modifier:allow_righteousness = yes }
+		add_righteousness = righteousness_weak_penalty
+	}
+}
+
+aosong_harmony_mild_equilibrium = {
+	if = {
+		limit = { modifier:allow_harmony = yes }
+		harmony_mild_towards_equilibrium = yes
+	}
+}
+
+aosong_harmony_weak_equilibrium = {
+	if = {
+		limit = { modifier:allow_harmony = yes }
+		harmony_weak_towards_equilibrium = yes
+	}
+}

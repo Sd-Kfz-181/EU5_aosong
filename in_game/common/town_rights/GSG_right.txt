@@ -1,0 +1,71 @@
+
+songcheng = {
+	kept_at_conquest = no
+	potential = {
+		OR = {
+			has_or_had_tag = GSG
+			is_subject_of = c:GSG
+		}
+	}
+	allow = {
+		scope:target = {
+			OR = {
+				location_rank = location_rank:city
+				location_rank = location_rank:megalopolis
+			}
+		}
+	}
+
+	location_modifier = {
+		local_production_efficiency = 0.1
+		local_pop_promotion_speed_modifier = 0.5
+		local_food_decay_modifier = -0.25
+		local_monthly_prosperity = 0.001
+	}
+	
+	color = goods_marble
+}
+
+songgang = {
+	potential = {
+		OR = {
+			has_or_had_tag = GSG
+			is_subject_of = c:GSG
+		}
+	}
+	location_modifier = {
+		local_marketplace_building_levels = 5
+		harbor_suitability = 0.2
+		local_market_access = 0.1
+		local_maritime_presence = 0.2
+	}
+
+	allow = {
+		scope:target = {
+			is_port = yes
+		}
+	}
+
+}
+
+songfu = {
+	potential = {
+		OR = {
+			has_or_had_tag = GSG
+			is_subject_of = c:GSG
+		}
+	}
+	location_modifier = {
+		local_crown_estate_power =1
+		local_monthly_development_modifier = 0.2
+		local_institution_growth_modifier = 0.2
+		local_construction_speed = 0.5
+	}
+
+	allow = {
+		scope:target = {
+			location_rank = location_rank:megalopolis
+		}
+	}
+
+}

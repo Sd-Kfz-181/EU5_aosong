@@ -1,0 +1,16 @@
+﻿##############################################
+# 南天朝国际组织 —— 权威触发器
+#
+# 原版 current_celestial_authority 写死 international_organization:middle_kingdom，
+# 南天朝一律改用 nan_current_celestial_authority。
+##############################################
+
+nan_current_celestial_authority = {
+	custom_description = {
+		text = current_celestial_authority_text
+		value = $value$
+		international_organization:southern_middle_kingdom ?= {
+			var:celestial_authority >= $value$
+		}
+	}
+}

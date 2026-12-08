@@ -1,0 +1,270 @@
+﻿l_simp_chinese:
+
+# 通用：乙案亦解锁建筑（不立即起造）
+aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于京师或诸州自行择地起造（本次不立即兴工）"
+
+ ############################################################
+ # 一、朝廷法统（AOSONG_flavor）
+ ############################################################
+
+ # 传国玺
+ aosong_flavor.1.title: "传国玺之疑"
+ aosong_flavor.1.entry: "$aosong_flavor.1.title$"
+ aosong_flavor.1.desc: "内府清理南渡旧档，得一册起居注残卷，所载与今郊庙所用之玺不合：真玺已于崖山随帝昺俱沉海底，今宫中所藏者，乃当时仓促仿造以安人心之物。此册藏于秘阁，外人无知者；一旦宣露，四方必谓朝廷百余年所奉者非真。或请另铸新宝以承天命，或请缄口如故，仍以旧玺为信。"
+ aosong_flavor.1.a: "另铸受命之宝"
+ aosong_flavor.1.b: "硬认此玺为真，不许再议"
+
+ # 二府三司
+ aosong_flavor.2.title: "二府三司之争"
+ aosong_flavor.2.entry: "$aosong_flavor.2.title$"
+ aosong_flavor.2.desc: "国初草创，中书门下掌民政，枢密院掌兵柄，三司掌财赋，号曰二府三司。南渡以来事权不一：中书欲总钱谷，枢密欲专征调，争于朝堂，累日不决。执政请上裁之。"
+ aosong_flavor.2.a: "委政中书"
+ aosong_flavor.2.b: "委柄枢密"
+ aosong_flavor.2.c: "两罢其争，仍循旧制"
+
+ # 海外首科
+ aosong_flavor.3.title: "海外首科"
+ aosong_flavor.3.entry: "$aosong_flavor.3.title$"
+ aosong_flavor.3.desc: "先是，中原士人浮海而来者率皆布衣，无由自进。礼部奏：宜于行在开科取士，虽海外新邦，不可一日无士人之选。榜出，得一人焉，对策甚善。"
+ aosong_flavor.3.a: "擢之，置之左右"
+ aosong_flavor.3.a_tt: "于[capital|e]起造[ShowBuildingTypeName('sitianjian')]，此次不计建造费用"
+ aosong_flavor.3.b: "罢之，仍循门荫之旧"
+
+ # 行在之议
+ aosong_flavor.4.title: "行在之议"
+ aosong_flavor.4.entry: "$aosong_flavor.4.title$"
+ aosong_flavor.4.desc: "行在僻在一隅，舟楫往来不便。有司请于濒海要地别营新宫，以便接诸州之奏报、待番舶之至。然土木之费不赀，司农难之。"
+ aosong_flavor.4.a: "就海口营建新宫"
+ aosong_flavor.4.a_tt: "解锁[ShowBuildingTypeName('danei')]，可自于[capital|e]起造；海军府（沿海制置使司）名额 +1，为期二十年"
+ aosong_flavor.4.b: "冗费可省，且仍旧贯"
+
+
+ ############################################################
+ # 二、社会族群（AOSONG_society）
+ ############################################################
+
+ # 番汉之防
+ aosong_society.1.title: "番汉之防"
+ aosong_society.1.entry: "$aosong_society.1.title$"
+ aosong_society.1.desc: "南来军民不过数万，而四境番部以什佰倍计。比年以来，戍卒贾人多娶番女，生子习番语，不复知有宋。士大夫聚族而忧之。"
+ aosong_society.1.a: "严禁军民与番部为婚"
+ aosong_society.1.b: "许其通好，以蕃汉相杂为新民"
+
+ # 括户登籍
+ aosong_society.2.title: "括户登籍"
+ aosong_society.2.entry: "$aosong_society.2.title$"
+ aosong_society.2.desc: "渡海之际仓皇登舟，户籍散亡。今田畴日辟，而生口之数不可得而详：赋役无所据，听讼亦失其平。有司请遣使分道括户。"
+ aosong_society.2.a: "遣官分道括户，一一登籍"
+ aosong_society.2.a_tt: "于[capital|e]起造[ShowBuildingTypeName('jiageku')]，此次不计建造费用"
+ aosong_society.2.b: "草创未定，且待来年"
+
+ # 勋旧占田
+ aosong_society.3.title: "勋旧占田"
+ aosong_society.3.entry: "$aosong_society.3.title$"
+ aosong_society.3.desc: "从驾南来者，率以功次占田，或兼数州之膏腴，而孤寒者无所耕。百姓讼于州，州吏不敢问。"
+ aosong_society.3.a: "度田抑兼并，还田于民"
+ aosong_society.3.a_tt: "解锁[ShowBuildingTypeName('anfusi')]，可自择省会起造（名额与地方总督治所共用）"
+ aosong_society.3.b: "南渡之初正赖勋旧，姑听之"
+
+ # 疠疫
+ aosong_society.4.title: "疠疫之岁"
+ aosong_society.4.entry: "$aosong_society.4.title$"
+ aosong_society.4.desc: "屿中卑湿，夏秋之交疫气大作，死者相枕于道。医者束手，或言宜断往来、闭其坊市。"
+ aosong_society.4.a: "闭坊断往来，施药给糜"
+ aosong_society.4.b: "天灾流行，非人力所及"
+
+
+ ############################################################
+ # 三、生计拓殖（AOSONG_economy）
+ ############################################################
+
+ # 通番舶
+ aosong_economy.1.title: "通番舶之议"
+ aosong_economy.1.entry: "$aosong_economy.1.title$"
+ aosong_economy.1.desc: "南洋诸屿去我不远，其地出丁香、豆蔻、檀香、象牙，皆为中土所贵。番舶岁至，愿与我市。或言海路多险，恐因之以生事。"
+ aosong_economy.1.a: "设市舶之司，听番舶往来"
+ aosong_economy.1.a_tt: "于[capital|e]起造[ShowBuildingTypeName('shibosi')]，此次不计建造费用；此司限都城可造，迁都则旧京一座自动拆除"
+ aosong_economy.1.b: "海路未靖，禁民下番"
+
+ # 军屯
+ aosong_economy.2.title: "军屯之议"
+ aosong_economy.2.entry: "$aosong_economy.2.title$"
+ aosong_economy.2.desc: "兵多而粮寡，岁漕不给。有将建议：分兵就田，且耕且守，一岁可省转输之半。或谓兵当习战，不可使一人而兼两役。"
+ aosong_economy.2.a: "分兵就田，且耕且守"
+ aosong_economy.2.b: "专肄武事，不以耕妨战"
+ aosong_economy.2.a_tt: "都城立即获得与常备军兵额相等的人口（千人为单位）；另解锁[ShowBuildingTypeName('gongsuo')]，许于乡里自建"
+ aosong_economy.2.b_tt: "立即获得与常备军兵额相等的人力（千人为单位）"
+
+ # 钱荒
+ aosong_economy.3.title: "钱荒"
+ aosong_economy.3.entry: "$aosong_economy.3.title$"
+ aosong_economy.3.desc: "铜少而铸不时，市肆以物相易，钱日贵而货日贱，商旅苦之。三司请议所以救之者。"
+ aosong_economy.3.a: "敕所在铸钱，新旧兼行"
+ aosong_economy.3.b: "行交子之法，造楮券以通有无"
+ aosong_economy.3.b_tt: "[ShowLawName('coin_laws')]改行[ShowPolicyName('aosong_jiaozi')]；铸币收入 +15%，商货之利 +10%，商贾之力 +5%"
+ aosong_economy.3.c: "权令以物易物，徐图之"
+
+ # 经理海口
+ aosong_economy.4.title: "经理海口"
+ aosong_economy.4.entry: "$aosong_economy.4.title$"
+ aosong_economy.4.desc: "海口泊舟之地日久淤浅，番舶至者往往搁于沙上，必待潮涨乃得入。有司请择要处经理之。"
+ aosong_economy.4.a: "命有司就海口经理"
+ aosong_economy.4.b: "民力方劳，不宜再兴役作"
+
+ # 修泊之役（地点事件）
+ aosong_economy.5.title: "修泊之役"
+ aosong_economy.5.entry: "$aosong_economy.5.title$"
+ aosong_economy.5.desc: "此海口为一方舟楫所聚，年久失修，桩石倾颓。官欲新之：役民则怨，出帑则匮。"
+ aosong_economy.5.a: "官给其费，修泊造船"
+ aosong_economy.5.a_tt: "就地起造[ShowBuildingTypeName('shibogang')]（不计建造费用），并解锁全国海口自建之权；本港发展度即时小增，且得「港务修治」之益十五年"
+ aosong_economy.5.b: "听海商自置会馆，官第取其税"
+ aosong_economy.5.b_tt: "就地起造[ShowBuildingTypeName('merchants_quarters')]（不计建造费用）并升至十级（受等级上限约束），且得「商人会馆」之益二十年"
+
+
+ ############################################################
+ # 四、三教祠祀（AOSONG_religion）
+ ############################################################
+
+ # 三教之辩
+ aosong_religion.1.title: "三教之辩"
+ aosong_religion.1.entry: "$aosong_religion.1.title$"
+ aosong_religion.1.desc: "国奉三教：儒者言性命，道家言清静，释氏言因果，聚讼久矣。有司请定一尊以齐民俗，毋使百姓无所适从。"
+ aosong_religion.1.a: "三教会通，增广信条"
+ aosong_religion.1.b: "立原学，以一风俗"
+ aosong_religion.1.b_tt: "解锁「设立原学」行动（宗教 → 教团面板），此后可依价立原学为宗门"
+
+ # 文庙
+ aosong_religion.2.title: "肇建文庙"
+ aosong_religion.2.entry: "$aosong_religion.2.title$"
+ aosong_religion.2.desc: "行在未有孔庙，春秋释奠无所。礼官请于国都立庙，塑十哲之像，使海外之人知有先圣之教。"
+ aosong_religion.2.a: "即国都立庙，春秋释奠"
+ aosong_religion.2.a_tt: "于[capital|e]起造[ShowBuildingTypeName('guozijian')]，此次不计建造费用"
+ aosong_religion.2.b: "草次之中，且从简略"
+
+ # 译经
+ aosong_religion.3.title: "番僧赍经"
+ aosong_religion.3.entry: "$aosong_religion.3.title$"
+ aosong_religion.3.desc: "有番僧自天竺、狮子国来，赍贝叶之经数十夹，请置译场。或谓其书荒诞，无益于治。"
+ aosong_religion.3.a: "置译场，使翻其语"
+ aosong_religion.3.a_tt: "于[capital|e]起造[ShowBuildingTypeName('boguyuan')]，此次不计建造费用"
+ aosong_religion.3.b: "异端之书，却而不受"
+
+ # 祠祀
+ aosong_religion.4.title: "祠祀之辨"
+ aosong_religion.4.entry: "$aosong_religion.4.title$"
+ aosong_religion.4.desc: "民间私立祠庙，所祀非其鬼者日众，巫觋因之以取货。有司请厘定祀典，凡不在典者毁之。"
+ aosong_religion.4.a: "厘定祀典，非在典者毁之"
+ aosong_religion.4.b: "民之所信，姑听其便"
+
+
+ ############################################################
+ # 五、水师海疆（AOSONG_military）
+ ############################################################
+
+ # 水师朽坏
+ aosong_military.1.title: "楼船朽坏"
+ aosong_military.1.entry: "$aosong_military.1.title$"
+ aosong_military.1.desc: "楼船之自中土浮海而来者，历年既久，板朽钉钉。风涛一起，辄有覆没之虞。将佐请悉更新之。"
+ aosong_military.1.a: "悉力重修，务使坚利"
+ aosong_military.1.a_tt: "于[capital|e]起造[ShowBuildingTypeName('shuishifu')]，此次不计建造费用"
+ aosong_military.1.b: "帑藏方虚，且缓其事"
+
+ # 北望中原
+ aosong_military.2.title: "北望中原"
+ aosong_military.2.entry: "$aosong_military.2.title$"
+ aosong_military.2.desc: "中原鼎沸，红巾倡乱于诸路，官军望风瓦解，胡运盖将衰矣。捷报浮海而至，行在群臣相聚而议：或言天与其复，宜治舟师、缮甲兵，浮海北向，与义军连和以图大举；或言越在海表，粮援不继，不如保境观变。"
+ aosong_military.2.a: "红巾既起，正其时也，志在恢复"
+ aosong_military.2.b: "越在海表，姑安南土"
+
+ # 海寇
+ aosong_military.3.title: "岛屿之寇"
+ aosong_military.3.entry: "$aosong_military.3.title$"
+ aosong_military.3.desc: "岛屿之间有亡命之徒，相聚为寇，掠番舶之货、劫濒海之民。商旅畏之，往往迂道而行。"
+ aosong_military.3.a: "发舟师剿之"
+ aosong_military.3.a_tt: "解锁[ShowBuildingTypeName('yanhaizhizhisi')]，可自择海口起造（名额与海军治所共用）"
+ aosong_military.3.a_pirates_tt: "该海口所临海域内的外籍私掠者一并受剿，其势力大削"
+ aosong_military.3.b_privateers_tt: "官给牌照，听其造船出海为私掠：私掠船存续之力 +25%，为期十五年（威望月损 0.02）"
+ aosong_military.3.b: "招抚之，使为我用"
+
+ # 诸番来朝
+ aosong_military.4.title: "诸番来朝"
+ aosong_military.4.entry: "$aosong_military.4.title$"
+ aosong_military.4.desc: "远近番部闻中国之礼，遣使赍方物来朝，愿列为藩属。礼部请定赏赐之数：厚则伤财，薄则失远人之心。"
+ aosong_military.4.a: "厚赐而遣还之"
+ aosong_military.4.a_tt: "于[capital|e]起造[ShowBuildingTypeName('sifangguan')]，此次不计建造费用"
+ aosong_military.4.b: "薄其赏赐，以示不贪"
+
+ # 中原之问
+ aosong_military.5.title: "遣人北探虚实"
+ aosong_military.5.entry: "$aosong_military.5.title$"
+ aosong_military.5.desc: "自公卿以下咸言中原可图，而未知其虚实。宜遣使浮海北去，历江淮、抵燕蓟，察其民情、观其守备，然后议进取。"
+ aosong_military.5.a: "募死士浮海北去"
+ aosong_military.5.b: "缮甲治兵，以待其衅"
+ aosong_military.5.c: "力有未逮，且罢此念"
+
+ # 北探归报（military.5 甲案后续）
+ aosong_military.6.title: "北探归报"
+ aosong_military.6.entry: "$aosong_military.6.title$"
+ aosong_military.6.desc: "死士北归，具言中原州郡户口凋残、戍守懈弛之状；又言崖山故垒在于新会，陆秀夫负帝昺蹈海之处，今其地属他人，祠庙不修，樵牧不禁。行在闻之，朝野泫然。或请出重金赎其地而立祠海上，岁时致祭，以慰十万蹈海之灵；或言国用方绌，未可妄费。"
+ aosong_military.6.a: "出重金赎买新会，立祠崖山以祀蹈海之军民"
+ aosong_military.6.a_tt: "新会归于我国，并取得其地之核心；另得「崖山祠祀」之益三十年"
+ aosong_military.6.b: "其地既不可赎，命有司立祠海上，岁时致祭"
+ aosong_military.6.b_tt: "得「崖山祠祀」之益二十年"
+ aosong_military.6.c: "国用方绌，且俟来日"
+
+
+ ############################################################
+ # 国家与地点修正的显示名
+ # 键名格式 STATIC_MODIFIER_NAME_<键> —— 裸键无效，必须带前缀
+ ############################################################
+
+ # 朝廷法统
+ STATIC_MODIFIER_NAME_aosong_seal_recast: "受命之宝新铸"
+ STATIC_MODIFIER_NAME_aosong_seal_frank: "诏告失玺之实"
+ STATIC_MODIFIER_NAME_aosong_zhongshu_ascendant: "中书权重"
+ STATIC_MODIFIER_NAME_aosong_shumi_ascendant: "枢密权重"
+ STATIC_MODIFIER_NAME_aosong_keju_opened: "海外开科"
+ STATIC_MODIFIER_NAME_aosong_menpin_privileged: "门荫之旧"
+ STATIC_MODIFIER_NAME_aosong_new_court_town: "新营行在"
+ STATIC_MODIFIER_DESC_aosong_new_court_town: "行宫既立于海口，水师亦得增置治所：海军府（沿海制置使司）名额 +1。"
+
+ # 社会族群
+ STATIC_MODIFIER_NAME_aosong_marriage_ban: "番汉之防"
+ STATIC_MODIFIER_NAME_aosong_marriage_allow: "蕃汉相杂"
+ STATIC_MODIFIER_NAME_aosong_household_registered: "编户齐民"
+ STATIC_MODIFIER_NAME_aosong_land_survey: "度田抑兼并"
+ STATIC_MODIFIER_NAME_aosong_land_annex: "勋旧占田"
+ STATIC_MODIFIER_NAME_aosong_plague_contained: "疫气已戢"
+ STATIC_MODIFIER_NAME_aosong_plague_aftermath: "疫后凋残"
+
+ # 生计拓殖
+ STATIC_MODIFIER_NAME_aosong_nanyang_trade: "市舶之利"
+ STATIC_MODIFIER_NAME_aosong_military_colony: "军屯之法"
+ STATIC_MODIFIER_NAME_aosong_coin_famine: "钱荒"
+ STATIC_MODIFIER_NAME_aosong_coin_reform: "更造新钱"
+ STATIC_MODIFIER_NAME_aosong_port_charter: "港市修治"
+ STATIC_MODIFIER_NAME_aosong_harbour_neglect: "港务废弛"
+ STATIC_MODIFIER_NAME_aosong_harbour_works: "港务修治"
+ STATIC_MODIFIER_DESC_aosong_harbour_works: "泊口既浚、船坞既立，港口之宜增 0.2，本港发展之效增 10%。"
+ STATIC_MODIFIER_NAME_aosong_merchant_hall: "商人会馆"
+ STATIC_MODIFIER_DESC_aosong_merchant_hall: "会馆既设，市民贸易之容增 0.2，市场之引力增 0.1，本港发展之效增 5%。"
+
+ # 三教祠祀
+ STATIC_MODIFIER_NAME_aosong_sanjiao_open: "三教会通"
+ STATIC_MODIFIER_NAME_aosong_sanjiao_strict: "严辨正邪"
+ STATIC_MODIFIER_NAME_aosong_confucian_temple: "文庙既立"
+ STATIC_MODIFIER_NAME_aosong_sutra_translation: "译经之业"
+ STATIC_MODIFIER_NAME_aosong_shrine_regulated: "祀典厘定"
+ STATIC_MODIFIER_NAME_aosong_shrine_tolerated: "从民俗之祀"
+
+ # 水师海疆
+ STATIC_MODIFIER_NAME_aosong_fleet_decayed: "楼船朽坏"
+ STATIC_MODIFIER_NAME_aosong_fleet_rebuilt: "舟师一新"
+ STATIC_MODIFIER_NAME_aosong_northern_aspiration: "恢复之志"
+ STATIC_MODIFIER_NAME_aosong_coast_pacified: "海疆肃清"
+ STATIC_MODIFIER_NAME_aosong_yashan_memorial: "崖山祠祀"
+ STATIC_MODIFIER_DESC_aosong_yashan_memorial: "立祠海上以祀崖山蹈海之军民：正统性与威望皆月有所增，市民称颂。"
+ STATIC_MODIFIER_NAME_aosong_piracy_rampant: "海盗鸱张"
+ STATIC_MODIFIER_NAME_aosong_privateer_patron: "给牌纵掠"
+ STATIC_MODIFIER_DESC_aosong_privateer_patron: "官给牌照，听海寇造船出海劫敌之舶：私掠船存续之力 +25%，许募私掠；然纵寇为兵，威望月损 0.02。"
+ STATIC_MODIFIER_NAME_aosong_tribute_received: "四夷来王"

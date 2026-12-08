@@ -1,0 +1,364 @@
+﻿namespace = aosong_society
+
+###############################################################
+# 澳宋·社会与族类
+#
+# 渡海而来的军民只是少数，四周尽是言语不通之番部；这批事件讲的都是
+# 「如何与这片土地上的旧民相处」，以及朝廷能把手伸到多深。
+###############################################################
+
+
+###############################################################
+# 一、番汉之防
+###############################################################
+aosong_society.1 = { # 军民与番部通婚
+	type = country_event
+	title = aosong_society.1.title
+	desc = aosong_society.1.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1340.1.1
+		to = 1520.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1340.1.1
+		current_date < 1520.1.1
+		has_ruler = yes
+		any_owned_location = {
+			dominant_culture != root.culture
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_poptype_effect = {
+			foreground = pop_type:burghers
+			background = pop_type:tribesmen
+		}
+		ruler ?= { save_scope_as = our_ruler }
+		random_owned_location = {
+			limit = {
+				dominant_culture != root.culture
+			}
+			save_scope_as = target_location
+		}
+	}
+
+	option = { # 严华夷之辨，禁军民与番部为婚
+		name = aosong_society.1.a
+		add_stability = stability_weak_bonus
+		add_country_modifier = {
+			modifier = aosong_marriage_ban
+			years = 20
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # 许其通好，以蕃汉相杂为新民
+		name = aosong_society.1.b
+		historical_option = yes
+		add_country_modifier = {
+			modifier = aosong_marriage_allow
+			years = 20
+			mode = add_and_extend
+		}
+		aosong_righteousness_mild_penalty = yes
+		scope:target_location = {
+			every_pop = {
+				limit = { owner = root }
+				add_pop_satisfaction = pop_satisfaction_weak_bonus
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+
+###############################################################
+# 二、编户齐民
+###############################################################
+aosong_society.2 = { # 括户登籍
+	type = country_event
+	title = aosong_society.2.title
+	desc = aosong_society.2.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1338.1.1
+		to = 1420.1.1
+		monthly_chance = 10
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1338.1.1
+		current_date < 1420.1.1
+		has_ruler = yes
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 遣官分道括户，一一登籍
+		name = aosong_society.2.a
+		historical_option = yes
+		change_gold_effect = { scale = -1 }
+		add_country_modifier = {
+			modifier = aosong_household_registered
+			years = 20
+			mode = add_and_extend
+		}
+		set_variable = aosong_unlock_jiageku
+		custom_tooltip = {
+			text = aosong_society.2.a_tt
+			capital ?= {
+				construct_building = {
+					building_type = building_type:jiageku
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+		}
+		add_government_power = government_power_weak_bonus
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 草创未定，且待来年
+		name = aosong_society.2.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_jiageku
+		}
+		add_stability = stability_weak_bonus
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+
+###############################################################
+# 三、士绅占田
+###############################################################
+aosong_society.3 = { # 勋旧广占田宅
+	type = country_event
+	title = aosong_society.3.title
+	desc = aosong_society.3.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1343.1.1
+		to = 1550.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1343.1.1
+		current_date < 1550.1.1
+		has_ruler = yes
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:nobles_estate
+			background = estate_type:peasants_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 度田抑兼并，还田于民
+		name = aosong_society.3.a
+		add_country_modifier = {
+			modifier = aosong_land_survey
+			years = 20
+			mode = add_and_extend
+		}
+		set_variable = aosong_unlock_anfusi
+		custom_tooltip = aosong_society.3.a_tt
+		add_legitimacy = legitimacy_mild_bonus
+		aosong_righteousness_weak_bonus = yes
+		ai_chance = {
+			base = 45
+		}
+	}
+
+	option = { # 南渡之初正赖勋旧，姑听之
+		name = aosong_society.3.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_anfusi
+		}
+		historical_option = yes
+		add_country_modifier = {
+			modifier = aosong_land_annex
+			years = 20
+			mode = add_and_extend
+		}
+		change_gold_effect = { scale = 1 }
+		aosong_righteousness_mild_penalty = yes
+		ai_chance = {
+			base = 55
+		}
+	}
+}
+
+
+###############################################################
+# 四、疠疫之岁
+###############################################################
+aosong_society.4 = { # 屿中疫起
+	type = country_event
+	title = aosong_society.4.title
+	desc = aosong_society.4.desc
+	outcome = negative
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1346.1.1
+		to = 1720.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1346.1.1
+		current_date < 1720.1.1
+		has_ruler = yes
+		# 境内真有疫病才谈得上「疠疫之岁」——空口说疫没有代入感
+		any_owned_location = {
+			aosong_any_disease_present = yes
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_poptype_effect = {
+			foreground = pop_type:peasants
+			background = pop_type:peasants
+		}
+		ruler ?= { save_scope_as = our_ruler }
+		# 锁定一个正在闹疫的地方，后面的施药、死人、掉发展度都落在它身上
+		random_owned_location = {
+			limit = {
+				has_owner = yes
+				aosong_any_disease_present = yes
+			}
+			save_scope_as = target_location
+		}
+	}
+
+	option = { # 闭坊断往来，施药给糜
+		name = aosong_society.4.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = {
+			modifier = aosong_plague_contained
+			years = 10
+			mode = add_and_extend
+		}
+		scope:target_location = {
+			every_pop = {
+				limit = { owner = root }
+				add_pop_satisfaction = pop_satisfaction_weak_bonus
+			}
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = { # 天灾流行，非力所及
+		name = aosong_society.4.b
+		add_stability = stability_mild_penalty
+		add_country_modifier = {
+			modifier = aosong_plague_aftermath
+			years = 10
+			mode = add_and_extend
+		}
+		scope:target_location = {
+			change_development = development_severe_penalty
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}

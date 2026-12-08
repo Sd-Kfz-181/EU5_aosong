@@ -1,0 +1,227 @@
+﻿# ===== 大宋「南渡危局」灾难面板 =====
+#
+# 文件名必须等于灾难键名（game/in_game/gui/panels/disaster/ 下同例：
+#   fate_of_the_phoenix.gui、decline_of_majapahit.gui、sinicization_disaster.gui）。
+# 没有这个文件，灾难就只套 disasters_common.gui 的默认骨架 —— 结束条件一栏是空的。
+#
+# 两块内容：
+#   一 · disaster_secondary_tab 的「结束条件」可展开卡片（照抄 fate_of_the_phoenix.gui:59）
+#   二 · main_content 的占领进度卡（容器 disaster_card_common 照抄 decline_of_majapahit.gui:138）
+#
+# 【为什么不直接用 disasters_common.gui 自带的 disaster_progressbar 槽】
+# 那个槽所在的 vbox 里，钉死着两个 raw_text = "33%" / "66%" 和四个 fist.dds 图标，
+# 而且全都没有具名 block 包着 —— 也就是 override 不掉。一旦把槽打开，就会连带
+# 显示出与我们 80% 达标线毫不相干的 33/66 刻度和一堆拳头。故弃之不用，改在
+# main_content 里自建。
+#
+# 【进度条：四段渐变，绿段 = 达标】
+# 数值来自国家变量 aosong_nandu_progress（0~1），每月由
+# scripted_effects/aosong_nandu_effects.txt 的 aosong_nandu_update_progress 刷新。
+#
+#   [---------- 赤 ----------][-- 橙 --][-- 金 --][-- 绿 --]
+#   0%                       40%       60%       80%      100%
+#                                               ↑ 达标线（80%）
+#
+# 写法源自 situations_panel 的同一起手思路：template situation_disaster_progressbar_with_thresholds
+# （game/main_menu/gui/shared/progressbars.gui:259）+ italian_wars.gui:279 的实际用例。
+# 但那个 template 的 "progress_bar_min_max" 在 mid / high 两处重名，
+# blockoverride 一次会同时命中两者，等于强迫 mid 与 high 等宽，无法让绿段停在 80%。
+# 故此处不用 template，改为四段独立叠加：
+#   · 底层 progressbar 通吃全宽（min 0 / max 100），value 用 Min_float 在 40 处截断
+#   · 上面三段各占 20% 宽，位置 40% / 60% / 80%，min 0 / max 20，value 用 Max+Subtract 裁到 0~20
+#   · 上层的 noprogresstexture 必须是 moral_bar_transparent.dds（透明），否则会遮住下层
+#
+# 所需数学函数在原版 gui 中均有确证用例：
+#   Multiply_float / Min_float / Max_float / Subtract_float  (byzantine_succession_crisis.gui:111-119)
+
+disaster_panel = {
+
+	##################################### MAIN IMAGE #####################################
+	# 沿用默认（插画 + 君主立绘），不做改写
+
+	##################################### TAB NAME #####################################
+
+	blockoverride "disaster_secondary_tab" {
+		margin_top = 10
+		spacing = 5
+		disaster_card_expandable = {
+			blockoverride "header_button_onclick" {
+				onclick = "[LateralView.Vars.Toggle( 'requirements_toggled' )]"
+			}
+			blockoverride "header_text" {
+				text = "END_REQUIREMENTS"
+			}
+			blockoverride "header_icon" {
+				texture = "gfx/interface/icons/disasters/end_requirements_green.dds"
+			}
+			blockoverride "bottom_content" {
+				TooltipRequirementsList = {
+					textcontext = "[DisasterView.GetDisaster.GetType.GetEndConditions]"
+				}
+			}
+			blockoverride "bottom_content_onclick" {
+				visible = "[LateralView.Vars.Exists( 'requirements_toggled' )]"
+			}
+			blockoverride "icon_replace_visible_yes" {
+				visible = "[LateralView.Vars.Exists( 'requirements_toggled' )]"
+			}
+			blockoverride "icon_replace_visible_not" {
+				visible = "[Not(LateralView.Vars.Exists( 'requirements_toggled' ))]"
+			}
+		}
+	}
+
+	##################################### SUBHEADER #####################################
+
+	blockoverride "disaster_main_content_subheader" {}
+
+	##################################### MAIN CONTENT #####################################
+
+	blockoverride "main_content" {
+		disaster_card_common = {
+
+			# ---- 卡片标题条：经略海外（托尔德西里亚斯条约的图标恰合此意） ----
+			blockoverride "common_header_icon_texture" {
+				texture = "gfx/interface/icons/situations/treaty_of_tordesillas.dds"
+			}
+			blockoverride "common_header_text" {
+				text = "AOSONG_NANDU_PROGRESS_TITLE"
+			}
+
+			blockoverride "common_bottom_content" {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 10 8 }
+					spacing = 6
+
+					# ============ 第一行：大百分比（左） · 已占/总数（右） ============
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						minimumsize = { -1 32 }
+
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							align = left|nobaseline
+							using = Font_Size_Big
+							default_format = "#yellow_titles"
+							text = "[FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue)|-=2%]"
+							datacontext = "[DisasterView.GetDisaster.GetOwner]"
+							tooltipwidget = {
+								ContextualTooltipType = {
+									blockoverride "title_icon_texture" {
+										texture = "gfx/interface/icons/situations/treaty_of_tordesillas.dds"
+									}
+									blockoverride "title_text" {
+										text = "AOSONG_NANDU_PROGRESS_TITLE"
+									}
+									blockoverride "tooltip_content" {
+										TooltipTextBlock = {
+											blockoverride "text" {
+												text = "AOSONG_NANDU_PROGRESS_TT"
+											}
+										}
+									}
+								}
+							}
+						}
+
+						text_single = {
+							autoresize = yes
+							align = right|nobaseline
+							using = Font_Size_Small
+							raw_text = "[FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_owned_count').GetValue)] / [FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_total_count').GetValue)]"
+							datacontext = "[DisasterView.GetDisaster.GetOwner]"
+						}
+					}
+
+										widget = {
+						layoutpolicy_horizontal = expanding
+						size = { -1 14 }
+						margin = { 4 2 }
+						using = bg_cabinet_card_frame
+						datacontext = "[DisasterView.GetDisaster.GetOwner]"
+
+						# --- 第 1 段：0~12 赤（全宽底条，value 在 12 处截断） ---
+						progressbar = {
+							size = { 100% 100% }
+							progresstexture = "gfx/interface/progressbars/progress_bar_red_alt.dds"
+							noprogresstexture = "gfx/interface/progressbars/progress_bar_grey_alt.dds"
+							texture_density = 2
+							spriteType = Corneredstretched
+							spriteborder = { 12 0 }
+							direction = horizontal
+							min = 0
+							max = 100
+							value = "[Min_float(Multiply_float(FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue), '(float)100'), '(float)12')]"
+						}
+
+						# --- 第 2 段：12~18 橙 ---
+						widget = {
+							parentanchor = left|top
+							position = { 12% 0 }
+							size = { 6% 100% }
+							progressbar = {
+								size = { 100% 100% }
+								progresstexture = "gfx/interface/progressbars/progress_bar_yellow.dds"
+								noprogresstexture = "gfx/interface/icons/unit_view/moral_bar_transparent.dds"
+								texture_density = 2
+								spriteType = Corneredstretched
+								spriteborder = { 12 0 }
+								direction = horizontal
+								min = 0
+								max = 6
+								value = "[Max_float(Subtract_float(Min_float(Multiply_float(FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue), '(float)100'), '(float)18'), '(float)12'), '(float)0')]"
+							}
+						}
+
+						# --- 第 3 段：18~24 金 ---
+						widget = {
+							parentanchor = left|top
+							position = { 18% 0 }
+							size = { 6% 100% }
+							progressbar = {
+								size = { 100% 100% }
+								progresstexture = "gfx/interface/progressbars/progress_bar_goldish.dds"
+								noprogresstexture = "gfx/interface/icons/unit_view/moral_bar_transparent.dds"
+								texture_density = 2
+								spriteType = Corneredstretched
+								spriteborder = { 12 0 }
+								direction = horizontal
+								min = 0
+								max = 6
+								value = "[Max_float(Subtract_float(Min_float(Multiply_float(FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue), '(float)100'), '(float)24'), '(float)18'), '(float)0')]"
+							}
+						}
+
+						# --- 第 4 段：24~30 绿 —— 入此段即已达标 ---
+						widget = {
+							parentanchor = left|top
+							position = { 24% 0 }
+							size = { 6% 100% }
+							progressbar = {
+								size = { 100% 100% }
+								progresstexture = "gfx/interface/progressbars/progress_bar_green_alt.dds"
+								noprogresstexture = "gfx/interface/icons/unit_view/moral_bar_transparent.dds"
+								texture_density = 2
+								spriteType = Corneredstretched
+								spriteborder = { 12 0 }
+								direction = horizontal
+								min = 0
+								max = 6
+								value = "[Min_float(Max_float(Subtract_float(Multiply_float(FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue), '(float)100'), '(float)24'), '(float)0'), '(float)6')]"
+							}
+						}
+					}
+
+# ============ 第三行：达标提示 ============
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						using = Font_Size_Very_Small
+						align = left|nobaseline
+						text = "AOSONG_NANDU_PROGRESS_HINT"
+					}
+				}
+			}
+		}
+	}
+}

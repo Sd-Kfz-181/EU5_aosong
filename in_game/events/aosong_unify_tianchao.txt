@@ -1,0 +1,101 @@
+﻿# ============================================================
+# 入主天朝 · 合并事件
+#
+# 由和约 peace_nan_unify_tianchao 的 effect 派发（trigger_event_non_silently）。
+#
+#   .1 胜者（南天朝天子）视角：入旧京、即皇帝位
+#   .2 天朝诸藩视角：由 .1 派发，各自表态
+#
+# 注意：派发遍历的是 **天朝**（middle_kingdom）成员，不是南天朝 ——
+#   此时胜者已即天朝天子位，需要表态的是天朝旧有的诸藩。
+#
+# 备注：
+#   · outcome 的有效值只有 neutral / negative / positive 三种（全库统计），
+#     没有 great / good 之类。大喜事用 positive。
+#   · illustration_tags 的权重值可取：regular / interior / exterior /
+#     angry / happy / armed / military / economy / bank / institution /
+#     ages / professional（全库统计）。此前笔记里「只有三个」是记错了。
+# ============================================================
+
+namespace = aosong_unify_tianchao
+
+# ————————————————————————————————————————————
+# 一 · 入主天朝（胜者视角）
+# ————————————————————————————————————————————
+aosong_unify_tianchao.1 = {
+	type = country_event
+	title = aosong_unify_tianchao.1.title
+	desc = aosong_unify_tianchao.1.desc
+	outcome = positive
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = interior
+		10 = happy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:nobles_estate
+			background = estate_type:nobles_estate
+		}
+	}
+
+	option = {
+		name = aosong_unify_tianchao.1.a
+		# 仍称大宋：不改 tag，南天朝典制原样保留（本 mod 的默认路线）
+
+		add_stability = stability_ultimate_bonus
+		add_prestige = prestige_extreme_bonus
+
+		# 颁诏天下：命天朝诸藩各自表态
+		# （照抄原版 hre.txt:28 的派发写法：在组织作用域里
+		#   every_international_organization_member + limit 排除自己）
+		international_organization:middle_kingdom = {
+			every_international_organization_member = {
+				limit = {
+					NOT = { this = root }
+				}
+				trigger_event_silently = {
+					id = aosong_unify_tianchao.2
+				}
+			}
+		}
+	}
+
+}
+
+# ————————————————————————————————————————————
+# 二 · 天命已改（天朝诸藩视角）
+# ————————————————————————————————————————————
+aosong_unify_tianchao.2 = {
+	type = country_event
+	title = aosong_unify_tianchao.2.title
+	desc = aosong_unify_tianchao.2.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:nobles_estate
+			background = estate_type:nobles_estate
+		}
+	}
+
+	option = {
+		name = aosong_unify_tianchao.2.a
+		# 奉新朝正朔
+		add_stability = stability_mild_bonus
+		add_prestige = prestige_weak_penalty
+	}
+
+	option = {
+		name = aosong_unify_tianchao.2.b
+		# 阳奉阴违，静观其变
+		add_stability = stability_mild_penalty
+	}
+}

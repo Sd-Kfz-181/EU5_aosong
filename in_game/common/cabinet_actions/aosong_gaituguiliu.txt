@@ -1,0 +1,308 @@
+﻿# ============================================================
+# 改土归流【三段式】（aosong_gtgl_*）
+#
+# —— 这是「针对单个羁縻属国的转直领流程」，与「政策式」职责不同，勿混 ——
+#
+# 【政策式 vs 三段式的分工】
+#   aosong_nan_gaituguiliu.txt 的 nan_gaituguiliu_policy 是**全局 buff**
+#     （同化+10% / 月威仪+0.01 / 吞并+20%，作用于所有属国，照抄原版）。
+#   本文件的三段式是**针对单个羁縻属国**的转直领流程：
+#     派流官 → 编户齐民 → 置县（最终 annex 掉那一个国）。
+#   两者一「泛」一「专」，可并存：先颁政策加速全局，再对重点目标走三段式。
+#
+# 【为什么改成三段式】
+#   原先 country_interactions/aosong_nan_tianchao.txt 的
+#   aosong_annex_nan_tributary 是一键吞并属国，太粗暴：
+#   玩家点一下就少一个藩属，既没有过程、也没有代价、更没有反悔的余地。
+#   用户要求「换个别的思路」，故改为**针对指定羁縻属国的长周期三段式**：
+#
+#   一 · 派流官  aosong_gtgl_appoint_officials      730 天
+#   二 · 编户齐民 aosong_gtgl_register_households    730 天
+#   三 · 置县    aosong_gtgl_establish_county        730 天 → 转直领
+#
+# 每一步都有代价（属国不满上升、天子出钱），且**中途可停** ——
+# 停下来就停在当前阶段，改去忙别的事，回头接着走。
+# 旧的一键吞并决议保留，但加了门控：只有走完前两段（stage >= 2）才可用，
+# 作为「不想再等第三段两年」的捷径。
+#
+# 【进度记在哪】
+# 记在**属国自己**身上的变量 aosong_gtgl_stage（0/1/2）：
+#   无此变量 = 未开始 · 1 = 已派流官 · 2 = 已编户齐民
+# 第三段执行完，属国被 annex，变量随国家一起消失，无需清理。
+#
+# 【为什么敢在 on_fully_activated 里才加不满】
+# 若放在 on_activate（一开始），属国可能在行动的两年里就独立了，
+# 届时 scope:target_1 消失，on_fully_activated 会打空。
+# 放在完成时加，行动期间不出乱子，代价照付。
+#
+# 【模板来源】
+# cabinet_actions/send_people_to_the_colonies.txt 的选目标写法：
+#   interaction_source_list + scope:actor.every_subject.add_to_list = source
+# 用来把候选限定为「我自己的属国」。
+# 时长与回调照 mod 自己的内阁行动惯例（days / on_fully_activated）。
+# （原注明「照 aosong_nan_reform_taxation.txt」，那份已随南天朝危机灾难一并移除，
+#   2026-10-05；此文件本身不依赖它。）
+#
+# 四种羁縻属国：duhufu 都护府 / xuanweisi 宣慰司 / xunjiansi 巡检司 / tuozhisi 经略司
+# ============================================================
+
+# ————————————————————————————————
+# 一 · 派流官
+# ————————————————————————————————
+# 废其世袭土官，改派朝廷流官。自治既削，土酋必怨。
+aosong_gtgl_appoint_officials = {
+	ability = adm
+	allow_multiple = yes
+
+	potential = {
+		scope:actor = {
+			is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			at_war = no
+			any_subject = {
+				OR = {
+					is_subject_type = duhufu
+					is_subject_type = xuanweisi
+					is_subject_type = xunjiansi
+					is_subject_type = tuozhisi
+				}
+				NOT = { has_variable = aosong_gtgl_stage }
+				count > 0
+			}
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target_1
+		interaction_source_list = {
+			scope:actor = {
+				every_subject = {
+					add_to_list = source
+				}
+			}
+		}
+		cache_targets = yes
+		name = "aosong_gtgl_select_stage1"
+		none_available_msg_key = "aosong_gtgl_none_stage1"
+		column = {
+			data = name
+		}
+		visible = {
+			OR = {
+				is_subject_type = duhufu
+				is_subject_type = xuanweisi
+				is_subject_type = xunjiansi
+				is_subject_type = tuozhisi
+			}
+			NOT = { has_variable = aosong_gtgl_stage }
+		}
+	}
+
+	days = 730
+
+	on_activate = {
+		scope:actor = {
+			# 遣官赴任，道里辽远，岁费不赀
+			change_gold_effect = { scale = -1 }
+		}
+	}
+
+	on_fully_activated = {
+		scope:target_1 = {
+			hidden_effect = {
+				set_variable = { name = aosong_gtgl_stage value = 1 }
+			}
+			# 土酋失其世职，怨望生焉
+			add_liberty_desire = liberty_desire_severe_plus
+			add_country_modifier = {
+				modifier = aosong_gtgl_liuguan_modifier
+				years = -1
+				mode = add_and_extend
+			}
+		}
+		scope:actor = {
+			change_nan_celestial_authority = { value = celestial_authority_weak_bonus }
+		}
+	}
+
+	on_deactivate = {
+	}
+}
+
+# ————————————————————————————————
+# 二 · 编户齐民
+# ————————————————————————————————
+# 清查户口、登入版籍，自此按丁输赋。利之所在，怨亦随之。
+aosong_gtgl_register_households = {
+	ability = adm
+	allow_multiple = yes
+
+	potential = {
+		scope:actor = {
+			is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			at_war = no
+			any_subject = {
+				OR = {
+					is_subject_type = duhufu
+					is_subject_type = xuanweisi
+					is_subject_type = xunjiansi
+					is_subject_type = tuozhisi
+				}
+				var:aosong_gtgl_stage = 1
+				count > 0
+			}
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target_1
+		interaction_source_list = {
+			scope:actor = {
+				every_subject = {
+					add_to_list = source
+				}
+			}
+		}
+		cache_targets = yes
+		name = "aosong_gtgl_select_stage2"
+		none_available_msg_key = "aosong_gtgl_none_stage2"
+		column = {
+			data = name
+		}
+		visible = {
+			OR = {
+				is_subject_type = duhufu
+				is_subject_type = xuanweisi
+				is_subject_type = xunjiansi
+				is_subject_type = tuozhisi
+			}
+			var:aosong_gtgl_stage = 1
+		}
+	}
+
+	days = 730
+
+	on_activate = {
+		scope:actor = {
+			# 差官丈量、造册，所费尤巨
+			change_gold_effect = { scale = -2 }
+		}
+	}
+
+	on_fully_activated = {
+		scope:target_1 = {
+			hidden_effect = {
+				set_variable = { name = aosong_gtgl_stage value = 2 }
+			}
+			# 输赋自此有常，豪右尤不便之
+			add_liberty_desire = liberty_desire_extreme_plus
+			add_country_modifier = {
+				modifier = aosong_gtgl_bianhu_modifier
+				years = -1
+				mode = add_and_extend
+			}
+		}
+		scope:actor = {
+			change_nan_celestial_authority = { value = celestial_authority_mild_bonus }
+			# 版籍既登，岁入有加
+			change_gold_effect = { scale = 1 }
+		}
+	}
+
+	on_deactivate = {
+	}
+}
+
+# ————————————————————————————————
+# 三 · 置县
+# ————————————————————————————————
+# 罢其国号，置为郡县，直隶朝廷。改土归流，至此而毕。
+aosong_gtgl_establish_county = {
+	ability = adm
+	allow_multiple = yes
+
+	potential = {
+		scope:actor = {
+			is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			at_war = no
+			any_subject = {
+				OR = {
+					is_subject_type = duhufu
+					is_subject_type = xuanweisi
+					is_subject_type = xunjiansi
+					is_subject_type = tuozhisi
+				}
+				var:aosong_gtgl_stage = 2
+				count > 0
+			}
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = target_1
+		interaction_source_list = {
+			scope:actor = {
+				every_subject = {
+					add_to_list = source
+				}
+			}
+		}
+		cache_targets = yes
+		name = "aosong_gtgl_select_stage3"
+		none_available_msg_key = "aosong_gtgl_none_stage3"
+		column = {
+			data = name
+		}
+		visible = {
+			OR = {
+				is_subject_type = duhufu
+				is_subject_type = xuanweisi
+				is_subject_type = xunjiansi
+				is_subject_type = tuozhisi
+			}
+			var:aosong_gtgl_stage = 2
+		}
+	}
+
+	days = 730
+
+	on_activate = {
+		scope:actor = {
+			change_gold_effect = { scale = -2 }
+		}
+	}
+
+	on_fully_activated = {
+		# 先并其国 —— 之后 scope:target_1 就不存在了，
+		# 故所有对属国的操作必须写在 annex 之前。
+		scope:actor = {
+			annex_country = {
+				country = scope:target_1
+				reason = Diplomatic
+			}
+			change_nan_celestial_authority = { value = celestial_authority_strong_bonus }
+			add_stability = stability_mild_bonus
+			add_prestige = prestige_mild_bonus
+		}
+	}
+
+	on_deactivate = {
+	}
+}

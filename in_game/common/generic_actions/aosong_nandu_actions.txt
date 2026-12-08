@@ -1,0 +1,193 @@
+﻿# ===== 大宋「南渡危局」灾难中的可用行动 =====
+# 结构照抄 DLC「凤凰的命运」：
+# game/in_game/common/generic_actions/D008_fate_of_the_phoenix_actions.txt
+# 关键：type = disaster + select_trigger 里用 disaster_type / disaster_is_active 定位到本灾难，
+#       这样它们才会出现在灾难面板里（而不是外交面板）。
+
+# 一 · 招抚流亡：收拾浮海之余烬，迁民实京
+aosong_zhaofu_liuwang = {
+	type = disaster
+
+	potential = {
+		always = yes
+	}
+
+	# 门槛：稳定度须高于 95（国中安定，流民方肯来归）
+	# 次数：总共只能用 5 次（计数器存在国家变量 aosong_zhaofu_used 上）
+	#   var:<名> < 值 的比较写法见 common/building_types/situation_buildings.txt:99-100
+	#   （原版先 has_variable 再比较，这里照抄该结构，避免变量不存在时取值未定义）
+	allow = {
+		scope:actor = { stability > 95 }
+		custom_tooltip = {
+			text = aosong_zhaofu_liuwang_times_tt
+			scope:actor = {
+				OR = {
+					NOT = { has_variable = aosong_zhaofu_used }
+					AND = {
+						has_variable = aosong_zhaofu_used
+						var:aosong_zhaofu_used < 5
+					}
+				}
+			}
+		}
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 4
+	price = price:aosong_nandu_action_price
+
+	cooldown = {
+		type = aosong_zhaofu_liuwang
+		years = 3
+	}
+
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = {
+			data = name
+		}
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_stability = stability_weak_bonus
+			capital = {
+				add_pop = {
+					culture = scope:actor.culture
+					religion = scope:actor.religion
+					type = pop_type:peasants
+					size = 5          # 1 pop_size = 1000 人 → 5000 人
+				}
+			}
+			# 计数：先确保变量存在，再累加
+			# 原版 change_variable 用例见 common/building_types/situation_buildings.txt:67-70，
+			# 但对尚未创建的变量直接 add 未必生效；且引擎会告警
+			# "Variable ... is used but is never set"。此处分两路写，缺席时先 set_variable 建起来。
+			if = {
+				limit = { has_variable = aosong_zhaofu_used }
+				change_variable = { name = aosong_zhaofu_used add = 1 }
+			}
+			else = {
+				set_variable = { name = aosong_zhaofu_used value = 1 }
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = {
+			value = { 1 20 }
+			desc = "fleeing refugees arrive"
+		}
+	}
+}
+
+# 二 · 整饬旧臣：勋臣各树党援，须加抚绥
+aosong_qingli_junchen = {
+	type = disaster
+
+	potential = {
+		always = yes
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 4
+	price = price:aosong_nandu_action_price
+
+	cooldown = {
+		type = aosong_qingli_junchen
+		years = 3
+	}
+
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = {
+			data = name
+		}
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_estate_satisfaction = {
+				type = estate_type:nobles_estate
+				value = estate_satisfaction_mild_bonus
+			}
+			add_estate_satisfaction = {
+				type = estate_type:burghers_estate
+				value = estate_satisfaction_weak_bonus
+			}
+			add_legitimacy = legitimacy_mild_bonus
+		}
+	}
+
+	ai_will_do = {
+		add = {
+			value = { 1 15 }
+			desc = "court factions are placated"
+		}
+	}
+}
+
+# 三 · 安抚番部：四境番部未服，遣使赍赐以绥之
+aosong_anshan_zhoubian = {
+	type = disaster
+
+	potential = {
+		always = yes
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 4
+	price = price:aosong_nandu_action_price
+
+	cooldown = {
+		type = aosong_anshan_zhoubian
+		years = 3
+	}
+
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = {
+			data = name
+		}
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_prestige = prestige_weak_bonus
+			add_stability = stability_weak_bonus
+		}
+	}
+
+	ai_will_do = {
+		add = {
+			value = { 1 10 }
+			desc = "the tribes are soothed"
+		}
+	}
+}

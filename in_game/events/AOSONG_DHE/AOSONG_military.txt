@@ -1,0 +1,566 @@
+﻿namespace = aosong_military
+
+###############################################################
+# 澳宋·水师与海疆
+#
+# .2 与 .5 是一对「连锁」：先在 .2 里以 set_variable 立下恢复之志，
+# 然后 .5 的 trigger 才认可这道变量。为什么不用 random / on_action 直接排：
+# DHE 之间的先后没法自上而下编排，靠变量做条件是原版 flavor_chk 系列
+# （chk_enable_downfall_events 之类 set_variable → 后续事件 trigger 检查）的现成套路。
+###############################################################
+
+
+###############################################################
+# 一、水师朽坏
+###############################################################
+aosong_military.1 = { # 海船多朽
+	type = country_event
+	title = aosong_military.1.title
+	desc = aosong_military.1.desc
+	outcome = negative
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1342.1.1
+		to = 1650.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1342.1.1
+		current_date < 1650.1.1
+		has_ruler = yes
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	immediate = {
+		event_illustration_poptype_effect = {
+			foreground = pop_type:soldiers
+			background = pop_type:burghers
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 悉力重修，务使坚利
+		name = aosong_military.1.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = {
+			modifier = aosong_fleet_rebuilt
+			years = 15
+			mode = add_and_extend
+		}
+		set_variable = aosong_unlock_shuishifu
+		custom_tooltip = {
+			text = aosong_military.1.a_tt
+			capital ?= {
+				construct_building = {
+					building_type = building_type:shuishifu
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+		}
+		add_navy_tradition = navy_tradition_weak_bonus
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = { # 帑藏方虚，且缓其事
+		name = aosong_military.1.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_shuishifu
+		}
+		add_country_modifier = {
+			modifier = aosong_fleet_decayed
+			years = 10
+			mode = add_and_extend
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+
+###############################################################
+# 二、北望中原
+###############################################################
+aosong_military.2 = { # 恢复之议
+	type = country_event
+	title = aosong_military.2.title
+	desc = aosong_military.2.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1345.1.1
+		to = 1520.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1345.1.1
+		current_date < 1520.1.1
+		has_ruler = yes
+		situation:red_turban_rebellions = { situation_is_active = yes }
+		NOT = { has_variable = aosong_northern_resolve }
+		NOT = { has_variable = aosong_northern_renounced }
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = armed
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 二帝之耻未雪，志在中原
+		name = aosong_military.2.a
+		historical_option = yes
+		set_variable = aosong_northern_resolve
+		add_country_modifier = {
+			modifier = aosong_northern_aspiration
+			years = 20
+			mode = add_and_extend
+		}
+		add_prestige = prestige_weak_bonus
+		aosong_righteousness_weak_bonus = yes
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # 越在海表，姑安南土
+		name = aosong_military.2.b
+		set_variable = aosong_northern_renounced
+		add_stability = stability_mild_bonus
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+
+###############################################################
+# 三、海寇
+###############################################################
+aosong_military.3 = { # 岛屿之间有寇
+	type = country_event
+	title = aosong_military.3.title
+	desc = aosong_military.3.desc
+	outcome = negative
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1341.1.1
+		to = 1680.1.1
+		monthly_chance = 7
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1341.1.1
+		current_date < 1680.1.1
+		has_ruler = yes
+		any_owned_location = {
+			is_coastal = yes
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = angry
+	}
+
+	immediate = {
+		event_illustration_poptype_effect = {
+			foreground = pop_type:soldiers
+			background = pop_type:burghers
+		}
+		ruler ?= { save_scope_as = our_ruler }
+		random_owned_location = {
+			limit = {
+				is_coastal = yes
+			}
+			save_scope_as = target_location
+		}
+	}
+
+	# 甲：出舟师痛剿 —— 兼扫荡该海域内的海盗（私掠者）巢穴
+	option = { # 发舟师剿之
+		name = aosong_military.3.a
+		historical_option = yes
+		change_gold_effect = { scale = -1 }
+		add_country_modifier = {
+			modifier = aosong_coast_pacified
+			years = 15
+			mode = add_and_extend
+		}
+		set_variable = aosong_unlock_yanhaizhizhisi
+		custom_tooltip = aosong_military.3.a_tt
+		add_navy_tradition = navy_tradition_weak_bonus
+
+		# 清剿海盗：该海口所临海域（area）内的外籍私掠者一并削其势
+		#   作用域写法取自原版 flavor_KOR.txt:773（any_privateer_in_area 在 area 作用域）、
+		#   change_privateer_power 见 events/debug/000_johan_debug.txt:1319
+		scope:target_location = {
+			sea_zone = {
+				area = {
+					random_privateer_in_area = {
+						limit = {
+							NOT = { owner = root }
+						}
+						change_privateer_power = -0.5
+					}
+					every_privateer_in_area = {
+						limit = {
+							NOT = { owner = root }
+						}
+						change_privateer_power = -0.2
+					}
+				}
+			}
+			change_control = control_weak_penalty
+		}
+		custom_tooltip = aosong_military.3.a_pirates_tt
+
+		ai_chance = {
+			base = 65
+		}
+	}
+
+	# 乙：招抚为用 —— 收其船、募其人，为我之私掠，出海劫敌之商舶
+	option = { # 招抚之，使为我用
+		name = aosong_military.3.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_yanhaizhizhisi
+		}
+		add_country_modifier = {
+			modifier = aosong_piracy_rampant
+			years = 10
+			mode = add_and_extend
+		}
+		# 官给牌照，听其造船出海劫敌舶：私掠船存续之力大增
+		add_country_modifier = {
+			modifier = aosong_privateer_patron
+			years = 15
+			mode = add_and_extend
+		}
+		custom_tooltip = aosong_military.3.b_privateers_tt
+		add_navy_tradition = navy_tradition_weak_bonus
+		change_gold_effect = { scale = 1 }
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+
+###############################################################
+# 四、诸番来朝（向外国广播）
+###############################################################
+aosong_military.4 = { # 番部遣使入贡
+	type = country_event
+	title = aosong_military.4.title
+	desc = aosong_military.4.desc
+	outcome = positive
+	fire_only_once = yes
+	major = yes
+
+	# major_trigger 里 root = 看到这条通知的国家；本国自己不必重复收到，
+	# 故径排除标下有 GSG 者（参照 readme 对 major_trigger 的记述 + flavor_bah.5 的写法）。
+	major_trigger = {
+		NOT = { tag = GSG }
+	}
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1348.1.1
+		to = 1700.1.1
+		monthly_chance = 5
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1348.1.1
+		current_date < 1700.1.1
+		has_ruler = yes
+		# ❌ 没有 has_subject 这个触发器（全库只有 has_subject_in），
+		#    写了会恒假、事件永远不触发。用 any_subject 取而代之，
+		#    写法见原版 common/auto_modifiers/byzantium.txt:558。
+		any_subject = {
+			always = yes
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = happy
+	}
+
+	immediate = {
+		event_illustration_estate_effect = {
+			foreground = estate_type:nobles_estate
+			background = estate_type:burghers_estate
+		}
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 厚赐而还之，以示天朝之体
+		name = aosong_military.4.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = {
+			modifier = aosong_tribute_received
+			years = 15
+			mode = add_and_extend
+		}
+		set_variable = aosong_unlock_sifangguan
+		custom_tooltip = {
+			text = aosong_military.4.a_tt
+			capital ?= {
+				construct_building = {
+					building_type = building_type:sifangguan
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+		}
+		add_legitimacy = legitimacy_mild_bonus
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 薄其赏赐，以示不贪
+		name = aosong_military.4.b
+		custom_tooltip = {
+			text = aosong_building_unlocked_later_tt
+			set_variable = aosong_unlock_sifangguan
+		}
+		add_prestige = prestige_weak_penalty
+		add_government_power = government_power_weak_bonus
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+
+###############################################################
+# 五、中原之问（.2 选「志在中原」之后的续篇）
+###############################################################
+aosong_military.5 = { # 遣人北探虚实
+	type = country_event
+	title = aosong_military.5.title
+	desc = aosong_military.5.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1352.1.1
+		to = 1580.1.1
+		monthly_chance = 6
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1352.1.1
+		current_date < 1580.1.1
+		has_ruler = yes
+		has_variable = aosong_northern_resolve
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = armed
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+	}
+
+	option = { # 募死士浮海北去，察其虚实
+		name = aosong_military.5.a
+		historical_option = yes
+		change_gold_effect = { scale = -1.5 }
+		add_research_progress = research_progress_mild_bonus
+		add_prestige = prestige_weak_bonus
+		# 死士北去，数月之后必有归报（aosong_military.6）
+		trigger_event_non_silently = { id = aosong_military.6 days = { 90 180 } }
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 缮甲治兵，以待其衅
+		name = aosong_military.5.b
+		add_army_tradition = army_tradition_weak_bonus
+		add_navy_tradition = navy_tradition_weak_bonus
+		ai_chance = {
+			base = 45
+		}
+	}
+
+	option = { # 力有未逮，且罢此念
+		name = aosong_military.5.c
+		remove_variable = aosong_northern_resolve
+		set_variable = aosong_northern_renounced
+		add_stability = stability_mild_bonus
+	}
+}
+
+aosong_military.6 = { # 北探归报 —— 由 aosong_military.5 甲案（募死士浮海北去）引出
+	# 死士北归，备陈中原虚实；且言崖山故垒（新会）尚在他人之手，
+	# 若能赎买其地，立祠海上以祀十万蹈海之军民，则南渡之业始有根柢。
+	type = country_event
+	title = aosong_military.6.title
+	desc = aosong_military.6.desc
+	outcome = neutral
+
+	fire_only_once = yes
+	# 无 DHE 窗口：由 military.5 甲案 trigger_event_non_silently 触发
+
+	trigger = {
+		has_ruler = yes
+		has_variable = aosong_northern_resolve
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler_or_regent ?= { save_scope_as = target_character }
+		location:xinhui = { save_scope_as = target_location }
+	}
+
+	# 甲：赎买新会（须其地有主而不属我国；原版开局多在 c:CHI 治下）
+	option = { # 出重金赎买新会，立祠崖山以祀蹈海之军民
+		name = aosong_military.6.a
+		historical_option = yes
+		trigger = {
+			location:xinhui = {
+				has_owner = yes
+				NOT = { owner = root }
+			}
+		}
+		change_gold_effect = { scale = -8 }
+		location:xinhui = {
+			change_location_owner = root
+			change_location_controller = root
+			add_core = root
+		}
+		custom_tooltip = aosong_military.6.a_tt
+		add_country_modifier = {
+			modifier = aosong_yashan_memorial
+			years = 30
+			mode = add_and_extend
+		}
+		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_mild_bonus
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	# 乙：新会已属我国（或已不可赎），则就地立祠致祭
+	option = { # 其地既不可赎，命有司立祠海上，岁时致祭
+		name = aosong_military.6.b
+		trigger = {
+			NOT = {
+				location:xinhui = {
+					has_owner = yes
+					NOT = { owner = root }
+				}
+			}
+		}
+		change_gold_effect = { scale = -2 }
+		add_country_modifier = {
+			modifier = aosong_yashan_memorial
+			years = 20
+			mode = add_and_extend
+		}
+		custom_tooltip = aosong_military.6.b_tt
+		add_legitimacy = legitimacy_weak_bonus
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	# 丙：姑置之
+	option = { # 国用方绌，且俟来日
+		name = aosong_military.6.c
+		add_stability = stability_weak_bonus
+	}
+}

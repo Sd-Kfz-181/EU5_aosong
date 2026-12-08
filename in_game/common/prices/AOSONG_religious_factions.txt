@@ -1,0 +1,28 @@
+﻿aosong_literati_education = {
+	righteousness = 15
+}
+
+aosong_literati_meritocracy = {
+	righteousness = 15
+}
+
+aosong_sangha_clergy = {
+	righteousness = 10
+}
+
+aosong_sangha_piety = {
+	righteousness = 15
+}
+
+aosong_daoists_stability = {
+	righteousness = 10
+}
+
+aosong_daoists_prosperity = {
+	righteousness = 15
+}
+
+aosong_establish_yuanxue_sect = {
+	righteousness = 25
+	stability = 20
+}

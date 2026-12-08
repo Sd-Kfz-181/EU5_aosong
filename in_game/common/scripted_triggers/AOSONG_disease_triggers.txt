@@ -1,0 +1,82 @@
+﻿# ============================================================================
+# 澳宋·疫病判定
+#
+# 原版的 has_any_disease_present（scripted_triggers/location_triggers.txt:15）
+# 实际只判了黑死病一种（其余六种病的 OR 被注释掉了），所以另起一个覆盖全部七种。
+#
+# 疾病键取自 in_game/common/diseases/：
+#   bubonic_plague 黑死病 / great_pestilence 大瘟疫 / influenza 流感
+#   malaria 疟疾 / measles 麻疹 / smallpox 天花 / typhus 斑疹伤寒
+#
+# 作用域：location。国家层面判定请写
+#   any_owned_location = { aosong_any_disease_present = yes }
+# 量纲：disease_presence 是 0~1 的小数，0.05 表示已开始出现零星病例，
+#       比原版用的 0.1 更灵敏一点，免得玩家明明看见疫情警报却触发不了事件。
+# ============================================================================
+
+aosong_any_disease_present = {
+	OR = {
+		disease_presence = {
+			disease = disease:bubonic_plague
+			value >= 0.05
+		}
+		disease_presence = {
+			disease = disease:great_pestilence
+			value >= 0.05
+		}
+		disease_presence = {
+			disease = disease:influenza
+			value >= 0.05
+		}
+		disease_presence = {
+			disease = disease:malaria
+			value >= 0.05
+		}
+		disease_presence = {
+			disease = disease:measles
+			value >= 0.05
+		}
+		disease_presence = {
+			disease = disease:smallpox
+			value >= 0.05
+		}
+		disease_presence = {
+			disease = disease:typhus
+			value >= 0.05
+		}
+	}
+}
+
+# 疫病已成气势（用于「疠疫之岁」这类要真死人的事件，零星一例不算）
+aosong_disease_widespread = {
+	OR = {
+		disease_presence = {
+			disease = disease:bubonic_plague
+			value >= 0.25
+		}
+		disease_presence = {
+			disease = disease:great_pestilence
+			value >= 0.25
+		}
+		disease_presence = {
+			disease = disease:influenza
+			value >= 0.25
+		}
+		disease_presence = {
+			disease = disease:malaria
+			value >= 0.25
+		}
+		disease_presence = {
+			disease = disease:measles
+			value >= 0.25
+		}
+		disease_presence = {
+			disease = disease:smallpox
+			value >= 0.25
+		}
+		disease_presence = {
+			disease = disease:typhus
+			value >= 0.25
+		}
+	}
+}

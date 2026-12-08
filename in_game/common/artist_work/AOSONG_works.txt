@@ -1,0 +1,136 @@
+﻿# ============================================================================
+# 澳宋·专属艺术品类型
+#
+# 字段口径照抄 in_game/common/artist_work/00_default.txt 与其 readme：
+#   captured                 可否被缴获（图册、书册、宝器都可；建筑类才写 no）
+#   allow                    承造者须为何种 artist_type（root = character）
+#   location_modifier        作品所在地的修正
+#   woa_type_worth           作品价值（折算金币的基数；-1 表示不可售，如建筑类）
+#   woa_age_gold_per_year    每年增值
+#   woa_tradition_multiplier 文化传统倍率（越大越涨传统）
+#   woa_influence_multiplier 影响力倍率
+#
+# ⚠️ 原版 artwork 里**没有 country_modifier 的用例**（只有 location_modifier），
+#    所以这里一律只用 location_modifier，避免写出引擎不认的字段。
+#
+# 「品质」不在类型里定 —— 品质是**作品实例**的属性，由事件 create_art 时的
+# quality = N 给出（实证：events/character/ibn_battuta_events.txt:998）。
+#
+# 本地化三把键： <key> / <key>_name / <key>_desc
+# 其中 <key>_name 支持 $ADJECTIVE|U$、$FIRST_NOUN|U$、$ORIGIN$ 等模板变量随机取名；
+# 本 mod 的作品都是具名的（create_art 里给了 key），故 _name 只作兜底。
+# ============================================================================
+
+# 一、海外舆图 —— 绘新航路、岛屿、针路的海图册
+haiwaiyutu = {
+	captured = yes
+	allow = {
+		OR = {
+			artist_type = scientist
+			artist_type = calligrapher
+		}
+	}
+	location_modifier = {
+		local_max_control = 0.10
+	}
+	woa_type_worth = 240
+	woa_age_gold_per_year = 4
+	woa_tradition_multiplier = 1.4
+	woa_influence_multiplier = 0.8
+	woa_age_tradition_per_year = 0
+	woa_age_influence_per_year = 0
+}
+
+# 二、瀛涯胜览 —— 记海外风土、番国、航程的见闻录
+yingyashenglan = {
+	captured = yes
+	allow = {
+		OR = {
+			artist_type = writer
+			artist_type = philosopher
+			artist_type = storyteller
+		}
+	}
+	woa_type_worth = 260
+	woa_age_gold_per_year = 8
+	woa_tradition_multiplier = 1.9
+	woa_influence_multiplier = 0.7
+	woa_age_tradition_per_year = 0
+	woa_age_influence_per_year = 0
+}
+
+# 三、书院讲义 —— 州学、书院讲学所录，士子传习之本
+shuyuanjiangyi = {
+	captured = yes
+	allow = {
+		OR = {
+			artist_type = philosopher
+			artist_type = writer
+			artist_type = jurist
+		}
+	}
+	location_modifier = {
+		local_monthly_literacy = 0.02
+	}
+	woa_type_worth = 200
+	woa_age_gold_per_year = 5
+	woa_tradition_multiplier = 0.9
+	woa_influence_multiplier = 1.6
+	woa_age_tradition_per_year = 0
+	woa_age_influence_per_year = 0
+}
+
+# 四、海舶图志 —— 船式、帆索、水密隔舱的图样与法式
+haibotuzhi = {
+	captured = yes
+	allow = {
+		OR = {
+			artist_type = architect
+			artist_type = scientist
+		}
+	}
+	location_modifier = {
+		local_ship_build_speed = 0.10
+	}
+	woa_type_worth = 230
+	woa_age_gold_per_year = 6
+	woa_tradition_multiplier = 1.2
+	woa_influence_multiplier = 0.6
+	woa_age_tradition_per_year = 0
+	woa_age_influence_per_year = 0
+}
+
+# 五、番夷志 —— 记四夷番国之名物、道里、贡使往来
+fanyizhi = {
+	captured = yes
+	allow = {
+		OR = {
+			artist_type = writer
+			artist_type = storyteller
+			artist_type = philosopher
+		}
+	}
+	woa_type_worth = 210
+	woa_age_gold_per_year = 5
+	woa_tradition_multiplier = 1.5
+	woa_influence_multiplier = 0.9
+	woa_age_tradition_per_year = 0
+	woa_age_influence_per_year = 0
+}
+
+# 六、北征赋 —— 望中原而作的辞赋，抒恢复之志
+beizhengfu = {
+	captured = yes
+	allow = {
+		OR = {
+			artist_type = writer
+			artist_type = calligrapher
+		}
+	}
+	woa_type_worth = 180
+	woa_age_gold_per_year = 3
+	woa_tradition_multiplier = 1.7
+	woa_influence_multiplier = 0.5
+	woa_age_tradition_per_year = 0
+	woa_age_influence_per_year = 0
+}

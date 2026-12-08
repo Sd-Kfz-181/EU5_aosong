@@ -1,0 +1,48 @@
+﻿l_simp_chinese:
+
+ # ============================================================
+ # 夺取天命 · 混一区夏
+ #
+ # 文案分工（硬性）：
+ #   · CB / 和约 / 改革的 desc、事件 title 与 desc = 叙述，用古风
+ #   · 改革的 _tt（效果提示）、和约 desc = 效果与数值，用现代文 + 实数
+ # 引用组织名一律用富文本：
+ #   [GetInternationalOrganizationType('键').GetName]
+ # ============================================================
+
+ # ————————————————————————————————
+ # 一 · 战争借口（casus_belli）
+ # ————————————————————————————————
+ cb_nan_seize_mandate: "夺取天命"
+ cb_nan_seize_mandate_desc: "旧朝失德，天命已移。朕既奉正朔于[GetInternationalOrganizationType('southern_middle_kingdom').GetName]，当提六师以清宇内，直取其都，使天下止有一朝。"
+
+ cb_nan_unify_tianchao: "混一区夏"
+ cb_nan_unify_tianchao_desc: "凡据旧朝疆土而不奉正朔者，皆属僭窃。朕代行讨伐之权，以成一统之业。"
+
+ # ————————————————————————————————
+ # 二 · 和约（peace_treaties）
+ # ————————————————————————————————
+ peace_nan_unify_tianchao: "混一区夏"
+ peace_nan_unify_tianchao_entry: "$peace_nan_unify_tianchao$"
+ peace_nan_unify_tianchao_entry_short: "$peace_nan_unify_tianchao$"
+ peace_nan_unify_tianchao_desc: "入主[GetInternationalOrganizationType('middle_kingdom').GetName]，即皇帝位；[GetInternationalOrganizationType('southern_middle_kingdom').GetName]的诸藩一并改奉天朝正朔。[GetInternationalOrganizationType('southern_middle_kingdom').GetName]的天命权威按其高下折算入天朝（最高 +20）。[GetInternationalOrganizationType('southern_middle_kingdom').GetName]本身不解散，澳宋典制得以保留。"
+
+ # ————————————————————————————————
+ # 三 · 政府改革「混一区夏」
+ # ————————————————————————————————
+ aosong_hunyi_quxia: "混一区夏"
+ aosong_hunyi_quxia_plural: "混一区夏"
+ aosong_hunyi_quxia_desc: "两朝并立之势既解，天子入主中原而即皇帝位。四海止有一朝，天命归一；南天朝之典制存而不废，以为本朝家法。"
+ aosong_hunyi_quxia_tt: "天命权威 +0.1/月；威望 +0.2/月；外交关系 +3；文化容量 +30；正统性 +0.05/月；王室势力 +10%；改革槽位 +1"
+
+ # ————————————————————————————————
+ # 四 · 合并事件
+ # ————————————————————————————————
+ aosong_unify_tianchao.1.title: "入主天朝"
+ aosong_unify_tianchao.1.desc: "王师入旧京，旧天子逊位，奉玺绶以降。\n\n是日，朕服衮冕，御正殿，受百官朝贺，遂即[GetInternationalOrganizationType('middle_kingdom').GetName]皇帝之位。南天旧藩尽数改奉天朝正朔，两朝并立之势，至此而解。\n\n然澳宋百年之典制，朕不忍废 —— 南天朝之名存而不革，以为本朝家法，子孙世守。"
+ aosong_unify_tianchao.1.a: "颁诏天下"
+
+ aosong_unify_tianchao.2.title: "天命已改"
+ aosong_unify_tianchao.2.desc: "旧天子逊位，新君自南海而来，即[GetInternationalOrganizationType('middle_kingdom').GetName]皇帝位，遣使颁诏，命我奉其正朔。\n\n朝堂之上，众议纷纭：或言天命无常，惟德是辅，不如奉之；或言我世代受旧朝册封之恩，岂可遽改其节？"
+ aosong_unify_tianchao.2.a: "奉新朝正朔"
+ aosong_unify_tianchao.2.b: "阳奉阴违，静观其变"

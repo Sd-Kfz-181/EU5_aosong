@@ -1,0 +1,39 @@
+﻿# 南天朝相关的价格（原版 middle_kingdom_tribute_price 见 prices/03_diplomacy.txt:133）
+aosong_nan_tribute_price = {
+	gold = 1
+}
+
+# 殖民领吞并南天朝属国的价码：基准 1 金，实际按「被吞并国之岁入」乘算
+# （仿 transfer_subject_price = { gold = 1 #multiplied in the action } 的写法）
+aosong_annex_nan_tributary_price = {
+	gold = 1
+}
+
+# 颁行南天朝敕令的价码（原版 proclaim_decree = { legitimacy = 20 stability = 10 }）
+aosong_proclaim_nan_decree = {
+	legitimacy = 20
+	stability = 10
+}
+
+# 开科取士的价码（原版 conduct_keju_examination = { scaled_gold = 0.5 }）
+aosong_conduct_nan_keju = {
+	scaled_gold = 0.5
+}
+
+# 整饬铨选的价码（原版 reshape_bureaucracy = { scaled_gold = 0.7 stability = 50 }）
+aosong_reshape_nan_bureaucracy = {
+	scaled_gold = 0.7
+	stability = 50
+}
+
+# 加强六部的价码（原版 strengthen_ministry = { scaled_gold = 0.5 stability = 20 }）
+aosong_strengthen_nan_ministry = {
+	scaled_gold = 0.5
+	stability = 20
+}
+
+# 免除朝贡的价码（原版 exempt_from_tribute = { legitimacy = 10 prestige = 10 }）
+aosong_exempt_from_nan_tribute = {
+	legitimacy = 10
+	prestige = 10
+}

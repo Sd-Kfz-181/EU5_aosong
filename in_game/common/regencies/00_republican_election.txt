@@ -1,0 +1,99 @@
+﻿# 澳宋 mod · 覆盖原版 in_game/common/regencies/00_republican_election.txt
+#
+# 【原版的问题】
+# 原版从全国角色池里
+#   random_character { can_become_a_regent = yes  has_estate = estate_type:burghers_estate }
+# **不筛文化**；兜底的 create_character 也**不写 culture**（原版 nobles_estate_regency
+# 是写了 `culture = root.culture / religion = root.religion` 的，这条只是漏了）。
+# 于是南洋十二国（GSA~GSM，均为 song_culture、释放后常为共和制）会选出
+# 爪哇、马来等非宋文化的统治者，兜底时尤甚。
+#
+# 【改法】
+# 只在最外层加一层 `culture = culture:song_culture` 分支：
+#   · 澳宋系 → 候选人与兜底新造角色一律 `culture = root.culture`（宗教同）
+#   · 其余共和制 → 走 else，原版逻辑一字不改
+#
+# ⚠️ 为什么不用「另建一个 regency 文件」：
+#    regency 没有注册表，引擎按加载顺序取第一个 allow 通过的；
+#    mod 的新文件排在原版之后，永远轮不到，故只能同名整份覆盖。
+
+republican_election_regency = {
+
+
+	allow = {
+		government_type = government_type:republic
+	}
+
+	modifier = {
+		stability_investment = stability_investment_penalty
+	}
+
+	start_effect = {
+		# ===== 澳宋系（song_culture）：领袖必须是宋人 =====
+		if = {
+			limit = { culture = culture:song_culture }
+			if = {
+				limit = {
+					any_character = {
+						can_become_a_regent = yes
+						has_estate = estate_type:burghers_estate
+						culture = root.culture
+					}
+				}
+				random_character = {
+					limit = {
+						can_become_a_regent = yes
+						has_estate = estate_type:burghers_estate
+						culture = root.culture
+					}
+					save_scope_as = new_leader
+				}
+				set_regent = scope:new_leader
+			}
+			else = {
+				hidden_effect = {
+					create_character = {
+						estate = estate_type:burghers_estate
+						age = 35
+						female = no
+						culture = root.culture
+						religion = root.religion
+						save_scope_as = new_leader
+					}
+					set_regent = scope:new_leader
+				}
+			}
+		}
+		# ===== 其余共和制：原版逻辑 =====
+		else = {
+			if = {
+				limit = {
+					any_character = {
+						can_become_a_regent = yes
+						has_estate = estate_type:burghers_estate
+					}
+				}
+				random_character = {
+					limit = {
+						can_become_a_regent = yes
+						has_estate = estate_type:burghers_estate
+					}
+					save_scope_as = new_leader
+				}
+				set_regent = scope:new_leader
+			}
+			else = {
+				hidden_effect = {
+					create_character = {
+						estate = estate_type:burghers_estate
+						age = 35
+						female = no
+						save_scope_as = new_leader
+					}
+					set_regent = scope:new_leader
+				}
+			}
+		}
+	}
+
+}

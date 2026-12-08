@@ -1,0 +1,84 @@
+work_of_art_manager = {
+	#GSG
+	
+	# 《清明上河图》北宋风俗名画
+	painting = {
+		key = qingmingshanghetu
+		location = maung
+		origin = kaifeng
+		quality = 75
+		creation_date = 1105.7.1
+	}
+
+	#  传国玉玺
+	regalia = {
+		key = chuanguoyuxi
+		location = maung
+		origin = xianyang
+		quality = 100
+		creation_date = -220.1.1
+	}
+
+	#  大宋皇家寺院《大藏经》正本
+	scripture = {
+		key = dacangjin
+		location = maung
+		origin = kaifeng
+		quality = 100
+		creation_date = 983.1.1
+	}
+	#  《崖山流亡录》不再开局预置 —— 改由事件 aosong_artworks.1 命史官修撰
+	#  （见 in_game/events/AOSONG_DHE/AOSONG_artworks.txt）
+	# 大梁圣城（圣城，大型宫殿类古迹）
+	palace = {
+		key = holy_city_daliang
+		location = maung
+		origin = maung
+		quality = 85
+		creation_date = 1297.3.1
+	}
+
+	#普济天后宫
+	monument = {
+		key = puji_tianhou_temple
+		location = maung
+		origin = maung
+		quality = 80
+		creation_date = 1300.5.1
+	}
+
+	#玄元景明宫
+	monument = {
+		key = xuanyuan_jingming_palace
+		location = koko_bera
+		origin = koko_bera
+		quality = 75
+		creation_date = 1311.1.1
+	}
+
+	#太和元妙宫
+	monument = {
+		key = taihe_yuanmiao_temple
+		location = nimanburu
+		origin = nimanburu
+		quality = 75
+		creation_date = 1318.1.1
+	}
+
+	#皇临坛
+	temple_tower = {
+		key = huangling_sacrificial_altar
+		location = larrakia
+		origin = larrakia
+		quality = 85
+		creation_date = 1285.1.1
+	}
+	#宋太祖黄袍
+	regalia = {
+		key = huangpao
+		location = maung
+		origin = fengqiu
+		quality = 88
+		creation_date = 960.1.1
+	}
+}

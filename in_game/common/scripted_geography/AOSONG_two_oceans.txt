@@ -1,0 +1,39 @@
+﻿###############################################################
+# 澳宋「海洋帝国」系列事件专用地理
+#
+# 用途：年龄二手以后的事件（AOSONG_ocean / AOSONG_empire / AOSONG_crisis）
+#       判定「是否已跨两洋」。两块分别代表：
+#         aosong_new_world_geography  —— 太平洋东岸（新大陆西岸）
+#         aosong_indian_ocean_geography —— 印度洋航路（印度、波斯湾、东非）
+#
+# region 名取自原版地图定义 in_game/map_data/definitions.txt，皆为顶层区块下的一级 region，
+# 与 scripted_geography 文档的写法（region = { ... } 列表）一致。
+# 显示名用 [ShowScriptedGeographyName('键')]，本地化见 AOSONG_ocean_l_simp_chinese.yml。
+###############################################################
+
+# 太平洋东岸 / 新大陆西岸：宋人浮海东行可达之地
+aosong_new_world_geography = {
+	region = {
+		west_coast_region
+		aridoamerica_region
+		mesoamerica_region
+		colombia_region
+		andes_region
+	}
+}
+
+# 印度洋航路：自南洋西出满剌加、循印度、波斯、东非诸港
+aosong_indian_ocean_geography = {
+	region = {
+		hindustan_region
+		western_india_region
+		central_india_region
+		deccan_region
+		bengal_region
+		persia_region
+		arabia_region
+		somalia_region
+		swahili_coast_region
+		madagascar_region
+	}
+}

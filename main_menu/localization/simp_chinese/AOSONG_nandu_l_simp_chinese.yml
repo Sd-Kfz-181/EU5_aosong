@@ -1,0 +1,111 @@
+﻿l_simp_chinese:
+
+ # ==========================================================
+ # 大宋专属灾难：南渡危局（aosong_nandu）
+ # ==========================================================
+ aosong_nandu: "南渡危局"
+ aosong_nandu_desc: "崖山之后，六军浮海。朝廷播迁于澳洲绝域，城郭未立、田畴未辟，旧臣各怀其志，番部环伺于外。故土沦于腥膻，新邦危如累卵 —— 若不于泰西诸邦东来之前定南洋、实澳洲，则赵氏一脉，终为海上逋客耳。"
+  aosong_nandu_monthly: "$BULLET$我国与藩属须控有南洋、澳洲可居之地的 30%\n$BULLET$须在[ShowAgeName('age_3_discovery')]之前达成"
+ aosong_nandu_end_trigger_tt: "我国与藩属已控有南洋、澳洲可居之地的 30%，或时代已入[ShowAgeName('age_3_discovery')]"
+ aosong_nandu_target_reached_tt: "我国与藩属控有南洋、澳洲可居之地的 30%"
+
+ # ---- 事件 ----
+ aosong_nandu.1.title: "南渡危局"
+ aosong_nandu.1.entry: "$aosong_nandu.1.title$"
+ aosong_nandu.1.desc: "銮舆南狩，寄命沧溟。行在初设于大梁，百官草创，府库空虚；而四境番部未服，旧日勋臣亦各树党援。陛下若不能于海疆立稳足跟、广布声教，则此间残局，恐难支数年。\n\n——须在[ShowAgeName('age_3_discovery')]之前，让我国与藩属控有南洋、澳洲可居之地的 30%，才算达成目标。"
+ aosong_nandu.1.a: "卧薪尝胆，以图后举"
+
+ aosong_nandu.2.title: "南疆底定"
+ aosong_nandu.2.entry: "$aosong_nandu.2.title$"
+ aosong_nandu.2.desc: "数十年间，州县棋布于南洋，卫所星罗于澳洲；番部纳贡，海舶来朝，户口日增而仓廪日实。昔年浮海之余烬，今已重为天下之雄藩。\n\n[DisasterView.GetDisaster.GetName]至此而终。"
+ aosong_nandu.2.a: "此诚社稷之福"
+
+ aosong_nandu.3.title: "纲纪不振"
+ aosong_nandu.3.entry: "$aosong_nandu.3.title$"
+ aosong_nandu.3.desc: "泰西诸邦之帆樯已遍于南洋，而我国之号令犹不出澳洲一隅。开拓无成，藩属未立，府库日绌而勋臣日骄。\n\n[DisasterView.GetDisaster.GetName]以此收场，后世史笔，恐不以中兴许我。"
+ aosong_nandu.3.a: "唯有收拾残局"
+
+ # ==========================================================
+ # 南渡危局面板里的两个行动：拓殖 / 立镇
+ # generic_actions/aosong_tuozhi_actions.txt（type = disaster）
+ #
+ # 必备：<key> + <key>_desc
+ # 拓殖选省：<key>_select_province / <key>_no_provinces
+ # 立镇选地：<key>_select_location / <key>_no_locations
+ # （原先的内阁行动 cabinet_actions/aosong_tuozhi.txt 已停用时改名为 .disabled）
+ # ==========================================================
+ aosong_tuozhi: "拓殖"
+ aosong_tuozhi_desc: "择一已尽辟之州，徙民实之，使野无旷土、邑有编氓。只行于南洋、澳洲，开国故地不与焉；一州一行，既行则不复。"
+ aosong_tuozhi_select_province: "选择要拓殖的省份"
+ aosong_tuozhi_no_provinces: "@trigger_no! 目前没有可用的省份 —— 目标省份必须位于南洋与澳洲、不属于开国故地、已全部殖民完成（省内没有无主的可居住地块），且之前没有执行过拓殖。"
+ aosong_tuozhi_effect_tt: "向该省份迁入少量移民并提升发展度，每省份只能使用一次"
+
+ aosong_zhucheng: "立镇"
+ aosong_zhucheng_desc: "于未有城邑之州，择地立镇，即以为州治，使商旅有所归、赋役有所统。只行于南洋、澳洲，开国故地不与焉；一州止择一处。"
+ aosong_zhucheng_select_location: "选择要立镇的地块"
+ aosong_zhucheng_no_locations: "@trigger_no! 目前没有可用的地块 —— 目标地块必须位于南洋与澳洲、不属于开国故地、归我国所有、可以居住，它所在的省还没有城镇，且这个省之前没有选过地块立镇。"
+ aosong_zhucheng_effect_tt: "向该地块迁入劳工并提升发展度，立即开始建造城镇并设为省会。执行后此省不能再选地块立镇。"
+
+ # 价目（prices/aosong_tuozhi.txt）
+ aosong_tuozhi_price: "拓殖花费"
+ aosong_zhucheng_price: "筑城花费"
+
+ # ---- 行事回执（owncountry 型行动可选；配齐则显示专属文案，否则回退通用）----
+ WE_PERFORM_aosong_tuozhi_ACTION_SETUP: "当我们向已殖民完成的省份移民时。"
+ WE_PERFORM_aosong_tuozhi_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_tuozhi_ACTION_TITLE: "拓殖完成"
+ WE_PERFORM_aosong_tuozhi_ACTION_DESC: "我们已向该省移民，省内每一处可居住的地块各增加 1000 农民、5 点发展度。"
+ WE_PERFORM_aosong_tuozhi_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_tuozhi_ACTION_LOG: "我国已向该省移民，省内人口增加。"
+ WE_PERFORM_aosong_tuozhi_ACTION_BTN1: "好的"
+ WE_PERFORM_aosong_tuozhi_ACTION_BTN2: "好的"
+ WE_PERFORM_aosong_tuozhi_ACTION_BTN3: "$common_string_go_to$"
+ WE_PERFORM_aosong_tuozhi_ACTION_MAP: ""
+
+ WE_PERFORM_aosong_zhucheng_ACTION_SETUP: "当我们在还没有城镇的省里设立城镇时。"
+ WE_PERFORM_aosong_zhucheng_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_zhucheng_ACTION_TITLE: "立镇完成"
+ WE_PERFORM_aosong_zhucheng_ACTION_DESC: "该地块已设为本省省会，增加 5000 劳工、5 点发展度，城镇建造已经开始。"
+ WE_PERFORM_aosong_zhucheng_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_zhucheng_ACTION_LOG: "我国已在该省设立城镇，城镇建造开始。"
+ WE_PERFORM_aosong_zhucheng_ACTION_BTN1: "好的"
+ WE_PERFORM_aosong_zhucheng_ACTION_BTN2: "好的"
+ WE_PERFORM_aosong_zhucheng_ACTION_BTN3: "$common_string_go_to$"
+ WE_PERFORM_aosong_zhucheng_ACTION_MAP: ""
+
+ # ==========================================================
+ # 灾难中的可用行动（generic_actions/aosong_nandu_actions.txt）
+ # ==========================================================
+ aosong_zhaofu_liuwang: "招抚流亡"
+ aosong_zhaofu_liuwang_desc: "收拾浮海之余烬，招辑流散之宋民，徙置京畿，使户口日蕃、根本日固。国中未大定则不可行，且用之有数。"
+ aosong_zhaofu_liuwang_times_tt: "本行动总共只能执行 5 次，已用尽则不再可用。"
+ aosong_qingli_junchen: "整饬旧臣"
+ aosong_qingli_junchen_desc: "勋旧南来，各树党援而人心未一。乃加抚绥、均其权任，使贵戚无怨、百工知劝，朝廷之体于是乎立。"
+ aosong_anshan_zhoubian: "安抚番部"
+ aosong_anshan_zhoubian_desc: "四境番部环伺而未服，乃遣使赍赐，宣谕德意，结以恩信，使不为边患。"
+
+ # 价目（prices/aosong_nandu.txt）
+ aosong_nandu_action_price: "南渡危局 · 行动花费"
+
+ # ==========================================================
+ # 灾难面板：结束条件的两行可读文案（custom_tooltip 用）
+ # ==========================================================
+ aosong_nandu_success_tt: "达成条件：我国与藩属控有南洋、澳洲可居之地的 30%（且须在[ShowAgeName('age_3_discovery')]之前达成）"
+ aosong_nandu_fail_tt: "失败条件：时代已进入[ShowAgeName('age_3_discovery')]，而我国尚未达标"
+
+ # ==========================================================
+ # 灾难面板 gui（in_game/gui/panels/disaster/aosong_nandu.gui）
+ # ==========================================================
+ AOSONG_NANDU_PROGRESS_TITLE: "南洋与澳洲"
+ AOSONG_NANDU_PROGRESS_HINT: "目标是控有 30%，且须在[ShowAgeName('age_3_discovery')]之前达成"
+ AOSONG_NANDU_PROGRESS_TT: "南洋（南洋诸岛、美拉尼西亚、马来半岛）与澳洲境内，凡是能居住、并且归我国或藩属控制的地块，都计入这个比例。\n\n进度条颜色代表当前进度：\n$BULLET$红色：已控制不足 12%\n$BULLET$橙色：已控制 12% 以上\n$BULLET$金色：已控制 18% 以上\n$BULLET$绿色：已控制 24% 以上\n$BULLET$满格即 30%，已达标，灾难即可收场"
+
+ # ==========================================================
+ # 专用地理
+ # ==========================================================
+ aosong_nanyang_geography: "南洋与澳洲"
+
+ # ==========================================================
+ # 灾难达成之赏：建立南天朝
+ # ==========================================================
+ aosong_nandu_reward_tt: "南天朝既立：[GetInternationalOrganizationType('southern_middle_kingdom').GetName]以[GetCountry('GSG').GetName]为$EMPEROR_NAN_TIANCHAO_MALE$，藩属四面纳贡，[ShowLawName('aosong_nan_huji')]、[ShowLawName('aosong_nan_shuiji')]、[ShowLawName('aosong_nan_xingsheng')]、[ShowLawName('aosong_nan_cefeng')]、[ShowLawName('aosong_nan_chiling')]五律一并开禁。"

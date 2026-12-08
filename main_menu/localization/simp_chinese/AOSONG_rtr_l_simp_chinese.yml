@@ -1,0 +1,119 @@
+﻿l_simp_chinese:
+
+ # ==========================================================
+ # 大宋在「红巾军起义」局势中的专属行动
+ # generic_actions/aosong_rtr_actions.txt（type = situation）
+ #
+ # 必备：<key> + <key>_desc
+ # 选省： <key>_select_province / <key>_no_provinces
+ # choose_situation 是原版共享键，中文已有（actions_l_simp_chinese.yml:103）
+ # ==========================================================
+
+ # ---- 一 · 招纳流民 ----
+ aosong_zhaomin_liumin: "招纳流民"
+ aosong_zhaomin_liumin_desc: "遣人北往，就中原凋敝之州招徕百姓，许以田宅，使之浮海南来。其州愈困，则应募者愈众。"
+ aosong_zhaomin_select_province: "选择要招徕百姓的省份"
+ aosong_zhaomin_no_provinces: "@trigger_no! 目前没有可用的省份 —— 目标省份须位于中国大陆、已为我国所见、不归我国所有，且境内有繁荣度为负（即民生困苦）的地块。"
+ aosong_zhaomin_effect_tt: "目标省份内每一处繁荣度为负的地块都会被抽走人口，按困苦程度分三档：\n$BULLET$繁荣度低于 -0.5：抽走 25%，首都增加 3000 农民\n$BULLET$繁荣度低于 -0.25：抽走 15%，首都增加 2000 农民\n$BULLET$其余（低于 0）：抽走 10%，首都增加 1000 农民\n被抽走人口的国家对我方好感 -30，我方获得 0.5 恶名。"
+
+ # ---- 二 · 延揽遗民 ----
+ aosong_yanlan_yimin: "延揽遗民"
+ aosong_yanlan_yimin_desc: "密遣使客，访中原故家旧族，许以田宅爵禄，招其浮海来归，使衣冠不至于沦没。"
+ aosong_yanlan_select_province: "选择要延揽士族的省份"
+ aosong_yanlan_no_provinces: "@trigger_no! 目前没有可用的省份 —— 目标省份须位于中国大陆、已为我国所见、不归我国所有，且境内有城镇。"
+ aosong_yanlan_effect_tt: "首都增加 1000 士族（贵族阶层人口）；我国正统性小幅提升、稳定度小幅提升、贵族阶层满意度小幅提升。该省士族人口减少 5%，其所属国家对我方好感 -20。"
+
+ # ---- 三 · 策应中原 ----
+ aosong_ceying_zhongyuan: "策应中原"
+ aosong_ceying_zhongyuan_desc: "遣间谍携金帛潜入中原，结纳豪杰、散布榜文，使彼州骚动、境内生变，以分元廷之势。"
+ aosong_ceying_select_province: "选择要策动的省份"
+ aosong_ceying_no_provinces: "@trigger_no! 目前没有可用的省份 —— 目标省份须位于中国大陆、已为我国所见，且不归我国所有。"
+ aosong_ceying_effect_tt: "该省所属国家：境内所有叛乱进度推进 15%，稳定度小幅下降，对我方好感 -45。该省每一处地块发展度小幅下降。我方获得 1.5 恶名。"
+
+ # ---- 四 · 遥奉正朔 ----
+ aosong_yaofeng_zhengshuo: "遥奉正朔"
+ aosong_yaofeng_zhengshuo_desc: "颁诏天下，明言赵氏承宋统、受天命，斥元为僭。此举一生止行一次，既行则南北遂成敌国。"
+ aosong_yaofeng_effect_tt: "我国正统性中等提升、稳定度小幅提升、威望小幅提升、义小幅提升。元朝（若尚存）对我方好感 -60。此行动一生只能执行一次。"
+
+ # ==========================================================
+ # 价目（prices/aosong_rtr.txt）
+ # ==========================================================
+ aosong_zhaomin_price: "招纳流民花费"
+ aosong_yanlan_price: "延揽遗民花费"
+ aosong_ceying_price: "策应中原花费"
+ aosong_yaofeng_price: "遥奉正朔花费"
+
+ # ==========================================================
+ # 好感度 / 恶名修正的显示名
+ # （opinion_* 与 antagonism_* 都用裸键名，原版放在 opinions_l_simp_chinese.yml，
+ #   这里集中在一起便于维护；改名的文案从大宋一方视角写）
+ # ==========================================================
+ opinion_aosong_recruited_our_people: "招徕我国百姓"
+ opinion_aosong_lured_our_elites: "挖走我国士族"
+ opinion_aosong_fomented_unrest: "煽动我国叛乱"
+ opinion_aosong_claimed_mandate: "僭称正朔"
+ aosong_antagonism_recruited_refugees: "招徕他国百姓"
+ aosong_antagonism_fomented_unrest: "干涉他国内政"
+
+ # ==========================================================
+ # 行事回执（type = situation 的行动可选；配齐则显示专属文案）
+ # ==========================================================
+ WE_PERFORM_aosong_zhaomin_liumin_ACTION_SETUP: "当我们派人招徕中原流民浮海南来。"
+ WE_PERFORM_aosong_zhaomin_liumin_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_zhaomin_liumin_ACTION_TITLE: "流民来归"
+ WE_PERFORM_aosong_zhaomin_liumin_ACTION_DESC: "该省困苦之地的百姓已应募南来，安置在首都。被抽走人口的国家对我方好感下降。"
+ WE_PERFORM_aosong_zhaomin_liumin_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_zhaomin_liumin_ACTION_LOG: "我国派人招徕中原流民，首都人口增加。"
+ WE_PERFORM_aosong_zhaomin_liumin_ACTION_BTN1: "好的"
+ WE_PERFORM_aosong_zhaomin_liumin_ACTION_BTN2: "好的"
+ WE_PERFORM_aosong_zhaomin_liumin_ACTION_BTN3: "$common_string_go_to$"
+ WE_PERFORM_aosong_zhaomin_liumin_ACTION_MAP: ""
+
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_SETUP: "当我们遣人延揽中原告家旧族。"
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_TITLE: "遗民来归"
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_DESC: "中原故家旧族已应邀南渡，安置在首都。我国正统性与稳定度提升。"
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_LOG: "我国延揽中原士族，首都增加士族人口。"
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_BTN1: "好的"
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_BTN2: "好的"
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_BTN3: "$common_string_go_to$"
+ WE_PERFORM_aosong_yanlan_yimin_ACTION_MAP: ""
+
+ WE_PERFORM_aosong_ceying_zhongyuan_ACTION_SETUP: "当我们遣间谍潜入中原策动叛乱。"
+ WE_PERFORM_aosong_ceying_zhongyuan_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_ceying_zhongyuan_ACTION_TITLE: "中原骚动"
+ WE_PERFORM_aosong_ceying_zhongyuan_ACTION_DESC: "该国境内叛乱加剧，稳定度下降，对我方好感大跌。我方获得恶名。"
+ WE_PERFORM_aosong_ceying_zhongyuan_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_ceying_zhongyuan_ACTION_LOG: "我国遣人策动中原，该国境内叛乱加剧。"
+ WE_PERFORM_aosong_ceying_zhongyuan_ACTION_BTN1: "好的"
+ WE_PERFORM_aosong_ceying_zhongyuan_ACTION_BTN2: "好的"
+ WE_PERFORM_aosong_ceying_zhongyuan_ACTION_BTN3: "$common_string_go_to$"
+ WE_PERFORM_aosong_ceying_zhongyuan_ACTION_MAP: ""
+
+ WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION_SETUP: "当我们颁诏天下，明言赵氏承宋统、受天命。"
+ WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION_TITLE: "遥奉正朔"
+ WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION_DESC: "我国正统性与稳定度提升。元廷闻之大怒，南北遂成敌国。此生不复再行。"
+ WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION_LOG: "我国颁诏遥奉宋统，斥元为僭。"
+ WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION_BTN1: "好的"
+ WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION_BTN2: "好的"
+ WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION_BTN3: "$common_string_go_to$"
+ WE_PERFORM_aosong_yaofeng_zhengshuo_ACTION_MAP: ""
+
+ # ---- 五 · 经略海南 ----
+ aosong_jinglve_hainan: "经略海南"
+ aosong_jinglve_hainan_desc: "中原方沸，无暇南顾。请复珠崖（海南）故土：解锁专属宣战理由，此后可持此理由兴兵，而战果只许割取海北海南一区之地。一生只行一次。"
+ aosong_jinglve_effect_tt: "解锁宣战理由[ShowCasusBelliName('cb_GSG_hainan')]：此后凡据有海北海南之地者，皆可持此理由向其宣战；战争目标只许割取该区之地。"
+
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_SETUP: "当我们请复珠崖故土，为经略海南之计。"
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_TITLE: "经略海南"
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_DESC: "我国获得专属宣战理由「经略海南」，此后可持此理由兴兵，而战果只许割取海北海南一区之地。"
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_LOG: "我国请复珠崖故土，朝议许以经略海南之权。"
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_BTN1: "好的"
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_BTN2: "好的"
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_BTN3: "$common_string_go_to$"
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_MAP: ""

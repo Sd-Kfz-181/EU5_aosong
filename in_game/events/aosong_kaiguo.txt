@@ -1,0 +1,347 @@
+﻿###############################################################
+# 南洋十二国 · 开国特殊历史事件
+#
+# 崖山之后，赵宋浮海，建国于澳洲（本土 maung）。既立足，乃造大舶、通四海，
+# 向四方拓张：北取南洋群岛，东抵新西兰与新几内亚，西极马达加斯加、锡兰，
+# 东北至于太平洋诸岛，西北存琼、台、琉三岛之旧 —— 凡得十二国，
+# 皆奉宋正朔，世为藩属。是为南洋十二国。
+#
+# 【地理方位一律以澳洲（大宋本土）为参照】见 KAIGUO 上方的口径说明。
+#
+# 十二国：GSA 爪哇 / GSB 渤泥 / GSC 吕宋 / GSD 旧港 / GSE 海峡 / GSF 林海 /
+#         GSH 东洲 / GSI 东海 / GSJ 西洋 / GSK 昆仑 / GSL 大洋 / GSM 琼台琉
+#
+# 【触发】挂于 monthly_country_pulse 的子 on_action aosong_kaiguo_pulse，
+#         其 trigger 以 OR 圈住这十二个 tag；各事件再以 tag 自判，fire_only_once = yes。
+#         开局第一个月内即触发，玩家若以其中任一国开局便能看到本国的开国缘起。
+#         （EU5 事件对 AI 同样触发，只是玩家看不见，故不必另做区分。）
+#
+# 本文件由 .workbuddy/gen_r22_nandu.py 生成。
+###############################################################
+
+namespace = aosong_kaiguo
+
+
+# ------------------------------------------------------------
+# 01 · 爪哇（GSA）
+# ------------------------------------------------------------
+aosong_kaiguo.1 = {
+	type = country_event
+	title = aosong_kaiguo.1.title
+	desc = aosong_kaiguo.1.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSA
+	}
+
+	option = {
+		name = aosong_kaiguo.1.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 02 · 渤泥（GSB）
+# ------------------------------------------------------------
+aosong_kaiguo.2 = {
+	type = country_event
+	title = aosong_kaiguo.2.title
+	desc = aosong_kaiguo.2.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSB
+	}
+
+	option = {
+		name = aosong_kaiguo.2.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 03 · 吕宋（GSC）
+# ------------------------------------------------------------
+aosong_kaiguo.3 = {
+	type = country_event
+	title = aosong_kaiguo.3.title
+	desc = aosong_kaiguo.3.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSC
+	}
+
+	option = {
+		name = aosong_kaiguo.3.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 04 · 旧港（GSD）
+# ------------------------------------------------------------
+aosong_kaiguo.4 = {
+	type = country_event
+	title = aosong_kaiguo.4.title
+	desc = aosong_kaiguo.4.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSD
+	}
+
+	option = {
+		name = aosong_kaiguo.4.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 05 · 海峡（GSE）
+# ------------------------------------------------------------
+aosong_kaiguo.5 = {
+	type = country_event
+	title = aosong_kaiguo.5.title
+	desc = aosong_kaiguo.5.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSE
+	}
+
+	option = {
+		name = aosong_kaiguo.5.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 06 · 林海（GSF）
+# ------------------------------------------------------------
+aosong_kaiguo.6 = {
+	type = country_event
+	title = aosong_kaiguo.6.title
+	desc = aosong_kaiguo.6.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSF
+	}
+
+	option = {
+		name = aosong_kaiguo.6.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 07 · 东洲（GSH）
+# ------------------------------------------------------------
+aosong_kaiguo.7 = {
+	type = country_event
+	title = aosong_kaiguo.7.title
+	desc = aosong_kaiguo.7.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSH
+	}
+
+	option = {
+		name = aosong_kaiguo.7.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 08 · 东海（GSI）
+# ------------------------------------------------------------
+aosong_kaiguo.8 = {
+	type = country_event
+	title = aosong_kaiguo.8.title
+	desc = aosong_kaiguo.8.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSI
+	}
+
+	option = {
+		name = aosong_kaiguo.8.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 09 · 西洋（GSJ）
+# ------------------------------------------------------------
+aosong_kaiguo.9 = {
+	type = country_event
+	title = aosong_kaiguo.9.title
+	desc = aosong_kaiguo.9.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSJ
+	}
+
+	option = {
+		name = aosong_kaiguo.9.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 10 · 昆仑（GSK）
+# ------------------------------------------------------------
+aosong_kaiguo.10 = {
+	type = country_event
+	title = aosong_kaiguo.10.title
+	desc = aosong_kaiguo.10.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSK
+	}
+
+	option = {
+		name = aosong_kaiguo.10.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 11 · 大洋（GSL）
+# ------------------------------------------------------------
+aosong_kaiguo.11 = {
+	type = country_event
+	title = aosong_kaiguo.11.title
+	desc = aosong_kaiguo.11.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSL
+	}
+
+	option = {
+		name = aosong_kaiguo.11.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# ------------------------------------------------------------
+# 12 · 琼台琉（GSM）
+# ------------------------------------------------------------
+aosong_kaiguo.12 = {
+	type = country_event
+	title = aosong_kaiguo.12.title
+	desc = aosong_kaiguo.12.desc
+	outcome = neutral
+
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	trigger = {
+		tag = GSM
+	}
+
+	option = {
+		name = aosong_kaiguo.12.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_stability = stability_weak_bonus
+	}
+}

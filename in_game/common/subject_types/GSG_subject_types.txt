@@ -1,0 +1,404 @@
+﻿duhufu = {
+	subject_pays = subject_pays_pronoia
+	color = subject_tusi
+	use_overlord_map_name = yes
+	use_overlord_map_color = yes
+	shares_exploration_with_overlord = yes
+	level = 3
+    visible_through_treaty = { always = no }
+    visible_through_diplomacy = { always = no }
+	creation_visible = {
+		has_or_had_tag = GSG
+	}
+	subject_creation_enabled = {
+		has_or_had_tag = GSG
+	}
+	release_country_enabled = {
+		has_or_had_tag = GSG
+	}
+	join_offensive_wars_always = {
+		always = yes
+	}
+	join_defensive_wars_always = {
+		always = yes
+	}
+	diplomatic_capacity_cost_scale = 0.25
+	maritime_path_tolerance = 0.5
+	strength_vs_overlord = -0.25
+	can_be_annexed = yes
+	has_overlords_ruler = no
+	has_overlords_religion = yes
+	annexation_speed = 2
+	annexation_min_years_before = 10
+	annexation_min_opinion = 150
+	annexation_stall_opinion = 0
+	overlord_can_cancel = no
+	subject_can_cancel = no
+
+	can_overlord_build_roads = yes
+	can_overlord_build_buildings = yes
+	can_overlord_build_rgos = yes
+	can_overlord_recruit_regiments = yes
+	can_overlord_build_ships = yes
+
+	only_overlord_court_language = yes
+	only_overlord_or_kindred_culture = yes
+	has_limited_diplomacy = yes
+	fleet_basing_rights = yes
+	food_access = yes
+	overlord_can_enforce_peace_on_subject = yes
+
+	allow_declaring_wars = {
+		always = no
+	}
+
+	can_change_rank = no
+	can_change_heir_selection = no
+	government = republic
+
+	great_power_score_transfer = 0.25
+	merchants_to_overlord_fraction = 0.25
+	institution_spread_to_overlord = monthly_institution_spread_mild
+	institution_spread_to_subject = monthly_institution_spread_mild
+
+	overlord_modifier = {
+		monthly_prestige = 0.02
+		global_manpower_modifier = 0.05
+		global_sailors_modifier = 0.05
+		monthly_towards_centralization = societal_value_tiny_monthly_move
+	}
+	subject_modifier = {
+		loyalty_to_overlord = 20
+		discipline = 0.05
+		land_morale_modifier = 0.10
+		global_levy_size_modifier = 0.25
+		monthly_towards_centralization = societal_value_tiny_monthly_move
+	}
+	on_enable = {
+		set_court_language = scope:future_overlord.court_dialect
+		change_culture = scope:future_overlord.culture
+	}
+}
+
+xuanweisi = {
+	subject_pays = subject_pays_vassal
+    color = subject_pronoia
+    use_overlord_map_name = yes
+	shares_exploration_with_overlord = yes
+    use_overlord_map_color = yes 
+	level = 3
+    visible_through_treaty = { always = no }
+    visible_through_diplomacy = { always = no }
+	creation_visible = {
+		has_or_had_tag = GSG
+	}
+	subject_creation_enabled = {
+		has_or_had_tag = GSG
+	}
+	release_country_enabled = {
+		has_or_had_tag = GSG
+	}
+	join_offensive_wars_always = {
+		always = yes
+	}
+	join_defensive_wars_always = {
+		always = yes
+	}
+	diplomatic_capacity_cost_scale = 0.25
+	maritime_path_tolerance = 0.5
+	strength_vs_overlord = -0.1
+	can_be_annexed = yes
+	has_overlords_ruler = no
+	has_overlords_religion = yes
+	annexation_speed = 2
+	annexation_min_years_before = 10
+	annexation_min_opinion = 150
+	annexation_stall_opinion = 0
+	overlord_can_cancel = no
+	subject_can_cancel = no
+
+	can_overlord_build_roads = yes
+	can_overlord_build_buildings = yes
+	can_overlord_build_rgos = yes
+	can_overlord_recruit_regiments = yes
+	can_overlord_build_ships = yes
+
+	only_overlord_court_language = yes
+	only_overlord_or_kindred_culture = yes
+	has_limited_diplomacy = yes
+	fleet_basing_rights = yes
+	food_access = yes
+	overlord_can_enforce_peace_on_subject = yes
+
+	allow_declaring_wars = {
+		always = no
+	}
+
+	can_change_rank = no
+	can_change_heir_selection = no
+
+	government = republic
+
+	great_power_score_transfer = 0.5
+	merchants_to_overlord_fraction = 0.5
+	institution_spread_to_overlord = monthly_institution_spread_mild
+	institution_spread_to_subject = monthly_institution_spread_severe
+
+	overlord_modifier = {
+		global_raw_material_output = 0.01
+		global_integration_speed_modifier = 0.05
+		monthly_towards_centralization = societal_value_tiny_monthly_move
+	}
+	subject_modifier = {
+		loyalty_to_overlord = 20
+		global_integration_speed_modifier = 0.20
+		global_pop_assimilation_speed_modifier = 0.20
+		global_pop_conversion_speed_modifier = 0.20
+		global_raw_material_output = 0.05
+		monthly_towards_centralization = societal_value_tiny_monthly_move
+	}
+	on_enable = {
+		set_court_language = scope:future_overlord.court_dialect
+		change_culture = scope:future_overlord.culture
+	}
+}
+
+xunjiansi = {
+	subject_pays = subject_pays_vassal
+    color = subject_appanage
+    use_overlord_map_name = yes
+	shares_exploration_with_overlord = yes
+    use_overlord_map_color = yes 
+	level = 3
+    visible_through_treaty = { always = no }
+    visible_through_diplomacy = { always = no }
+	creation_visible = {
+		has_or_had_tag = GSG
+	}
+	subject_creation_enabled = {
+		has_or_had_tag = GSG
+	}
+	release_country_enabled = {
+		has_or_had_tag = GSG
+	}
+	join_offensive_wars_always = {
+		always = yes
+	}
+	join_defensive_wars_always = {
+		always = yes
+	}
+	diplomatic_capacity_cost_scale = 0.25
+	maritime_path_tolerance = 0.75
+	strength_vs_overlord = -0.25
+	can_be_annexed = yes
+	has_overlords_ruler = no
+	has_overlords_religion = yes
+	annexation_speed = 2
+	annexation_min_years_before = 10
+	annexation_min_opinion = 150
+	annexation_stall_opinion = 0
+	overlord_can_cancel = no
+	subject_can_cancel = no
+
+	can_overlord_build_roads = yes
+	can_overlord_build_buildings = yes
+	can_overlord_build_rgos = yes
+	can_overlord_recruit_regiments = yes
+	can_overlord_build_ships = yes
+
+	only_overlord_court_language = yes
+	only_overlord_or_kindred_culture = yes
+	has_limited_diplomacy = yes
+	fleet_basing_rights = yes
+	food_access = yes
+	overlord_can_enforce_peace_on_subject = yes
+
+	allow_declaring_wars = {
+		always = no
+	}
+
+	can_change_rank = no
+	can_change_heir_selection = no
+
+	government = republic
+
+	great_power_score_transfer = 0.5
+	merchants_to_overlord_fraction = 0.85
+	institution_spread_to_overlord = monthly_institution_spread_mild
+	institution_spread_to_subject = monthly_institution_spread_severe
+
+	overlord_modifier = {
+		monthly_prestige = 0.01
+		monthly_legitimacy = 0.01
+		trade_income = 0.05
+		trade_range_modifier = 0.1
+		monthly_towards_centralization = societal_value_tiny_monthly_move
+	}
+	subject_modifier = {
+		global_merchant_capacity_modifier = 0.1
+		merchant_power_from_maritime_modifier = 0.1
+		ocean_proximity_impact = -0.20
+		trade_range_modifier = 0.2
+		merchant_maintenance_efficiency = 0.1
+
+		monthly_towards_centralization = societal_value_tiny_monthly_move
+	}
+	on_enable = {
+		set_court_language = scope:future_overlord.court_dialect
+		change_culture = scope:future_overlord.culture
+	}
+}
+
+
+
+tuozhisi = {
+	subject_pays = subject_pays_colonial
+	color = subject_colonial_nation
+	use_overlord_map_name = yes
+	use_overlord_map_color = yes
+	level = 3
+	annullment_favours_required = 10
+	shares_exploration_with_overlord = yes
+    visible_through_treaty = { always = no }
+    visible_through_diplomacy = { always = no }
+	creation_visible = {
+		has_or_had_tag = GSG
+	}
+	subject_creation_enabled = {
+		has_or_had_tag = GSG
+		scope:target_province ?= { is_overseas_for_owner = yes }
+	}
+	release_country_enabled = {
+		has_or_had_tag = GSG
+		scope:target_province ?= { is_overseas_for_owner = yes }
+	}
+	join_offensive_wars_always = {
+		NOT = { scope:actor ?= { is_subject_of = scope:recipient } }
+	}
+	join_offensive_wars_can_call = {
+		trigger_if = {
+			limit = {
+				scope:recipient = {
+					is_subject_of = scope:actor
+				}
+			}
+			scope:recipient ?= {
+				NOT = {
+					any_international_organizations_member_of = {
+						international_organization_type = international_organization_type:colonial_federation
+					}
+				}
+			}
+		}
+		trigger_else = {
+			always = yes
+		}
+	}
+	join_defensive_wars_always = {
+		trigger_if = {
+			limit = {
+				scope:recipient = {
+					is_subject_of = scope:actor
+				}
+			}
+			scope:recipient ?= {
+				NOT = {
+					any_international_organizations_member_of = {
+						international_organization_type = international_organization_type:colonial_federation
+					}
+				}
+			}
+		}
+		trigger_else = {
+			always = yes
+		}
+	}
+	diplomatic_capacity_cost_scale = 0.25
+	maritime_path_tolerance = 0.6
+	strength_vs_overlord = -0.05
+	is_colonial_subject = yes
+	has_overlords_ruler = no
+	has_overlords_religion = yes
+	will_join_independence_wars = yes
+	can_be_annexed = no
+	overlord_can_cancel = no
+	subject_can_cancel = no
+
+	can_overlord_build_roads = yes
+	can_overlord_build_buildings = yes
+	can_overlord_build_rgos = yes
+	can_overlord_recruit_regiments = yes
+	can_overlord_build_ships = yes
+
+	has_limited_diplomacy = yes
+	fleet_basing_rights = yes
+	food_access = yes
+	overlord_can_enforce_peace_on_subject = yes
+	overlord_share_exploration = yes
+
+	allow_declaring_wars = {
+		colonial_nation_can_declare_wars_trigger = yes
+	}
+
+	can_change_rank = yes
+	can_change_heir_selection = no
+
+	government = republic
+
+	great_power_score_transfer = 0.75
+	merchants_to_overlord_fraction = 0.33
+	institution_spread_to_overlord = monthly_institution_spread_severe
+	institution_spread_to_subject = monthly_institution_spread_severe
+
+	overlord_modifier = {
+		trade_income = 0.05
+		global_merchant_capacity_modifier = 0.05
+		colonial_range_modifier = 0.05
+		monthly_towards_centralization = societal_value_tiny_monthly_move
+	}
+	subject_modifier = {
+		loyalty_to_overlord = 20
+		global_population_capacity_modifier = 0.10
+		allow_rgo_slave_demand = yes
+		colonial_range_modifier = 0.5
+		colonial_migration_size_modifier = 0.5
+		global_population_growth = 0.0015
+	}
+	on_enable = {
+		set_court_language = scope:future_overlord.court_dialect
+		change_culture = scope:future_overlord.culture
+		ordered_owned_location = {
+			max = 1
+			order_by = best_capital_for_colony
+			
+			save_scope_as = new_town
+		}
+		add_policy = policy:colonial_representation_law_no
+		setup_colonial_nation = yes
+		scope:new_town = {
+			if = {
+				limit = {
+					location_rank = location_rank:rural_settlement		
+				}
+				change_location_rank_effect = { location_rank = location_rank:town }
+			}
+			cc_setup_new_town = yes
+		}
+		set_capital = scope:new_town
+	}
+	can_rival = {
+		or = {
+			scope:recipient ?= {
+				is_subject = no
+			}
+			not = {
+				scope:recipient ?= {
+					is_colonial_subject = yes
+				}
+				scope:actor = {
+					overlord = scope:recipient.overlord
+				}
+			}
+		}
+	}
+}

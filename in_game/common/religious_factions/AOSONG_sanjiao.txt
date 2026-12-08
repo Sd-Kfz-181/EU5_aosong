@@ -1,0 +1,32 @@
+﻿aosong_literati = {
+	visible = {
+	}
+	enabled = {
+	}
+	actions = {
+		aosong_literati_education
+		aosong_literati_meritocracy
+	}
+}
+
+aosong_sangha = {
+	visible = {
+	}
+	enabled = {
+	}
+	actions = {
+		aosong_sangha_clergy
+		aosong_sangha_piety
+	}
+}
+
+aosong_daoists = {
+	visible = {
+	}
+	enabled = {
+	}
+	actions = {
+		aosong_daoists_stability
+		aosong_daoists_prosperity
+	}
+}

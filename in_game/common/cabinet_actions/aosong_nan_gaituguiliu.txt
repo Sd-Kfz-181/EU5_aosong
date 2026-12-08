@@ -1,0 +1,46 @@
+﻿# ============================================================
+# 南天朝 · 改土归流【政策式】（nan_gaituguiliu_policy）
+#
+# —— 这是「原版机制的南天朝移植」，与另一套「三段式」职责不同，勿混 ——
+#
+# 【原版改土归流是什么】
+#   原版 cabinet_actions/gaituguiliu_policy.txt 是一个**持续性 buff 内阁行动**：
+#   无 select_trigger、无天数、allow_multiple = no，
+#   给执行国（天朝天子）三个常驻加成：
+#     同化速度 +10% / 月威仪 +0.01 / 吞并速度 +20%。
+#   它**不是**「选目标吞并」，而是「颁行政策后，加速你对属国/异文化的
+#   同化与吞并」—— 是全局 buff，作用于所有属国。
+#   门控 = 领袖已颁 introduce_gaituguiliu_policy 律目。
+#
+# 【本文件做什么】
+#   把原版一比一改成南天朝版本：三处写死 middle_kingdom 的地方换成
+#   southern_middle_kingdom / nan_introduce_gaituguiliu_policy。
+#   monthly_celestial_authority 加在执行国身上，由 potential 保证
+#   执行国就是南天朝天子，故有效。
+#
+# 【与 aosong_gaituguiliu.txt（三段式）的分工】
+#   本文件 = 全局 buff：颁行后对所有属国「同化/吞并都加速」。
+#   aosong_gtgl_* = 针对**单个羁縻属国**的转直领流程
+#     （派流官→编户齐民→置县，最终 annex 掉那一个国）。
+#   两者一「泛」一「专」，可并存：先颁政策加速全局，再对重点目标走三段式。
+# ============================================================
+nan_gaituguiliu_policy = {
+	ability = adm
+
+	allow_multiple = no
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		international_organization:southern_middle_kingdom = {
+			international_organization_has_leader = yes
+			leader_country = root
+			international_organization_has_policy = policy:nan_introduce_gaituguiliu_policy
+		}
+	}
+
+	country_modifier = {
+		global_pop_assimilation_speed_modifier = 0.1
+		monthly_celestial_authority = 0.01
+		annexation_speed_modifier = 0.2
+	}
+}

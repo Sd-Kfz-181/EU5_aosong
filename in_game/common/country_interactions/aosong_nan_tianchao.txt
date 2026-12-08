@@ -1,0 +1,359 @@
+﻿# ============================================================
+# 南天朝的国策互动
+#
+# 一 · aosong_annex_nan_tributary —— 殖民领吞并南天朝属国（南天朝体系的核心）
+#     大宋的殖民领（is_colonial_subject = yes，且宗主为大宋）可以吞并
+#     「其宣称（核心）范围之内」的南天朝属国 —— 类似英联邦内部诸领的相互并合。
+#     写法参照原版 merge_colonies.txt（annex_country = { country = … reason = Diplomatic }）
+#
+# 二 · promote/demote 南天朝巡抚 —— 照抄原版 promote_member_to_celestial_governor /
+#     demote_celestial_governor_to_vassal，仅换 IO 与特殊地位。
+#
+# 三 · aosong_demand_nan_tribute —— 索取贡银（照抄 demand_silver_tribute）
+# ============================================================
+
+aosong_annex_nan_tributary = {
+	category = CATEGORY_CHINA_ACTIONS
+	type = diplomacy
+	block_when_at_war = yes
+
+	price = price:aosong_annex_nan_tributary_price
+
+	ai_tick = never
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		# 执行者有二：
+		#   甲 · 大宋天子（南天朝领袖）本人 —— 朝廷径行并藩，以广疆土。
+		#   乙 · 大宋的殖民领（is_colonial_subject = yes，且宗主为大宋）——
+		#        「其宣称（核心）范围之内」的南天朝属国，许其就近并之，一如英联邦诸领之相兼并。
+		scope:actor = {
+			OR = {
+				is_leader_of_international_organization = international_organization:southern_middle_kingdom
+				AND = {
+					is_colonial_subject = yes
+					is_subject_of = c:GSG
+				}
+			}
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			at_war = no
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "aosong_annex_nan_tributary_select"
+		none_available_msg_key = "aosong_annex_nan_tributary_none"
+		column = {
+			data = name
+		}
+		column = {
+			data = population
+		}
+	visible = {
+		# 目标须为南天朝属国（且非天子本人）
+		is_member_of_international_organization = international_organization:southern_middle_kingdom
+		NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+		NOT = { tag = GSG }
+		# —— 在其宣称（核心）范围之内 ——
+		any_owned_location = {
+			is_core_of = scope:actor
+		}
+		# —— 羁縻四司须先改土归流，不得径行吞并 ——
+		# 用户原话：「之前有个天朝决议可以把属国吞并，那个感觉过于粗暴了」。
+		# 故羁縻四司（都护府/宣慰司/巡检司/经略司）改走
+		# cabinet_actions/aosong_gaituguiliu.txt 的三段式（派流官→编户齐民→置县）。
+		# 本决议仍可作为捷径：只要走完前两段（stage = 2）即可直接吞并，
+		# 省掉第三段那两年。其余普通藩属不受此限，仍按旧例。
+		OR = {
+			AND = {
+				OR = {
+					is_subject_type = duhufu
+					is_subject_type = xuanweisi
+					is_subject_type = xunjiansi
+					is_subject_type = tuozhisi
+				}
+				var:aosong_gtgl_stage = 2
+			}
+			NOR = {
+				is_subject_type = duhufu
+				is_subject_type = xuanweisi
+				is_subject_type = xunjiansi
+				is_subject_type = tuozhisi
+			}
+		}
+	}
+		enabled = {
+			at_war = no
+			# 属国须还算恭顺，否则朝廷不许擅并
+			subject_loyalty >= MIN_SUBJECT_LOYALTY_FOR_ACTION
+			liberty_desire < MAX_SUBJECT_LIBERTY_DESIRE_FOR_ACTION
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			annex_country = {
+				country = scope:recipient
+				reason = Diplomatic
+			}
+			add_prestige = prestige_weak_bonus
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = opinion_aosong_annexed_by_colony
+			}
+		}
+		# 吞并之后，天子威望亦有增益（南天朝益广）。
+		# 若执行者就是天子本人，则上面 scope:actor 那份威望已足，不再重复计给。
+		if = {
+			limit = {
+				country_exists = c:GSG
+				scope:actor = {
+					NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+				}
+			}
+			c:GSG = {
+				add_prestige = prestige_mild_bonus
+			}
+		}
+		custom_tooltip = aosong_annex_nan_tributary_effect_tt
+	}
+
+	reject_effect = {
+		scope:recipient = {
+			add_liberty_desire = 10
+		}
+	}
+
+	ai_will_do = {
+		add = -10
+	}
+}
+
+promote_member_to_nan_governor = {
+	category = CATEGORY_CHINA_ACTIONS
+	type = diplomacy
+
+	ai_tick = never
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = {
+			is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		}
+	}
+
+	# 【门控下放】「须有可封疆之制」由 potential 挪到 allow：
+	#   留在 potential 的话，未颁「典制册封」时整个「天命行动」类目会凭空消失，
+	#   玩家只会以为「没做这个功能」。放进 allow 则按钮仍在、灰掉并写明缺什么。
+	allow = {
+		international_organization:southern_middle_kingdom = {
+			var:celestial_authority > 5
+			# 名额回归原版之制：3 名；颁「扩疆天下」(nan_expand_the_tianxia_policy) 则 4 名。
+			# （此前写死 < 4，未颁律也能一口气封满 4 人，是以「巡抚变多这么多」）
+			trigger_if = {
+				limit = {
+					international_organization_has_policy = policy:nan_expand_the_tianxia_policy
+				}
+				var:num_of_nan_governors < 4
+			}
+			trigger_else = {
+				var:num_of_nan_governors < 3
+			}
+		}
+		# 须先颁「典制册封」之律（nan_codified_cefeng_tizhi_policy 授予此权）
+		scope:actor = {
+			modifier:may_convert_vassals_to_nan_governors = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		# 玩家最容易卡在这一步：南天朝刚立时只有天子自己一个成员，
+		# 没有可封的对象，类目就不显示，看上去像「没有这个按钮」。
+		# 故显式给出原因提示。
+		none_available_msg_key = "aosong_promote_nan_governor_none"
+		column = {
+			data = name
+		}
+		visible = {
+			is_member_of_international_organization = international_organization:southern_middle_kingdom
+			international_organization:southern_middle_kingdom = {
+				NOT = {
+					country_has_special_status = {
+						type = special_status:aosong_nan_governor
+						country = root
+					}
+				}
+			}
+		}
+		enabled = {
+			opinion = {
+				target = scope:actor
+				value > 0
+			}
+		}
+	}
+
+	effect = {
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = opinion_aosong_elevated_to_nan_governor
+			}
+		}
+		scope:actor = {
+			add_prestige = prestige_mild_penalty
+		}
+		change_nan_celestial_authority = { value = celestial_authority_weak_penalty }
+		international_organization:southern_middle_kingdom = {
+			international_organization_add_special_status = {
+				type = special_status:aosong_nan_governor
+				country = scope:recipient
+			}
+		}
+	}
+	ai_will_do = {
+	}
+}
+
+demote_nan_governor_to_tributary = {
+	category = CATEGORY_CHINA_ACTIONS
+	type = diplomacy
+
+	ai_tick = never
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = {
+			is_leader_of_international_organization = international_organization:southern_middle_kingdom
+		}
+	}
+
+	# 同册封：门控下放到 allow，保证「天命行动」类目始终可见。
+	allow = {
+		international_organization:southern_middle_kingdom = {
+			var:celestial_authority > 5
+		}
+		scope:actor = {
+			modifier:may_convert_vassals_to_nan_governors = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		none_available_msg_key = "aosong_demote_nan_governor_none"
+		column = {
+			data = name
+		}
+		visible = {
+			is_member_of_international_organization = international_organization:southern_middle_kingdom
+			international_organization:southern_middle_kingdom = {
+				country_has_special_status = {
+					type = special_status:aosong_nan_governor
+					country = root
+				}
+			}
+		}
+		enabled = {
+			always = yes
+		}
+	}
+
+	effect = {
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = opinion_aosong_demoted_to_member
+			}
+		}
+		scope:actor = {
+			add_prestige = prestige_mild_penalty
+		}
+		change_nan_celestial_authority = { value = celestial_authority_weak_penalty }
+		international_organization:southern_middle_kingdom = {
+			international_organization_remove_special_status = {
+				type = special_status:aosong_nan_governor
+				country = scope:recipient
+			}
+		}
+	}
+	ai_will_do = {
+	}
+}
+
+aosong_demand_nan_tribute = {
+	type = subject
+	category = CATEGORY_SUBJECT_ACTIONS
+
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+	}
+
+	allow = {
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		interaction_source_list = {
+			scope:actor = {
+				every_subject = {
+					add_to_list = source
+				}
+			}
+		}
+		target_flag = recipient
+		name = "choose_country"
+		column = {
+			data = name
+		}
+		visible = {
+			is_member_of_international_organization = international_organization:southern_middle_kingdom
+		}
+		enabled = {
+			gold >= {
+				value = monthly_income_trade_and_tax
+			}
+			opinion = {
+				target = scope:actor
+				value > 0
+			}
+			subject_loyalty >= MIN_SUBJECT_LOYALTY_FOR_ACTION
+			liberty_desire < MAX_SUBJECT_LIBERTY_DESIRE_FOR_ACTION
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_gold = {
+				value = scope:recipient.monthly_income_trade_and_tax
+				multiply = 2
+			}
+			add_prestige = prestige_weak_bonus
+		}
+		scope:recipient = {
+			add_gold = {
+				value = scope:recipient.monthly_income_trade_and_tax
+				multiply = -2
+			}
+			add_liberty_desire = 10
+		}
+		custom_tooltip = aosong_demand_nan_tribute_effect_tt
+	}
+
+	ai_will_do = {
+		add = -10
+	}
+}

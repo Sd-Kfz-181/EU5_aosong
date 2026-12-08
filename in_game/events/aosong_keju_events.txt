@@ -1,0 +1,99 @@
+﻿# ============================================================
+# 南天朝科举事件（克隆原版 imperial_examination_events.1）
+#   原版在 action conduct_keju_examination 里按 tag = CHI 抽刘基、于谦等历史人物，
+#   澳宋无涉，故只保留「通用取士」一条，改由 aosong_conduct_nan_keju 触发。
+# ============================================================
+namespace = aosong_keju_events
+
+aosong_keju_events.1 = {	#南天朝科举取士：进士及第
+	type = country_event
+	title = aosong_keju_events.1.title
+	desc = aosong_keju_events.1.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:nobles_estate background = estate_type:nobles_estate }
+		create_character = {
+			estate = estate_type:peasants_estate
+			adm = { 
+				value = { 30 60 } 
+				add = {
+					value = root.average_country_literacy
+					divide = 4
+				}
+				if = {
+					limit = {
+						exists = international_organization:southern_middle_kingdom.leader_country
+						international_organization:southern_middle_kingdom.leader_country = root
+						international_organization:southern_middle_kingdom = { 
+							international_organization_has_policy = policy:nan_new_keju_formats_policy 
+						}
+					}
+					add = { value = 10 }
+				}
+				if = {
+					limit = {
+						has_country_modifier = strengthened_ministry_of_personnel
+					}
+					add = { value = 10 }
+				}
+				max = 100
+			}
+			dip = { 
+				value = { 30 60 } 
+				add = {
+					value = root.average_country_literacy
+					divide = 4
+				}
+				if = {
+					limit = {
+						exists = international_organization:southern_middle_kingdom.leader_country
+						international_organization:southern_middle_kingdom.leader_country = root
+						international_organization:southern_middle_kingdom = { 
+							international_organization_has_policy = policy:nan_new_keju_formats_policy 
+						}
+					}
+					add = { value = 10 }
+					if = {
+						limit = {
+							has_country_modifier = strengthened_ministry_of_personnel
+						}
+						add = { value = 10 }
+					}
+				}
+				max = 100
+			}
+			mil = { 
+				value = { 30 60 } 
+				add = {
+					value = root.average_country_literacy
+					divide = 4
+				}
+				if = {
+					limit = {
+						exists = international_organization:southern_middle_kingdom.leader_country
+						international_organization:southern_middle_kingdom.leader_country = root
+						international_organization:southern_middle_kingdom = { 
+							international_organization_has_policy = policy:nan_new_keju_formats_policy 
+						}
+					}
+					add = { value = 10 }
+				}
+				if = {
+					limit = {
+						has_country_modifier = strengthened_ministry_of_personnel
+					}
+					add = { value = 10 }
+				}
+				max = 100
+			}
+			save_scope_as = target_character
+		}
+	}
+
+	option = { name = aosong_keju_events.1.a }
+}

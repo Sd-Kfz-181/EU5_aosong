@@ -1,0 +1,565 @@
+
+#时代1
+#重修圣济总录
+shengjizonglu_advance = {
+	age = age_1_traditions
+	icon = kor_court_poetry
+	potential = {
+		has_or_had_tag = GSG
+	}
+	
+	global_life_expectancy = 5
+	global_disease_resistance = 0.10
+	
+	requires = apothecary_advance
+}
+#华夏正朔
+huaxiazhengshuo_advance = {
+	age = age_1_traditions
+	icon = tributary_system
+	potential = {
+		has_or_had_tag = GSG
+	}
+	
+	global_crown_estate_power = 0.15
+	diplomatic_reputation = 1
+	
+	requires = cultural_acceptance_advance
+}
+#火器的发明者
+huoqidefamingzhe_advance  = {
+	age = age_1_traditions
+	potential = {
+		has_or_had_tag = GSG
+	}
+	requires = metallurgy
+	unlock_building = hand_cannon_guild
+    global_firearms_output_modifier = 0.33
+}
+#宋瓷
+songci_advance = {
+	age = age_1_traditions
+	
+	potential = {
+		
+		has_or_had_tag = GSG
+	}
+	
+	unlock_building = porcelain_guild
+	global_porcelain_output_modifier = 0.10
+	requires = talented_traders
+}
+
+#漆器发展的新高峰
+qiqifazhandexingaofeng_advance = {
+	age = age_1_traditions
+	
+	potential = {
+		
+		has_or_had_tag = GSG
+	}
+	
+	unlock_building = lacquerware_guild
+	global_lacquerware_output_modifier = 0.10
+	requires = ledgers_double_checking
+}
+#百战的水师
+baizhandeshuishi_advance = {
+	age = age_1_traditions
+	icon = cha_towers_on_water
+	potential = {
+		has_or_had_tag = GSG
+	}
+	global_maritime_presence_modifier = 0.2
+	naval_range_modifier = 0.2
+	naval_morale_modifier = 0.2
+	
+	requires = huaxiazhengshuo_advance
+}
+#外交的教训
+waijiaodejiaoxun_advance = {
+	age = age_1_traditions
+	icon = cba_lineage_of_taira
+	potential = {
+		has_or_had_tag = GSG
+	}
+	diplomatic_range_modifier = 0.2
+	trade_range_modifier = 0.25
+	requires = chancery_advance
+}
+ #活字印刷术
+huoziyinshuashu_advance = { 
+	age = age_1_traditions
+	icon = kor_metal_movable_type
+	potential = {
+		has_or_had_tag = GSG
+	}
+	global_monthly_literacy = 0.01
+        cultural_tradition_modifier = 0.2
+        cultural_influence_modifier = 0.2
+	requires = scriptorium_advance 
+}
+#广布王化
+guangbuwanghua_advance = { 
+	age = age_1_traditions 
+	icon = dai_thuan_thien
+	potential = {
+		has_or_had_tag = GSG
+	}
+	unlock_building = huangcheng
+	global_pop_conversion_speed_modifier = 0.2
+	global_pop_assimilation_speed_modifier = 0.2
+	requires = organized_religion
+}
+#地方治理
+difangzhili_advance = { 
+	age = age_1_traditions
+	icon = tusi_titles
+	potential = {
+		
+		has_or_had_tag = GSG
+	}
+	
+	unlock_building = anfusi
+	unlock_building = yanhaizhizhisi
+	unlock_building = yamen
+	unlock_building = gongsuo
+	free_building_levels = 5
+	num_local_governors = 2
+	num_naval_governors = 2
+	requires = guangbuwanghua_advance
+}
+#时代2
+#伏波新军
+fuboxinjun_advance = {
+	age = age_2_renaissance
+	icon = jurchen_honor
+	requires = land_morale_recovery_renaissance_advance
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+	land_morale_modifier = 0.15
+	military_tactics = 0.1 
+	discipline = 0.05 
+	train_general_ability = 0.15
+}
+#大海军的野心
+dahaijundeyexin_advance = {
+	age = age_2_renaissance
+	icon = por_bombardeiros
+	requires = protected_harbor_advance
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+	naval_morale_modifier = 0.15
+	monthly_navy_tradition = 0.1
+	train_admiral_ability = 0.15
+}
+#编户齐民
+bianhuqimin_advance = {
+	age = age_2_renaissance
+	icon = dai_don_dien
+	requires = bureaucracy_law_advance
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+	global_integration_speed_modifier = 0.20
+}
+#四夷宾服
+siyibinfu_advance = {
+	age = age_2_renaissance
+	icon = dai_thuan_thien
+	requires = fuboxinjun_advance
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+	diplomatic_reputation = 1
+	unlock_casus_belli = cb_GSG_nanyang
+}
+#率土之滨，莫非王臣
+shuaituzhibing_advance = {
+	age = age_2_renaissance
+	icon = middle_kingdom
+	requires = fuboxinjun_advance
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+	subject_opinions = 10
+	unlock_casus_belli = cb_GSG_chengfu
+}
+#时代3地理大发现
+#军制调整
+junzhitiaozheng_advance = {
+	age = age_3_discovery
+	icon = a_dynamic_society
+	requires = correct_box_advance_discovery
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+	discipline = 0.05
+}
+#南洋贸易的主导者
+nanyangmaoyidezhudaozhe_advance = {
+	age = age_3_discovery
+	icon = dai_trade_advance
+	requires = costal_trade_routes_advance
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+	merchant_power_from_maritime_modifier = 0.2
+	trade_income = 0.25
+	global_merchant_capacity_modifier = 0.1
+	trade_sea_efficiency = 0.1
+}
+#海不扬波
+haibuyangbo_advance = {
+	age = age_3_discovery
+	icon = grand_military_parades
+	requires = nanyangmaoyidezhudaozhe_advance
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+	anti_piracy_warfare_modifier = 0.1
+	navy_movement_speed = 0.1
+	unlock_casus_belli = cb_GSG_dayang
+}
+#普天之下莫非王土
+putianzhixia_advance = {
+	age = age_3_discovery
+	icon = middle_kingdom
+	requires = nanyangmaoyidezhudaozhe_advance
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+	antagonism_taking_land_giving_modifier = -0.05
+	unlock_casus_belli = cb_GSG_zhengfu
+}
+#特殊兵种
+#时代1
+#饶野游骑
+raoyeyouqi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_1_traditions
+	requires = horse_riding_advance
+	unlock_unit = a_GSG_raoyeyouqi
+}
+#具装甲骑
+juzhuangjiaqi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_1_traditions
+	requires = raoyeyouqi_advance
+	unlock_unit = a_GSG_juzhuangjiaqi
+}
+#布人甲士
+burenjiashi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_1_traditions
+	requires = iron_working
+	unlock_unit = a_GSG_burenjiashi
+}
+#神臂弩士
+shenbinushi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_1_traditions
+	requires = burenjiashi_advance
+	unlock_unit = a_GSG_shenbinushi
+}
+
+#突火枪手
+tuhuoqiangshou_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_1_traditions
+	requires = huoqidefamingzhe_advance
+	unlock_unit = a_GSG_tuhuoqiangshou
+}
+#时代2文艺复兴
+#改进饶野游骑
+gaijinraoyeyouqi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_2_renaissance
+	requires = correct_box_advance_renaissance
+	unlock_unit = a_GSG_gaijinraoyeyouqi
+}
+#改进具装甲骑
+gaijinjuzhuangjiaqi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_2_renaissance
+	requires = gaijinraoyeyouqi_advance
+	unlock_unit = a_GSG_gaijinjuzhuangjiaqi
+}
+#改进布人甲士
+gaijinburenjiashi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_2_renaissance
+	requires = armory_advance
+	unlock_unit = a_GSG_gaijinburenjiashi
+}
+#神臂连弩士
+shenbiliannushi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_2_renaissance
+	requires = armory_advance
+	unlock_unit = a_GSG_shenbiliannushi
+}
+
+#火门铳手
+huomenchongshou_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_2_renaissance
+	requires = unlock_handgonners_advance
+	unlock_unit = a_GSG_huomenchongshou
+}
+#时代3地理大发现
+#火绳手铳甲骑
+huoshenghuochongjiaqi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_3_discovery
+	requires = training_fields_advance
+	unlock_unit = a_GSG_huoshenghuochongjiaqi
+}
+
+
+#火绳马铳游骑
+huoshengmachongyouqi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_3_discovery
+	requires = training_fields_advance
+	unlock_unit = a_GSG_huoshengmachongyouqi
+}
+#火绳铳手
+huoshengchongshou_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_3_discovery
+	requires = unlock_early_arquebusiers_advance
+	unlock_unit = a_GSG_huoshengchongshou
+}
+#时代4宗教改革
+#燧发铳骑兵
+suifachongqibing_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_4_reformation
+	requires = barracks_advance
+	unlock_unit = a_GSG_suifachongqibing
+}
+
+
+#燧发铳轻骑
+suifachongqingqi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_4_reformation
+	requires = flintlock_gun
+	unlock_unit = a_GSG_suifachongqingqi
+}
+#燧发铳手
+suifachongshou_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_4_reformation
+	requires = unlock_arquebusiers_advance
+	unlock_unit = a_GSG_suifachongshou
+}
+#时代5专制
+#滑膛铳骑兵
+huatangchongqibing_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_5_absolutism
+	requires = regimental_camp_advance
+	unlock_unit = a_GSG_huatangchongqibing
+}
+
+
+#滑膛铳轻骑
+huatangchongqingqi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_5_absolutism
+	requires = regimental_camp_advance
+	unlock_unit = a_GSG_huatangchongqingqi
+}
+#滑膛铳手
+huatangchongshou_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_5_absolutism
+	requires = unlock_musketeers_advance
+	unlock_unit = a_GSG_huatangchongshou
+}
+#时代6革命
+#线膛铳骑兵
+xiantangchongqibing_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_6_revolutions
+	requires = unlock_cuirassiers_advance
+	unlock_unit = a_GSG_xiantangchongqibing
+}
+
+
+#线膛铳轻骑
+xiantangchongqingqi_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_6_revolutions
+	requires = unlock_light_drgoons_advance
+	unlock_unit = a_GSG_xiantangchongqingqi
+}
+#线膛铳手
+xiantangchongshou_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_6_revolutions
+	requires = conscription_advance
+	unlock_unit = a_GSG_xiantangchongshou
+}
+
+#宋船
+songchuan_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_1_traditions
+	requires = baizhandeshuishi_advance
+	unlock_unit = a_GSG_songchuan
+}
+#遮洋船
+zheyangchuan_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_2_renaissance
+	requires = dock_advance
+	unlock_unit = a_GSG_zheyangchuan
+}
+#纵帆遮洋船
+zongfanzheyangchuan_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_3_discovery
+	requires = nanyangmaoyidezhudaozhe_advance
+	unlock_unit = a_GSG_zongfanzheyangchuan
+}
+#南洋纵帆船
+nanyangzheyangchuan_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_4_reformation
+	requires = shipyard_advance
+	unlock_unit = a_GSG_nanyangzheyangchuan
+}
+#南洋闸船
+nanyangzhachuan_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_5_absolutism
+	requires = grand_shipyard_advance
+	unlock_unit = a_GSG_nanyangzhachuan
+}
+#南洋飞剪船
+nanyangfeijianchuan_advance = {
+	potential = { has_or_had_tag = GSG }
+	age = age_6_revolutions
+	requires = naval_base_advance
+	unlock_unit = a_GSG_nanyangfeijianchuan
+}
+
+############################
+# 澳宋新增（2026-09-23）
+# 补「宗教改革 / 专制 / 革命」三个时代的非兵种内容
+# 图标：gfx/interface/advance/<进阶id>.dds（金色汉字，本 mod 自制）
+############################
+
+#时代4宗教改革
+#格致院
+aosong_gezhiyuan_advance = {
+	age = age_4_reformation
+	potential = { has_or_had_tag = GSG }
+	requires = nanyangmaoyidezhudaozhe_advance
+	ai_weight = { add = 3 }
+
+	research_speed_modifier = 0.10
+	global_max_literacy = 5
+}
+#市舶新制
+aosong_shibosi_advance = {
+	age = age_4_reformation
+	potential = { has_or_had_tag = GSG }
+	requires = haibuyangbo_advance
+	ai_weight = { add = 3 }
+
+	merchant_power_from_maritime_modifier = 0.15
+	global_merchant_capacity_modifier = 0.10
+	trade_sea_efficiency = 0.10
+}
+#经略海外
+aosong_jinglvehaiwai_advance = {
+	age = age_4_reformation
+	potential = { has_or_had_tag = GSG }
+	requires = putianzhixia_advance
+	ai_weight = { add = 3 }
+
+	global_integration_speed_modifier = 0.20
+	global_pop_assimilation_speed_modifier = 0.15
+	subject_opinions = 10
+}
+
+#时代5专制
+#考成法
+aosong_kaochengfa_advance = {
+	age = age_5_absolutism
+	potential = { has_or_had_tag = GSG }
+	requires = aosong_gezhiyuan_advance
+	ai_weight = { add = 3 }
+
+	country_cabinet_efficiency = 0.10
+	global_crown_estate_power = 0.10
+}
+#牧政新章
+aosong_muzheng_advance = {
+	age = age_5_absolutism
+	potential = { has_or_had_tag = GSG }
+	requires = aosong_jinglvehaiwai_advance
+	ai_weight = { add = 3 }
+
+	global_wool_output_modifier = 0.25
+	global_livestock_output_modifier = 0.20
+}
+#军器监新制
+aosong_huoqiju_advance = {
+	age = age_5_absolutism
+	potential = { has_or_had_tag = GSG }
+	requires = huatangchongshou_advance
+	ai_weight = { add = 2 }
+
+	global_firearms_output_modifier = 0.25
+	global_iron_output_modifier = 0.20
+	discipline = 0.05
+}
+
+#时代6革命
+#实学昌明
+aosong_shixue_advance = {
+	age = age_6_revolutions
+	potential = { has_or_had_tag = GSG }
+	requires = aosong_kaochengfa_advance
+	ai_weight = { add = 3 }
+
+	research_speed_modifier = 0.15
+	global_max_literacy = 10
+}
+#矿政大兴
+aosong_kuangzheng_advance = {
+	age = age_6_revolutions
+	potential = { has_or_had_tag = GSG }
+	requires = aosong_muzheng_advance
+	ai_weight = { add = 3 }
+
+	global_iron_output_modifier = 0.50
+	global_production_efficiency = medium_production_efficiency_bonus
+}
+#新军编练
+aosong_xinjun_advance = {
+	age = age_6_revolutions
+	potential = { has_or_had_tag = GSG }
+	requires = xiantangchongshou_advance
+	ai_weight = { add = 2 }
+
+	discipline = 0.05
+	land_morale_modifier = 0.10
+	monthly_army_tradition = 0.05
+}

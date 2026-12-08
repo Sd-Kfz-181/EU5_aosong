@@ -1,0 +1,684 @@
+﻿###############################################################
+# 大宋思潮追赶（泰西新学）—— 一门思潮一个事件
+#
+# 【本版改动】由「一个事件管 18 门」拆成「一门一个事件」（共 15 个）。
+#
+# 旧 bug：option 里的守卫比 trigger 弱，导致一次灌满 18 门。
+#   旧 trigger 是 18 个 AND 的 OR —— 任意一门满足即弹窗；
+#   旧 option 里 18 个 if 却只重判了两条：NOT has_embraced + 国都进度 < 100。
+#   → 其余 17 门虽根本没出现（has_spawned = no），
+#     但「未接纳」为真、「国都进度 0 < 100」为真，于是全部通过。
+#   根因：**option 的守卫比 trigger 弱，两者一旦失配就出这种事**。
+#
+# 新写法：一门思潮 = 一个事件，各自带完整四段判定，option 只剩一句加进度，
+#         无从失配。也因此才敢加 fire_only_once = yes
+#         （原来不敢加：一加，后面 14 门就永远拿不到了）。
+#
+# 【覆盖范围】age_1 的封建制度 / 律法主义 / 任人唯贤，大宋开局已接纳，不写。
+#             余 15 门（age_2 ~ age_6）各一事件，编号 .1 ~ .15。
+#
+# 【判定四段】① 大宋尚未接纳 ② 国都进度 < 100（防重复）
+#             ③ institution:X = { has_spawned = yes }（官方判定：已在世界出现）
+#             ④ 且出现在宋境之外（any_location_in_the_world +
+#                NOT owner ?= { has_or_had_tag = GSG }）
+#   顺序按「便宜→昂贵」：③④ 为假时不会去跑 ④ 的全球地点遍历；
+#   国都到 100 后 ② 永假 → 昂贵遍历每门思潮全局最多跑一次。
+#
+# 【变身 CHI 兼容 · aosong_tag_chi_gate】（2026-10-05）
+#   大宋入主中原后 tag 会由 GSG 变 CHI，故凡判「是不是大宋」的地方都不能只写
+#   tag = GSG，一律改写成：
+#       OR = {
+#           tag = GSG
+#           AND = {
+#               tag = CHI
+#               has_or_had_tag = GSG
+#           }
+#       }
+#   AND 里的 has_or_had_tag 用来挡住原版大明（也是 CHI，但没有 GSG 前身）。
+#   ⛔ `AND = { tag = CHI  has_or_had_tag = GSG }` 这种**单行**写法原版 0 用例，
+#      一律展开多行。
+#   ④ 的「宋境」判定改用 has_or_had_tag 而非 tag —— 否则变身后本国国土会被
+#      当成「境外」，第 ④ 段恒真、白跑全球遍历。
+#   两处都要改：**事件 trigger** 与 **on_action 的窄条件闸门**（只改前者的话，
+#   变身后脉冲根本不触发，事件照样弹不出来）。
+#
+# 【为什么用定时脉冲】EU5 没有「思潮生成」类 on_action 或事件（已三重复核，
+#   含 binaries/eu5.exe 字符串扫描），只能轮询；monthly 已是理论上限
+#   ——思潮生成本身就是按月掷骰，见 interfaces_l_english.yml 的
+#     INSTITUTION_POSSIBILITY「each month」。
+#   挂载见 common/on_action/AOSONG_institutions.txt。
+#
+# 本文件由 .workbuddy/gen_r21_institutions.py 生成。
+###############################################################
+
+namespace = aosong_institutions
+
+# ============================================================
+# 01 · 文艺复兴（renaissance）
+# ============================================================
+aosong_institutions.1 = {
+	type = country_event
+	title = aosong_institutions.1.title
+	desc = aosong_institutions.1.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/renaissance.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:renaissance }
+		capital = { institution_progress:renaissance < 100 }
+		institution:renaissance = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:renaissance > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.1.a
+		capital = {
+			change_institution_progress = { type = institution:renaissance value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 02 · 银行系统（banking）
+# ============================================================
+aosong_institutions.2 = {
+	type = country_event
+	title = aosong_institutions.2.title
+	desc = aosong_institutions.2.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/banking.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:banking }
+		capital = { institution_progress:banking < 100 }
+		institution:banking = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:banking > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.2.a
+		capital = {
+			change_institution_progress = { type = institution:banking value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 03 · 职业军队（professional_armies）
+# ============================================================
+aosong_institutions.3 = {
+	type = country_event
+	title = aosong_institutions.3.title
+	desc = aosong_institutions.3.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/professional_armies.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:professional_armies }
+		capital = { institution_progress:professional_armies < 100 }
+		institution:professional_armies = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:professional_armies > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.3.a
+		capital = {
+			change_institution_progress = { type = institution:professional_armies value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 04 · 发现新大陆（new_world）
+# ============================================================
+aosong_institutions.4 = {
+	type = country_event
+	title = aosong_institutions.4.title
+	desc = aosong_institutions.4.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/new_world.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:new_world }
+		capital = { institution_progress:new_world < 100 }
+		institution:new_world = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:new_world > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.4.a
+		capital = {
+			change_institution_progress = { type = institution:new_world value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 05 · 印刷机应用（printing_press）
+# ============================================================
+aosong_institutions.5 = {
+	type = country_event
+	title = aosong_institutions.5.title
+	desc = aosong_institutions.5.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/printing_press.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:printing_press }
+		capital = { institution_progress:printing_press < 100 }
+		institution:printing_press = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:printing_press > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.5.a
+		capital = {
+			change_institution_progress = { type = institution:printing_press value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 06 · 枪刺与射击（pike_and_shot）
+# ============================================================
+aosong_institutions.6 = {
+	type = country_event
+	title = aosong_institutions.6.title
+	desc = aosong_institutions.6.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/pike_and_shot.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:pike_and_shot }
+		capital = { institution_progress:pike_and_shot < 100 }
+		institution:pike_and_shot = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:pike_and_shot > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.6.a
+		capital = {
+			change_institution_progress = { type = institution:pike_and_shot value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 07 · 认信主义（confessionalism）
+# ============================================================
+aosong_institutions.7 = {
+	type = country_event
+	title = aosong_institutions.7.title
+	desc = aosong_institutions.7.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/confessionalism.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:confessionalism }
+		capital = { institution_progress:confessionalism < 100 }
+		institution:confessionalism = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:confessionalism > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.7.a
+		capital = {
+			change_institution_progress = { type = institution:confessionalism value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 08 · 全球贸易（global_trade）
+# ============================================================
+aosong_institutions.8 = {
+	type = country_event
+	title = aosong_institutions.8.title
+	desc = aosong_institutions.8.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/global_trade.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:global_trade }
+		capital = { institution_progress:global_trade < 100 }
+		institution:global_trade = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:global_trade > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.8.a
+		capital = {
+			change_institution_progress = { type = institution:global_trade value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 09 · 炮兵应用（artillery_institution）
+# ============================================================
+aosong_institutions.9 = {
+	type = country_event
+	title = aosong_institutions.9.title
+	desc = aosong_institutions.9.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/artillery_institution.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:artillery_institution }
+		capital = { institution_progress:artillery_institution < 100 }
+		institution:artillery_institution = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:artillery_institution > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.9.a
+		capital = {
+			change_institution_progress = { type = institution:artillery_institution value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 10 · 工场生产（manufactories）
+# ============================================================
+aosong_institutions.10 = {
+	type = country_event
+	title = aosong_institutions.10.title
+	desc = aosong_institutions.10.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/manufactories.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:manufactories }
+		capital = { institution_progress:manufactories < 100 }
+		institution:manufactories = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:manufactories > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.10.a
+		capital = {
+			change_institution_progress = { type = institution:manufactories value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 11 · 科学革命（scientific_revolution）
+# ============================================================
+aosong_institutions.11 = {
+	type = country_event
+	title = aosong_institutions.11.title
+	desc = aosong_institutions.11.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/scientific_revolution.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:scientific_revolution }
+		capital = { institution_progress:scientific_revolution < 100 }
+		institution:scientific_revolution = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:scientific_revolution > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.11.a
+		capital = {
+			change_institution_progress = { type = institution:scientific_revolution value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 12 · 军事革命（military_revolution）
+# ============================================================
+aosong_institutions.12 = {
+	type = country_event
+	title = aosong_institutions.12.title
+	desc = aosong_institutions.12.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/military_revolution.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:military_revolution }
+		capital = { institution_progress:military_revolution < 100 }
+		institution:military_revolution = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:military_revolution > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.12.a
+		capital = {
+			change_institution_progress = { type = institution:military_revolution value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 13 · 启蒙运动（enlightenment）
+# ============================================================
+aosong_institutions.13 = {
+	type = country_event
+	title = aosong_institutions.13.title
+	desc = aosong_institutions.13.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/enlightenment.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:enlightenment }
+		capital = { institution_progress:enlightenment < 100 }
+		institution:enlightenment = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:enlightenment > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.13.a
+		capital = {
+			change_institution_progress = { type = institution:enlightenment value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 14 · 工业革命（industrialization）
+# ============================================================
+aosong_institutions.14 = {
+	type = country_event
+	title = aosong_institutions.14.title
+	desc = aosong_institutions.14.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/industrialization.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:industrialization }
+		capital = { institution_progress:industrialization < 100 }
+		institution:industrialization = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:industrialization > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.14.a
+		capital = {
+			change_institution_progress = { type = institution:industrialization value = 100 }
+		}
+	}
+}
+
+# ============================================================
+# 15 · 全民动员（levee_en_masse）
+# ============================================================
+aosong_institutions.15 = {
+	type = country_event
+	title = aosong_institutions.15.title
+	desc = aosong_institutions.15.desc
+	outcome = neutral
+	image = "gfx/interface/illustrations/institutions/levee_en_masse.dds"
+
+	# 一门思潮一个事件，故可以安全地只触发一次
+	fire_only_once = yes
+
+	trigger = {
+		# aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；AND 里的 has_or_had_tag 挡住原版大明误触发
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		capital = { has_owner = yes }
+		NOT = { has_embraced_institution = institution:levee_en_masse }
+		capital = { institution_progress:levee_en_masse < 100 }
+		institution:levee_en_masse = { has_spawned = yes }
+		any_location_in_the_world = {
+			institution_progress:levee_en_masse > 0
+			has_owner = yes
+			# aosong_tag_chi_gate —— 宋境判定改用 has_or_had_tag：变身 CHI 后仍算宋境，否则宋境会被误判成境外
+			NOT = { owner ?= { has_or_had_tag = GSG } }
+		}
+	}
+
+	option = {
+		name = aosong_institutions.15.a
+		capital = {
+			change_institution_progress = { type = institution:levee_en_masse value = 100 }
+		}
+	}
+}

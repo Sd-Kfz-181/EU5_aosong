@@ -1,0 +1,600 @@
+﻿namespace = aosong_artworks
+
+# ============================================================================
+# 澳宋·艺文之作
+#
+# 这些事件**不绑定也不改动任何既有事件**，只负责「生出一件作品」：
+#   immediate 先造一个对应门类的艺术家，
+#   甲案 = 命其造作（花钱 + create_art，作品具名且给定品质）
+#   乙案 = 嫌其费，作罢（不花钱、不勉强，只失一次扬名之机）
+#
+# 作品类型定义在 in_game/common/artist_work/AOSONG_works.txt，
+# 类型与承造门类必须严格对应（regalia→metalsmith、chronicle→writer 等），
+# 对不上则 create_art 静默失败。
+#
+# create_art 的 quality 是**实例品质**（0~100），与类型的 woa_type_worth 是两回事：
+#   价值（能卖多少）由类型定，品质（好不好）由这里定。
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# 一、《崖山流亡录》
+# 原先是开局直接在 main_menu/setup/start/GSG_art.txt 里摆好的成品；
+# 现改为由朝廷命人修撰 —— 开国第一信史得是自己写出来的才有分量。
+# ---------------------------------------------------------------------------
+aosong_artworks.1 = { # 修《崖山流亡录》
+	type = country_event
+	title = aosong_artworks.1.title
+	desc = aosong_artworks.1.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1338.1.1
+		to = 1375.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1338.1.1
+		current_date < 1375.1.1
+		has_ruler = yes
+		NOT = { exists = work_of_art:yaishan_exile_record }
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+		create_character = {
+			age = { 35 60 }
+			trait_category = artist
+			artist = writer
+			random_estate_type_trigger = {
+				root = { estate_type_allowed_in_cabinet = { estate_type = prev } }
+			}
+			create_in_limbo = yes
+			save_scope_as = target_character
+		}
+	}
+
+	option = { # 命史官修撰，以备国史
+		name = aosong_artworks.1.a
+		historical_option = yes
+		change_gold_effect = { scale = -3 }
+		capital ?= {
+			create_art = {
+				type = work_of_art_type:chronicle
+				artist = scope:target_character
+				key = yaishan_exile_record
+				quality = 77
+			}
+		}
+		add_legitimacy = legitimacy_mild_bonus
+		add_cultural_tradition = cultural_tradition_weak_bonus
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = { # 国用未足，史事且待来日
+		name = aosong_artworks.1.b
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 二、《海外舆图》
+# ---------------------------------------------------------------------------
+aosong_artworks.2 = { # 绘《海外舆图》
+	type = country_event
+	title = aosong_artworks.2.title
+	desc = aosong_artworks.2.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1342.1.1
+		to = 1520.1.1
+		monthly_chance = 4
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1342.1.1
+		current_date < 1520.1.1
+		has_ruler = yes
+		NOT = { exists = work_of_art:haiwaiyutu_art }
+		num_locations > 20
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+		create_character = {
+			age = { 28 55 }
+			trait_category = artist
+			artist = scientist
+			random_estate_type_trigger = {
+				root = { estate_type_allowed_in_cabinet = { estate_type = prev } }
+			}
+			create_in_limbo = yes
+			save_scope_as = target_character
+		}
+	}
+
+	option = { # 命画院绘为图册，颁之舟师
+		name = aosong_artworks.2.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		capital ?= {
+			create_art = {
+				type = work_of_art_type:haiwaiyutu
+				artist = scope:target_character
+				key = haiwaiyutu_art
+				quality = 70
+			}
+		}
+		add_navy_tradition = navy_tradition_weak_bonus
+		ai_chance = {
+			base = 65
+		}
+	}
+
+	option = { # 一图之费不赀，且罢
+		name = aosong_artworks.2.b
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 三、《瀛涯胜览》
+# ---------------------------------------------------------------------------
+aosong_artworks.3 = { # 著《瀛涯胜览》
+	type = country_event
+	title = aosong_artworks.3.title
+	desc = aosong_artworks.3.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1350.1.1
+		to = 1560.1.1
+		monthly_chance = 4
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1350.1.1
+		current_date < 1560.1.1
+		has_ruler = yes
+		NOT = { exists = work_of_art:yingyashenglan_art }
+		any_owned_location = {
+			is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
+		}
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+		create_character = {
+			age = { 30 58 }
+			trait_category = artist
+			artist = writer
+			random_estate_type_trigger = {
+				root = { estate_type_allowed_in_cabinet = { estate_type = prev } }
+			}
+			create_in_limbo = yes
+			save_scope_as = target_character
+		}
+	}
+
+	option = { # 命其随舶纪行，勒成一书
+		name = aosong_artworks.3.a
+		historical_option = yes
+		change_gold_effect = { scale = -3 }
+		capital ?= {
+			create_art = {
+				type = work_of_art_type:yingyashenglan
+				artist = scope:target_character
+				key = yingyashenglan_art
+				quality = 80
+			}
+		}
+		add_cultural_tradition = cultural_tradition_mild_bonus
+		ai_chance = {
+			base = 65
+		}
+	}
+
+	option = { # 海外荒远，其书无益于国，罢之
+		name = aosong_artworks.3.b
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 四、《书院讲义》
+# ---------------------------------------------------------------------------
+aosong_artworks.4 = { # 刊《书院讲义》
+	type = country_event
+	title = aosong_artworks.4.title
+	desc = aosong_artworks.4.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1344.1.1
+		to = 1500.1.1
+		monthly_chance = 4
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1344.1.1
+		current_date < 1500.1.1
+		has_ruler = yes
+		NOT = { exists = work_of_art:shuyuanjiangyi_art }
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+		create_character = {
+			age = { 32 62 }
+			trait_category = artist
+			artist = philosopher
+			random_estate_type_trigger = {
+				root = { estate_type_allowed_in_cabinet = { estate_type = prev } }
+			}
+			create_in_limbo = yes
+			save_scope_as = target_character
+		}
+	}
+
+	option = { # 命刊讲义，颁于州县学
+		name = aosong_artworks.4.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		capital ?= {
+			create_art = {
+				type = work_of_art_type:shuyuanjiangyi
+				artist = scope:target_character
+				key = shuyuanjiangyi_art
+				quality = 65
+			}
+		}
+		aosong_righteousness_mild_bonus = yes
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = { # 刻书之费不赀，且令各学自抄
+		name = aosong_artworks.4.b
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 五、《海舶图志》
+# ---------------------------------------------------------------------------
+aosong_artworks.5 = { # 纂《海舶图志》
+	type = country_event
+	title = aosong_artworks.5.title
+	desc = aosong_artworks.5.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1352.1.1
+		to = 1560.1.1
+		monthly_chance = 3
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1352.1.1
+		current_date < 1560.1.1
+		has_ruler = yes
+		NOT = { exists = work_of_art:haibotuzhi_art }
+		any_owned_location = { is_coastal = yes }
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+		create_character = {
+			age = { 30 55 }
+			trait_category = artist
+			artist = architect
+			random_estate_type_trigger = {
+				root = { estate_type_allowed_in_cabinet = { estate_type = prev } }
+			}
+			create_in_limbo = yes
+			save_scope_as = target_character
+		}
+	}
+
+	option = { # 命造船之法式绘为一编
+		name = aosong_artworks.5.a
+		historical_option = yes
+		change_gold_effect = { scale = -3 }
+		capital ?= {
+			create_art = {
+				type = work_of_art_type:haibotuzhi
+				artist = scope:target_character
+				key = haibotuzhi_art
+				quality = 72
+			}
+		}
+		add_navy_tradition = navy_tradition_weak_bonus
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 船式藏于工家足矣，不必刊行
+		name = aosong_artworks.5.b
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 六、《番夷志》
+# ---------------------------------------------------------------------------
+aosong_artworks.6 = { # 修《番夷志》
+	type = country_event
+	title = aosong_artworks.6.title
+	desc = aosong_artworks.6.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1348.1.1
+		to = 1560.1.1
+		monthly_chance = 3
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1348.1.1
+		current_date < 1560.1.1
+		has_ruler = yes
+		NOT = { exists = work_of_art:fanyizhi_art }
+	}
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+		create_character = {
+			age = { 30 58 }
+			trait_category = artist
+			artist = writer
+			random_estate_type_trigger = {
+				root = { estate_type_allowed_in_cabinet = { estate_type = prev } }
+			}
+			create_in_limbo = yes
+			save_scope_as = target_character
+		}
+	}
+
+	option = { # 命行人记番国名物道里，勒为一志
+		name = aosong_artworks.6.a
+		historical_option = yes
+		change_gold_effect = { scale = -2 }
+		capital ?= {
+			create_art = {
+				type = work_of_art_type:fanyizhi
+				artist = scope:target_character
+				key = fanyizhi_art
+				quality = 68
+			}
+		}
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 番情无常，不烦纪载
+		name = aosong_artworks.6.b
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 七、《北征赋》
+# ---------------------------------------------------------------------------
+aosong_artworks.7 = { # 作《北征赋》
+	type = country_event
+	title = aosong_artworks.7.title
+	desc = aosong_artworks.7.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	dynamic_historical_event = {
+		tag = GSG
+		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
+		tag = CHI
+		from = 1340.1.1
+		to = 1650.1.1
+		monthly_chance = 3
+	}
+
+	trigger = {
+		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
+		has_or_had_tag = GSG
+		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
+		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
+		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
+		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
+		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
+		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
+		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
+		current_date >= 1340.1.1
+		current_date < 1650.1.1
+		has_ruler = yes
+		NOT = { exists = work_of_art:beizhengfu_art }
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	immediate = {
+		event_illustration_government_estate_effect = yes
+		ruler ?= { save_scope_as = our_ruler }
+		create_character = {
+			age = { 25 55 }
+			trait_category = artist
+			artist = writer
+			random_estate_type_trigger = {
+				root = { estate_type_allowed_in_cabinet = { estate_type = prev } }
+			}
+			create_in_limbo = yes
+			save_scope_as = target_character
+		}
+	}
+
+	option = { # 命词臣作赋，以励恢复之志
+		name = aosong_artworks.7.a
+		historical_option = yes
+		change_gold_effect = { scale = -1 }
+		capital ?= {
+			create_art = {
+				type = work_of_art_type:beizhengfu
+				artist = scope:target_character
+				key = beizhengfu_art
+				quality = 75
+			}
+		}
+		add_legitimacy = legitimacy_mild_bonus
+		add_cultural_tradition = cultural_tradition_weak_bonus
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 空言无补于事，且罢
+		name = aosong_artworks.7.b
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			base = 45
+		}
+	}
+}

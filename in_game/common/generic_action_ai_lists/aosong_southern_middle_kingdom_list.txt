@@ -1,0 +1,30 @@
+﻿# ============================================================
+# 南天朝通用行动的 AI 清单
+#   仿原版 generic_action_ai_lists/middle_kingdom_list.txt：
+#   天子用「遣宝船 / 开科 / 降敕 / 定贡率 / 免贡」，
+#   成员（藩属）用「整饬铨选 / 加强六部」。
+# ============================================================
+southern_middle_kingdom_list = {
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
+	}
+	actions = {
+		aosong_start_nan_voyage
+		aosong_conduct_nan_keju
+		aosong_proclaim_nan_decree
+		aosong_set_nan_tribute_rate
+		aosong_exempt_from_nan_tribute
+	}
+}
+
+southern_middle_kingdom_member_list = {
+	potential = {
+		exists = international_organization:southern_middle_kingdom
+		is_member_of_international_organization = international_organization:southern_middle_kingdom
+	}
+	actions = {
+		aosong_reshape_nan_bureaucracy
+		aosong_strengthen_nan_ministry
+	}
+}

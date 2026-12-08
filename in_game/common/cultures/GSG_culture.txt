@@ -1,0 +1,15 @@
+song_culture = { #song
+	language = song_mandarin_dialect
+
+	color = map_song
+
+	tags = { east_asian_gfx }
+
+	opinions = {
+                mongolian_culture = enemy
+	}
+	culture_groups = {
+		chinese_group
+		confucian_group
+	}
+}
