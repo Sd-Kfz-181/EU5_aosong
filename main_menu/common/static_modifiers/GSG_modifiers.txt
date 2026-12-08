@@ -1,10 +1,19 @@
-﻿xinghengang = {#兴衡港区-大梁
+﻿###############################################################
+# 【2026-11-27 平衡】八港（兴衡/兴安/江州/徐浮/九洲/天门/瑶湾/北滨/溯川）原值：
+#   free_building_levels 250/200/150/100、local_merchant_capacity 25/20/15/10。
+#   原版参照：free_building_levels 由地点等级给（集镇 25 / 城 100 / 大都市 200），
+#   静态修正里通常是 1/2/5；local_merchant_capacity 原版最高 5、中位 2。
+#   现值已越界（大梁这类大都市会变成 200+250=450 个免费建筑位），
+#   现压到 50/40/30/20 与 5/4/3/2，保留「港区繁盛」的手感但不至于双倍于大都市。
+###############################################################
+
+xinghengang = {#兴衡港区-大梁
 	game_data = {
 		category = location
 	}
 	max_ships_built_at_same_time = 2
-	free_building_levels = 250
-	local_merchant_capacity = 25
+	free_building_levels = 50
+	local_merchant_capacity = 5
 	local_port_cost_distance_impact = -0.25
 	local_monthly_development_modifier= 0.25
 }
@@ -12,9 +21,9 @@ xingangang = {#兴安港-兴海
 	game_data = {
 		category = location
 	}
-	free_building_levels = 200
+	free_building_levels = 40
 	max_ships_built_at_same_time = 1
-	local_merchant_capacity = 20
+	local_merchant_capacity = 4
 	local_port_cost_distance_impact = -0.2
 	local_monthly_development_modifier= 0.2
 }
@@ -22,9 +31,9 @@ jiangzhougang = {#江州港-滨岸
 	game_data = {
 		category = location
 	}
-	free_building_levels = 100
+	free_building_levels = 20
 	max_ships_built_at_same_time = 1
-	local_merchant_capacity = 10
+	local_merchant_capacity = 2
 	local_port_cost_distance_impact = -0.1
 	local_monthly_development_modifier =0.1
 }
@@ -32,9 +41,9 @@ xufugang = {#徐浮港-马坎
 	game_data = {
 		category = location
 	}
-	free_building_levels = 100
+	free_building_levels = 20
 	max_ships_built_at_same_time = 1
-	local_merchant_capacity = 10
+	local_merchant_capacity = 2
 	local_port_cost_distance_impact = -0.1
 	local_monthly_development_modifier =0.1
 }
@@ -42,9 +51,9 @@ jiuzhougang = {#九洲港-墨滨
 	game_data = {
 		category = location
 	}
-	free_building_levels = 200
+	free_building_levels = 40
 	max_ships_built_at_same_time = 1
-	local_merchant_capacity = 20
+	local_merchant_capacity = 4
 	local_port_cost_distance_impact = -0.2
 	local_monthly_development_modifier= 0.2
 }
@@ -52,9 +61,9 @@ tianmengang = {#天门港-红原
 	game_data = {
 		category = location
 	}
-	free_building_levels = 150
+	free_building_levels = 30
 	max_ships_built_at_same_time = 1
-	local_merchant_capacity = 15
+	local_merchant_capacity = 3
 	local_port_cost_distance_impact = -0.15
 	local_monthly_development_modifier= 0.15
 }
@@ -62,9 +71,9 @@ yaowangang = {#瑶湾港-望浪
 	game_data = {
 		category = location
 	}
-	free_building_levels = 150
+	free_building_levels = 30
 	max_ships_built_at_same_time = 1
-	local_merchant_capacity = 15
+	local_merchant_capacity = 3
 	local_port_cost_distance_impact = -0.15
 	local_monthly_development_modifier= 0.15
 }
@@ -72,9 +81,9 @@ beibinggangqu = {#北滨港-玄州
 	game_data = {
 		category = location
 	}
-	free_building_levels = 150
+	free_building_levels = 30
 	max_ships_built_at_same_time = 1
-	local_merchant_capacity = 15
+	local_merchant_capacity = 3
 	local_port_cost_distance_impact = -0.15
 	local_monthly_development_modifier= 0.15
 }
@@ -82,9 +91,9 @@ suchuangangqu = {#溯川港-红河谷
 	game_data = {
 		category = location
 	}
-	free_building_levels = 100
+	free_building_levels = 20
 	max_ships_built_at_same_time = 1
-	local_merchant_capacity = 10
+	local_merchant_capacity = 2
 	local_port_cost_distance_impact = -0.1
 	local_monthly_development_modifier= 0.1
 }
@@ -114,7 +123,7 @@ ninghaizuan = {#宁海钻石
 	game_data = {
 		category = location
 	}
-	local_gems_output_modifier = 4
+	local_gems_output_modifier = 2
 }
 
 hanzhoubaiying = {#汉洲白银
@@ -135,5 +144,5 @@ beianconglin = {#北岸丛林
 	game_data = {
 		category = location
 	}
-	local_lumber_output_modifier = 1
+	local_lumber_output_modifier = 0.5
 }

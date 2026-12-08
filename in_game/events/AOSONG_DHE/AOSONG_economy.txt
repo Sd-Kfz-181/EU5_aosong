@@ -160,7 +160,6 @@ aosong_economy.2 = { # 兵士且耕且守
 			years = 20
 			mode = add_and_extend
 		}
-		set_variable = aosong_unlock_gongsuo
 		# 解甲归田：立即获得与常备军等额的人口（入都城）
 		capital ?= {
 			add_pop = {
@@ -179,10 +178,6 @@ aosong_economy.2 = { # 兵士且耕且守
 
 	option = { # 专肄武事，不以耕妨战
 		name = aosong_economy.2.b
-		custom_tooltip = {
-			text = aosong_building_unlocked_later_tt
-			set_variable = aosong_unlock_gongsuo
-		}
 		add_manpower = { value = army_size }
 		custom_tooltip = aosong_economy.2.b_tt
 		add_army_tradition = army_tradition_weak_bonus
@@ -426,8 +421,13 @@ aosong_economy.5 = { # 就该海口修泊造船
 			years = 15
 			mode = add_and_extend
 		}
-		every_pop = {
-			add_pop_satisfaction = pop_satisfaction_weak_bonus
+		# 【2026-12-04】every_pop 会逐 pop 展开 tooltip（本事件 root = 地点），
+		# 收进 hidden_effect，外层另给一句概括。
+		custom_tooltip = aosong_economy.5.a_pop_tt
+		hidden_effect = {
+			every_pop = {
+				add_pop_satisfaction = pop_satisfaction_weak_bonus
+			}
 		}
 		ai_chance = {
 			base = 70

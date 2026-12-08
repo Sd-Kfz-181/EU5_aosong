@@ -12,33 +12,20 @@ aosong_zhaofu_liuwang = {
 		always = yes
 	}
 
-	# 门槛：稳定度须高于 95（国中安定，流民方肯来归）
-	# 次数：总共只能用 5 次（计数器存在国家变量 aosong_zhaofu_used 上）
-	#   var:<名> < 值 的比较写法见 common/building_types/situation_buildings.txt:99-100
-	#   （原版先 has_variable 再比较，这里照抄该结构，避免变量不存在时取值未定义）
+	# 门槛：无（2026-11-27 用户定案，去掉「稳定度 ≥ 60」的硬门槛）
+	# 【2026-11-27 用户改版】无门槛；价改为 5 稳定度 + 5 正统，冷却 5 年；
+	#   效果：本国「全国人口增长 +2%」（翻倍），中原「−0.2%」（v2.1.4 由 −0.4% 减半），各挂一年。
+	#   （2026-11-26 旧版：门槛 60、冷却 3 年、+1% / −0.2%。）
 	allow = {
-		scope:actor = { stability > 95 }
-		custom_tooltip = {
-			text = aosong_zhaofu_liuwang_times_tt
-			scope:actor = {
-				OR = {
-					NOT = { has_variable = aosong_zhaofu_used }
-					AND = {
-						has_variable = aosong_zhaofu_used
-						var:aosong_zhaofu_used < 5
-					}
-				}
-			}
-		}
 	}
 
 	ai_tick = monthly
 	ai_tick_frequency = 4
-	price = price:aosong_nandu_action_price
+	price = price:aosong_zhaofu_price
 
 	cooldown = {
 		type = aosong_zhaofu_liuwang
-		years = 3
+		years = 5
 	}
 
 	select_trigger = {
@@ -56,27 +43,42 @@ aosong_zhaofu_liuwang = {
 
 	effect = {
 		scope:actor = {
-			add_stability = stability_weak_bonus
-			capital = {
-				add_pop = {
-					culture = scope:actor.culture
-					religion = scope:actor.religion
-					type = pop_type:peasants
-					size = 5          # 1 pop_size = 1000 人 → 5000 人
-				}
-			}
-			# 计数：先确保变量存在，再累加
-			# 原版 change_variable 用例见 common/building_types/situation_buildings.txt:67-70，
-			# 但对尚未创建的变量直接 add 未必生效；且引擎会告警
-			# "Variable ... is used but is never set"。此处分两路写，缺席时先 set_variable 建起来。
-			if = {
-				limit = { has_variable = aosong_zhaofu_used }
-				change_variable = { name = aosong_zhaofu_used add = 1 }
-			}
-			else = {
-				set_variable = { name = aosong_zhaofu_used value = 1 }
+			# 【2026-11-26 用户定案】去掉原有的 +2.5 稳定度（stability_weak_bonus）：
+			# 取消次数上限后它变成「每 3 年花 5 政府影响力换 +2.5 稳定度」的补给钮，
+			# 而门槛只要求稳定度 ≥ 60，可以反复踩着往上刷。现在本行动只给一年期人口增长 buff。
+			# 用持续一年的人口增长 buff 代替「一次性塞 5,000 农民」：
+			# global_population_growth 是年化增长率，0.02 = 每年 +2%（2026-11-27 翻倍）
+			add_country_modifier = {
+				modifier = aosong_zhaofu_refugee_boom
+				years = 1
 			}
 		}
+		# 流民自天朝腹地流出 ⇒ 中原各地点人口增长 −0.2%（挂一年）。
+		# 【2026-11-27 用户定案】不再挂到天朝头衔国身上：红巾军局势期间
+		#   middle_kingdom 可能根本不存在（red_turban_rebellions 的「王朝更替」结局
+		#   就以「天朝不存在」为条件），硬引用 IO 会空转，或落到错误的国家。
+		#   改为直接给中原各地点挂地块修正，与天朝头衔完全解耦。
+		#   中原定义 = region:north_china_region（河南 / 河北 / 山东 / 山西 / 北平 /
+		#   大同 / 燕南 / 燕北 / 海右，共 9 个分区 558 个地块）。
+		#
+		# ⛔ 2026-11-27 实机反馈：这段**必须**包在 hidden_effect 里。
+		#   写在外层时，引擎会为 add_location_modifier 的每处目标各生成一行
+		#   「X 获得中原失民，持续 1 年 / 本地人口增长 −0.40%」——实测 558 行，
+		#   鼠标一悬停就卡死面板。改为一句话 custom_tooltip 概括。
+		#   修正本身照挂（558 处一年期地块修正并不贵：原版小冰河期给 23 个大区、
+		#   永久挂 harsh_winters_modifier，量级高两个数量级）。
+		hidden_effect = {
+			region:north_china_region = {
+				every_location_in_region = {
+					limit = { is_ownable = yes }
+					add_location_modifier = {
+						modifier = aosong_zhaofu_zhongyuan_drain
+						years = 1
+					}
+				}
+			}
+		}
+		custom_tooltip = aosong_zhaofu_zhongyuan_tt
 	}
 
 	ai_will_do = {

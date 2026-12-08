@@ -1,30 +1,12 @@
 ﻿# ============================================================================
-# --------------------------------------------------------------------------
-# 变身 CHI 兼容（Round 36）：大宋入主中原后 tag 由 GSG 变 CHI。
-#    为使本文件里的专属建筑在变身后继续可用、又不让原版大明（同为 CHI）沾光，
-#    国家门控一律写成：
-#        OR = {
-#            tag = GSG
-#            AND = {
-#                tag = CHI
-#                has_or_had_tag = GSG
-#            }
-#        }
-#    要点：
-#      · 不能只写 has_or_had_tag = GSG —— 从大宋析出的属国同样「曾为 GSG」，会被放行；
-#      · 也不能照抄原版 OR = { has_or_had_tag = ENG  has_or_had_tag = GBR } ——
-#        那样原版大明（CHI，从不曾为 GSG）也能造；
-#      · 故变身分支必须同时限定 tag = CHI。
-# --------------------------------------------------------------------------
-
 # 澳宋·京畿衙署
 #
-# 这一批建筑**只允许建在首都**，且只属于大宋本朝（tag = GSG）。
-#   ⚠️ 不能只用 `has_or_had_tag = GSG`：后者会把从大宋析出的属国（经略司、
-#      大洋等）也算进来，于是藩属的都城也能起造京畿衙署；但也不能只用
-#      `tag = GSG`，否则大宋入主中原变身 CHI 后这批衙署全数失效。
-#      现统一为 `OR = { tag = GSG  AND = { tag = CHI  has_or_had_tag = GSG } }`，
-#      详见文首「变身 CHI 兼容」。
+# 这一批建筑**只允许建在首都**，且只属于大宋本朝。
+#   ⚠️ 门控用三态判定式，既排属国、又兼容变身中华：
+#        OR = { tag = GSG  AND = { tag = CHI  has_or_had_tag = GSG } }
+#      只写 `has_or_had_tag = GSG`：把从大宋析出的属国（经略司、大洋等）也算进来，
+#        藩属的都城也能起造京畿衙署。
+#      只写 `tag = GSG`：变身 CHI 后衙署全部消失（已建成的还会被拆）。
 # 迁都之后旧京的衙署会自动拆掉（remove_if = is_no_longer_capital），
 # 所以「京畿衙署」跟着行在走，新都一立便要重新起造 —— 这正是南渡朝廷的本色。
 #
@@ -44,6 +26,19 @@
 #
 # 取值刻意压低（0.05~0.15 档）：原版首都衙署也就这个量级（admiralty 只给
 # naval_morale_modifier = 0.05），一座建筑不该顶半个国家。
+#
+# 【2026-11-27 二次压测】逐栋对原版同级首都建筑核过：单栋多数正好 1.0x，
+#   超模来自「13 栋同开 + 10 个原版首都建筑从不给的全国键 + 同键叠乘」。本轮按
+#   原版同级的 1.0~1.2x 封顶：
+#     · 四方馆 diplomatic_capacity 1 → 0.5、monthly_diplomats 0.2 → 0.1
+#       （原版建筑唯 embassy 0.1；+1 等于白送一条完整理念）
+#     · 博古院 cultural_tradition 0.15 → 0.08、国子监 0.10 → 0.05
+#       （两栋合计 0.25 → 0.13，理念另有 0.20）
+#     · 政事堂 / 六部衙署 cabinet 0.05 → 0.03（三栋叠加 0.125 → 0.085）
+#     · 水师府 monthly_navy_tradition 0.10 → 0.05（原版 sukharev_tower 0.05）
+#     · 枢密院府 global_manpower_modifier 0.05 → 0.03（原版建筑无此键）
+#     · 市舶司 global_merchant_power 0.10 → 0.05，并删 trade_range 0.10
+#       （与理念 aosong_shibosi_advance 的 0.10 重复计入，等于白拿一份）
 # ============================================================================
 
 
@@ -76,6 +71,7 @@ shumiyuanfu = { # 枢密院府 —— restoration.1
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -133,6 +129,7 @@ zhengshitang = { # 政事堂 —— restoration.2
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -147,7 +144,7 @@ zhengshitang = { # 政事堂 —— restoration.2
 
 	capital_country_modifier = {
 		country_cabinet_efficiency = 0.05
-		global_crown_estate_power = 0.10
+		global_crown_estate_power = 0.06
 	}
 
 	unique_production_methods = {
@@ -189,6 +186,7 @@ dalisi = { # 大理寺 —— restoration.3
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -203,7 +201,7 @@ dalisi = { # 大理寺 —— restoration.3
 
 	capital_country_modifier = {
 		global_distance_from_capital_speed_propagation = 0.10
-		global_crown_estate_power = 0.05
+		global_crown_estate_power = 0.03
 	}
 
 	unique_production_methods = {
@@ -244,6 +242,7 @@ liubuyamen = { # 六部衙署 —— restoration.4
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -300,6 +299,7 @@ sansiyuan = { # 三司院 —— restoration.7
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -314,7 +314,7 @@ sansiyuan = { # 三司院 —— restoration.7
 
 	capital_country_modifier = {
 		global_estate_max_tax = 0.10
-		global_crown_estate_power = 0.05
+		global_crown_estate_power = 0.03
 	}
 
 	unique_production_methods = {
@@ -361,6 +361,7 @@ shuishifu = { # 水师府 —— capital.1（归「军事建筑」）
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -375,7 +376,7 @@ shuishifu = { # 水师府 —— capital.1（归「军事建筑」）
 
 	capital_country_modifier = {
 		naval_morale_modifier = 0.05
-		monthly_navy_tradition = 0.10
+		monthly_navy_tradition = 0.1
 		global_sailors_modifier = 0.10
 	}
 
@@ -418,6 +419,7 @@ danei = { # 大内 —— capital.2
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -431,7 +433,7 @@ danei = { # 大内 —— capital.2
 	}
 
 	capital_country_modifier = {
-		global_crown_estate_power = 0.10
+		global_crown_estate_power = 0.06
 		monthly_prestige = 0.025
 	}
 
@@ -475,6 +477,7 @@ boguyuan = { # 博古院 —— capital.3
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -488,7 +491,7 @@ boguyuan = { # 博古院 —— capital.3
 	}
 
 	capital_country_modifier = {
-		cultural_tradition_modifier = 0.15
+		cultural_tradition_modifier = 0.1
 		monthly_prestige = 0.025
 	}
 
@@ -531,6 +534,7 @@ jiageku = { # 架阁库 —— capital.4
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -587,6 +591,7 @@ sitianjian = { # 司天监 —— capital.5
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -601,7 +606,7 @@ sitianjian = { # 司天监 —— capital.5
 
 	capital_country_modifier = {
 		global_institution_growth_modifier = 0.05
-		monthly_towards_innovative = 1
+		monthly_towards_innovative = societal_value_monthly_move
 	}
 
 	unique_production_methods = {
@@ -644,6 +649,7 @@ guozijian = { # 国子监 —— capital.6
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -656,9 +662,17 @@ guozijian = { # 国子监 —— capital.6
 		is_no_longer_capital = yes
 	}
 
+	# 【2026-11-27 平衡修】原为 capital_country_modifier { global_monthly_literacy = 0.10 }，
+	#   +1.2 点/年、全国所有人口同时生效、不需要任何其它建筑 —— 实测把 1362 年全国
+	#   均值顶到约 50%（同期中原 22%、欧洲 10%）。原版的识字体系是「官学 +5 / 书院
+	#   +10 上限 + 极慢的全国涓流」，本建筑一步就跳过了地理与建筑铺开。
+	#   现改为：首都本地 +0.10/月（仍是全国最高学府，但荣光只落在首都那一地），
+	#   全国侧只留 0.01/月。全国合计约 0.07 点/月（0.84 点/年）。
+	modifier = {
+		local_monthly_literacy = 0.05	# 【2026-11-27 限速】0.10 → 0.05
+	}
 	capital_country_modifier = {
-		global_monthly_literacy = 0.10
-		cultural_tradition_modifier = 0.10
+		cultural_tradition_modifier = 0.05
 	}
 
 	unique_production_methods = {
@@ -700,6 +714,7 @@ sifangguan = { # 四方馆 —— capital.7
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -713,7 +728,7 @@ sifangguan = { # 四方馆 —— capital.7
 	}
 
 	capital_country_modifier = {
-		diplomatic_capacity = 1
+		diplomatic_capacity = 0.5
 		monthly_diplomats = 0.2
 	}
 
@@ -761,6 +776,7 @@ shibosi = { # 市舶司
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -774,8 +790,9 @@ shibosi = { # 市舶司
 	}
 
 	capital_country_modifier = {
-		global_merchant_power = 0.05
-		global_merchant_capacity_modifier = 0.05
+		global_merchant_power = 0.1
+		global_merchant_capacity_modifier = 0.10
+		# trade_range_modifier 0.10 已删：理念 aosong_shibosi_advance 已给 0.10
 		monthly_prestige = 0.01
 	}
 

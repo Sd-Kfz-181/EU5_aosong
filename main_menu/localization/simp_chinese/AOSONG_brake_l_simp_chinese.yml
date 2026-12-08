@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+
+ # ==========================================================
+ # 思潮减速 auto_modifier 的显示名（in_game\common\auto_modifiers\AOSONG_institution_brake.txt）
+ # 缺这些键时游戏回落成英文占位名（Aosong institution brake asia 之类）。
+ # ==========================================================
+
+ AUTO_MODIFIER_NAME_aosong_institution_brake_turkish: "思潮迟滞 · 土耳其"
+ AUTO_MODIFIER_NAME_aosong_institution_brake_mideast_north_africa: "思潮迟滞 · 中东与北非"
+ AUTO_MODIFIER_NAME_aosong_institution_brake_asia: "思潮迟滞 · 亚洲"
+ AUTO_MODIFIER_NAME_aosong_institution_brake_africa: "思潮迟滞 · 撒哈拉以南非洲"
+ AUTO_MODIFIER_NAME_aosong_institution_brake_native_america: "思潮迟滞 · 美洲土著"

@@ -32,7 +32,7 @@ aosong_annex_nan_tributary = {
 				is_leader_of_international_organization = international_organization:southern_middle_kingdom
 				AND = {
 					is_colonial_subject = yes
-					is_subject_of = c:GSG
+					overlord ?= { has_or_had_tag = GSG }
 				}
 			}
 		}
@@ -114,13 +114,15 @@ aosong_annex_nan_tributary = {
 		# 若执行者就是天子本人，则上面 scope:actor 那份威望已足，不再重复计给。
 		if = {
 			limit = {
-				country_exists = c:GSG
 				scope:actor = {
 					NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
 				}
 			}
-			c:GSG = {
-				add_prestige = prestige_mild_bonus
+			# 天子威望记在组织领袖身上；变身后 c:GSG 已不存在，旧写法会静默失效
+			international_organization:southern_middle_kingdom ?= {
+				leader_country ?= {
+					add_prestige = prestige_mild_bonus
+				}
 			}
 		}
 		custom_tooltip = aosong_annex_nan_tributary_effect_tt

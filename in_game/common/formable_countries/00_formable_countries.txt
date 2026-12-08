@@ -1,4 +1,6 @@
-﻿#更改了CHI_f的成立方式
+﻿
+
+
 SCA_f = {
 
 	level = 3
@@ -59,7 +61,6 @@ sweden_f = {
 	}
 }
 
-
 denmark_f = {
 
 	level = 2	
@@ -86,8 +87,6 @@ denmark_f = {
 	form_effect = {
 	}
 }
-
-
 
 DRD_f = {
 	level = 2	
@@ -616,6 +615,280 @@ SWI_f = {
 	}
 }
 
+ADU_f = { 
+
+	level = 3
+	required_locations_fraction = 0.75
+	rule = plausible
+	
+	potential = {
+		OR = {
+			culture = { has_culture_group = culture_group:maghrebi_group }
+			culture = { has_culture_group = culture_group:iberian_group }
+		}
+		religion.group = religion_group:muslim
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = ADU_f_not_muslim
+
+			region:iberia_region = {
+				NOT = {
+					any_location_in_region = {
+						owner = {
+							religion.group != religion_group:muslim
+							NOT = { any_overlord_or_above = { this = root } }
+						}
+					}
+				}
+			}		
+		}
+	}
+	
+	name = ADU
+	flag = ADU
+	adjective = ADU_ADJ
+	tag = ADU
+	color = map_ADU
+	
+	regions = {
+		iberia_region
+	}
+	form_effect = {
+	}
+}
+
+ARA_f = { # Aragon
+	level = 2
+	required_locations_fraction = 0.75
+	rule = historical
+
+	potential = {
+		NOT = { tag = ARA }
+		OR = {
+			culture = culture:aragonese
+			culture = culture:catalan
+		}
+		religion.group = religion_group:christian
+	}
+
+	allow = {
+	}
+
+	name = ARA
+	flag = ARA
+	adjective = ARA_ADJ
+	tag = ARA
+	color = map_ARA
+
+	areas = {
+		aragon_area
+	}
+
+	form_effect = {
+	}
+}
+
+CAS_f = { # Castile
+	level = 2
+	required_locations_fraction = 0.75
+	rule = historical
+
+	potential = {
+		NOT = { tag = CAS }
+		culture = culture:castilian
+		religion.group = religion_group:christian
+	}
+
+	allow = {
+	}
+
+	name = CAS
+	flag = CAS
+	adjective = CAS_ADJ
+	tag = CAS
+	color = map_CAS
+
+	areas = {
+		castile_area
+	}
+
+	form_effect = {
+	}
+}
+
+CAT_f = { # Catalonia
+	level = 2
+	required_locations_fraction = 0.75
+	rule = historical
+
+	potential = {
+		NOT = { tag = CAT }
+		culture = culture:catalan
+		religion.group = religion_group:christian
+	}
+
+	allow = {
+	}
+
+	name = CAT
+	flag = CAT
+	adjective = CAT_ADJ
+	tag = CAT
+	color = map_CAT
+
+	areas = {
+		catalonia_area
+	}
+
+	form_effect = {
+	}
+}
+
+GLC_f = { # Galicia
+	level = 2
+	required_locations_fraction = 0.75
+	rule = historical
+
+	potential = {
+		NOT = { tag = GLC }
+		culture = culture:galician
+		religion.group = religion_group:christian
+	}
+
+	allow = {
+	}
+
+	name = GLC
+	flag = GLC
+	adjective = GLC_ADJ
+	tag = GLC
+	color = map_GLC
+
+	areas = {
+		galicia_area
+	}
+
+	form_effect = {
+	}
+}
+
+LON_f = { # Leon
+	level = 2
+	required_locations_fraction = 0.75
+	rule = historical
+
+	potential = {
+		NOT = { tag = LON }
+		culture = culture:leonese
+		religion.group = religion_group:christian
+	}
+
+	allow = {
+	}
+
+	name = LON
+	flag = LON
+	adjective = LON_ADJ
+	tag = LON
+	color = map_LON
+
+	areas = {
+		leon_area
+	}
+
+	form_effect = {
+	}
+}
+
+MLL_f = { # Mallorca
+	level = 2
+	required_locations_fraction = 0.75
+	rule = historical
+
+	potential = {
+		NOT = { tag = MLL }
+		culture = culture:catalan
+		religion.group = religion_group:christian
+	}
+
+	allow = {
+	}
+
+	name = MLL
+	flag = MLL
+	adjective = MLL_ADJ
+	tag = MLL
+	color = map_MLL
+
+	areas = {
+		balearics_area
+	}
+
+	form_effect = {
+	}
+}
+
+NAV_f = {
+	level = 2
+	required_locations_fraction = 0.8
+	rule = historical
+
+	potential = {
+		culture = culture:basque
+	}
+
+	allow = {
+
+	}
+	
+	name = NAV
+	flag = NAV
+	adjective = NAV_ADJ
+	tag = NAV
+	color = map_NAV
+
+	provinces = {
+		navarre_province
+	}
+	
+	locations = {
+		saint_jean_pied_de_port 
+	}
+
+	form_effect = {
+	}
+}
+
+POR_f = { # Portugal
+	level = 2
+	required_locations_fraction = 0.75
+	rule = historical
+
+	potential = {
+		NOT = { tag = POR }
+		culture = culture:portuguese
+		religion.group = religion_group:christian
+	}
+
+	allow = {
+	}
+
+	name = POR
+	flag = POR
+	adjective = POR_ADJ
+	tag = POR
+	color = map_POR
+
+	areas = {
+		north_portugal_area
+	}
+
+	form_effect = {
+	}
+}
+
 SPA_f = {
 	content_priority = 800
 
@@ -658,46 +931,30 @@ SPA_f = {
 	}
 }
 
-ADU_f = { 
-
-	level = 3
+VAL_f = { # Valencia
+	level = 2
 	required_locations_fraction = 0.75
-	rule = plausible
-	
+	rule = historical
+
 	potential = {
-		OR = {
-			culture = { has_culture_group = culture_group:maghrebi_group }
-			culture = { has_culture_group = culture_group:iberian_group }
-		}
-		religion.group = religion_group:muslim
+		NOT = { tag = VAL }
+		culture = culture:catalan
+		religion.group = religion_group:christian
 	}
 
 	allow = {
-		custom_tooltip = {
-			text = ADU_f_not_muslim
+	}
 
-			region:iberia_region = {
-				NOT = {
-					any_location_in_region = {
-						owner = {
-							religion.group != religion_group:muslim
-							NOT = { any_overlord_or_above = { this = root } }
-						}
-					}
-				}
-			}		
-		}
+	name = VAL
+	flag = VAL
+	adjective = VAL_ADJ
+	tag = VAL
+	color = map_VAL
+
+	areas = {
+		valencia_area
 	}
-	
-	name = ADU
-	flag = ADU
-	adjective = ADU_ADJ
-	tag = ADU
-	color = map_ADU
-	
-	regions = {
-		iberia_region
-	}
+
 	form_effect = {
 	}
 }
@@ -3252,37 +3509,6 @@ AIR_f = {
 	}
 }
 
-NAV_f = {
-	level = 2
-	required_locations_fraction = 0.8
-	rule = historical
-
-	potential = {
-		culture = culture:basque
-	}
-
-	allow = {
-
-	}
-	
-	name = NAV
-	flag = NAV
-	adjective = NAV_ADJ
-	tag = NAV
-	color = map_NAV
-
-	provinces = {
-		navarre_province
-	}
-	
-	locations = {
-		saint_jean_pied_de_port 
-	}
-
-	form_effect = {
-	}
-}
-
 KOJ_f = {
 	level = 3
 	required_locations_fraction = 0.75
@@ -3881,7 +4107,6 @@ MAY_f = {
 	form_effect = {
 	}
 }
-
 
 KRY_f = {
 	level = 1
@@ -4652,6 +4877,71 @@ MOR_f = {
 	}
 }
 
+ALG_f = {
+	level = 2
+	required_locations_fraction = 0.75
+	rule = historical
+
+	potential = {
+		OR = {
+			culture = culture:algerian
+			culture = culture:kabyle
+			culture = culture:chaoui
+			culture = culture:mozabite
+			culture = culture:zenati
+		}
+	}
+	allow = {
+		OR = {
+			culture = culture:algerian
+			current_year >= 1437
+		}
+	}
+
+	name = ALG
+	flag = ALG
+	adjective = ALG_ADJ
+	tag = ALG
+	color = map_algiers
+
+	areas = {
+		algiers_area
+	}
+
+	form_effect = {
+	}
+}
+
+TUN_f = {
+	level = 2
+	required_locations_fraction = 0.75
+	rule = historical
+
+	potential = {
+		OR = {
+			culture = culture:tunisian
+			culture = culture:eastern_amazigh
+		}
+	}
+	allow = {
+
+	}
+
+	name = TUN
+	flag = TUN
+	adjective = TUN_ADJ
+	tag = TUN
+	color = map_tunis
+
+	areas = {
+		tunis_area
+		tripolitania_area
+	}
+
+	form_effect = {
+	}
+}
+
 NUS_f = {
 	level = 3
 	required_locations_fraction = 0.5
@@ -5041,6 +5331,38 @@ OCC_f = { #Occitania
 		gueret aubusson bellac bourganeuf rochechouart
 		cuneo saluzzo pinerolo pragelato la_mure romans vielha chabanais
 	}
+	form_effect = {
+	}
+}
+
+TRG_f = {
+
+	level = 2
+	required_locations_fraction = 0.75
+	rule = plausible
+
+	potential = {
+		culture = culture:tuareg
+
+
+	}
+
+	allow = {
+	}
+
+	name = TRG
+	flag = TRG
+	adjective = TRG_ADJ
+	tag = TRG
+	color = map_tuareg
+
+	locations = {
+		agadez assode iferouane in_gall marandet
+		abalessa
+		djanet ghat in_amenas
+		tadmekka takedda
+	}
+
 	form_effect = {
 	}
 }

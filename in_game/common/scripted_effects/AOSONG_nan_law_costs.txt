@@ -1,0 +1,27 @@
+﻿# ============================================================
+# 南天朝新律的落地价（2026-11-28 v2.1.13）
+#   原八律的落地价写死在各政策里；新律三律十条政策共用本效果，改价只动一处。
+#   原值：天朝威仪 -10、政府力量 -5、金币 2×(1+成员/10)×月贸易税收（封顶 10 万）。
+# ============================================================
+nan_law_pay_price_effect = {
+	change_nan_celestial_authority = { value = celestial_authority_mild_penalty }
+	international_organization:southern_middle_kingdom = {
+		leader_country ?= {
+			add_government_power = government_power_mild_penalty
+			add_gold = {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = -2
+					add = {
+						value = -1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				min = -100000
+			}
+		}
+	}
+}

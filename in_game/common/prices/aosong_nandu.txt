@@ -5,3 +5,11 @@
 aosong_nandu_action_price = {
 	government_power = 5
 }
+
+# 【我方 overlay 新增 · 2026-11-27】招抚流亡专用价：5 稳定度 + 5 正统。
+# 该行动已去掉「稳定度 ≥ 60」门槛，改用「稳定 + 正统」计价，并配 5 年冷却，
+# 避免无门槛后被反复点。其余南渡行动仍用上面的君权价。
+aosong_zhaofu_price = {
+	stability = 5
+	legitimacy = 5
+}

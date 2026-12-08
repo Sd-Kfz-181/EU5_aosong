@@ -1,0 +1,276 @@
+﻿# ============================================================================
+# 澳宋·地方官署与大梁城
+#
+# ⚠️ 门控用三态判定式，既排属国、又兼容变身：
+#      OR = { tag = GSG
+#             AND = { tag = CHI  has_or_had_tag = GSG } }
+#    · 不能只写 `has_or_had_tag = GSG`：那会把从大宋析出的属国（经略司、大洋等）
+#      也算作「曾经是大宋」，于是藩属境内也能起造大宋专属建筑（大梁城就是这个毛病）。
+#    · 也不能只写 `tag = GSG`：变身中华（CHI）后建筑全部消失、已建成的还会被 remove_if 拆掉。
+#
+# 层级：卫所（乡里）→ 县衙（镇）→ 安抚使司（省会，路级帅司，有名额限制）
+# ============================================================================
+
+anfusi = { # 安抚使司 —— 大宋的「地方总督治所」（仿西班牙副王治所 lieutenancy）
+	audio_tier = 3
+	is_special = yes
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	important_for_UI = yes
+	forbidden_for_estates = yes
+
+	category = government_category
+
+	employment_size = large_noble_employment
+
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = government_build_time
+
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+	ai_ignore_maintenance = yes
+	ai_forbid_shutdown = yes
+	automation_build_allowed = no
+
+	country_potential = {
+		OR = {
+			tag = GSG
+
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_advance = difangzhili_advance
+	}
+
+	location_potential = {
+		is_province_capital = yes
+		owner.capital != this
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = aosong_anfusi_tt
+			scope:actor = {
+				total_building_levels_including_construction:anfusi < {
+					value = modifier:num_local_governors
+					subtract = total_building_levels_including_construction:local_governor
+				}
+			}
+		}
+		owner = scope:actor #not in subjects
+		NOT = { has_building = building_type:local_governor }
+		NOT = { has_building = building_type:naval_governor }
+	}
+
+	remove_if = {
+		owner = {
+			NOT = {
+				OR = {
+					tag = GSG
+
+					AND = {
+						tag = CHI
+						has_or_had_tag = GSG
+					}
+				}
+			}
+		}
+	}
+
+	modifier = {
+		local_proximity_source = 75
+		local_crown_estate_power = 0.30
+	}
+
+	unique_production_methods = {
+		anfusi_maintenance = {
+			weaponry = 0.5
+			paper = 1
+			books = 0.5
+			goods_gold = 0.1
+			silver = 0.1
+			furniture = 1
+
+			category = building_maintenance
+		}
+	}
+	construction_demand = local_governor_construction
+}
+
+yamen = { # 县衙
+	audio_tier = 3
+	is_special = yes
+	is_foreign = no
+	max_levels = 1
+	pop_type = nobles
+	forbidden_for_estates = yes
+
+	employment_size = minor_noble_employment
+	category = government_category
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	build_time = small_capital_build_time
+
+	country_potential = {
+		OR = {
+			tag = GSG
+
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_advance = difangzhili_advance
+	}
+
+	unique_production_methods = {
+		yamen_maintenance = {
+			paper = 0.5
+			weaponry = 0.25
+			tools = 0.25
+			books = 0.25
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = zhixian_construction
+
+	modifier = {
+		# 【2026-11-28 定】县衙：贵族权力 +40% / 最大控制力 +10%（满意度项已按用户要求去掉）
+		local_nobles_estate_power = 0.4
+		local_max_control = 0.1
+	}
+}
+
+gongsuo = { # 卫所
+	audio_tier = 2
+	is_foreign = no
+	max_levels = 1
+	pop_type = soldiers
+
+	employment_size = bailiff_employment
+	category = government_category
+	obsolete = bailiff
+
+	rural_settlement = yes
+	build_time = rural_build_time
+	expensive = yes	# 【2026-11-28 定】造价与执达署同级（原版即带此标记）
+
+	forbidden_for_estates = yes
+
+	country_potential = {
+		OR = {
+			tag = GSG
+
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_advance = difangzhili_advance
+	}
+
+	allow = {
+		owner = scope:actor #not in subjects
+	}
+
+	unique_production_methods = {
+		gongsuo_bailiff_input = {
+			# 【2026-11-28 定】与原版执达署同料，武器维护再加 0.10（原版 0.25 → 0.35）
+			paper = 0.1
+			tools = 0.15
+			weaponry = 0.35
+			stone = 0.1
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		# 【2026-11-28 定】定位＝加强版执达署：原版三项（控制 +0.20 / 贵族权力 +1.00 / 农民自主 -0.10）
+		# 原样保留，另加 每月人力 +5（0.005 按千分位取整）与 本地叛乱度 -5%
+		local_max_control = 0.2
+		local_nobles_estate_power = 1.0
+		local_peasant_enfranchisment = -0.1
+		local_manpower = 0.005
+		local_unrest = -0.05
+	}
+}
+
+huangcheng = { # 大梁城 —— 只属于大宋本朝，且只建在首都
+	audio_tier = 6
+	is_special = yes
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+
+	employment_size = noble_cultural_employment
+
+	category = cultural_category
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = cultural_building_time
+
+	country_potential = {
+		OR = {
+			tag = GSG
+
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_advance = guangbuwanghua_advance
+	}
+	location_potential = {
+		is_capital = yes
+	}
+
+	remove_if = {
+		OR = {
+			is_no_longer_capital = yes
+			owner = {
+				NOT = {
+					OR = {
+						tag = GSG
+
+						AND = {
+							tag = CHI
+							has_or_had_tag = GSG
+						}
+					}
+				}
+			}
+		}
+	}
+
+	modifier = {
+		local_cultural_tradition = 1
+		local_cultural_influence = 1
+		local_crown_estate_power = 0.50
+	}
+
+	capital_country_modifier = {
+		prestige_decay = -0.001
+	}
+
+	possible_production_methods = {
+		capital_building_maintenance
+	}
+	construction_demand = early_capital_building_construction
+}

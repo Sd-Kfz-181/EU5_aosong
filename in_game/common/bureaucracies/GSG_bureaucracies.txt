@@ -1,4 +1,4 @@
-#中书门下
+﻿#中书门下
 zhongshumenxia_bureaucracy = {
 	implementation_price = price:implement_bureaucracy_price
 	maintenance_price = price:maintain_bureaucracy_price
@@ -39,8 +39,8 @@ zhongshumenxia_bureaucracy = {
 			}
 		}
 		
-		global_crown_estate_power = 0.2
-		country_cabinet_efficiency =0.1
+		global_crown_estate_power = 0.1	# 【2026-11-28 定值】0.10 → 0.1
+		country_cabinet_efficiency = 0.1	# 【2026-11-28 定值】0.1 → 0.1
 		# 天朝威仪：官署得人、政令通畅，则朝廷威仪日隆。
 		# （写在 positive_modifier 内，故随维护度 scope:maintenance 缩放：
 		#   经费不足则这份威仪也随之缩水）
@@ -61,7 +61,6 @@ zhongshumenxia_bureaucracy = {
 }
 #枢密院
 shumiyuan_bureaucracy = {
-	icon = kor_border_defense_council
 	implementation_price = price:implement_bureaucracy_price
 	maintenance_price = price:maintain_bureaucracy_price
 	removal_price = price:remove_bureaucracy_price
@@ -113,12 +112,11 @@ shumiyuan_bureaucracy = {
 			subtract = scope:maintenance
 		}
 		global_estate_power = 0.1
+		monthly_celestial_authority = -0.04
 	}
 }
 #布政使司
 
-		# 天朝威仪：经费不继、衙署废弛，则朝廷威仪日损。
-		monthly_celestial_authority = -0.04
 buzhengshisi_bureaucracy = {
 	implementation_price = price:implement_bureaucracy_price
 	maintenance_price = price:maintain_bureaucracy_price
@@ -142,7 +140,10 @@ buzhengshisi_bureaucracy = {
 	#neutral
 	neutral_modifier = {
 		max_constructions_at_same_time = 1
-		global_monthly_literacy = 1
+		# 【2026-11-27 平衡修】0.05 → 0.02：原值 +0.6 点/年，与国子监叠加后全国
+		#   识字率直奔 50%。澳宋的「文官国家」特色由上限（法律/宗教 +5 一档）体现，
+		#   不再靠全国性涓流一步到位。
+		# 【2026-11-27 定案】不再给全国识字增速（同上）
 	}
 
 	#positive - the_censorate advance raises scale by 50%
@@ -170,15 +171,13 @@ buzhengshisi_bureaucracy = {
 			subtract = scope:maintenance
 		}
 		global_estate_target_satisfaction =-0.05
+		monthly_celestial_authority = -0.03
 	}
 }
 #都指挥使司
 duzhihuishisi_bureaucracy = {
 	implementation_price = price:implement_bureaucracy_price
 	maintenance_price = price:maintain_bureaucracy_price
-
-		# 天朝威仪：经费不继、衙署废弛，则朝廷威仪日损。
-		monthly_celestial_authority = -0.03
 	removal_price = price:remove_bureaucracy_price
 	maintenance_price_modifier = {
 		value = country_economical_base
@@ -228,7 +227,8 @@ duzhihuishisi_bureaucracy = {
 			value = 1
 			subtract = scope:maintenance
 		}
-		global_crown_estate_power =-0.05
+		global_crown_estate_power =-0.03
+		monthly_celestial_authority = -0.03
 	}
 }
 #按察使司
@@ -238,9 +238,6 @@ anchashisi_bureaucracy = {
 	removal_price = price:remove_bureaucracy_price
 	maintenance_price_modifier = {
 		value = country_economical_base
-
-		# 天朝威仪：经费不继、衙署废弛，则朝廷威仪日损。
-		monthly_celestial_authority = -0.03
 		multiply = 0.003
 	}
 
@@ -288,9 +285,7 @@ anchashisi_bureaucracy = {
 			value = 1
 			subtract = scope:maintenance
 		}
-		bank_interest =0.1
+		bank_interest =0.05
+		monthly_celestial_authority = -0.03
 	}
 }
-
-		# 天朝威仪：经费不继、衙署废弛，则朝廷威仪日损。
-		monthly_celestial_authority = -0.03

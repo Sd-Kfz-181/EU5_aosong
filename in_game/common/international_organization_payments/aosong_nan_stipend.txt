@@ -1,0 +1,96 @@
+﻿# ============================================================
+# 天子回赐（aosong_nan_stipend）—— 2026-11-28 v2.1.13
+#
+# 方向与原版 middle_kingdom_tribute 一致：天子（领袖）出钱，朝贡国（非领袖成员）受赐。
+#   · uses_maintenance = yes → 经济界面出现维护拉条；
+#   · 拉条低于 50%：每月天朝威仪按缺口下降（最低 -0.2）；
+#   · 拉条高于 50%：每月天朝威仪按超额上升（最高 +0.2）；
+#   · 总额 = 全体朝贡国「贸易与税收月收入」之和 × 拉条。
+#
+# 旧文件 aosong_nan_tribute.txt（朝贡国付天子）已删，路径登记在 build 的 DELETE 清单。
+# 价目沿用 aosong_nan_tribute_price（金 1），不再单开新价目。
+# ============================================================
+aosong_nan_stipend = {
+	get_payer_list = {
+		leader_country ?= {
+			add_to_local_variable_list = {
+				name = payers
+				target = this
+			}
+		}
+	}
+	get_payee_list = {
+		every_international_organization_member = {
+			limit = {
+				NOT = { is_leader_of_international_organization = root }
+			}
+			add_to_local_variable_list = {
+				name = payees
+				target = this
+			}
+		}
+	}
+	price = aosong_nan_tribute_price
+	uses_maintenance = yes
+	min_slider_value = 0
+
+	maintenance_modifier = {
+		potential_trigger = {
+			"payment_maintenance(scope:recipient|aosong_nan_stipend)" < 0.5
+		}
+		scale = {
+			value = 1
+			subtract = {
+				value = "payment_maintenance(scope:recipient|aosong_nan_stipend)"
+				multiply = 2
+			}
+		}
+		monthly_celestial_authority = -0.2
+	}
+	maintenance_modifier = {
+		potential_trigger = {
+			"payment_maintenance(scope:recipient|aosong_nan_stipend)" > 0.5
+		}
+		scale = {
+			value = "payment_maintenance(scope:recipient|aosong_nan_stipend)"
+			subtract = 0.5
+			multiply = 2
+		}
+		monthly_celestial_authority = 0.2
+	}
+	price_multiplier = {
+		add = {
+			desc = aosong_nan_stipend_price_modifier
+			every_international_organization_member = {
+				limit = {
+					not = { is_leader_of_international_organization = root }
+				}
+				add = {
+					value = monthly_income_trade_and_tax
+					multiply = {
+						value = 1
+						add = modifier:tribute_payment_received_modifier
+					}
+				}
+			}
+		}
+	}
+	proportion_for_payer = {
+		add = {
+			desc = "nan_tianchao_emperor"
+			value = 1
+		}
+	}
+	proportion_for_payee = {
+		add = {
+			desc = "AUTO_MODIFIER_NAME_monthly_income_impact"
+			value = monthly_income_trade_and_tax
+		}
+		multiply = {
+			format = "TWO_DP_ENTRY_FORMAT_PERCENT_MULTIPLIER"
+			desc = "MODIFIER_TYPE_NAME_tribute_payment_received_modifier"
+			value = 1
+			add = modifier:tribute_payment_received_modifier
+		}
+	}
+}

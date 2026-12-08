@@ -1,5 +1,5 @@
 ﻿# ===== 大宋「南渡危局」专用地理：南洋 + 澳洲 =====
-# 用途：灾难 aosong_nandu 的结束判定（占领 30%；原 80% → 50% → 30%）
+# 用途：灾难 aosong_nandu 的结束判定（占领 80%）
 # 范围沿用本 mod 已有的划分（见 casus_belli/GSG_casus_belli.txt 的 cb_GSG_nanyang）：
 #   南洋 = indonesia_region + melanesia_region + malay_peninsula_area
 #   澳洲 = australia_region
@@ -7,8 +7,8 @@
 # 统计（模板含 culture = 者为「可拥有地点」，判据已用既有权威口径交叉验证：
 #       美拉尼西亚 = 200，完全吻合）：
 #   australia_region 449 / indonesia_region 573 / melanesia_region 200 / malay_peninsula_area 43
-#   合计约 1265 —— 30% ≈ 380（原 80% = 1012，50% = 632）
-# 注意：实际判定用 any_location_in_scripted_geography 的 percent = 0.5 + is_ownable = yes，
+#   合计 1265，80% = 1012
+# 注意：实际判定用 any_location_in_scripted_geography 的 percent = 0.8 + is_ownable = yes，
 #       由引擎自己的可拥有口径计算，上面这些数字只作对照与 tooltip 说明用。
 
 aosong_nanyang_geography = {

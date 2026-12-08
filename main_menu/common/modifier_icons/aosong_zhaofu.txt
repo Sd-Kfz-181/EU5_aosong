@@ -1,0 +1,10 @@
+﻿# ============================================================
+# 【我方 overlay 新增 · 2026-11-27】招抚流亡价目修正的图标
+#   与 main_menu/common/modifier_icons/aosong_nan_tianchao.txt 里其余
+#   *_price_cost_modifier 一致，沿用原版「宫廷开支」那张。
+#   缺这条会在 modifier_type.cpp:1315 报 Missing Icon（v213 复测抓到的提示级报错）。
+# ============================================================
+aosong_zhaofu_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}

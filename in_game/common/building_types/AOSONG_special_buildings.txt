@@ -1,22 +1,4 @@
 ﻿# ============================================================================
-# --------------------------------------------------------------------------
-# 变身 CHI 兼容（Round 36）：大宋入主中原后 tag 由 GSG 变 CHI。
-#    为使本文件里的专属建筑在变身后继续可用、又不让原版大明（同为 CHI）沾光，
-#    国家门控一律写成：
-#        OR = {
-#            tag = GSG
-#            AND = {
-#                tag = CHI
-#                has_or_had_tag = GSG
-#            }
-#        }
-#    要点：
-#      · 不能只写 has_or_had_tag = GSG —— 从大宋析出的属国同样「曾为 GSG」，会被放行；
-#      · 也不能照抄原版 OR = { has_or_had_tag = ENG  has_or_had_tag = GBR } ——
-#        那样原版大明（CHI，从不曾为 GSG）也能造；
-#      · 故变身分支必须同时限定 tag = CHI。
-# --------------------------------------------------------------------------
-
 # 澳宋·两处特殊建筑
 #
 #   一、市舶港（shibogang）—— 大宋的专属港口，**只代替「船埠」wharf**，不碰港口链。
@@ -30,9 +12,9 @@
 #       该名额默认是 0，故在 difangzhili_advance 里给了大宋 2 个。
 #       只建在与都城无水陆直连的海口，专治隔海的州岛。
 #
-# 门控原为 `tag = GSG`（不用 has_or_had_tag，否则属国也能造）；
-# 现升级为 `OR = { tag = GSG  AND = { tag = CHI  has_or_had_tag = GSG } }`，
-# 使大宋入主中原变身 CHI 后仍可建造，同时挡住原版大明。详见文首「变身 CHI 兼容」。
+# 门控用三态判定式（既排属国、又兼容变身中华）：
+#     OR = { tag = GSG  AND = { tag = CHI  has_or_had_tag = GSG } }
+# 只写 has_or_had_tag 会让属国也能造；只写 tag = GSG 则变身后全部失效。
 # ============================================================================
 
 shibogang = { # 市舶港 —— 大宋专属港口
@@ -40,7 +22,7 @@ shibogang = { # 市舶港 —— 大宋专属港口
 	is_special = yes
 	is_foreign = no
 	pop_type = burghers
-	max_levels = 3
+	max_levels = 1	# 【2026-11-28 定】最高扩建等级 3 → 1
 	increase_per_level_cost = 0.5
 	forbidden_for_estates = yes
 
@@ -63,6 +45,7 @@ shibogang = { # 市舶港 —— 大宋专属港口
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
@@ -71,19 +54,37 @@ shibogang = { # 市舶港 —— 大宋专属港口
 		has_variable = aosong_unlock_shibogang
 	}
 
-	# 与被它取代的「船埠」wharf 用同一判据，凡能造船埠处必能造市舶港
+	# 【2026-11-28 定】限沿海，且必须是「市场中心 / 首都 / 大都市」三者之一
 	location_potential = {
 		is_coastal = yes
+		OR = {
+			is_market_center = yes
+			is_capital = yes
+			location_rank = location_rank:megalopolis
+		}
 	}
 
 	remove_if = {
-		owner = {
-			NOT = {
-				OR = {
-					tag = GSG
-					AND = {
-						tag = CHI
-						has_or_had_tag = GSG
+		# 两条任一成立即拆：所有者不再是宋，或地点不再满足「市场中心 / 首都 / 大都市」
+		OR = {
+			owner = {
+				NOT = {
+					OR = {
+						tag = GSG
+
+						AND = {
+							tag = CHI
+							has_or_had_tag = GSG
+						}
+					}
+				}
+			}
+			location = {
+				NOT = {
+					OR = {
+						is_market_center = yes
+						is_capital = yes
+						location_rank = location_rank:megalopolis
 					}
 				}
 			}
@@ -112,8 +113,11 @@ shibogang = { # 市舶港 —— 大宋专属港口
 		local_repair_speed = 0.04
 		local_ship_build_speed = 0.1
 		building_owner_maritime_presence = 0.02
-		merchant_capacity_from_building = 0.2
-		merchant_power_from_building = 0.15
+		merchant_capacity_from_building = 0.25
+		merchant_power_from_building = 0.20
+		# 贸易范围的 +0.10 不写在这里：建筑 modifier 是 location 作用域
+		# （building_types\readme.txt），trade_range_modifier 是 country 类，
+		# 故记到成就它的 aosong_shibosi_advance（市舶新制）上。
 	}
 }
 
@@ -147,13 +151,13 @@ yanhaizhizhisi = { # 沿海制置使司 —— 大宋的「海军治所」
 	country_potential = {
 		OR = {
 			tag = GSG
+
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
 			}
 		}
 		has_advance = difangzhili_advance
-		has_variable = aosong_unlock_yanhaizhizhisi
 	}
 
 	location_potential = {
@@ -180,6 +184,7 @@ yanhaizhizhisi = { # 沿海制置使司 —— 大宋的「海军治所」
 			NOT = {
 				OR = {
 					tag = GSG
+
 					AND = {
 						tag = CHI
 						has_or_had_tag = GSG

@@ -29,7 +29,11 @@ aosong_zhaomin_liumin = {
 
 	potential = {
 		scope:actor = {
-			tag = GSG
+			# 【2026-11-27 修：闸门口径不一致】原为裸 tag = GSG，入主中原变身 CHI
+			#   后本行动会从面板消失，而同面板的「策应中原 / 经略海南 / 遥奉正朔」
+			#   用 has_or_had_tag = GSG，仍然在 —— 同一面板一半按钮无故消失。
+			#   此处统一为本文件其余三条的口径。
+			has_or_had_tag = GSG
 		}
 	}
 
@@ -196,7 +200,8 @@ aosong_yanlan_yimin = {
 
 	potential = {
 		scope:actor = {
-			tag = GSG
+			# 【2026-11-27 修】同 aosong_zhaomin_liumin：统一为 has_or_had_tag。
+			has_or_had_tag = GSG
 		}
 	}
 
@@ -284,12 +289,30 @@ aosong_yanlan_yimin = {
 			}
 
 			scope:actor = {
+				# 【2026-11-26 用户定案】作者原版是「首都凭空 +1,000 贵族」（size = 1）。
+				# 贵族力量密度 25/人，1,000 贵族 = +25 力量，等于把全国农民的力量原样复制给贵族，
+				# 直接把贵族推成第一阶层。现改为**3,000 人按比例分给上层三阶级**：
+				#   市民 2,340（2.34）＞ 教士 570（0.57）＞ 贵族 90（0.09）
+				# 比例 0.78 / 0.19 / 0.03 不变（用户定案）；总数 1,000 → 3,000（2026-11-26 用户定案，
+				# 依据首都大梁上层 10,661 人：3,000 = 首都上层 +28%，贵族 90 = 首都贵族 +5.8%）。
 				capital = {
 					add_pop = {
 						culture = scope:actor.culture
 						religion = scope:actor.religion
+						type = pop_type:burghers
+						size = 2.34
+					}
+					add_pop = {
+						culture = scope:actor.culture
+						religion = scope:actor.religion
+						type = pop_type:clergy
+						size = 0.57
+					}
+					add_pop = {
+						culture = scope:actor.culture
+						religion = scope:actor.religion
 						type = pop_type:nobles
-						size = 1
+						size = 0.09
 					}
 				}
 				add_legitimacy = legitimacy_mild_bonus
@@ -329,7 +352,7 @@ aosong_ceying_zhongyuan = {
 
 	potential = {
 		scope:actor = {
-			tag = GSG
+			has_or_had_tag = GSG
 		}
 	}
 
@@ -450,7 +473,7 @@ aosong_jinglve_hainan = {
 
 	potential = {
 		scope:actor = {
-			tag = GSG
+			has_or_had_tag = GSG
 			# 须先有「北望中原」之志（military.2 甲案），方有经略海南之请
 			has_variable = aosong_northern_resolve
 		}
@@ -503,7 +526,9 @@ aosong_yaofeng_zhengshuo = {
 
 	potential = {
 		scope:actor = {
-			tag = GSG
+			has_or_had_tag = GSG
+			# 已经承继大统（tag = CHI）就不必再「遥奉正朔」——效果只对 c:CHI 加关系
+			NOT = { tag = CHI }
 		}
 	}
 

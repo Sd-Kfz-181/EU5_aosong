@@ -1,0 +1,367 @@
+﻿# ===== 大宋「兴复绝学」· 南渡危局面板里的六个行动 =====
+#
+# 【2026-11-27 用户定（第二版）】
+#   1. 文教线不再吃版图门槛 —— 六事与扩土各走各的，先办文教也行；
+#   2. 最后一步「九流化成」须晚于文艺复兴时代开始（1342.1.1），其余不限；
+#   3. 代价从「金币为主」改为「稳定度 / 正统性 / 阶层满意度为主」；
+#   4. 每一步都**必须**在首都建成对应馆：架阁库 / 国子监 / 司天监 / 博古院 / 四方馆，
+#      没有馆就点不动（不再有「重金保底」这条路）。
+#
+# 【注意】馆的解锁由本 mod 的 DHE 事件给出（1338–1520 年间陆续开），玩家还须自己
+#   在首都起造。四方馆最晚一批（1348–1700，每月 5%），若迟迟不解锁，九译通辞会拖后 ——
+#   这是「必修馆」的代价，面板上会直接显示缺哪座馆。
+#
+# 【结构】照同目录 aosong_nandu_actions.txt：
+#   type = disaster + select_trigger（looking_for_a = disaster）。
+
+# ==========================================================
+# 一 · 求遗书：募献书者，循海舶访故家，校异同、补脱简
+# ==========================================================
+aosong_qiuyishu = {
+	type = disaster
+	# 【2026-11-27 修】告成后整条链从面板消失：否则旧存档里 s1~s5 已被
+	#   旧版告成效果清掉，六个按钮会重新变为可点。
+	potential = {
+		scope:actor = {
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			custom_tooltip = {
+				text = aosong_renaissance_not_done_tt
+				NOT = { has_variable = aosong_renaissance_completed }
+			}
+			NOT = { has_variable = aosong_renaissance_s1 }
+			exists = capital
+			capital ?= { has_building = building_type:jiageku }
+			current_date < 1437.1.1
+		}
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	price = price:aosong_nandu_action_price
+
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = { data = name }
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_legitimacy = legitimacy_weak_penalty
+			add_stability = stability_weak_penalty
+			set_variable = { name = aosong_renaissance_s1 value = yes }
+			aosong_renaissance_update_progress = yes
+		}
+	}
+
+	ai_will_do = {
+		add = { value = { 1 25 } desc = "buy back the lost books" }
+	}
+}
+
+# ==========================================================
+# 二 · 复讲学：九流各置讲席，不问门第
+# ==========================================================
+aosong_fujiangxue = {
+	type = disaster
+	# 【2026-11-27 修】告成后整条链从面板消失：否则旧存档里 s1~s5 已被
+	#   旧版告成效果清掉，六个按钮会重新变为可点。
+	potential = {
+		scope:actor = {
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			custom_tooltip = {
+				text = aosong_renaissance_not_done_tt
+				NOT = { has_variable = aosong_renaissance_completed }
+			}
+			has_variable = aosong_renaissance_s1
+			NOT = { has_variable = aosong_renaissance_s2 }
+			exists = capital
+			# 【2026-11-27 修：隐门槛没有提示】国子监只能由「肇建文庙」事件
+			#   (aosong_religion.2) 授予，而该事件硬性要求国都已有官学
+			#   (building_type:confucian_school)。玩家不知道要先建官学，就会
+			#   卡在第二步、1437 必败而没有一行说明。这里把条件包进 custom_tooltip，
+			#   不满足时直接把整条前置链讲清楚（判定不变，只是把理由说出来）。
+			custom_tooltip = {
+				text = aosong_fujiangxue_need_guozijian_tt
+				capital ?= { has_building = building_type:guozijian }
+			}
+			current_date < 1437.1.1
+		}
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	price = price:aosong_nandu_action_price
+
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = { data = name }
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_stability = stability_weak_penalty
+			add_estate_satisfaction = {
+				type = estate_type:clergy_estate
+				value = estate_satisfaction_mild_penalty
+			}
+			set_variable = { name = aosong_renaissance_s2 value = yes }
+			aosong_renaissance_update_progress = yes
+		}
+	}
+
+	ai_will_do = {
+		add = { value = { 1 20 } desc = "the jixia lecture seats reopen" }
+	}
+}
+
+# ==========================================================
+# 三 · 观象制器：合阴阳历算与墨者绳墨
+# ==========================================================
+aosong_guanxiang = {
+	type = disaster
+	# 【2026-11-27 修】告成后整条链从面板消失：否则旧存档里 s1~s5 已被
+	#   旧版告成效果清掉，六个按钮会重新变为可点。
+	potential = {
+		scope:actor = {
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			custom_tooltip = {
+				text = aosong_renaissance_not_done_tt
+				NOT = { has_variable = aosong_renaissance_completed }
+			}
+			has_variable = aosong_renaissance_s2
+			NOT = { has_variable = aosong_renaissance_s3 }
+			exists = capital
+			capital ?= { has_building = building_type:sitianjian }
+			current_date < 1437.1.1
+		}
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	price = price:aosong_nandu_action_price
+
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = { data = name }
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_stability = stability_weak_penalty
+			add_estate_satisfaction = {
+				type = estate_type:burghers_estate
+				value = estate_satisfaction_weak_penalty
+			}
+			set_variable = { name = aosong_renaissance_s3 value = yes }
+			aosong_renaissance_update_progress = yes
+		}
+	}
+
+	ai_will_do = {
+		add = { value = { 1 20 } desc = "observe the heavens, forge the tools" }
+	}
+}
+
+# ==========================================================
+# 四 · 名实有征：会名法杂家，辨名物、考制度
+# ==========================================================
+aosong_mingzheng = {
+	type = disaster
+	# 【2026-11-27 修】告成后整条链从面板消失：否则旧存档里 s1~s5 已被
+	#   旧版告成效果清掉，六个按钮会重新变为可点。
+	potential = {
+		scope:actor = {
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			custom_tooltip = {
+				text = aosong_renaissance_not_done_tt
+				NOT = { has_variable = aosong_renaissance_completed }
+			}
+			has_variable = aosong_renaissance_s3
+			NOT = { has_variable = aosong_renaissance_s4 }
+			exists = capital
+			capital ?= { has_building = building_type:boguyuan }
+			current_date < 1437.1.1
+		}
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	price = price:aosong_nandu_action_price
+
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = { data = name }
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_legitimacy = legitimacy_weak_penalty
+			add_estate_satisfaction = {
+				type = estate_type:clergy_estate
+				value = estate_satisfaction_mild_penalty
+			}
+			set_variable = { name = aosong_renaissance_s4 value = yes }
+			aosong_renaissance_update_progress = yes
+		}
+	}
+
+	ai_will_do = {
+		add = { value = { 1 20 } desc = "names must match realities" }
+	}
+}
+
+# ==========================================================
+# 五 · 九译通辞：选通译，译国书与市则
+# ==========================================================
+aosong_jiuyi = {
+	type = disaster
+	# 【2026-11-27 修】告成后整条链从面板消失：否则旧存档里 s1~s5 已被
+	#   旧版告成效果清掉，六个按钮会重新变为可点。
+	potential = {
+		scope:actor = {
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			custom_tooltip = {
+				text = aosong_renaissance_not_done_tt
+				NOT = { has_variable = aosong_renaissance_completed }
+			}
+			has_variable = aosong_renaissance_s4
+			NOT = { has_variable = aosong_renaissance_s5 }
+			exists = capital
+			capital ?= { has_building = building_type:sifangguan }
+			current_date < 1437.1.1
+		}
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	price = price:aosong_nandu_action_price
+
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = { data = name }
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_legitimacy = legitimacy_weak_penalty
+			add_stability = stability_weak_penalty
+			set_variable = { name = aosong_renaissance_s5 value = yes }
+			aosong_renaissance_update_progress = yes
+		}
+	}
+
+	ai_will_do = {
+		add = { value = { 1 15 } desc = "translate the tongues of the far seas" }
+	}
+}
+
+# ==========================================================
+# 六 · 九流化成（须晚于文艺复兴时代开始，即 1342.1.1 之后）
+# ==========================================================
+# 结算走 scripted_effects\aosong_renaissance_effects.txt 的 finish 效果：
+#   首都三门 100% → completed/exempt → 奖励与全宋文化豁免 → 清中间变量。
+# 完成后若版图也已到 30%，灾难的结束判定（target_reached + completed）成立，次月弹「南疆底定」。
+aosong_jiuliuhuacheng = {
+	type = disaster
+	# 【2026-11-27 修】告成后整条链从面板消失：否则旧存档里 s1~s5 已被
+	#   旧版告成效果清掉，六个按钮会重新变为可点。
+	potential = {
+		scope:actor = {
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+	}
+
+	allow = {
+		scope:actor = {
+			has_variable = aosong_renaissance_s5
+			custom_tooltip = {
+				text = aosong_renaissance_not_done_tt
+				NOT = { has_variable = aosong_renaissance_completed }
+			}
+			current_date >= 1342.1.1
+			current_date < 1437.1.1
+		}
+	}
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	price = price:aosong_nandu_action_price
+
+	select_trigger = {
+		looking_for_a = disaster
+		name = "choose_disaster"
+		target_flag = recipient
+		column = { data = name }
+		visible = {
+			disaster_type = disaster_type:aosong_nandu
+			disaster_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			add_prestige = prestige_mild_bonus
+			aosong_renaissance_finish_effect = yes
+			aosong_renaissance_update_progress = yes
+		}
+	}
+
+	ai_will_do = {
+		add = { value = { 1 30 } desc = "the hundred schools bear fruit" }
+	}
+}

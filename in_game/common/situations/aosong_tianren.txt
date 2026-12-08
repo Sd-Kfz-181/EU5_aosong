@@ -1,0 +1,81 @@
+﻿# ===== 大宋专属局势：人定胜天（澳洲原产改造）=====
+# 设计稿：tools/_staging/aosong_tianren_plan.md（2026-11-27 定案）
+#
+# 解锁：events/aosong_nandu.txt 的 .2（南渡两线俱成）——
+#       给国家变量 aosong_tianren_unlocked → activate_situation → 弹 aosong_tianren.1
+# 生命周期：不自然生成（can_start 恒假，只能由事件 activate）、不自动结束（can_end 恒假）。
+# 可见：只有解锁过的国家看得到（澳宋；变身后 tag 变 CHI 也照样持有该变量）。
+# 面板：gui/panels/situation/aosong_tianren.gui（最小覆盖，行动区自动列 aosong_tianren_reclaim）
+#
+# 计数变量挂在本局势身上（situation scope），由行动 effect 每次 +1：
+#   aosong_tianren_count —— 已改造地块数，仅用于面板表头显示。
+#   （2026-11-28 用户定：原 5 / 15 / 30 三档里程碑修正整条删除 —— 不再有任何
+#     里程碑事件、不再发任何国家修正；改造的唯一收益就是地块原产本身变好。）
+#
+# 原版参照：situations/rise_of_timur.txt（事件激活的专属局势 + 局势变量）
+#           situations/columbian_exchange.txt（行动面板与 map_color/legend_key 口径）
+
+aosong_tianren = {
+	content_priority = 700
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	hint_tag = hint_aosong_tianren
+
+	# 起局条件：恒假 —— 本局势只能由南渡功成事件 time 的 activate_situation 开启。
+	# 写法照抄 DLC D009「黄金世纪」golden_century.txt:13-19：
+	#   同样用 custom_tooltip 包一个 always = no，并在决策里 activate_situation；
+	#   证明 activate_situation 会绕过 can_start（否则黄金世纪永远开不了）。
+	#   自然生成因此被彻底堵死，不会在没打完南渡的局里冒出来。
+	can_start = {
+		custom_tooltip = {
+			text = aosong_tianren_only_via_nandu_tt
+			always = no
+		}
+	}
+
+	# 本局势永不结束：只用 outcome 表达（trigger 恒假，永不达成）。
+	# ⚠️ 引擎 situation.cpp:173 明确报错：can_end 与 outcome 互斥，不能同时写。
+	#    原版 22 个局势全部只用 outcome、没有一个写 can_end —— 故这里不写 can_end。
+	outcome = {
+		name = "aosong_tianren_outcome"
+		trigger = {
+			always = no
+		}
+	}
+
+	# 只有拿到解锁变量的国家（澳宋）看得到面板。
+	visible = {
+		has_variable = aosong_tianren_unlocked
+	}
+
+	on_start = {
+		set_variable = { name = aosong_tianren_count value = 0 }
+	}
+
+	# 【2026-11-28 用户定：去掉全部里程碑】
+	#   原先 5 / 15 / 30 次各给一档永久国家修正（原料生产产出 / 人口增长 / 加工生产效率）。
+	#   用户确认「这个不需要有」，故整条里程碑链删除：
+	#     · 本文件不再有 on_monthly（局势本身不需要每月做事）
+	#     · 三档国家修正 main_menu/common/static_modifiers/AOSONG_tianren.txt 已删
+	#     · 事件 aosong_tianren.2/.3/.4 与对应文案已删
+	#   计数变量 aosong_tianren_count 保留 —— 面板表头仍显示「已改造地块」，
+	#   它是玩家查看改造进度的唯一读数，不影响任何数值。
+
+	# 地图：澳洲领地按宋红着色；其余按默认底色。
+	map_color = {
+		if = {
+			limit = {
+				region = region:australia_region
+				owner ?= { has_variable = aosong_tianren_unlocked }
+			}
+			value = map_serbian
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+
+	legend_key = {
+		desc = "aosong_tianren_legend"
+		color = map_serbian
+	}
+}

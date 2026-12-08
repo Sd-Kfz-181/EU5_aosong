@@ -2,6 +2,7 @@
 
 baihua = {
 	age = age_1_traditions
+	icon = baihua
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -17,6 +18,7 @@ baihua = {
 
 zaju = {
 	age = age_1_traditions
+	icon = zaju
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -33,6 +35,7 @@ zaju = {
 
 successors_of_genghis_khan = {
 	age = age_1_traditions
+	icon = successors_of_genghis_khan
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -49,6 +52,7 @@ successors_of_genghis_khan = {
 
 confucian_influences = {
 	age = age_1_traditions
+	icon = confucian_influences
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -82,6 +86,7 @@ chi_bureaucracy_advance = {
 
 extensive_canal_works = {
 	age = age_2_renaissance
+	icon = extensive_canal_works
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -96,6 +101,7 @@ extensive_canal_works = {
 
 tributary_system = {
 	age = age_2_renaissance
+	icon = tributary_system
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -111,6 +117,7 @@ tributary_system = {
 
 zhongshu_sheng = {
 	age = age_2_renaissance
+	icon = zhongshu_sheng
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -128,6 +135,7 @@ zhongshu_sheng = {
 
 lijia_system = {
 	age = age_2_renaissance
+	icon = lijia_system
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -144,6 +152,7 @@ lijia_system = {
 
 yulin_tuce = {
 	age = age_2_renaissance
+	icon = yulin_tuce
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -161,6 +170,7 @@ yulin_tuce = {
 
 weisuo_system = {
 	age = age_2_renaissance
+	icon = weisuo_system
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -178,6 +188,7 @@ weisuo_system = {
 
 grand_coordinators = {
 	age = age_2_renaissance
+	icon = grand_coordinators
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -196,6 +207,7 @@ grand_coordinators = {
 
 the_censorate = {
 	age = age_3_discovery
+	icon = the_censorate
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -213,6 +225,7 @@ the_censorate = {
 
 the_tea_trade = {
 	age = age_3_discovery
+	icon = the_tea_trade
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -229,6 +242,7 @@ the_tea_trade = {
 
 tu_bing = {
 	age = age_3_discovery
+	icon = tu_bing
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -245,6 +259,7 @@ tu_bing = {
 
 tusi_titles = {
 	age = age_3_discovery
+	icon = tusi_titles
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -260,6 +275,7 @@ tusi_titles = {
 
 salt_monopoly = {
 	age = age_3_discovery
+	icon = salt_monopoly
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -277,6 +293,7 @@ salt_monopoly = {
 
 reform_the_grand_secretariat = {
 	age = age_4_reformation
+	icon = reform_the_grand_secretariat
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -294,6 +311,7 @@ reform_the_grand_secretariat = {
 
 grand_military_parades = {
 	age = age_4_reformation
+	icon = grand_military_parades
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -309,6 +327,7 @@ grand_military_parades = {
 
 silver_standard = {
 	age = age_4_reformation
+	icon = silver_standard
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -324,6 +343,7 @@ silver_standard = {
 
 nine_garrisons_of_the_great_wall = {
 	age = age_4_reformation
+	icon = nine_garrisons_of_the_great_wall
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -355,6 +375,7 @@ the_red_cannon = {
 
 woodblock_printing = {
 	age = age_5_absolutism
+	icon = woodblock_printing
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -370,6 +391,7 @@ woodblock_printing = {
 
 green_standard_army = {
 	age = age_5_absolutism
+	icon = green_standard_army
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -388,6 +410,7 @@ green_standard_army = {
 
 great_tax_reform = {
 	age = age_5_absolutism
+	icon = great_tax_reform
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -403,6 +426,7 @@ great_tax_reform = {
 
 junji_chu = {
 	age = age_5_absolutism
+	icon = junji_chu
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -419,6 +443,7 @@ junji_chu = {
 
 jingdezhen_porcelain = {
 	age = age_5_absolutism
+	icon = jingdezhen_porcelain
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -437,6 +462,7 @@ jingdezhen_porcelain = {
 
 sanxitang = {
 	age = age_6_revolutions
+	icon = sanxitang
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -452,6 +478,7 @@ sanxitang = {
 
 monuments_to_greatness = {
 	age = age_6_revolutions
+	icon = monuments_to_greatness
 	potential = {
 		OR = {
 			has_or_had_tag = CHI
@@ -467,6 +494,7 @@ monuments_to_greatness = {
 
 ten_great_campaigns = {
 	age = age_6_revolutions
+	icon = ten_great_campaigns
 	potential = {
 		OR = {
 			has_or_had_tag = CHI

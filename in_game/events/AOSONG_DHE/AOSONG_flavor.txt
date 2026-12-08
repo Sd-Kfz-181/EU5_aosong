@@ -104,7 +104,7 @@ aosong_flavor.1 = { # 传国玉玺之疑
 		name = aosong_flavor.1.b
 		# 自欺而已：玺还是那方玺，只是从此见不得光，声价微损
 		scope:target_art = { change_art_quality = -5 }
-		add_cultural_tradition = cultural_tradition_weak_penalty
+		culture = { add_cultural_tradition = cultural_tradition_weak_penalty }
 		add_prestige = prestige_weak_penalty
 		aosong_righteousness_mild_bonus = yes
 		add_country_modifier = {

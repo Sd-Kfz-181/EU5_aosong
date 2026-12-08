@@ -1,0 +1,24 @@
+# 2026-11-27 自用版：除首都 maung 外，9 座城一律降为集镇（rank = town）。
+# 4 个港城改用镇级港模板 aosong_town_port（= korea_town + wharf，wharf 本身 town = yes），
+# 避免 town 等级挂 korean_city_port 的 27 栋城级建筑；其余 5 镇沿用 korea_town。
+locations={
+
+larrakia =  { rank = town town_setup = aosong_town_port }
+koko_bera = { rank = town town_setup = aosong_town_port }
+warwa =  { rank = town town_setup = korea_town }
+kadjerong =  { rank = town town_setup = korea_town }
+maung = { rank = megalopolis town_setup = korean_city_port }
+mangarayi =  { rank = town town_setup = korea_town }
+yolngu =  { rank = town town_setup = aosong_town_port }
+mara =  { rank = town town_setup = korea_town }
+anguthimri =  { rank = town town_setup = korea_town }
+nimanburu =  { rank = town town_setup = aosong_town_port }
+
+}
+
+building_manager = {
+	royal_court = { tag = GSG level = 1 location = maung }
+	royal_garden = { tag = GSG level = 1 location = maung }
+	chancery = { tag = GSG level = 1 location = maung }
+	sergeantry = { tag = GSG level = 1 location = maung }
+}

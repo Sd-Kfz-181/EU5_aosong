@@ -1,0 +1,32 @@
+﻿# ==============================================================
+# 大宋局势「人定胜天」事件
+#
+# .1 解锁 —— 由 events/aosong_nandu.txt 的 .2（南渡两线俱成）同帧触发；
+#            旧存档由 on_action/AOSONG_tianren.txt 的迁移脉冲补发。
+#
+# 【2026-11-28 用户定：去掉全部里程碑】
+#   原先还有 .2/.3/.4 三则 5 / 15 / 30 次里程碑事件，与三档永久国家修正配套。
+#   用户确认不需要，故整条链删除：本文件只剩解锁这一则。
+# ==============================================================
+namespace = aosong_tianren
+
+###############################################################
+# 解锁：人定胜天
+###############################################################
+aosong_tianren.1 = {
+	type = country_event
+	category = situation_event
+	title = aosong_tianren.1.title
+	desc = aosong_tianren.1.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_tianren.1.a
+		add_prestige = prestige_weak_bonus
+	}
+}

@@ -74,6 +74,8 @@ aosong_empire.1 = { # 两都之议
 	option = { # 迁都兴海，改号东京
 		name = aosong_empire.1.a
 		change_gold_effect = { scale = -6 }
+		# 先记住旧都：下面 move_capital_event_effect 一执行，root.capital 就变兴海了
+		root.capital ?= { save_scope_as = aosong_old_capital }
 
 		# 一、迁都：用原版「迁都罗马」的 move_capital_event_effect ——
 		#     先把旧都发展度高出兴海部分的 75% 转入兴海（同时自旧都扣减），
@@ -88,17 +90,15 @@ aosong_empire.1 = { # 两都之议
 			change_location_rank_effect = { location_rank = location_rank:megalopolis }
 		}
 
-		# 三、每年自大梁（旧都）迁民实于新都，凡十年
+		# 三、自旧都迁民实于新都：原版口径 0.1 × 10 月
+		#     （旧版 0.05 × 120 月 = 600%，叠加迁都自带的六个月移民会把大梁搬空）
 		add_migration = {
 			owner = root
-			from = location:maung.province_definition
-			to = location:eora.province_definition
+			from = scope:aosong_old_capital.province_definition
+			to_location = location:eora
 			culture = root.culture
-			amount = {
-				value = 0.10
-				multiply = 0.5
-			}
-			months = 120
+			amount = 0.10
+			months = 10
 		}
 
 		# 四、改号东京：原版无「地点改名」脚本接口，故以国家修正与文案体现名号

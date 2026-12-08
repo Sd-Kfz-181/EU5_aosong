@@ -19,6 +19,17 @@
         trigger = { is_subject_type = xunjiansi }
     }
 
+    # ---- 南天朝改制过的成员国：国名作「总督府」、执政官作「总督」 ----
+    # 由 generic_actions\aosong_nan_tianchao.txt 的「改为天朝总督政体」打变量后生效。
+    # 四司分支在上，故四司本国仍显示都护府 / 宣慰司 / 巡检司 / 经略司。
+    text = {
+        localization_key = rank_nan_governor
+        trigger = {
+            has_variable = nan_celestial_governor
+            government_type = government_type:republic
+        }
+    }
+
     # ---- 大宋（GSG）帝国级称号：未建南天朝称「官家」，既建则进为「天子」 ----
     #
     # 【匹配规则】customizable_localization **自上而下取第一个 trigger 通过的**
@@ -490,44 +501,6 @@
 	}
 
 	text = {
-		localization_key = rank_empire_muslim_marinids
-		trigger = {
-			tag = MOR
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:marinid_dynasty ?= this }
-			country_rank_is_empire = yes
-			religion.group = religion_group:muslim
-		}
-	}
-	text = {
-		localization_key = rank_empire_muslim_zayyanids
-		trigger = {
-			tag = TLE
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:zayyanid_dynasty ?= this }
-			country_rank_is_empire = yes
-			religion.group = religion_group:muslim
-		}
-	}
-	text = {
-		localization_key = rank_empire_muslim_hafsids
-		trigger = {
-			tag = TUN
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:hafsid_dynasty ?= this }
-			country_rank_is_empire = yes
-			religion.group = religion_group:muslim
-		}
-	}
-
-	text = {
-		localization_key = rank_empire_muslim_nasrids
-		trigger = {
-			tag = GRA
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:nasrid_dynasty ?= this } 
-			country_rank_is_empire = yes
-			religion.group = religion_group:muslim
-		}
-	}
-
-	text = {
 		localization_key = rank_empire_tsar
 		trigger = {
 			country_rank_is_empire = yes
@@ -678,6 +651,19 @@
 		trigger = {
 			country_rank_is_empire = yes
 			court_language ?= language:bulgarian_language
+		}
+	}
+
+	text = {
+		localization_key = rank_empire_muslim
+		trigger = {
+
+			country_rank_is_empire = yes
+			OR = {
+				government_type = government_type:theocracy
+				has_variable = hafsid_caliphate_name
+			}
+			religion.group = religion_group:muslim
 		}
 	}
 
@@ -1079,44 +1065,6 @@
 	}
 
 	text = {
-		localization_key = rank_kingdom_muslim_marinids
-		trigger = {
-			tag = MOR
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:marinid_dynasty ?= this }
-			country_rank_is_kingdom = yes
-			religion.group = religion_group:muslim
-		}
-	}
-	text = {
-		localization_key = rank_kingdom_muslim_zayyanids
-		trigger = {
-			tag = TLE
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:zayyanid_dynasty ?= this }
-			country_rank_is_kingdom = yes
-			religion.group = religion_group:muslim
-		}
-	}
-	text = {
-		localization_key = rank_kingdom_muslim_hafsids
-		trigger = {
-			tag = TUN
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:hafsid_dynasty ?= this }
-			country_rank_is_kingdom = yes
-			religion.group = religion_group:muslim
-		}
-	}
-
-	text = {
-		localization_key = rank_kingdom_muslim_nasrids
-		trigger = {
-			tag = GRA
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:nasrid_dynasty ?= this }
-			country_rank_is_kingdom = yes
-			religion.group = religion_group:muslim
-		}
-	}
-
-	text = {
 		localization_key = rank_kingdom_muslim
 		trigger = {
 
@@ -1210,6 +1158,10 @@
 			OR = {
 				tag = ARA
 				tag = CAS
+				AND = {
+					tag = POL
+					has_advance = corona_regni_poloniae
+				}
 				AND = {
 					tag = BOH
 					has_variable = crown_of_bohemia_variable
@@ -1491,16 +1443,6 @@
 	# Theocracy
 
 	text = {
-		localization_key = rank_empire_muslim
-		trigger = {
-
-			country_rank_is_empire = yes
-			government_type = government_type:theocracy
-			religion.group = religion_group:muslim
-		}
-	}
-	
-	text = {
 		localization_key = rank_kingdom_papacy
 		trigger = {
 
@@ -1758,44 +1700,6 @@
 				culture = { has_culture_group = culture_group:iberian_group }
 			}
 			religion.group ?= religion_group:muslim
-		}
-	}
-
-	text = {
-		localization_key = rank_duchy_muslim_marinids
-		trigger = {
-			tag = MOR
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:marinid_dynasty ?= this }
-			country_rank_is_duchy = yes
-			religion.group = religion_group:muslim
-		}
-	}
-	text = {
-		localization_key = rank_duchy_muslim_zayyanids
-		trigger = {
-			tag = TLE
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:zayyanid_dynasty ?= this }
-			country_rank_is_duchy = yes
-			religion.group = religion_group:muslim
-		}
-	}
-	text = {
-		localization_key = rank_duchy_muslim_hafsids
-		trigger = {
-			tag = TUN
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:hafsid_dynasty ?= this }
-			country_rank_is_duchy = yes
-			religion.group = religion_group:muslim
-		}
-	}
-
-	text = {
-		localization_key = rank_duchy_muslim_nasrids
-		trigger = {
-			tag = GRA
-			ruler_or_heir_if_regent.dynasty ?= { dynasty:nasrid_dynasty ?= this }
-			country_rank_is_duchy = yes
-			religion.group = religion_group:muslim
 		}
 	}
 

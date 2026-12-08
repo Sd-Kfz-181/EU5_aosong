@@ -42,8 +42,11 @@
  aosong_yuanxue_policy_desc: "「原」为万物之本原。会通洛学、道学、新学三家，不立门户；以实践检验天理，实事求是，不尚空谈。"
 
  aosong_literati: "士林"
+ aosong_literati_desc: "士林者，士大夫与在野儒生之合称。主持书院讲学、科举报考与黜陟评议，主张以经术与治绩取士，反对以门第、财势进身。"
  aosong_sangha: "僧伽"
+ aosong_sangha_desc: "僧伽者，诸寺僧众之总称。掌度牒、寺田与法事，倡以慈悲化俗、以福田济民。寺院既盛，朝廷既赖其教化，亦须防其隐户与占田。"
  aosong_daoists: "道流"
+ aosong_daoists_desc: "道流者，宫观道士之总称。主斋醮、符箓与养生之术，长于灾异祈禳、劝农兴利。其说清静无为，往往与士林论政相左。"
 
  aosong_literati_education: "兴学劝教"
  aosong_literati_education_desc: "拨给学田、延聘名师，令州县皆有讲习之所。"

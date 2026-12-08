@@ -38,11 +38,15 @@ aosong_nandu = {
 		hire_mercenary_premium_cost_modifier = 0.5
 		global_integration_speed_modifier = -0.25
 		global_pop_assimilation_speed_modifier = -0.20
+		# 【2026-11-28 定】南渡期间全力向海外送人：每月殖民迁移 +50%
+		colonial_migration_size_modifier = 0.5
 	}
 
 	on_start = {
 		# 先算一次占领进度，好让面板一打开就有数（此后每月刷新）
 		aosong_nandu_update_progress = yes
+		# 文教战线的 x/6 也先算一次，免得面板读完变量时还没有值
+		aosong_renaissance_update_progress = yes
 		trigger_event_non_silently = aosong_nandu.1
 	}
 
@@ -70,7 +74,8 @@ aosong_nandu = {
 		#   aosong_nandu_progress；若先跑 aosong_nandu_clear_progress 把它删掉，
 		#   判定就会恒假 → 每次收场都误判成失败。
 		if = {
-			limit = { aosong_nandu_target_reached = yes }
+			# 两线都达标才算功成（2026-11-27）：经略海外 30% + 兴复绝学告成
+			limit = { aosong_nandu_won = yes }
 			trigger_event_non_silently = aosong_nandu.2
 		}
 		else = {

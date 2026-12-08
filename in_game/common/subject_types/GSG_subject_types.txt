@@ -1,10 +1,25 @@
-﻿duhufu = {
+﻿# ============================================================
+# 羁縻四司 · 附庸类型（覆盖作者 1.4.9/2026-10-30 版同名文件）
+#
+# 2026-12-02 用户定（相对上一轮我方平衡稿）：
+#   1. annexation_speed 三司回调到 2（经略司不可外交吞并，不再写此字段）
+#   2. 四司一律 government = republic（执政官制）
+#   3. 执政官只能是本国当前主流文化 + 主流宗教之人：
+#      · on_enable / on_monthly 调 scripted_effects\zz_aosong_subject_republic.txt
+#      · 选举法 aosong_subject_republic_terms（heir_is_allowed 过滤）
+#      · 摄政期由 regencies\00_republican_election.txt 同口径覆盖
+#   4. 默认自带「天朝总督」政府改革（government_reforms\zz_aosong_celestial_governor.txt）
+#   5. can_change_heir_selection 由 no 改 yes —— 该字段疑似连脚本改法一起挡，
+#      四司要装宋制选举法就必须放开；玩家若改走别的法，月度维护会改回。
+# ============================================================
+duhufu = {
 	subject_pays = subject_pays_pronoia
 	color = subject_tusi
 	use_overlord_map_name = yes
 	use_overlord_map_color = yes
 	shares_exploration_with_overlord = yes
 	level = 3
+	government = republic
     visible_through_treaty = { always = no }
     visible_through_diplomacy = { always = no }
 	creation_visible = {
@@ -31,7 +46,7 @@
 	annexation_speed = 2
 	annexation_min_years_before = 10
 	annexation_min_opinion = 150
-	annexation_stall_opinion = 0
+	annexation_stall_opinion = 125
 	overlord_can_cancel = no
 	subject_can_cancel = no
 
@@ -53,8 +68,7 @@
 	}
 
 	can_change_rank = no
-	can_change_heir_selection = no
-	government = republic
+	can_change_heir_selection = yes
 
 	great_power_score_transfer = 0.25
 	merchants_to_overlord_fraction = 0.25
@@ -62,21 +76,29 @@
 	institution_spread_to_subject = monthly_institution_spread_mild
 
 	overlord_modifier = {
-		monthly_prestige = 0.02
-		global_manpower_modifier = 0.05
-		global_sailors_modifier = 0.05
+		monthly_prestige = 0.01
+		global_manpower_modifier = 0.025
 		monthly_towards_centralization = societal_value_tiny_monthly_move
 	}
 	subject_modifier = {
-		loyalty_to_overlord = 20
+		loyalty_to_overlord = 10
 		discipline = 0.05
 		land_morale_modifier = 0.10
-		global_levy_size_modifier = 0.25
+		global_levy_size_modifier = 0.30
 		monthly_towards_centralization = societal_value_tiny_monthly_move
 	}
 	on_enable = {
 		set_court_language = scope:future_overlord.court_dialect
 		change_culture = scope:future_overlord.culture
+		aosong_subject_republic_on_enable = yes
+	}
+
+	# 2026-12-02：执政官制度维护（共和 / 天朝总督改革 / 宋制选举三者不在位即补；不换人）
+	on_monthly = {
+		aosong_subject_republic_maintain = yes
+	}
+	on_disable = {
+		aosong_subject_republic_on_disable = yes
 	}
 }
 
@@ -87,6 +109,7 @@ xuanweisi = {
 	shares_exploration_with_overlord = yes
     use_overlord_map_color = yes 
 	level = 3
+	government = republic
     visible_through_treaty = { always = no }
     visible_through_diplomacy = { always = no }
 	creation_visible = {
@@ -113,7 +136,7 @@ xuanweisi = {
 	annexation_speed = 2
 	annexation_min_years_before = 10
 	annexation_min_opinion = 150
-	annexation_stall_opinion = 0
+	annexation_stall_opinion = 125
 	overlord_can_cancel = no
 	subject_can_cancel = no
 
@@ -135,9 +158,8 @@ xuanweisi = {
 	}
 
 	can_change_rank = no
-	can_change_heir_selection = no
+	can_change_heir_selection = yes
 
-	government = republic
 
 	great_power_score_transfer = 0.5
 	merchants_to_overlord_fraction = 0.5
@@ -146,20 +168,28 @@ xuanweisi = {
 
 	overlord_modifier = {
 		global_raw_material_output = 0.01
-		global_integration_speed_modifier = 0.05
+		global_integration_speed_modifier = 0.025
 		monthly_towards_centralization = societal_value_tiny_monthly_move
 	}
 	subject_modifier = {
-		loyalty_to_overlord = 20
+		loyalty_to_overlord = 10
 		global_integration_speed_modifier = 0.20
-		global_pop_assimilation_speed_modifier = 0.20
-		global_pop_conversion_speed_modifier = 0.20
+		global_pop_assimilation_speed_modifier = 0.30
 		global_raw_material_output = 0.05
 		monthly_towards_centralization = societal_value_tiny_monthly_move
 	}
 	on_enable = {
 		set_court_language = scope:future_overlord.court_dialect
 		change_culture = scope:future_overlord.culture
+		aosong_subject_republic_on_enable = yes
+	}
+
+	# 2026-12-02：执政官制度维护（共和 / 天朝总督改革 / 宋制选举三者不在位即补；不换人）
+	on_monthly = {
+		aosong_subject_republic_maintain = yes
+	}
+	on_disable = {
+		aosong_subject_republic_on_disable = yes
 	}
 }
 
@@ -170,6 +200,7 @@ xunjiansi = {
 	shares_exploration_with_overlord = yes
     use_overlord_map_color = yes 
 	level = 3
+	government = republic
     visible_through_treaty = { always = no }
     visible_through_diplomacy = { always = no }
 	creation_visible = {
@@ -196,7 +227,7 @@ xunjiansi = {
 	annexation_speed = 2
 	annexation_min_years_before = 10
 	annexation_min_opinion = 150
-	annexation_stall_opinion = 0
+	annexation_stall_opinion = 125
 	overlord_can_cancel = no
 	subject_can_cancel = no
 
@@ -218,9 +249,8 @@ xunjiansi = {
 	}
 
 	can_change_rank = no
-	can_change_heir_selection = no
+	can_change_heir_selection = yes
 
-	government = republic
 
 	great_power_score_transfer = 0.5
 	merchants_to_overlord_fraction = 0.85
@@ -235,10 +265,10 @@ xunjiansi = {
 		monthly_towards_centralization = societal_value_tiny_monthly_move
 	}
 	subject_modifier = {
-		global_merchant_capacity_modifier = 0.1
-		merchant_power_from_maritime_modifier = 0.1
-		ocean_proximity_impact = -0.20
-		trade_range_modifier = 0.2
+		global_merchant_capacity_modifier = 0.15
+		merchant_power_from_maritime_modifier = 0.15
+		ocean_proximity_impact = -0.25
+		trade_range_modifier = 0.25
 		merchant_maintenance_efficiency = 0.1
 
 		monthly_towards_centralization = societal_value_tiny_monthly_move
@@ -246,6 +276,15 @@ xunjiansi = {
 	on_enable = {
 		set_court_language = scope:future_overlord.court_dialect
 		change_culture = scope:future_overlord.culture
+		aosong_subject_republic_on_enable = yes
+	}
+
+	# 2026-12-02：执政官制度维护（共和 / 天朝总督改革 / 宋制选举三者不在位即补；不换人）
+	on_monthly = {
+		aosong_subject_republic_maintain = yes
+	}
+	on_disable = {
+		aosong_subject_republic_on_disable = yes
 	}
 }
 
@@ -257,6 +296,7 @@ tuozhisi = {
 	use_overlord_map_name = yes
 	use_overlord_map_color = yes
 	level = 3
+	government = republic
 	annullment_favours_required = 10
 	shares_exploration_with_overlord = yes
     visible_through_treaty = { always = no }
@@ -321,6 +361,7 @@ tuozhisi = {
 	has_overlords_religion = yes
 	will_join_independence_wars = yes
 	can_be_annexed = no
+	# 不可外交吞并，故不写 annexation_speed（2026-12-02 用户定，原先只为口径统一）
 	overlord_can_cancel = no
 	subject_can_cancel = no
 
@@ -341,9 +382,7 @@ tuozhisi = {
 	}
 
 	can_change_rank = yes
-	can_change_heir_selection = no
-
-	government = republic
+	can_change_heir_selection = yes
 
 	great_power_score_transfer = 0.75
 	merchants_to_overlord_fraction = 0.33
@@ -351,13 +390,11 @@ tuozhisi = {
 	institution_spread_to_subject = monthly_institution_spread_severe
 
 	overlord_modifier = {
-		trade_income = 0.05
-		global_merchant_capacity_modifier = 0.05
-		colonial_range_modifier = 0.05
+		colonial_range_modifier = 0.10
 		monthly_towards_centralization = societal_value_tiny_monthly_move
 	}
 	subject_modifier = {
-		loyalty_to_overlord = 20
+		loyalty_to_overlord = 10
 		global_population_capacity_modifier = 0.10
 		allow_rgo_slave_demand = yes
 		colonial_range_modifier = 0.5
@@ -385,6 +422,15 @@ tuozhisi = {
 			cc_setup_new_town = yes
 		}
 		set_capital = scope:new_town
+		aosong_subject_republic_on_enable = yes
+	}
+
+	# 2026-12-02：执政官制度维护（共和 / 天朝总督改革 / 宋制选举三者不在位即补；不换人）
+	on_monthly = {
+		aosong_subject_republic_maintain = yes
+	}
+	on_disable = {
+		aosong_subject_republic_on_disable = yes
 	}
 	can_rival = {
 		or = {

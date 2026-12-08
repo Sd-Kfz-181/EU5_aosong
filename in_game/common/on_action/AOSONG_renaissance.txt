@@ -1,0 +1,68 @@
+﻿###############################################################
+# 大宋「兴复绝学」· 月度脉冲（南渡危局第二战线）
+#
+# 【挂法】照 on_action\AOSONG_nandu.txt：monthly_country_pulse 本体不加 trigger，
+#   闸门一律下沉到专用子 on_action。
+#
+# 2026-11-27 起六步改为面板行动（generic_actions\aosong_renaissance_actions.txt），
+# 这里只剩两个脉冲：
+#   aosong_nandu_wenjiao_pulse     刷新面板用的 x/6；灾难收场而文教未成时作废
+#   aosong_renaissance_seed_pulse  告成后的永久种子
+###############################################################
+
+monthly_country_pulse = {
+	on_actions = {
+		aosong_nandu_wenjiao_pulse
+		aosong_renaissance_seed_pulse
+	}
+}
+
+# ---- 面板进度 + 作废判定 ----
+aosong_nandu_wenjiao_pulse = {
+	trigger = {
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+	}
+	effect = {
+		# 【2026-11-27 修：子块 trigger 可能不被评估】
+		#   同 AOSONG_nandu.txt 的 aosong_jimi_pulse：effect 内再兜一层 tag 闸门。
+		#   若不兜，非大宋国家会被写入 aosong_wenjiao_steps，甚至被误判「灾难已收场
+		#   而文教未成」而跑 abandon_effect，清掉别人的进度。
+		if = {
+			limit = {
+				OR = {
+					tag = GSG
+					AND = {
+						tag = CHI
+						has_or_had_tag = GSG
+					}
+				}
+			}
+			aosong_renaissance_update_progress = yes
+			# 灾难已收场（1437 年失败）而文教未成 → 本局作废，清掉进度
+			if = {
+				limit = {
+					NOT = { has_variable = aosong_renaissance_completed }
+					NOT = { any_active_disaster = { disaster_type = disaster_type:aosong_nandu } }
+				}
+				aosong_renaissance_abandon_effect = yes
+			}
+		}
+	}
+}
+
+# ---- 永久种子：告成之后，凡已发源之思潮，首都每月 +0.5（约 16.7 年满门） ----
+aosong_renaissance_seed_pulse = {
+	trigger = {
+		has_variable = aosong_renaissance_completed
+		exists = capital
+	}
+	effect = {
+		aosong_renaissance_seed_effect = yes
+	}
+}

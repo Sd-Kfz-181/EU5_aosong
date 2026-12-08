@@ -86,7 +86,7 @@ aosong_artworks.1 = { # 修《崖山流亡录》
 			}
 		}
 		add_legitimacy = legitimacy_mild_bonus
-		add_cultural_tradition = cultural_tradition_weak_bonus
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
 		ai_chance = {
 			base = 70
 		}
@@ -254,7 +254,7 @@ aosong_artworks.3 = { # 著《瀛涯胜览》
 				quality = 80
 			}
 		}
-		add_cultural_tradition = cultural_tradition_mild_bonus
+		culture = { add_cultural_tradition = cultural_tradition_mild_bonus }
 		ai_chance = {
 			base = 65
 		}
@@ -584,7 +584,7 @@ aosong_artworks.7 = { # 作《北征赋》
 			}
 		}
 		add_legitimacy = legitimacy_mild_bonus
-		add_cultural_tradition = cultural_tradition_weak_bonus
+		culture = { add_cultural_tradition = cultural_tradition_weak_bonus }
 		ai_chance = {
 			base = 55
 		}

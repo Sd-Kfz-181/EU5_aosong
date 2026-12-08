@@ -1,7 +1,7 @@
 ﻿l_simp_chinese:
 
 # 通用：乙案亦解锁建筑（不立即起造）
-aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于京师或诸州自行择地起造（本次不立即兴工）"
+ aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于京师或诸州自行择地起造（本次不立即兴工）"
 
  ############################################################
  # 一、朝廷法统（AOSONG_flavor）
@@ -49,6 +49,7 @@ aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于�
  aosong_society.1.desc: "南来军民不过数万，而四境番部以什佰倍计。比年以来，戍卒贾人多娶番女，生子习番语，不复知有宋。士大夫聚族而忧之。"
  aosong_society.1.a: "严禁军民与番部为婚"
  aosong_society.1.b: "许其通好，以蕃汉相杂为新民"
+ aosong_society.1.b_tt: "本处本朝属民的人口满意度小幅提升"
 
  # 括户登籍
  aosong_society.2.title: "括户登籍"
@@ -63,7 +64,7 @@ aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于�
  aosong_society.3.entry: "$aosong_society.3.title$"
  aosong_society.3.desc: "从驾南来者，率以功次占田，或兼数州之膏腴，而孤寒者无所耕。百姓讼于州，州吏不敢问。"
  aosong_society.3.a: "度田抑兼并，还田于民"
- aosong_society.3.a_tt: "解锁[ShowBuildingTypeName('anfusi')]，可自择省会起造（名额与地方总督治所共用）"
+ aosong_society.3.a_tt: "[ShowBuildingTypeName('anfusi')]今后可于省会自建（须先通【地方治理】科技；名额与地方总督治所共用）"
  aosong_society.3.b: "南渡之初正赖勋旧，姑听之"
 
  # 疠疫
@@ -71,6 +72,7 @@ aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于�
  aosong_society.4.entry: "$aosong_society.4.title$"
  aosong_society.4.desc: "屿中卑湿，夏秋之交疫气大作，死者相枕于道。医者束手，或言宜断往来、闭其坊市。"
  aosong_society.4.a: "闭坊断往来，施药给糜"
+ aosong_society.4.a_tt: "疫地本朝属民的人口满意度小幅提升"
  aosong_society.4.b: "天灾流行，非人力所及"
 
 
@@ -92,7 +94,7 @@ aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于�
  aosong_economy.2.desc: "兵多而粮寡，岁漕不给。有将建议：分兵就田，且耕且守，一岁可省转输之半。或谓兵当习战，不可使一人而兼两役。"
  aosong_economy.2.a: "分兵就田，且耕且守"
  aosong_economy.2.b: "专肄武事，不以耕妨战"
- aosong_economy.2.a_tt: "都城立即获得与常备军兵额相等的人口（千人为单位）；另解锁[ShowBuildingTypeName('gongsuo')]，许于乡里自建"
+ aosong_economy.2.a_tt: "都城立即获得与常备军兵额相等的人口（千人为单位）；另，[ShowBuildingTypeName('gongsuo')]今后可于乡里自建（须先通【地方治理】科技）"
  aosong_economy.2.b_tt: "立即获得与常备军兵额相等的人力（千人为单位）"
 
  # 钱荒
@@ -101,7 +103,7 @@ aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于�
  aosong_economy.3.desc: "铜少而铸不时，市肆以物相易，钱日贵而货日贱，商旅苦之。三司请议所以救之者。"
  aosong_economy.3.a: "敕所在铸钱，新旧兼行"
  aosong_economy.3.b: "行交子之法，造楮券以通有无"
- aosong_economy.3.b_tt: "[ShowLawName('coin_laws')]改行[ShowPolicyName('aosong_jiaozi')]；铸币收入 +15%，商货之利 +10%，商贾之力 +5%"
+ aosong_economy.3.b_tt: "[ShowLawName('coin_laws')]改行[ShowPolicyName('aosong_jiaozi')]；楮纸、白银、铜钱皆可为币材；铸币收入 +15%，商货之利 +10%，商贾之力 +5%"
  aosong_economy.3.c: "权令以物易物，徐图之"
 
  # 经理海口
@@ -117,6 +119,7 @@ aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于�
  aosong_economy.5.desc: "此海口为一方舟楫所聚，年久失修，桩石倾颓。官欲新之：役民则怨，出帑则匮。"
  aosong_economy.5.a: "官给其费，修泊造船"
  aosong_economy.5.a_tt: "就地起造[ShowBuildingTypeName('shibogang')]（不计建造费用），并解锁全国海口自建之权；本港发展度即时小增，且得「港务修治」之益十五年"
+ aosong_economy.5.a_pop_tt: "本处人口满意度小幅提升"
  aosong_economy.5.b: "听海商自置会馆，官第取其税"
  aosong_economy.5.b_tt: "就地起造[ShowBuildingTypeName('merchants_quarters')]（不计建造费用）并升至十级（受等级上限约束），且得「商人会馆」之益二十年"
 
@@ -181,7 +184,7 @@ aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于�
  aosong_military.3.entry: "$aosong_military.3.title$"
  aosong_military.3.desc: "岛屿之间有亡命之徒，相聚为寇，掠番舶之货、劫濒海之民。商旅畏之，往往迂道而行。"
  aosong_military.3.a: "发舟师剿之"
- aosong_military.3.a_tt: "解锁[ShowBuildingTypeName('yanhaizhizhisi')]，可自择海口起造（名额与海军治所共用）"
+ aosong_military.3.a_tt: "[ShowBuildingTypeName('yanhaizhizhisi')]今后可于海口自建（须先通【地方治理】科技；名额与海军治所共用）"
  aosong_military.3.a_pirates_tt: "该海口所临海域内的外籍私掠者一并受剿，其势力大削"
  aosong_military.3.b_privateers_tt: "官给牌照，听其造船出海为私掠：私掠船存续之力 +25%，为期十五年（威望月损 0.02）"
  aosong_military.3.b: "招抚之，使为我用"

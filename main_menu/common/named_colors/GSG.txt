@@ -4,6 +4,12 @@ colors = {
 
 	map_GSG = rgb { 141 35 41 }
 
+	map_aosong_mandarin = rgb { 194 74 62 }
+
+	rights_songcheng = rgb { 158 44 48 }
+	rights_songgang = rgb { 42 92 138 }
+	rights_songfu = rgb { 120 108 60 }
+
 	map_GSL = rgb { 36 96 148 }
         map_song = rgb { 129 31 40 }
 

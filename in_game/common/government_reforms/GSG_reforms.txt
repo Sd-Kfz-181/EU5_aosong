@@ -1,4 +1,4 @@
-
+﻿
 # 中书门下
 zhongshumengxia = {
 	unique = yes
@@ -16,9 +16,11 @@ zhongshumengxia = {
 	}
 	
 	country_modifier = {
-		global_crown_estate_power = 0.1
-		country_cabinet_efficiency = 0.1
-		government_reform_slots = 2
+		global_crown_estate_power = 0.05	# 【2026-11-28 定值】0.06 → 0.05
+		country_cabinet_efficiency = 0.05	# 【2026-11-27 压】0.1 → 0.05
+		# 【2026-11-27 恢复】结构性槽位：正制中书门下与「行中枢门下」互斥替换，
+		#   两者都须带 +1，否则换制时凭空少一格、挤掉另一个改革。
+		government_reform_slots = 1
 		unlock_prikazi_reform_cabinet_actions = yes
 		pure_tooltip_entry = improves_zhongshumengxia_tt
 	}
@@ -44,7 +46,7 @@ shumiyuan = {
 		military_tactics = 0.2
 		army_initiative = 0.2
 		navy_initiative = 0.2
-		regiment_reinforcement_speed = 1
+		regiment_reinforcement_speed = 0.25
 		monthly_experience_gain = 0.1
 		pure_tooltip_entry = improves_shumiyuan_tt
 	}
@@ -64,7 +66,7 @@ haiwaitianzi = {
 		port_cost_distance_from_capital = -5 
 		local_port_cost_distance_impact = -0.2
 		merchant_power_from_maritime_modifier = 0.2
-		trade_range_modifier = 0.2
+		trade_range_modifier = 0.1	# 【2026-11-28 定值】贸易范围 0.2 → 0.1（用户指定 +10%）
 		naval_range_modifier = 0.2
 	}
 	
@@ -88,7 +90,7 @@ sansi = {
 		has_unlocked_government_reform_trigger = { type = sansi }
 	}
 	country_modifier = {
-		global_max_bureaucracy_slots = 3
+		global_max_bureaucracy_slots = 1
 		global_max_control = 0.025
 		global_distance_from_capital_speed_propagation = 0.1
 		monthly_towards_centralization = societal_value_minor_monthly_move 
@@ -121,8 +123,10 @@ xing_zhongshumengxia = {
 	}
 
 	country_modifier = {
-		global_crown_estate_power = 0.05
+		global_crown_estate_power = 0.03
 		country_cabinet_efficiency = 0.05
+		# 【2026-11-27 恢复】开局三改革之一，自带槽位（净占 0 格）——
+		#   删掉它会让开局 3 个改革只有 2 格可放。
 		government_reform_slots = 1
 		pure_tooltip_entry = improves_zhongshumengxia_tt_weak
 	}

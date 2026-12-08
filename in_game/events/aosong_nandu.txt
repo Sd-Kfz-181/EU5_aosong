@@ -63,23 +63,37 @@ aosong_nandu.2 = {
 					save_scope_as = target
 				}
 
-				# 南天朝既立，五条核心律令随之开禁
-				# （天朝诸律本身只以「有 celestial_authority 变量 + IO 类型」为门，
-				#   并不查 unlocked_law_* ；此处解锁变量是为将来「逐步开禁」留的记号）
-				unlock_law_effect = { type = aosong_nan_huji }
-				unlock_law_effect = { type = aosong_nan_shuiji }
-				unlock_law_effect = { type = aosong_nan_xingsheng }
-				unlock_law_effect = { type = aosong_nan_cefeng }
-				unlock_law_effect = { type = aosong_nan_chiling }
+				# 【2026-11-29】换旗与成立南天朝解耦：旗面改由常驻决议
+				#   aosong_change_flag_decision（→ 事件 aosong_flag.1）随时钦定，
+				#   本事件不再碰旗键，也不再动 aosong_huanghan_flag_* 变量。
+				#   原来这里有一句 change_country_flag = GSG（强制刷新旗键），
+				#   现在旗键与旗列表一一对应，重设回 GSG 反而会把玩家已选的金/白旗
+				#   打回开局龙旗，故整句删除。
+
+				# 南天朝既立，八条实律随之开禁（liubu / chiling 只是选择容器，不入表）。
+				# 解锁变量必须写在组织身上：国家版 unlock_law_effect 把
+				# unlocked_law_* 挂到国家，而诸律 potential 在 IO 作用域里读同一变量，
+				# 两边永远对不上（旧版五个解锁形同虚设）。
+				international_organization:southern_middle_kingdom ?= {
+					international_organization_unlock_law_effect = { type = aosong_nan_huji }
+					international_organization_unlock_law_effect = { type = aosong_nan_shuiji }
+					international_organization_unlock_law_effect = { type = aosong_nan_xingsheng }
+					international_organization_unlock_law_effect = { type = aosong_nan_cefeng }
+					international_organization_unlock_law_effect = { type = aosong_nan_keju }
+					international_organization_unlock_law_effect = { type = aosong_nan_huayi }
+					international_organization_unlock_law_effect = { type = aosong_nan_tianxia }
+					international_organization_unlock_law_effect = { type = aosong_nan_junzhi }
+				}
 
 				# 开澳宋远航之制（组织面板「探索」页签的开关）
 				set_variable = { name = enabled_aosong_voyages value = yes }
+				# 2026-12-07：同一刻开启原版宝船远征（建共用的目的地区域表 + 给 enabled_treasure_voyages）
+				aosong_enable_treasure_voyages = yes
 
 				# 南天朝初立，七个组织行动一律免冷却 —— 否则天子刚建号就什么都点不了。
 				# 承载冷却的作用域引擎未明示，故组织（scope:target）与天子（root）各清一遍。
 				scope:target = {
 					remove_cooldown = aosong_proclaim_nan_decree
-					remove_cooldown = aosong_set_nan_tribute_rate
 					remove_cooldown = aosong_start_nan_voyage
 					remove_cooldown = aosong_conduct_nan_keju
 					remove_cooldown = aosong_reshape_nan_bureaucracy
@@ -87,7 +101,6 @@ aosong_nandu.2 = {
 					remove_cooldown = aosong_exempt_from_nan_tribute
 				}
 				remove_cooldown = aosong_proclaim_nan_decree
-				remove_cooldown = aosong_set_nan_tribute_rate
 				remove_cooldown = aosong_start_nan_voyage
 				remove_cooldown = aosong_conduct_nan_keju
 				remove_cooldown = aosong_reshape_nan_bureaucracy
@@ -95,9 +108,22 @@ aosong_nandu.2 = {
 				remove_cooldown = aosong_exempt_from_nan_tribute
 			}
 		}
+
+		# 【2026-11-28】南渡功成 ⇒ 开启「人定胜天」（澳宋专属局势，澳洲原产改造）。
+		#   ① 解锁变量打在澳宋身上 —— situations/aosong_tianren.txt 的 visible 读它；
+		#   ② 本局势 can_start 恒假（只许脚本开），故必须在这里 activate_situation；
+		#   ③ 立刻弹解锁事件，不等下一个月；
+		#   ④ 万一读档后局势意外丢失，on_action/AOSONG_tianren.txt 的月度脉冲会凭
+		#      这个变量自动补开（该变量是唯一凭据，故先设变量、后开局势）。
+		set_variable = { name = aosong_tianren_unlocked value = yes }
+		activate_situation = situation:aosong_tianren
+		trigger_event_non_silently = aosong_tianren.1
 	}
 
-	option = { # 诏告海外，正号为南天朝
+	# 【2026-11-29】旗章三选一已移出本事件（用户定）：换旗改由常驻决议
+	#   aosong_change_flag_decision → 事件 aosong_flag.1 负责，开局即可用、可反复点。
+	#   本事件只结算「南天朝成立」的奖励，不再改旗、不再动 aosong_huanghan_flag_*。
+	option = {
 		name = aosong_nandu.2.a
 		add_prestige = prestige_weak_bonus
 		add_stability = stability_weak_bonus

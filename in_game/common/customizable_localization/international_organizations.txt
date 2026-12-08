@@ -435,6 +435,27 @@ union_name = {
 		}
 		localization_key = PERSONALIZED_UNION_NAME
 	}
+	# 【1.4.5 同步】原版 :429-451 的 TRIPLE_UNION_NAME 分支，作者底本停留在旧原版时漏抄。
+	# 三强联合（第三强国也 >25% 总实力）应叫出三个国名，缺此块会退化为通用名。
+	text = {
+		trigger = {
+			has_active_senior_partner = no
+			total_members >= 3
+			#3rd most powerful member holds over 25% of the union's power, so name the top three
+			save_temporary_scope_value_as = {
+				name = union_power_threshold
+				value = {
+					value = io_total_great_power_score
+					multiply = 0.25
+				}
+			}
+			any_international_organization_member = {
+				count >= 3
+				great_power_score > scope:union_power_threshold
+			}
+		}
+		localization_key = TRIPLE_UNION_NAME
+	}
 	text = {
 		trigger = {
 			has_active_senior_partner = no

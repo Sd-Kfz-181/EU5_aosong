@@ -36,8 +36,179 @@
 			}
 		}
 	}
-	can_end = {
-		rtr_situation_end_requirements = yes
+	outcome = {
+		name = "red_turban_rebellions_rebel_mandate"
+		desc = "red_turban_rebellions_rebel_mandate_desc"
+		trigger = {
+			exists = international_organization:red_turban_rebels.leader_country
+			exists = international_organization:middle_kingdom
+			OR = {
+				AND = {
+					situation:red_turban_rebellions = { years_since_situation_start > 20 }
+					international_organization:middle_kingdom = {
+						any_international_organization_owned_location = {
+							is_owned_or_owned_by_subjects_or_below_of = international_organization:red_turban_rebels.leader_country
+							percent >= 0.65
+						}
+					}
+				}
+				AND = {
+					international_organization:middle_kingdom = {
+						any_international_organization_owned_location = {
+							is_owned_or_owned_by_subjects_or_below_of = international_organization:red_turban_rebels.leader_country
+							percent >= 0.85
+						}
+					}
+					international_organization:red_turban_rebels.leader_country = {
+						legitimacy >= 90
+						stability >= 30
+					}
+				}
+			}
+		}
+		immediate = {
+			international_organization:red_turban_rebels = {
+				leader_country = {
+					trigger_event_non_silently = red_turban_rebellions.100
+				}
+			}
+		}
+	}
+	outcome = {
+		name = "red_turban_rebellions_yuan_restored"
+		desc = "red_turban_rebellions_yuan_restored_desc"
+		trigger = {
+			situation:red_turban_rebellions = { years_since_situation_start > 20 }
+			c:CHI ?= {
+				legitimacy >= 90
+				stability >= 30
+				current_celestial_authority = { value = 50 }
+				trigger_if = {
+					limit = {
+						exists = international_organization:red_turban_rebels
+					}
+					international_organization:red_turban_rebels = { total_members < 1 }
+				}
+			}
+		}
+		immediate = {
+			c:CHI = {
+				trigger_event_non_silently = red_turban_rebellions.103
+			}
+		}
+	}
+	outcome = {
+		name = "red_turban_rebellions_dynastic_interregnum"
+		desc = "red_turban_rebellions_dynastic_interregnum_desc"
+		trigger = {
+			situation:red_turban_rebellions = { years_since_situation_start > 20 }
+			OR = {
+				NOT = { unique_international_organization_type_exists = international_organization_type:middle_kingdom }
+				current_age_or_later = { age = age_3_discovery }
+				AND = {
+					NOT = {
+						AND = {
+							exists = international_organization:red_turban_rebels.leader_country
+							exists = international_organization:middle_kingdom
+						}
+					}
+					exists = international_organization:red_turban_rebels
+					custom_tooltip = {
+						text = red_turban_rebellions_strongest_red_turban_rebel_tt
+						exists = international_organization:red_turban_rebels
+						international_organization:red_turban_rebels = {
+							international_organization_has_leader = yes
+						}
+					}
+				}
+			}
+		}
+		immediate = {
+			if = { #Yuán still exists
+				limit = { country_exists = c:CHI }
+				c:CHI = { save_scope_as = new_china }
+			}
+			else_if = { #Yuán doesn't exist but there's a leader of the red turban rebels
+				limit = {
+					international_organization:red_turban_rebels ?= {
+						exists = leader_country
+					}
+				}
+				international_organization:red_turban_rebels.leader_country = { save_scope_as = new_china }
+			}
+			else_if = { #Neither Yuán, the middle kingdom, or the red turban rebels exist
+				limit = {
+					location:dadu.owner ?= {
+						culture = {
+							OR = {
+								has_culture_group = culture_group:chinese_group
+								has_culture_group = culture_group:mongolian_group
+								has_culture_group = culture_group:jurchen_group
+							}
+						}
+					}
+				}
+				location:dadu.owner = { save_scope_as = new_china }
+			}
+			else_if = {
+				limit = {
+					location:shangyuan.owner ?= {
+						culture = {
+							OR = {
+								has_culture_group = culture_group:chinese_group
+								has_culture_group = culture_group:mongolian_group
+								has_culture_group = culture_group:jurchen_group
+							}
+						}
+					}
+				}
+				location:shangyuan.owner = { save_scope_as = new_china }
+			}
+			else = {
+				sub_continent:east_asia = {
+					ordered_present_country = {
+						limit = {
+							culture = {
+								OR = {
+									has_culture_group = culture_group:chinese_group
+									has_culture_group = culture_group:mongolian_group
+									has_culture_group = culture_group:jurchen_group
+								}
+							}
+						}
+						order_by = total_population
+						max = 1
+						save_scope_as = new_china
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = international_organization:middle_kingdom }
+				}
+				every_country = {
+					limit = {
+						OR = {
+							capital.sub_continent = sub_continent:east_asia
+							is_member_of_international_organization = international_organization:red_turban_rebels
+						}
+					}
+					trigger_event_non_silently = red_turban_rebellions.105
+				}
+			}
+			else = {
+				every_country = {
+					limit = {
+						OR = {
+							capital.sub_continent = sub_continent:east_asia
+							is_member_of_international_organization = international_organization:red_turban_rebels
+						}
+					}
+					trigger_event_non_silently = red_turban_rebellions.106
+				}
+			}
+			destroy_international_organization_no_instigator = { target = international_organization:red_turban_rebels }
+		}
 	}
 	visible = {
 		OR = {
@@ -60,9 +231,6 @@
 			# 原版四条路一条都不通（首都在澳洲、不邻元、非红巾军成员），故在此单开一条。
 			# 只开「可见/可参与」，不把大宋塞进红巾军组织 —— 大宋是隔海声援的反元势力，
 			# 不是中原割据的军阀，因此不自动卷入叛军之间的战争。
-			# （若想让大宋成为真正的红巾军成员，要走 international_organizations/red_turban_rebels.txt
-			#   的 auto_leave_trigger，需要 warring_state 改革，而该改革带
-			#   blocked_from_creating_subjects = yes，会使大宋无法再建附属国 —— 故不采用）
 			tag = GSG
 		}
 	}
@@ -188,126 +356,6 @@
 			}
 		}
 		
-		if = {
-			limit = {
-				exists = international_organization:red_turban_rebels.leader_country
-				international_organization:middle_kingdom = {
-					any_international_organization_owned_location = {
-						is_owned_or_owned_by_subjects_or_below_of = international_organization:red_turban_rebels.leader_country
-						percent >= 0.65
-					}
-				}
-			}
-			international_organization:red_turban_rebels = {
-				leader_country = {
-					trigger_event_non_silently = red_turban_rebellions.100
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				c:CHI ?= {
-					legitimacy >= 90
-					stability >= 30
-					current_celestial_authority = { value = 50 }
-					trigger_if = {
-						limit = {
-							exists = international_organization:red_turban_rebels
-						}
-						international_organization:red_turban_rebels = { total_members < 1 }
-					}
-				}
-			}
-			c:CHI = {
-				trigger_event_non_silently = red_turban_rebellions.103
-			}
-		}
-		else = {
-			if = { #Yuán still exists
-				limit = { country_exists = c:CHI }
-				c:CHI = { save_scope_as = new_china }
-			}
-			else_if = { #Yuán doesn't exist but there's a leader of the red turban rebels
-				limit = {
-					international_organization:red_turban_rebels ?= {
-						exists = leader_country
-					}
-				}
-				international_organization:red_turban_rebels.leader_country = { save_scope_as = new_china }
-			}
-			else_if = { #Neither Yuán, the middle kingdom, or the red turban rebels exist
-				limit = {
-					location:dadu.owner ?= {
-						culture = {
-							OR = {
-								has_culture_group = culture_group:chinese_group
-								has_culture_group = culture_group:mongolian_group
-								has_culture_group = culture_group:jurchen_group
-							}
-						}
-					}
-				}
-				location:dadu.owner = { save_scope_as = new_china }
-			}
-			else_if = {
-				limit = {
-					location:shangyuan.owner ?= {
-						culture = {
-							OR = {
-								has_culture_group = culture_group:chinese_group
-								has_culture_group = culture_group:mongolian_group
-								has_culture_group = culture_group:jurchen_group
-							}
-						}
-					}
-				}
-				location:shangyuan.owner = { save_scope_as = new_china }
-			}
-			else = {
-				sub_continent:east_asia = {
-					ordered_present_country = {
-						limit = {
-							culture = {
-								OR = {
-									has_culture_group = culture_group:chinese_group
-									has_culture_group = culture_group:mongolian_group
-									has_culture_group = culture_group:jurchen_group
-								}
-							}
-						}
-						order_by = total_population
-						max = 1
-						save_scope_as = new_china
-					}
-				}
-			}
-			if = {
-				limit = {
-					NOT = { exists = international_organization:middle_kingdom }
-				}
-				every_country = {
-					limit = {
-						OR = {
-							capital.sub_continent = sub_continent:east_asia
-							is_member_of_international_organization = international_organization:red_turban_rebels
-						}
-					}
-					trigger_event_non_silently = red_turban_rebellions.105
-				}
-			}
-			else = {
-				every_country = {
-					limit = {
-						OR = {
-							capital.sub_continent = sub_continent:east_asia
-							is_member_of_international_organization = international_organization:red_turban_rebels
-						}
-					}
-					trigger_event_non_silently = red_turban_rebellions.106
-				}
-			}
-			destroy_international_organization_no_instigator = { target = international_organization:red_turban_rebels }
-		}
 		if = {
 			limit = { country_exists = c:CHI }
 			c:CHI = {

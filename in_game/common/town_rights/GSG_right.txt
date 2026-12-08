@@ -1,4 +1,4 @@
-
+﻿
 songcheng = {
 	kept_at_conquest = no
 	potential = {
@@ -18,12 +18,13 @@ songcheng = {
 
 	location_modifier = {
 		local_production_efficiency = 0.1
-		local_pop_promotion_speed_modifier = 0.5
-		local_food_decay_modifier = -0.25
+		local_pop_promotion_speed_modifier = 0.25
+		local_food_decay = -0.25
+		local_peasant_enfranchisment = -0.05
 		local_monthly_prosperity = 0.001
 	}
 	
-	color = goods_marble
+	color = rights_songcheng
 }
 
 songgang = {
@@ -37,7 +38,8 @@ songgang = {
 		local_marketplace_building_levels = 5
 		harbor_suitability = 0.2
 		local_market_access = 0.1
-		local_maritime_presence = 0.2
+		local_maritime_presence = 0.15
+		local_burghers_estate_power = 0.25
 	}
 
 	allow = {
@@ -46,6 +48,7 @@ songgang = {
 		}
 	}
 
+	color = rights_songgang
 }
 
 songfu = {
@@ -56,10 +59,11 @@ songfu = {
 		}
 	}
 	location_modifier = {
-		local_crown_estate_power =1
+		local_crown_estate_power = 0.30
 		local_monthly_development_modifier = 0.2
 		local_institution_growth_modifier = 0.2
 		local_construction_speed = 0.5
+		local_nobles_estate_power = 0.25
 	}
 
 	allow = {
@@ -68,4 +72,5 @@ songfu = {
 		}
 	}
 
+	color = rights_songfu
 }

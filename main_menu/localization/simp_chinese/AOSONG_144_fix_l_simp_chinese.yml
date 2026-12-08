@@ -1,0 +1,113 @@
+﻿l_simp_chinese:
+ # ===========================================================================
+ # aosong_144 自用版补的本地化（原 mod 缺这些键，1.4.4 会派生成伪英文）
+ #   - 4 个内阁动作的引擎固定后缀（_action/_active/_action_progress/…）
+ #   - 6 个自建官僚的 modifier type 名称与说明
+ # ===========================================================================
+
+ # ---- 内阁动作：改土归流三连 ----
+ aosong_gtgl_appoint_officials_action: "派流官"
+ aosong_gtgl_appoint_officials_active: "派流官"
+ aosong_gtgl_appoint_officials_action_progress: "流官赴任"
+ aosong_gtgl_appoint_officials_action_progress_wordier: "朝廷正在挑选流官，派往该属国接掌政事"
+ aosong_gtgl_appoint_officials_action_progress_tooltip: "两年后：该属国控制力 +0.2%/月，渐染华风；内阁效率 -5%，其不满大幅上升"
+
+ aosong_gtgl_register_households_action: "编户齐民"
+ aosong_gtgl_register_households_active: "编户齐民"
+ aosong_gtgl_register_households_action_progress: "清查户口"
+ aosong_gtgl_register_households_action_progress_wordier: "官属正在清查该属国户口，登入版籍"
+ aosong_gtgl_register_households_action_progress_tooltip: "两年后：该属国控制力 +0.3%/月，朝廷得一笔岁入，天命权威上升；其不满进一步上升"
+
+ aosong_gtgl_establish_county_action: "置县"
+ aosong_gtgl_establish_county_active: "置县"
+ aosong_gtgl_establish_county_action_progress: "罢国置县"
+ aosong_gtgl_establish_county_action_progress_wordier: "朝廷正在罢其国号，置为郡县"
+ aosong_gtgl_establish_county_action_progress_tooltip: "两年后：该属国并入版图，天命权威大幅上升，并得稳定度与威望"
+
+ # ---- 自建官僚的维护度修正类型 ----
+ MODIFIER_TYPE_NAME_zhongshumenxia_bureaucracy_impact_modifier: "中书门下效能"
+ MODIFIER_TYPE_DESC_zhongshumenxia_bureaucracy_impact_modifier: "中书门下的经费充裕程度对国家各项指标的加成或减损。"
+ MODIFIER_TYPE_NAME_shumiyuan_bureaucracy_impact_modifier: "枢密院效能"
+ MODIFIER_TYPE_DESC_shumiyuan_bureaucracy_impact_modifier: "枢密院的经费充裕程度对国家各项指标的加成或减损。"
+ MODIFIER_TYPE_NAME_buzhengshisi_bureaucracy_impact_modifier: "布政使司效能"
+ MODIFIER_TYPE_DESC_buzhengshisi_bureaucracy_impact_modifier: "布政使司的经费充裕程度对国家各项指标的加成或减损。"
+ MODIFIER_TYPE_NAME_duzhihuishisi_bureaucracy_impact_modifier: "都指挥使司效能"
+ MODIFIER_TYPE_DESC_duzhihuishisi_bureaucracy_impact_modifier: "都指挥使司的经费充裕程度对国家各项指标的加成或减损。"
+ MODIFIER_TYPE_NAME_anchashisi_bureaucracy_impact_modifier: "按察使司效能"
+ MODIFIER_TYPE_DESC_anchashisi_bureaucracy_impact_modifier: "按察使司的经费充裕程度对国家各项指标的加成或减损。"
+ MODIFIER_TYPE_NAME_monthly_celestial_authority_bureaucracy_impact_modifier: "天朝威仪"
+ MODIFIER_TYPE_DESC_monthly_celestial_authority_bureaucracy_impact_modifier: "官僚衙署废弛时，朝廷威仪随之折损。"
+
+ MODIFIER_TYPE_DESC_may_convert_vassals_to_nan_governors: "允许把附庸转化为南天朝流官治理的属国。"
+
+ # ---- 建筑维护生产方法（原 mod 缺键，1.4.4 派生成伪英文）----
+ shumiyuanfu_maintenance: "枢密院维护"
+ zhengshitang_maintenance: "政事堂维护"
+ dalisi_maintenance: "大理寺维护"
+ liubuyamen_maintenance: "六部衙门维护"
+ sansiyuan_maintenance: "三司院维护"
+ shuishifu_maintenance: "水师府维护"
+ danei_maintenance: "大内维护"
+ boguyuan_maintenance: "博古院维护"
+ jiageku_maintenance: "架阁库维护"
+ sitianjian_maintenance: "司天监维护"
+ guozijian_maintenance: "国子监维护"
+ sifangguan_maintenance: "四方馆维护"
+ shibosi_maintenance: "市舶司维护"
+ shibogang_maintenance: "市舶纲维护"
+ yanhaizhizhisi_maintenance: "沿海制置司维护"
+ anfusi_maintenance: "安抚司维护"
+ yamen_maintenance: "衙门维护"
+ gongsuo_bailiff_input: "公所差役"
+ aosong_mandarin_language: "澳宋官话"
+
+ # —— p11/p12：战争目标、属国称谓、外交状态、行动类目、特殊地位修正 ——
+ war_goal_GSG_hainan_war_goal: "海南"
+ war_goal_GSG_hainan_war_goal_desc: "以武力收复琼州，尽取海南之地。"
+ LEAD_duhufu: "$LIST$是[SUBJECT_TYPE.GetName]"
+ AM_duhufu: "$LIST$的[SUBJECT_TYPE.GetName]。"
+ LEAD_xuanweisi: "$LIST$是[SUBJECT_TYPE.GetName]"
+ AM_xuanweisi: "$LIST$的[SUBJECT_TYPE.GetName]。"
+ LEAD_xunjiansi: "$LIST$是[SUBJECT_TYPE.GetName]"
+ AM_xunjiansi: "$LIST$的[SUBJECT_TYPE.GetName]。"
+ LEAD_tuozhisi: "$LIST$是[SUBJECT_TYPE.GetName]"
+ AM_tuozhisi: "$LIST$的[SUBJECT_TYPE.GetName]。"
+ diplomatic_status_sanjiao_name: "原学"
+ diplomatic_status_sanjiao_tooltip: "以原学之义相与，则彼此视为同道。"
+ sanjiao_list_who_tt: "天下崇奉原学之国。"
+ diplomatic_status_southern_middle_kingdom_name: "南天朝"
+ diplomatic_status_southern_middle_kingdom_tooltip: "同奉南天朝正朔之国，彼此以藩服相待。"
+ southern_middle_kingdom_list_who_tt: "列名南天朝之诸国。"
+ dip_aosong_annex_nan_tributary_CATEGORY: "CATEGORY_CHINA_ACTIONS"
+ MODIFIER_TYPE_NAME_aosong_nan_governor_can_participate_in_parliament: "南天朝巡抚可参预议会"
+ MODIFIER_TYPE_DESC_aosong_nan_governor_can_participate_in_parliament: "南天朝巡抚得以列席朝议。"
+ MODIFIER_TYPE_NAME_aosong_nan_governor_agenda_impact: "南天朝巡抚议程影响"
+ MODIFIER_TYPE_DESC_aosong_nan_governor_agenda_impact: "影响南天朝巡抚所提朝议议程的权重。"
+
+ # —— 自建国互动：类目 / 动作 / 提议（引擎按 dip_<id>_CATEGORY、<id>_act、PROPOSE_<id> 取名） ——
+ dip_promote_member_to_nan_governor_CATEGORY: "CATEGORY_CHINA_ACTIONS"
+ promote_member_to_nan_governor_act: "册封[recipient.GetName]为南天朝巡抚。"
+ dip_demote_nan_governor_to_tributary_CATEGORY: "CATEGORY_CHINA_ACTIONS"
+ demote_nan_governor_to_tributary_act: "削去[recipient.GetName]的南天朝巡抚名号。"
+ dip_aosong_nan_transfer_to_middle_kingdom_CATEGORY: "CATEGORY_CHINA_ACTIONS"
+ aosong_nan_transfer_to_middle_kingdom_act: "以[recipient.GetName]转隶中华。"
+ PROPOSE_aosong_nan_transfer_to_middle_kingdom: "要将$RECIPIENT$转隶中华吗？\n\n$INFO$"
+ dip_aosong_nan_transfer_to_nan_tianchao_CATEGORY: "CATEGORY_CHINA_ACTIONS"
+ aosong_nan_transfer_to_nan_tianchao_act: "以[recipient.GetName]转隶南天朝。"
+ PROPOSE_aosong_nan_transfer_to_nan_tianchao: "要将$RECIPIENT$转隶南天朝吗？\n\n$INFO$"
+ aosong_demand_nan_tribute_act: "向[recipient.GetName]索取贡银。"
+
+ # —— 自建 IO 的好感修正名（原版 io_opinion_* 在 opinions_l_english.yml） ——
+ io_opinion_sanjiao: "同奉原学"
+ io_opinion_southern_middle_kingdom: "同奉南天朝"
+
+ # 注：上游这里原有 colonial_revolution_never_ends_tt / convert_religion_effect_tt
+ # 两条「补简中缺口」的词条。1.4.5 起官方简中已自带这两键（situations_l_simp_chinese.yml:1022
+ # 与 religion_l_simp_chinese.yml:41），此处整段删除，让官方译文生效。
+ STATIC_MODIFIER_NAME_aosong_zhaofu_refugee_boom: "流民来归"
+ STATIC_MODIFIER_DESC_aosong_zhaofu_refugee_boom: "招抚流亡之后，四方遗民携家来附，本国人口增长加快。"
+ STATIC_MODIFIER_NAME_aosong_zhaofu_zhongyuan_drain: "中原失民"
+ STATIC_MODIFIER_DESC_aosong_zhaofu_zhongyuan_drain: "南方招抚流亡，中原各地丁口外流，本地人口增长迟滞。"
+ # 招抚流亡专用价目的 cost modifier 类型（modifier_type_definitions/aosong_nan_tianchao.txt）
+ MODIFIER_TYPE_NAME_aosong_zhaofu_price_cost_modifier: "招抚流亡费用"
+ MODIFIER_TYPE_DESC_aosong_zhaofu_price_cost_modifier: "影响招抚流亡所需付出的稳定度与正统。"

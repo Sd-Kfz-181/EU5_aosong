@@ -1,4 +1,4 @@
-# --------------------------------------------------------------------------
+﻿# --------------------------------------------------------------------------
 # 南天朝门控（Round 37）：cb_GSG_chengfu / cb_GSG_zhengfu 两条改挂南天朝天子。
 #    「率土之滨，莫非王臣」「普天之下，莫非王土」是天子口吻，理应由天子独占；
 #    且 `is_leader_of_international_organization` 与 tag 无关 —— 大宋入主中原
@@ -246,6 +246,10 @@ cb_GSG_hainan = {
 				is_neighbor_of_country_or_across_one_seazone = scope:target
 			}
 		}
+	}
+
+	province = {
+		area = area:haibei_hainan_area
 	}
 
 	speed = 10

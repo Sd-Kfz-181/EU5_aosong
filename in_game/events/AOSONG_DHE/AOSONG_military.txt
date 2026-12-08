@@ -241,7 +241,6 @@ aosong_military.3 = { # 岛屿之间有寇
 			years = 15
 			mode = add_and_extend
 		}
-		set_variable = aosong_unlock_yanhaizhizhisi
 		custom_tooltip = aosong_military.3.a_tt
 		add_navy_tradition = navy_tradition_weak_bonus
 
@@ -277,10 +276,6 @@ aosong_military.3 = { # 岛屿之间有寇
 	# 乙：招抚为用 —— 收其船、募其人，为我之私掠，出海劫敌之商舶
 	option = { # 招抚之，使为我用
 		name = aosong_military.3.b
-		custom_tooltip = {
-			text = aosong_building_unlocked_later_tt
-			set_variable = aosong_unlock_yanhaizhizhisi
-		}
 		add_country_modifier = {
 			modifier = aosong_piracy_rampant
 			years = 10
@@ -316,7 +311,7 @@ aosong_military.4 = { # 番部遣使入贡
 	# major_trigger 里 root = 看到这条通知的国家；本国自己不必重复收到，
 	# 故径排除标下有 GSG 者（参照 readme 对 major_trigger 的记述 + flavor_bah.5 的写法）。
 	major_trigger = {
-		NOT = { tag = GSG }
+		NOT = { has_or_had_tag = GSG }
 	}
 
 	dynamic_historical_event = {

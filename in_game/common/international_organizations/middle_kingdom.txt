@@ -14,6 +14,9 @@
 # ============================================================
 
 middle_kingdom = {
+	# 【1.4.5 同步】原版首行就是 situation_relevant = 100（原版 :2）；
+	# 本覆盖件此前漏抄，会让天朝在「局势」相关排序里权重归 0。
+	situation_relevant = 100
 	has_target = no
 	unique = yes
 	show_on_diplomatic_map = yes
@@ -215,7 +218,7 @@ middle_kingdom = {
 		}
 		celestial_authority = {
 			format = "celestial_authority_DISPLAY"
-			change_format = "VARIABLE_CHANGE_FORMAT"
+			change_format = "CELESTIAL_AUTHORITY_CHANGE_FORMAT"
 			min = 0
 			max = 100
 			start = 70

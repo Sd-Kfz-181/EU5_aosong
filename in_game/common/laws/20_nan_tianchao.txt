@@ -17,6 +17,7 @@ aosong_nan_huji = {
 	law_category = socioeconomic
 	potential = {
 		international_organization_type = international_organization_type:southern_middle_kingdom
+		international_organization_has_unlocked_law_trigger = { type = aosong_nan_huji }
 	}
 	allow = {
 		has_variable = celestial_authority
@@ -232,9 +233,16 @@ aosong_nan_shuiji = {
 	law_category = socioeconomic
 	potential = {
 		international_organization_type = international_organization_type:southern_middle_kingdom
-		current_age = age_4_reformation
+		international_organization_has_unlocked_law_trigger = { type = aosong_nan_shuiji }
 	}
 	allow = {
+		# current_age 是「恰好该时代」；放 potential 会让 age_5 起整条律消失。
+		# 原版惯例：年龄门放 allow，且 OR 覆盖此后所有时代。
+		OR = {
+			current_age = age_4_reformation
+			current_age = age_5_absolutism
+			current_age = age_6_revolutions
+		}
 		has_variable = celestial_authority
 		var:celestial_authority > celestial_authority_very_strong_bonus
 		leader_country ?= { government_power >= 25 }
@@ -451,6 +459,7 @@ aosong_nan_xingsheng = {
 	law_category = administrative
 	potential = {
 		international_organization_type = international_organization_type:southern_middle_kingdom
+		international_organization_has_unlocked_law_trigger = { type = aosong_nan_xingsheng }
 	}
 	allow = {
 		has_variable = celestial_authority
@@ -517,7 +526,7 @@ aosong_nan_xingsheng = {
 					}
 				}
 			}
-			country_cabinet_efficiency = 0.1
+			country_cabinet_efficiency = 0.05	# 【2026-11-27 压】0.1 → 0.05
 		}
 		country_modifier = {
 			#Tributary benefits
@@ -931,6 +940,7 @@ aosong_nan_cefeng = {
 	law_category = socioeconomic
 	potential = {
 		international_organization_type = international_organization_type:southern_middle_kingdom
+		international_organization_has_unlocked_law_trigger = { type = aosong_nan_cefeng }
 	}
 	allow = {
 		has_variable = celestial_authority
@@ -1147,6 +1157,7 @@ aosong_nan_keju = {
 	law_category = socioeconomic
 	potential = {
 		international_organization_type = international_organization_type:southern_middle_kingdom
+		international_organization_has_unlocked_law_trigger = { type = aosong_nan_keju }
 	}
 	allow = {
 		has_variable = celestial_authority
@@ -1547,6 +1558,7 @@ aosong_nan_huayi = {
 	law_category = socioeconomic
 	potential = {
 		international_organization_type = international_organization_type:southern_middle_kingdom
+		international_organization_has_unlocked_law_trigger = { type = aosong_nan_huayi }
 	}
 	allow = {
 		has_variable = celestial_authority
@@ -1767,6 +1779,7 @@ aosong_nan_tianxia = {
 	law_category = administrative
 	potential = {
 		international_organization_type = international_organization_type:southern_middle_kingdom
+		international_organization_has_unlocked_law_trigger = { type = aosong_nan_tianxia }
 	}
 	allow = {
 		has_variable = celestial_authority
@@ -1910,7 +1923,7 @@ aosong_nan_tianxia = {
 			potential_trigger = {
 				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
 			}
-			country_cabinet_efficiency = 0.2
+			country_cabinet_efficiency = 0.15	# 【2026-11-28 定值】0.2 → 0.15
 		}
 		country_modifier = {
 			#Celestial Governor benefits
@@ -2006,7 +2019,7 @@ aosong_nan_liubu = {
 		}
 		country_modifier = { #Change if the actual modifier is changed
 			government_size = 1
-			country_cabinet_efficiency = 0.2
+			country_cabinet_efficiency = 0.15	# 【2026-11-28 定值】0.2 → 0.15
 		}
 
 		country_modifier = {
@@ -2118,6 +2131,7 @@ aosong_nan_junzhi = {
 	law_category = military
 	potential = {
 		international_organization_type = international_organization_type:southern_middle_kingdom
+		international_organization_has_unlocked_law_trigger = { type = aosong_nan_junzhi }
 	}
 	allow = {
 		has_variable = celestial_authority
@@ -2340,7 +2354,7 @@ aosong_nan_chiling = {
 
 	nan_expand_palace_bureaucracy_decree = {
 		country_modifier = { #Change if the actual modifier is changed
-			country_cabinet_efficiency = 0.15
+			country_cabinet_efficiency = 0.1	# 【2026-11-28 定值】0.15 → 0.1
 			scale = {
 				value = 1
 				add = {
@@ -2545,6 +2559,349 @@ aosong_nan_chiling = {
 			}
 			colonial_migration_size_modifier = 0.15
 			global_monthly_development = 0.001
+		}
+	}
+}
+
+# ============================================================
+# 九 · 参战义务（朝贡国是否参加天子的战争）
+#   四挡：必须 / 义务 / 可选 / 不参战。
+#   政策通过 join_*_wars_* 覆盖组织字段（$GAME laws/readme.txt:55-62）。
+#   只对「天子的战争」与「组织外的敌人」生效，不把朝贡国拖进彼此的战争。
+# ============================================================
+aosong_nan_zhanshou = {
+	type = international_organization
+	requires_vote = no
+	law_category = military
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_mild_bonus
+		leader_country ?= { government_power >= 10 }
+		leader_country ?= {
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 2
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+	}
+	locked = {
+	}
+
+	# 必须参战
+	nan_war_mandatory_policy = {
+		years = 2
+		on_pay_price = {
+			nan_law_pay_price_effect = yes
+		}
+		join_defensive_wars_always = {
+			scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:target ?= { NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom } }
+			trigger_if = {
+				limit = { exists = scope:target exists = scope:recipient }
+				scope:recipient = { NOT = { has_truce_with = scope:target } }
+			}
+			trigger_else = { always = yes }
+		}
+		join_offensive_wars_always = {
+			scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:target ?= { NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom } }
+			trigger_if = {
+				limit = { exists = scope:target exists = scope:recipient }
+				scope:recipient = { NOT = { has_truce_with = scope:target } }
+			}
+			trigger_else = { always = yes }
+		}
+		join_defensive_wars_auto_call = {
+			# 天子应援受侵的朝贡国（原版行为，各挡位都保留）
+			scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:actor = { NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom } }
+			scope:recipient = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:target ?= { NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom } }
+		}
+		join_offensive_wars_auto_call = { always = no }
+		join_defensive_wars_can_call = { always = no }
+		join_offensive_wars_can_call = { always = no }
+		country_modifier = {
+			potential_trigger = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			monthly_celestial_authority = -0.08
+		}
+	}
+
+	# 义务参战
+	nan_war_obligated_policy = {
+		years = 2
+		on_pay_price = {
+			nan_law_pay_price_effect = yes
+		}
+		join_defensive_wars_always = {
+			scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:target ?= { NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom } }
+			trigger_if = {
+				limit = { exists = scope:target exists = scope:recipient }
+				scope:recipient = { NOT = { has_truce_with = scope:target } }
+			}
+			trigger_else = { always = yes }
+		}
+		join_offensive_wars_always = { always = no }
+		join_defensive_wars_auto_call = {
+			# 天子应援受侵的朝贡国（原版行为，各挡位都保留）
+			scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:actor = { NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom } }
+			scope:recipient = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:target ?= { NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom } }
+		}
+		join_offensive_wars_auto_call = {
+			scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:target ?= { NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom } }
+		}
+		join_defensive_wars_can_call = { always = no }
+		join_offensive_wars_can_call = { always = no }
+		country_modifier = {
+			potential_trigger = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			monthly_celestial_authority = -0.05
+		}
+	}
+
+	# 可选参战
+	nan_war_optional_policy = {
+		years = 2
+		on_pay_price = {
+			nan_law_pay_price_effect = yes
+		}
+		join_defensive_wars_can_call = {
+			scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:target ?= { NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom } }
+		}
+		join_offensive_wars_can_call = {
+			scope:actor = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:target ?= { NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom } }
+		}
+		join_defensive_wars_always = { always = no }
+		join_offensive_wars_always = { always = no }
+		join_defensive_wars_auto_call = {
+			# 天子应援受侵的朝贡国（原版行为，各挡位都保留）
+			scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:actor = { NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom } }
+			scope:recipient = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:target ?= { NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom } }
+		}
+		join_offensive_wars_auto_call = { always = no }
+		country_modifier = {
+			potential_trigger = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			monthly_celestial_authority = -0.02
+		}
+	}
+
+	# 不参战
+	nan_war_none_policy = {
+		years = 2
+		on_pay_price = {
+			nan_law_pay_price_effect = yes
+		}
+		join_defensive_wars_always = { always = no }
+		join_offensive_wars_always = { always = no }
+		join_defensive_wars_auto_call = {
+			# 天子应援受侵的朝贡国（原版行为，各挡位都保留）
+			scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:actor = { NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom } }
+			scope:recipient = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			scope:target ?= { NOT = { is_member_of_international_organization = international_organization:southern_middle_kingdom } }
+		}
+		join_offensive_wars_auto_call = { always = no }
+		join_defensive_wars_can_call = { always = no }
+		join_offensive_wars_can_call = { always = no }
+	}
+}
+
+# ============================================================
+# 十 · 贸易转移（朝贡国是否向天子转移贸易容量与贸易优势）
+#   四挡：不转移 / 轻度 / 中度 / 重度。
+#   引擎没有「把 A 国贸易容量划给 B 国」的字段，故用对称修正近似：
+#   天子加、朝贡国减。工具提示按国家修正自动显示。
+# ============================================================
+aosong_nan_tongshang = {
+	type = international_organization
+	requires_vote = no
+	law_category = socioeconomic
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_mild_bonus
+		leader_country ?= { government_power >= 10 }
+		leader_country ?= {
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 2
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+	}
+	locked = {
+	}
+	nan_trade_none_policy = {
+		years = 2
+		on_pay_price = {
+			nan_law_pay_price_effect = yes
+		}
+	}
+
+	# 轻度转移
+	nan_trade_low_policy = {
+		years = 2
+		on_pay_price = {
+			nan_law_pay_price_effect = yes
+		}
+		country_modifier = {
+			potential_trigger = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			global_merchant_capacity_modifier = 0.04
+			global_merchant_power = 0.03
+			monthly_celestial_authority = -0.02
+		}
+		country_modifier = {
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			global_merchant_capacity_modifier = -0.04
+			global_merchant_power = -0.03
+		}
+	}
+
+	# 中度转移
+	nan_trade_mid_policy = {
+		years = 2
+		on_pay_price = {
+			nan_law_pay_price_effect = yes
+		}
+		country_modifier = {
+			potential_trigger = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			global_merchant_capacity_modifier = 0.07
+			global_merchant_power = 0.05
+			monthly_celestial_authority = -0.04
+		}
+		country_modifier = {
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			global_merchant_capacity_modifier = -0.07
+			global_merchant_power = -0.05
+		}
+	}
+
+	# 重度转移
+	nan_trade_high_policy = {
+		years = 2
+		on_pay_price = {
+			nan_law_pay_price_effect = yes
+		}
+		country_modifier = {
+			potential_trigger = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			global_merchant_capacity_modifier = 0.10
+			global_merchant_power = 0.08
+			monthly_celestial_authority = -0.07
+		}
+		country_modifier = {
+			potential_trigger = {
+				is_member_of_international_organization = international_organization:southern_middle_kingdom
+				NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			}
+			global_merchant_capacity_modifier = -0.10
+			global_merchant_power = -0.08
+		}
+	}
+}
+
+# ============================================================
+# 十一 · 互攻规则（朝贡国之间是否允许互相开战）
+#   两挡：允许 / 禁止。政策通过 can_declare_war 覆盖组织判定。
+#   只拦「非天子的朝贡国 → 朝贡国」，天子打藩属、藩属打天子不在此列。
+# ============================================================
+aosong_nan_mibing = {
+	type = international_organization
+	requires_vote = no
+	law_category = administrative
+	potential = {
+		international_organization_type = international_organization_type:southern_middle_kingdom
+	}
+	allow = {
+		has_variable = celestial_authority
+		var:celestial_authority > celestial_authority_mild_bonus
+		leader_country ?= { government_power >= 10 }
+		leader_country ?= {
+			gold >= {
+				value = this.monthly_income_trade_and_tax
+				multiply = {
+					value = 2
+					add = {
+						value = 1
+						multiply = {
+							value = international_organization:southern_middle_kingdom.total_members
+							divide = 10
+						}
+					}
+				}
+				max = 100000
+			}
+		}
+	}
+	locked = {
+	}
+	nan_infighting_allowed_policy = {
+		years = 2
+		on_pay_price = {
+			nan_law_pay_price_effect = yes
+		}
+		can_declare_war = {
+			always = yes
+		}
+	}
+	nan_infighting_banned_policy = {
+		years = 2
+		on_pay_price = {
+			nan_law_pay_price_effect = yes
+		}
+		can_declare_war = {
+			trigger_if = {
+				limit = {
+					scope:attacker = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+					scope:defender = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
+					scope:attacker = { NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom } }
+				}
+				custom_tooltip = {
+					text = nan_infighting_banned_tt
+					always = no
+				}
+			}
+			always = yes
+		}
+		country_modifier = {
+			potential_trigger = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+			monthly_celestial_authority = -0.04
 		}
 	}
 }

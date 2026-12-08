@@ -1,4 +1,4 @@
-xinjiudang_law = {
+﻿xinjiudang_law = {
 	law_category = administrative
 	icon = status_of_the_han_law
 	potential = {
@@ -14,7 +14,8 @@ xinjiudang_law = {
 			global_estate_target_satisfaction = 0.05
 			global_institution_growth_modifier = 0.1
 			research_speed_modifier =0.2
-			global_crown_estate_power= 0.1
+			global_crown_estate_power = 0.05	# 【2026-11-28 定值】0.06 → 0.05
+			monthly_political_influence_gain_modifier = 0.10 # 新党变法，事权归一
 		}
 	}
 	
@@ -25,9 +26,9 @@ xinjiudang_law = {
 		country_modifier = {
 			stability_investment = 0.05
 			tolerance_own = 3
-			global_pop_conversion_speed_modifier =0.2 
 			global_pop_assimilation_speed_modifier =0.2
 
+			monthly_political_influence_gain_modifier = -0.05 # 旧党宽纵，事权散于士绅
 		}
 	}
 }	
@@ -47,7 +48,7 @@ aosongzhiming = {
 		country_modifier = {
 			colonial_range_modifier=0.25
 			exploration_preparation_time_modifier=-0.5
-			exploration_mission_speed_modifier=1
+			exploration_mission_speed_modifier=0.5	# 【2026-11-28 定】+100% → +50%
 
 		}
 	}
@@ -57,9 +58,11 @@ aosongzhiming = {
 		years = 2
 
 		country_modifier = {
-			colonial_migration_size_modifier=1
+			# 【2026-11-27 平衡】+100% → +50%（原版中位 0.25、法国殖民法律 0.5；
+			# 叠加南天朝 IO 0.25 与总督 0.15 后仍可达 +90%）
+			colonial_migration_size_modifier=0.5
 			colonial_maintenance_efficiency = 0.5
-			create_colonial_charter_cost_modifier=-0.5
+			create_colonial_charter_cost_modifier=-0.3
 
 		}
 	}

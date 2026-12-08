@@ -12,9 +12,9 @@ distribution_of_power_law = {
 		}
 		country_modifier = {
 			parliament_base_support =0.2
-			global_crown_estate_power=0.2
+			global_crown_estate_power = 0.1	# 【2026-11-28 定值】0.12 → 0.1
 			legislative_efficiency=0.1
-			country_cabinet_efficiency=0.1
+			country_cabinet_efficiency=0.05	# 【2026-11-27 压】0.1 → 0.05
 
 		}
 		

@@ -1,6 +1,6 @@
-﻿mandarin_language = {
+﻿aosong_mandarin_language = {
 
-	color = map_chinese
+	color = map_aosong_mandarin
 
 	family = chinese_language_family
 
@@ -111,8 +111,6 @@
 	character_name_order = "CHARACTER_NAME_ORDER_PREFIX_LASTNAME_NAME_SUFFIX_NICKNAME_NUMBER"
 
 	dialects = {
-		northern_mandarin_dialect = {}
-		southern_mandarin_dialect = {}
 		song_mandarin_dialect = {}
 	}
 }

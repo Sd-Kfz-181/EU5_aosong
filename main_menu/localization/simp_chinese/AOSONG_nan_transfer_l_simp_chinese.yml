@@ -17,7 +17,7 @@
  aosong_nan_transfer_to_middle_kingdom_desc: "命其改奉[GetInternationalOrganizationType('middle_kingdom').GetName]正朔，自[GetInternationalOrganizationType('southern_middle_kingdom').GetName]拨归天朝。\n\n天朝收纳自有其限：须其都城在亚洲，或其民属中华文化圈、奉亚洲之教。改隶须费天朝威仪少许，朝廷威望亦有小损。"
  aosong_nan_transfer_to_middle_kingdom_tt: "$RECIPIENT$自[GetInternationalOrganizationType('southern_middle_kingdom').GetName]拨归[GetInternationalOrganizationType('middle_kingdom').GetName]。"
  aosong_nan_transfer_to_middle_kingdom_select: "择一藩属拨归天朝"
- aosong_nan_transfer_to_middle_kingdom_none: "暂无可拨归天朝的藩属（须现隶南天朝，且都城在亚洲、或属中华文化圈、或奉亚洲之教，非帝国之属）"
+ aosong_nan_transfer_to_middle_kingdom_none: "@trigger_no! 暂无可拨归天朝的藩属（须现隶南天朝，且都城在亚洲、或属中华文化圈、或奉亚洲之教，非帝国之属）"
  aosong_nan_transfer_to_middle_kingdom_effect_text: "$ACTOR$命$RECIPIENT$改隶[GetInternationalOrganizationType('middle_kingdom').GetName]。"
  aosong_nan_transfer_to_middle_kingdom_effect_text_past: "$ACTOR$命$RECIPIENT$改隶[GetInternationalOrganizationType('middle_kingdom').GetName]。"
 
@@ -28,6 +28,6 @@
  aosong_nan_transfer_to_nan_tianchao_desc: "命其改奉[GetInternationalOrganizationType('southern_middle_kingdom').GetName]正朔，自[GetInternationalOrganizationType('middle_kingdom').GetName]拨归南天朝。\n\n南天朝为海外新辟之朝，收纳较天朝为宽：都城不在欧洲者，或属中华文化圈、奉亚洲之教者，皆得入朝。改隶须费南天朝威仪少许，朝廷威望亦有小损。"
  aosong_nan_transfer_to_nan_tianchao_tt: "$RECIPIENT$自[GetInternationalOrganizationType('middle_kingdom').GetName]拨归[GetInternationalOrganizationType('southern_middle_kingdom').GetName]。"
  aosong_nan_transfer_to_nan_tianchao_select: "择一藩属拨归南天朝"
- aosong_nan_transfer_to_nan_tianchao_none: "暂无可拨归南天朝的藩属（须现隶天朝，且都城不在欧洲、或属中华文化圈、或奉亚洲之教，非帝国之属）"
+ aosong_nan_transfer_to_nan_tianchao_none: "@trigger_no! 暂无可拨归南天朝的藩属（须现隶天朝，且都城不在欧洲、或属中华文化圈、或奉亚洲之教，非帝国之属）"
  aosong_nan_transfer_to_nan_tianchao_effect_text: "$ACTOR$命$RECIPIENT$改隶[GetInternationalOrganizationType('southern_middle_kingdom').GetName]。"
  aosong_nan_transfer_to_nan_tianchao_effect_text_past: "$ACTOR$命$RECIPIENT$改隶[GetInternationalOrganizationType('southern_middle_kingdom').GetName]。"

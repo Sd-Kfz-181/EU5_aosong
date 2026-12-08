@@ -328,7 +328,7 @@ aosong_daoists_prosperity = {
 }
 
 aosong_establish_yuanxue_sect = {
-	type = religious
+	type = owncountry
 
 	sound = UI_action_religion_generic
 

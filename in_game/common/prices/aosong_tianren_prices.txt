@@ -1,0 +1,9 @@
+﻿# ===== 大宋局势「人定胜天」的价目 =====
+# 用户 2026-11-27 定案：每次改造 150 金 + 5 威望，行动本身的冷却 1 年写在
+# generic_actions/aosong_tianren_actions.txt 的 cooldown 块里。
+# 写法照抄原版 prices/00_hardcoded.txt（gold）与 hire_artist（prestige）。
+
+aosong_tianren_price = {
+	gold = 150
+	prestige = 5
+}

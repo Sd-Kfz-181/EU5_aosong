@@ -115,7 +115,7 @@
  # 伏阙请立章程
  aosong_crisis.3.title: "伏阙请立章程"
  aosong_crisis.3.entry: "$aosong_crisis.3.title$"
- aosong_crisis.3.desc: "海外诸州既设谘议，归国之士习闻其说。今年春，太学生与侨籍举人联名伏阙上书，大略言：商税岁增而民不得以预其议，赋役日重而输者不得问其数。请颁定章程，许民举士人以议国事。——解锁[ShowLawName('aosong_zhangcheng_law')]：开议院 / 立谘议 / 严禁朋党，三法选一颁行，余者日后可自行改行。"
+ aosong_crisis.3.desc: "海外诸州既设谘议，归国之士习闻其说。今年春，太学生与侨籍举人联名伏阙上书，大略言：商税岁增而民不得以预其议，赋役日重而输者不得问其数。请颁定章程，许民举士人以议国事。\n\n——解锁[ShowLawName('aosong_zhangcheng_law')]：开议院 / 立谘议 / 严禁朋党，三法选一颁行，余者日后可自行改行。"
  aosong_crisis.3.a: "许开议院，颁定章程"
  aosong_crisis.3.b: "徐徐图之，先立谘议"
  aosong_crisis.3.c: "斥其请，严朋党之禁"

@@ -1,0 +1,88 @@
+﻿# 澳宋：南天朝旗 + 属国龙旗角标
+# 底本 EU5 1.4.9；陈汉旗构图参照工坊 3651276372 的 CHE_dragon_0，
+# 但只使用原版纹理（ce_chinese_azure_dragon_shield / ce_circle / ce_solid），
+# 不依赖工坊 mod 的 gfx 文件。
+
+GSG_nantianchao = { # 南天朝 · 皇汉旗（金盘金线版）
+	pattern = "pattern_solid.dds"
+	color1 = red
+	color2 = black
+	color3 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "yellow"
+		instance = { position = { 0.5 0.97 } scale = { 1.0 0.35 } }
+		instance = { position = { 0.5 0.03 } scale = { 1.0 0.35 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = color2
+		instance = { position = { 0.5 0.99 } scale = { 1.0 0.35 } }
+		instance = { position = { 0.5 0.01 } scale = { 1.0 0.35 } }
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = color2
+		instance = { position = { 0.5 0.5 } scale = { 0.925 0.925 } }
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.85 } }
+	}
+	colored_emblem = {
+		texture = "ce_chinese_azure_dragon_shield.dds"
+		color1 = color2
+		instance = { position = { 0.5 0.5 } scale = { 0.5 0.5 } }
+	}
+}
+
+GSG_nantianchao_white = { # 南天朝 · 皇汉旗（白盘白线版）
+	pattern = "pattern_solid.dds"
+	color1 = red
+	color2 = black
+	color3 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.97 } scale = { 1.0 0.35 } }
+		instance = { position = { 0.5 0.03 } scale = { 1.0 0.35 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = color2
+		instance = { position = { 0.5 0.99 } scale = { 1.0 0.35 } }
+		instance = { position = { 0.5 0.01 } scale = { 1.0 0.35 } }
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = color2
+		instance = { position = { 0.5 0.5 } scale = { 0.925 0.925 } }
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.85 } }
+	}
+	colored_emblem = {
+		texture = "ce_chinese_azure_dragon_shield.dds"
+		color1 = color2
+		instance = { position = { 0.5 0.5 } scale = { 0.5 0.5 } }
+	}
+}
+
+GSG_dragon_canton = { # 澳宋开局旗角标：黑底金龙
+	pattern = "pattern_solid.dds"
+	color1 = "black"
+	color2 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_imperial_dragon.dds"
+		color1 = "yellow"
+		color2 = "white"
+		color3 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 0.9 0.9 } }
+	}
+}

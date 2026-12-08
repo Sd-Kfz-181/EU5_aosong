@@ -1,0 +1,39 @@
+﻿l_simp_chinese:
+# ==============================================================
+# 澳宋 · 「人定胜天」局势本地化（简中）
+# 键：局势 / 行动 / 价目 / 解锁事件 / 提示卡，共 21 键
+# 文案底稿：tools/_staging/aosong_tianren_plan.md §8（2026-11-27 Kimi 3.1 二稿）
+# 2026-11-28 用户定：去掉 5 / 15 / 30 三档里程碑，故三档修正名与
+#   aosong_tianren.2/.3/.4 三则里程碑事件的文案一并删除。
+# ==============================================================
+ # 局势面板
+ aosong_tianren: "人定胜天"
+ aosong_tianren_desc: "南渡功成，大宋已在澳洲立国。当年的荒远之地，如今是大宋的新家园。此后可依照各地水土，改造澳洲领地的原产，让作物与畜产在此扎根。矿产地块不可改造。"
+ aosong_tianren_legend: "原产改造"
+ aosong_tianren_outcome: "人定胜天"
+ aosong_tianren_count: "已改造地块"
+ aosong_tianren_only_via_nandu_tt: "此局势只能由「南渡危局」功成事件开启。"
+ # 行动
+ aosong_tianren_reclaim: "改天换地"
+ aosong_tianren_reclaim_desc: "选择一块本国位于澳洲的领地，再选择一种原产进行改造。每次改造花费 150 金与 5 威望，行动冷却 1 年。只能改为适合当地气候与水土的原产，矿产地块不可改造。改造期间当地繁荣受损，可用的原产劳力减少 1。"
+ # none_available_msg_key 的文案必须以 @trigger_no! 图标开头，
+ # 否则引擎 interaction_target.cpp:1434 会报
+ #   Key ... doesn't exist or doesn't start with trigger_no icon
+ aosong_tianren_no_good: "@trigger_no!没有可更换的原产"
+ aosong_tianren_no_location: "@trigger_no!没有符合水土的地块"
+ aosong_tianren_price: "改造费用"
+ # 价目的费用修正类型（见 modifier_type_definitions/AOSONG_tianren.txt）
+ MODIFIER_TYPE_NAME_aosong_tianren_price_cost_modifier: "改造费用"
+ MODIFIER_TYPE_DESC_aosong_tianren_price_cost_modifier: "影响「改天换地」所需付出的金币与威望。"
+ # 解锁事件
+ aosong_tianren.1.title: "人定胜天"
+ aosong_tianren.1.desc: "南渡大局已定，大宋在澳洲的根基已稳。朝廷决意改造这片土地的水土，让作物与畜产在此扎根。如今正式设局「人定胜天」，统筹各地原产改造。往后的澳洲不再只是栖身之地，更要成为子孙世代的家园。"
+ aosong_tianren.1.a: "开辟新家园"
+ # 提示卡（scriptable_hints/AOSONG_tianren_hints.txt）
+ hint_aosong_tianren: "[GetSituationByKey('aosong_tianren').GetNameWithNoTooltip]"
+ hint_aosong_tianren_hint_text: "$hint_aosong_tianren_hint_text_1$\n\n$hint_aosong_tianren_hint_text_2$"
+ hint_aosong_tianren_hint_text_1: "[GetSituationByKey('aosong_tianren').GetName]已经开始！可依照澳洲各地的水土，把当地的原产改造成更合水土的样子。"
+ hint_aosong_tianren_hint_text_2: "#T 推荐行动：#!\n@arrow_bonus_tier_3!在[situation_with_icon|e]面板里点「改天换地」，每次改造一块领地；把澳洲的猎场与荒野一步步换成合水土的粮、糖、棉与香料。"
+ hint_aosong_tianren_diplomatic: "“海外之地若能自给，朝廷便不必年年运粮渡海。”"
+ hint_aosong_tianren_administrative: "“劝农之政，当以水土为先。”"
+ hint_aosong_tianren_military: "“田畴既广，戍卒可就地取粮。”"

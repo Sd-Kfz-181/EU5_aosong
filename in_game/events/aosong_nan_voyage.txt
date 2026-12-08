@@ -1,9 +1,16 @@
-﻿# ============================================================
+﻿###############################################################
 # 澳宋远航（aosong_nan_voyage）
 #
 # .1 出发 —— 由 generic_actions 的 aosong_start_nan_voyage 触发
-# .2 归来 —— 由 .1 延时触发，给声望、正统与市舶之益，并清掉全局量
-# ============================================================
+# .2 归来 —— 由 .1 延时触发，给声望、正统与市舶之益，并清掉航行中变量
+#
+# 【2026-11-27 修：链断即永久锁死】
+#   ① 变量由「全局」改为挂在领袖国身上的临时变量（行动 effect 里带 years = 3
+#      自动过期）。原先用 set_global_variable，一旦 .1→.2 链断（国家被吞并、
+#      读档丢事件），该量永留，远航行动对全世界永久置灰。
+#   ② .2 的延时调度由 .1 的 option 挪到 immediate —— 玩家直接右上角关掉出发
+#      事件（不点 option）时，返程一样会来，链不会再断。
+###############################################################
 namespace = aosong_nan_voyage
 
 aosong_nan_voyage.1 = {
@@ -19,13 +26,13 @@ aosong_nan_voyage.1 = {
 	}
 
 	immediate = {
-		change_gold_effect = { scale = -3 }
+		# 与 option 无关：无论玩家是否点选，返程都在 1~2 年后到。
+		trigger_event_non_silently = { id = aosong_nan_voyage.2  days = { 365 730 } }
 	}
 
 	option = {
 		name = aosong_nan_voyage.1.a
 		add_prestige = prestige_weak_bonus
-		trigger_event_non_silently = { id = aosong_nan_voyage.2  days = { 365 730 } }
 	}
 }
 
@@ -42,7 +49,7 @@ aosong_nan_voyage.2 = {
 	}
 
 	immediate = {
-		remove_global_variable = aosong_voyage_running
+		remove_variable = aosong_voyage_running
 	}
 
 	option = {

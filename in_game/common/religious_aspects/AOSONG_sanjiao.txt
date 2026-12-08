@@ -3,8 +3,10 @@
 	religion = sanjiao
 
 	modifier = {
-		global_max_literacy = 5
-		country_cabinet_efficiency = 0.1
+		# 【2026-11-27 定案】科举取士：市民 +5、贵族 +5（每族各 5 点，农民不加）
+		global_burghers_max_literacy = 5	# 寒门与市井读书人得路
+		global_nobles_max_literacy = 5	# 进士出身·士大夫
+		country_cabinet_efficiency = 0.1	# 【2026-11-28 定值】0.1 → 0.1
 	}
 
 	opinions = {
@@ -56,7 +58,7 @@ aosong_gangchang = {
 	religion = sanjiao
 
 	modifier = {
-		global_crown_estate_power = 0.1
+		global_crown_estate_power = 0.06
 		court_spending_efficiency = 0.1
 	}
 
@@ -74,7 +76,7 @@ aosong_gewu = {
 
 	modifier = {
 		monthly_towards_innovative = societal_value_monthly_move
-		global_pop_promotion_speed_modifier = 0.1
+		# 【2026-11-27 保守取值】原 +0.1 升级并入三舍法，此项移除（合计 0.25）
 	}
 
 	opinions = {
@@ -125,7 +127,7 @@ aosong_huayi = {
 
 	modifier = {
 		tolerance_own = 1
-		global_pop_conversion_speed_modifier = 0.1
+		global_pop_assimilation_speed_modifier = 0.1
 	}
 
 	opinions = {

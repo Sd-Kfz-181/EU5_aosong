@@ -36,6 +36,12 @@ aosong_tuozhi = {
 
 	price = price:aosong_tuozhi_price
 
+	# 【2026-11-26 平衡复审】每省一次不够，再加 5 年全局冷却
+	cooldown = {
+		type = aosong_tuozhi
+		years = 5
+	}
+
 	# ---- 第一段：钉在灾难面板上 ----
 	select_trigger = {
 		looking_for_a = disaster
@@ -91,14 +97,21 @@ aosong_tuozhi = {
 			limit = { exists = scope:target }
 			scope:target = {
 				every_location_in_province = {
-					limit = { is_ownable = yes }
+					# 【2026-11-27 修：跨省白送人口】原先只有 is_ownable = yes，
+					#   省份若横跨两国，会把本国的人 pop 与发展度加给邻国地块。
+					#   现限定为本国所有（owner 过滤；原版 generic_actions 同写法
+					#   见 colonial_charters.txt:24、church_power.txt:341）。
+					limit = {
+						is_ownable = yes
+						owner = scope:actor
+					}
 					add_pop = {
 						culture = scope:actor.culture
 						religion = scope:actor.religion
 						type = pop_type:peasants
 						size = 1
 					}
-					change_development = 5
+					change_development = 2
 				}
 				# 打标记：此省已行拓殖，不可再行
 				province_capital = { set_variable = aosong_tuozhi_done }
@@ -137,6 +150,12 @@ aosong_zhucheng = {
 	ai_tick_frequency = 6
 
 	price = price:aosong_zhucheng_price
+
+	# 【2026-11-26 平衡复审】每省一次不够，再加 5 年全局冷却
+	cooldown = {
+		type = aosong_zhucheng
+		years = 5
+	}
 
 	# ---- 第一段：钉在灾难面板上 ----
 	select_trigger = {
@@ -207,7 +226,7 @@ aosong_zhucheng = {
 					type = pop_type:laborers
 					size = 5
 				}
-				change_development = 5
+				change_development = 2
 				# 即刻兴工筑镇（进入建造队列，不瞬间完成）
 				# 语义确证：CONSTRUCT_LOCATION_RANK_EFFECT =
 				#   "Starts a construction to become a [TARGET_LOCATION_RANK.GetName]"

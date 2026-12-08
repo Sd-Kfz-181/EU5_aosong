@@ -1,0 +1,21 @@
+﻿# ==============================================================
+# 澳宋「人定胜天」价目（aosong_tianren_price）的费用修正类型
+#
+# 引擎按「<price 名>_cost_modifier」到 modifier_type_definitions 里查 DB，
+# 缺了会在 price_database.cpp:121 报
+#   Missing modifier type for price. aosong_tianren_price_cost_modifier
+# 自建 price 都必须登记一条，写法照抄同目录 aosong_nan_tianchao.txt 里
+# 那批 *_price_cost_modifier（作者既有 20 余条，同一套字段）。
+#
+# 单独开一个文件而不是改进作者那份：modifier_type_definitions 是多文件叠加的
+# （作者自己那份 aosong_nan_tianchao.txt 就是新文件），不必整份覆盖上游。
+# 本地化键在 AOSONG_tianren_l_simp_chinese.yml：
+#   MODIFIER_TYPE_NAME_aosong_tianren_price_cost_modifier / _DESC。
+# ==============================================================
+
+aosong_tianren_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}

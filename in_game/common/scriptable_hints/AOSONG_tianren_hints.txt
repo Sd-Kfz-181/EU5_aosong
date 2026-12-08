@@ -1,0 +1,13 @@
+﻿# 澳宋「人定胜天」局势提示卡
+# 2026-11-28 新增。写法照抄原版 scriptable_hints/scripted_hints.txt 的
+# hint_columbian_exchange，以及 DLC D009 的 d009_scripted_hints.txt
+# （后者证明 scriptable_hints 目录是「多文件叠加」的）。
+hint_aosong_tianren = {
+	priority = {
+		can_see_situation = situation:aosong_tianren
+	}
+	hide = {
+		NOT = { is_situation_active = situation:aosong_tianren }
+	}
+	sort_priority = 200 #React now!
+}

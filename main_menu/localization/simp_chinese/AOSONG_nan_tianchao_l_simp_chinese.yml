@@ -3,7 +3,7 @@
  # ============================================================
  # 南天朝（southern_middle_kingdom）
  #   international_organizations/southern_middle_kingdom.txt
- #   international_organization_payments/aosong_nan_tribute.txt
+ #   international_organization_payments/aosong_nan_stipend.txt
  #   international_organization_special_statuses/aosong_nan_governor.txt
  #   laws/20_nan_tianchao.txt
  # 原版对照：international_organizations_l_simp_chinese.yml（天朝）
@@ -17,9 +17,6 @@
  EMPEROR_NAN_TIANCHAO_FEMALE: "南天朝天子"
 
  # ---- 南天朝贡（成员纳贡于天子） ----
- aosong_nan_tribute: "南天朝贡"
- aosong_nan_tribute_desc: "诸藩岁奉金币商货于天子，以成君臣之礼；海外属国与殖民属国，其贡加倍的。贡足则天命权威日隆，贡缺则权威日损。"
- aosong_nan_tribute_price_modifier: "南天朝贡赋"
  nan_tianchao_emperor: "南天朝天子"
 
  # ---- 特殊地位 ----
@@ -94,7 +91,7 @@
  num_of_nan_governors: "南天朝巡抚"
  num_of_nan_governors_desc: "这是[GetInternationalOrganizationType('southern_middle_kingdom').GetName]中被任命为[ShowSpecialStatusName('aosong_nan_governor')]的国家数量。"
 
- aosong_nan_tribute_price: "南天朝贡品"
+ aosong_nan_tribute_price: "朝贡回赐"
  aosong_annex_nan_tributary_price: "并属之费"
 
  # ============================================================
@@ -114,15 +111,13 @@
  aosong_annex_nan_tributary_desc: "南天朝诸藩星散海外。凡奉正朔之属国，落在我（或我殖民领）核心所及之处者，朝廷径行并之，以广疆土；殖民领亦可就近并之，一如英联邦诸领之相兼并。"
  aosong_annex_nan_tributary_act: "并$RECIPIENT$入我疆。"
  aosong_annex_nan_tributary_select: "可并之属国"
- aosong_annex_nan_tributary_none: "眼下并无落在我（或我殖民领）核心范围之内的南天朝属国。"
+ aosong_annex_nan_tributary_none: "@trigger_no! 眼下并无落在我（或我殖民领）核心范围之内的南天朝属国。"
  aosong_annex_nan_tributary_effect_tt: "并之者得威望增益；若并之者为殖民领，则天子威望亦增。被并之国对我好感大损。"
  PROPOSE_aosong_annex_nan_tributary: "要吞并南天朝属国$RECIPIENT$吗？\n\n$INFO$"
  aosong_annex_nan_tributary_effect_text: "$ACTOR$吞并$RECIPIENT$。"
  aosong_annex_nan_tributary_effect_text_past: "$ACTOR$吞并了$RECIPIENT$。"
  aosong_annex_nan_tributary_reject_effect_text: "$generic_reject_effect_string$"
  aosong_annex_nan_tributary_reject_effect_text_past: "$generic_reject_effect_string_past$"
- INCOMING_OFFER_TITLE_aosong_annex_nan_tributary: "藩领并属"
- INCOMING_OFFER_aosong_annex_nan_tributary: "$ACTOR$请并入其疆。我们要同意吗？\n\n$INFO$"
 
  # ---- 二 · 册封南天朝巡抚 ----
  promote_member_to_nan_governor: "册封为$aosong_nan_governor$"
@@ -130,8 +125,6 @@
  PROPOSE_promote_member_to_nan_governor: "是否将$RECIPIENT$册封为$aosong_nan_governor$？此举可结其欢心，然须耗$celestial_authority$。"
  promote_member_to_nan_governor_effect_text: "$ACTOR$册封$RECIPIENT$为$aosong_nan_governor$。"
  promote_member_to_nan_governor_effect_text_past: "$ACTOR$册封$RECIPIENT$为$aosong_nan_governor$。"
- INCOMING_OFFER_TITLE_promote_member_to_nan_governor: "册封之议"
- INCOMING_OFFER_promote_member_to_nan_governor: "$ACTOR$欲册封我为$aosong_nan_governor$。我们要领受吗？\n\n$INFO$"
 
  # ---- 三 · 削去巡抚名号 ----
  demote_nan_governor_to_tributary: "削去$aosong_nan_governor$名号"
@@ -139,20 +132,16 @@
  PROPOSE_demote_nan_governor_to_tributary: "要削去$RECIPIENT$的$aosong_nan_governor$名号吗？此举伤其欢心，亦须耗$celestial_authority$。"
  demote_nan_governor_to_tributary_effect_text: "$ACTOR$削去$RECIPIENT$的$aosong_nan_governor$名号。"
  demote_nan_governor_to_tributary_effect_text_past: "$ACTOR$削去了$RECIPIENT$的$aosong_nan_governor$名号。"
- INCOMING_OFFER_TITLE_demote_nan_governor_to_tributary: "削号之议"
- INCOMING_OFFER_demote_nan_governor_to_tributary: "$ACTOR$欲削去我的$aosong_nan_governor$名号。我们要忍受吗？\n\n$INFO$"
 
  # ---- 四 · 索取贡银 ----
  aosong_demand_nan_tribute: "索取贡银"
- aosong_demand_nan_tribute_desc: "南天朝属国岁奉金币，然缓急之际，天子可另行征索。取其一岁商税之入，以济度支。"
+ aosong_demand_nan_tribute_desc: "南天朝的朝贡国本无固定岁贡；缓急之际，天子可另行征索一笔贡银，以济度支。"
  aosong_demand_nan_tribute_effect_tt: "天子得其属国一岁商税之入（倍之），属国则失此数，且离心日甚。"
  PROPOSE_aosong_demand_nan_tribute: "要向$RECIPIENT$索取贡银吗？此举取其商税之入，而损其欢心、增其离心。"
  aosong_demand_nan_tribute_effect_text: "$ACTOR$向$RECIPIENT$索取贡银。"
  aosong_demand_nan_tribute_effect_text_past: "$ACTOR$向$RECIPIENT$索取了贡银。"
  aosong_demand_nan_tribute_reject_effect_text: "$generic_reject_effect_string$"
  aosong_demand_nan_tribute_reject_effect_text_past: "$generic_reject_effect_string_past$"
- INCOMING_OFFER_TITLE_aosong_demand_nan_tribute: "索取贡银"
- INCOMING_OFFER_aosong_demand_nan_tribute: "$ACTOR$欲向我索取贡银。我们要应命吗？\n\n$INFO$"
 
  # ============================================================
  # 颁行南天朝敕令（generic_actions/aosong_nan_tianchao.txt）
@@ -184,31 +173,19 @@
  # ============================================================
  # 定贡率（generic_actions/aosong_nan_tianchao.txt）
  # ============================================================
- aosong_set_nan_tribute_rate: "定南天朝贡率"
- aosong_set_nan_tribute_rate_desc: "天子定诸藩岁贡之率：取其贸易与税收岁入百分之几以为贡。率重则度支日充而藩属离心，率轻则藩属归心而国用不足。现行之率为百分之[GetUniqueInternationalOrganization('southern_middle_kingdom').MakeScope.GetVariable('nan_tribute_rate').GetValue|0]。"
- aosong_select_nan_tribute_rate: "定贡率（百分之）"
- aosong_set_nan_tribute_rate_tt: "改定贡率须耗$celestial_authority$；新率自本月起行于南天朝诸藩，并计入「朝贡之威」"
- WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_SETUP: "天子更定诸藩岁贡之率。"
- WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_HEADER: "$MESSENGER$"
- WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_TITLE: "更定贡率"
- WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_DESC: "天子更定南天朝诸藩岁贡之率为百分之[SCOPE.sValue('target_value').GetValue|0]。"
- WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_EFFECTS: "$EFFECT$"
- WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_LOG: "天子更定南天朝诸藩岁贡之率。"
- WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_BTN1: "领旨"
- WE_PERFORM_aosong_set_nan_tribute_rate_ACTION_BTN2: "领旨"
 
  # ---- 贡率变量与计价描述符 ----
- nan_tribute_rate: "南天朝贡率"
- nan_tribute_rate_desc: "天子所定之贡率，取南天朝诸藩贸易与税收岁入之百分之几以为贡。率由天子更定，缴付多寡则在诸藩。"
- AOSONG_NAN_TRIBUTE_RATE: "南天朝贡率（天子所定）"
 
  # ============================================================
  # 遣宝船远航（generic_actions/aosong_nan_tianchao.txt）
  # ============================================================
- aosong_start_nan_voyage: "遣宝船远航"
- aosong_start_nan_voyage_desc: "南海之外，尚有未经之境。遣宝船赍金币以往，宣扬天朝威德，通市舶、来远人；船归则载方物与图籍而还。"
+ aosong_start_nan_voyage: "遣宝船下西洋"
+ aosong_start_nan_voyage_desc: "南海之外，尚有未经之境。择一西洋区域，遣宝船一队赍金币以往：沿途逐港停靠，宣威、通市、来远人，遇强则战、遇弱则抚；船归则载方物与图籍而还，远人来朝者亦随之而至。"
  aosong_select_voyage_area: "择远航所至之境"
  aosong_select_voyage_no_areas: "@trigger_no!眼下并无可遣宝船前往之境"
+ aosong_able_to_send_treasure_voyages: "[ROOT.GetCountry.GetName]自此可行宝船下西洋：在南天朝面板选「遣宝船下西洋」，则择西洋区域、择提督、定礼金，遣宝船一队浮海而往。沿途逐港宣威、通市、收朝贡，返航结算威望与方物。"
+ aosong_unable_to_send_treasure_voyages: "[ROOT.GetCountry.GetName]不再可行宝船下西洋。"
+ aosong_treasure_need_voyage_areas_tt: "@trigger_no!宝船航路未开：西洋目的地区域表尚未建立（南天朝初立或旧存档会在一月内自动补上）"
  aosong_select_voyage_character: "择提督宝船之人"
  aosong_select_voyage_no_characters: "@trigger_no!朝中无可用之提督"
  aosong_select_voyage_gifts: "择赍往之金币"
@@ -248,7 +225,6 @@
 
  # ---- 权威明细（原版 IO_MONTHLY_CELESTIAL_AUTHORITY 写死 middle_kingdom，故另起一键）----
  AOSONG_NAN_MONTHLY_CELESTIAL_AUTHORITY: "基础[ShowModifierTypeNameWithBreakdown('monthly_celestial_authority', GetUniqueInternationalOrganization('southern_middle_kingdom').GetLeaderCountry.Self)]"
- AOSONG_NAN_TRIBUTE_AUTHORITY: "朝贡之威（贡率·恭顺·体量）"
 
  # ============================================================
  # 南天朝律目（填肉）：科举 / 通商海禁 / 天下 / 军制 / 六部
@@ -354,7 +330,7 @@
  WE_PERFORM_aosong_strengthen_nan_ministry_ACTION_BTN1: "领旨"
  WE_PERFORM_aosong_strengthen_nan_ministry_ACTION_BTN2: "领旨"
  aosong_exempt_from_nan_tribute: "免除朝贡"
- aosong_exempt_from_nan_tribute_desc: "藩属或已不奉正朔，天子可下诏免其岁贡、削其藩籍。"
+ aosong_exempt_from_nan_tribute_desc: "朝贡国或已不奉正朔，天子可下诏削其藩籍、免其朝贡。"
  WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_SETUP: "天子下诏免其岁贡、削其藩籍。"
  WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_HEADER: "$MESSENGER$"
  WE_PERFORM_aosong_exempt_from_nan_tribute_ACTION_TITLE: "免贡之诏"
@@ -390,3 +366,123 @@
  # 律目「改土归流·番部置县」的解锁提示
  # （原版 unlock_gaituguiliu_tt 内写死 middle_kingdom，故另起一键）
  nan_unlock_gaituguiliu_tt: "为[GetUniqueInternationalOrganization('southern_middle_kingdom').GetName]的领袖解锁[ShowCabinetActionName('nan_gaituguiliu_policy')][cabinet_action|e]"
+ # ============================================================
+ # v2.1.13 新增：朝贡体系（天子回赐）/ 参战义务 / 贸易转移 / 互攻规则 / 两个行动
+ # ============================================================
+ aosong_nan_stipend: "朝贡体系"
+ aosong_nan_stipend_desc: "南天朝被视为海外的文化中心。朝贡国向天子朝贡并服从其权威；作为回报，天子回赐的礼物价值更高，并承认其统治者的地位。回赐越丰厚，天朝威仪越高；回赐不足，威仪会下降。"
+ aosong_nan_stipend_price_modifier: "基于所有朝贡国的贸易和税收总收入"
+
+ # ---- 参战义务 ----
+ aosong_nan_zhanshou: "参战义务"
+ aosong_nan_zhanshou_desc: "规定朝贡国是否参加天子的战争。义务越重，每月消耗的天朝威仪越多。"
+ nan_war_mandatory_policy: "必须参战"
+ nan_war_mandatory_policy_desc: "朝贡国必须参加天子的所有战争，无法拒绝。"
+ nan_war_obligated_policy: "义务参战"
+ nan_war_obligated_policy_desc: "朝贡国必须参加天子的防御战争；天子发动进攻战争时，朝贡国会自动收到参战召唤。"
+ nan_war_optional_policy: "可选参战"
+ nan_war_optional_policy_desc: "天子可以召唤朝贡国参战，但朝贡国可以拒绝。"
+ nan_war_none_policy: "不参战"
+ nan_war_none_policy_desc: "朝贡国不参加天子的战争，天子也不会召唤他们。"
+
+ # ---- 贸易转移 ----
+ aosong_nan_tongshang: "贸易转移"
+ aosong_nan_tongshang_desc: "规定朝贡国是否向天子转移贸易容量与贸易优势。转移越多，每月消耗的天朝威仪越多。"
+ nan_trade_none_policy: "不转移"
+ nan_trade_none_policy_desc: "朝贡国保留全部贸易容量与贸易优势。"
+ nan_trade_low_policy: "轻度转移"
+ nan_trade_low_policy_desc: "朝贡国把少量贸易容量与贸易优势转移给天子。"
+ nan_trade_mid_policy: "中度转移"
+ nan_trade_mid_policy_desc: "朝贡国把一部分贸易容量与贸易优势转移给天子。"
+ nan_trade_high_policy: "重度转移"
+ nan_trade_high_policy_desc: "朝贡国把大量贸易容量与贸易优势转移给天子。"
+
+ # ---- 互攻规则 ----
+ aosong_nan_mibing: "互攻规则"
+ aosong_nan_mibing_desc: "规定朝贡国之间是否可以互相开战。"
+ nan_infighting_allowed_policy: "允许互相开战"
+ nan_infighting_allowed_policy_desc: "朝贡国之间可以自由宣战，天子不加干涉。"
+ nan_infighting_banned_policy: "禁止互相开战"
+ nan_infighting_banned_policy_desc: "朝贡国之间不得互相宣战。维持这一禁令每月消耗天朝威仪。"
+ nan_infighting_banned_tt: "南天朝律令禁止朝贡国互相开战。"
+
+ # ---- 两个行动 ----
+ aosong_nan_ennoble_subject: "转为附庸"
+ aosong_nan_ennoble_subject_desc: "把一个同文化、同宗教且加入南天朝满 50 年的朝贡国转为天子的附庸。"
+ nan_ennoble_need_50y_tt: "朝贡国须加入南天朝满 50 年，且与天子同文同教。"
+ nan_ennoble_no_subject_tt: "此朝贡国无法转为附庸。"
+ aosong_nan_ennoble_price: "转为附庸费用"
+ MODIFIER_TYPE_NAME_aosong_nan_ennoble_price_cost_modifier: "转为附庸费用"
+ MODIFIER_TYPE_DESC_aosong_nan_ennoble_price_cost_modifier: "影响转为附庸所需付出的代价。"
+
+ # ---- 行动消息弹窗 ----
+ WE_PERFORM_aosong_nan_ennoble_subject_ACTION_SETUP: "天子下诏，册其为附庸。"
+ WE_PERFORM_aosong_nan_ennoble_subject_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_nan_ennoble_subject_ACTION_TITLE: "转为附庸"
+ WE_PERFORM_aosong_nan_ennoble_subject_ACTION_DESC: "天子册封[SCOPE.sCountry('target').GetName]为附庸。"
+ WE_PERFORM_aosong_nan_ennoble_subject_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_nan_ennoble_subject_ACTION_LOG: "天子册封一藩为附庸。"
+ WE_PERFORM_aosong_nan_ennoble_subject_ACTION_BTN1: "领旨"
+ WE_PERFORM_aosong_nan_ennoble_subject_ACTION_BTN2: "领旨"
+ # ---- 改变文化 / 改变宗教（2026-11-28 拆为两个行动） ----
+ aosong_nan_civilize_culture: "改变文化"
+ aosong_nan_civilize_culture_desc: "花费天朝威仪和金币，把一个朝贡国的文化改为天子的文化。每个朝贡国只能改一次。"
+ aosong_nan_civilize_religion: "改变宗教"
+ aosong_nan_civilize_religion_desc: "花费天朝威仪和金币，把一个朝贡国的宗教改为天子的宗教。每个朝贡国只能改一次。"
+ nan_culture_same_tt: "此朝贡国已经改过文化，或与天子同文。"
+ nan_religion_same_tt: "此朝贡国已经改过宗教，或与天子同教。"
+ aosong_nan_culture_price: "改变文化费用"
+ aosong_nan_religion_price: "改变宗教费用"
+ MODIFIER_TYPE_NAME_aosong_nan_culture_price_cost_modifier: "改变文化费用"
+ MODIFIER_TYPE_DESC_aosong_nan_culture_price_cost_modifier: "影响改变文化所需付出的代价。"
+ MODIFIER_TYPE_NAME_aosong_nan_religion_price_cost_modifier: "改变宗教费用"
+ MODIFIER_TYPE_DESC_aosong_nan_religion_price_cost_modifier: "影响改变宗教所需付出的代价。"
+
+ WE_PERFORM_aosong_nan_civilize_culture_ACTION_SETUP: "天子下诏，改其国文。"
+ WE_PERFORM_aosong_nan_civilize_culture_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_nan_civilize_culture_ACTION_TITLE: "改变文化"
+ WE_PERFORM_aosong_nan_civilize_culture_ACTION_DESC: "天子将[SCOPE.sCountry('target').GetName]的文化改为我国之文。"
+ WE_PERFORM_aosong_nan_civilize_culture_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_nan_civilize_culture_ACTION_LOG: "天子下诏，改一藩之国文。"
+ WE_PERFORM_aosong_nan_civilize_culture_ACTION_BTN1: "领旨"
+ WE_PERFORM_aosong_nan_civilize_culture_ACTION_BTN2: "领旨"
+ WE_PERFORM_aosong_nan_civilize_religion_ACTION_SETUP: "天子下诏，改其国教。"
+ WE_PERFORM_aosong_nan_civilize_religion_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_nan_civilize_religion_ACTION_TITLE: "改变宗教"
+ WE_PERFORM_aosong_nan_civilize_religion_ACTION_DESC: "天子将[SCOPE.sCountry('target').GetName]的宗教改为我国之教。"
+ WE_PERFORM_aosong_nan_civilize_religion_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_nan_civilize_religion_ACTION_LOG: "天子下诏，改一藩之国教。"
+ WE_PERFORM_aosong_nan_civilize_religion_ACTION_BTN1: "领旨"
+ WE_PERFORM_aosong_nan_civilize_religion_ACTION_BTN2: "领旨"
+
+ # ---- 改为天朝总督政体（2026-12-02）----
+ aosong_nan_adopt_celestial_governor: "改为天朝总督政体"
+ aosong_nan_adopt_celestial_governor_desc: "对同文同教的朝贡国，册授天朝总督之制：改行共和政体，授「天朝总督」政府改革，并使执政官由本国主流文化、主流宗教者中选举产生。不改变其朝贡国身份。"
+ nan_governor_same_culture_religion_tt: "此朝贡国须与天子同文化、同宗教。"
+ nan_governor_already_tt: "此朝贡国已行天朝总督之制。"
+ aosong_nan_governor_price: "改为天朝总督政体费用"
+
+ # ---- 行动消息弹窗 ----
+ WE_PERFORM_aosong_nan_adopt_celestial_governor_ACTION_SETUP: "天子下诏，授其天朝总督之制。"
+ WE_PERFORM_aosong_nan_adopt_celestial_governor_ACTION_HEADER: "$MESSENGER$"
+ WE_PERFORM_aosong_nan_adopt_celestial_governor_ACTION_TITLE: "改为天朝总督政体"
+ WE_PERFORM_aosong_nan_adopt_celestial_governor_ACTION_DESC: "天子诏令[SCOPE.sCountry('target').GetName]改行天朝总督之制。"
+ WE_PERFORM_aosong_nan_adopt_celestial_governor_ACTION_EFFECTS: "$EFFECT$"
+ WE_PERFORM_aosong_nan_adopt_celestial_governor_ACTION_LOG: "天子诏改一藩为天朝总督之制。"
+ WE_PERFORM_aosong_nan_adopt_celestial_governor_ACTION_BTN1: "领旨"
+ WE_PERFORM_aosong_nan_adopt_celestial_governor_ACTION_BTN2: "领旨"
+ MODIFIER_TYPE_NAME_aosong_nan_governor_price_cost_modifier: "改为天朝总督政体费用"
+ MODIFIER_TYPE_DESC_aosong_nan_governor_price_cost_modifier: "影响「改为天朝总督政体」所需付出的代价。"
+
+ # ---- 改为天朝总督政体：消息类型的其余变体（2026-12-02）----
+ WE_PERFORM_aosong_nan_adopt_celestial_governor_ACTION_MAP: "天子诏改一藩为天朝总督之制。"
+ PERFORM_aosong_nan_adopt_celestial_governor_ACTION_SETUP: "天子下诏，敕改行天朝总督之制。"
+ PERFORM_aosong_nan_adopt_celestial_governor_ACTION_HEADER: "$MESSENGER$"
+ PERFORM_aosong_nan_adopt_celestial_governor_ACTION_TITLE: "改为天朝总督政体"
+ PERFORM_aosong_nan_adopt_celestial_governor_ACTION_LOG: "天子诏改[SCOPE.sCountry('target').GetName]为天朝总督之制。"
+ PERFORM_aosong_nan_adopt_celestial_governor_ACTION_MAP: "天子诏改一藩为天朝总督之制。"
+ ACTION_aosong_nan_adopt_celestial_governor_PERFORMED_ON_US_SETUP: "天朝诏令，敕改行天朝总督之制。"
+ ACTION_aosong_nan_adopt_celestial_governor_PERFORMED_ON_US_HEADER: "$MESSENGER$"
+ ACTION_aosong_nan_adopt_celestial_governor_PERFORMED_ON_US_TITLE: "改为天朝总督政体"
+ ACTION_aosong_nan_adopt_celestial_governor_PERFORMED_ON_US_LOG: "天朝诏改我国为天朝总督之制。"
+ ACTION_aosong_nan_adopt_celestial_governor_PERFORMED_ON_US_MAP: "天朝诏改我国为天朝总督之制。"

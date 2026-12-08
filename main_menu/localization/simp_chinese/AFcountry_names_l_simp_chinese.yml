@@ -124,8 +124,6 @@
  duhufu_desc: "置府边徼，统摄戎机民政，镇抚诸夷，宣化中朝典章，俾华俗渐染，疆圉永固。"
  rank_duhufu: "都护府"
  rank_duhufu_ADJ: "都护府"
- rank_duhufu_ruler_male: "节度使"
- rank_duhufu_ruler_female: "节度使"
  grant_duhufu: "设为都护府"
  grant_duhufu_desc: "置府边徼，统摄戎机民政，镇抚诸夷，宣化中朝典章，俾华俗渐染，疆圉永固。"
 
@@ -142,8 +140,6 @@
  tuozhisi_desc: "掌海疆拓殖之务，徙民垦辟蛮荒，立邑通蕃，殖产兴利，以扩天朝宇内之业。"
  rank_tuozhisi: "经略司"
  rank_tuozhisi_ADJ: "经略司"
- rank_tuozhisi_ruler_male: "宣抚使"
- rank_tuozhisi_ruler_female: "宣抚使"
  grant_tuozhisi: "设为经略司"
  grant_tuozhisi_desc: "立经略司于异域荒土，简命重臣节制一方。统辖戍卒，安辑流寓之民，垦辟膏壤，宣皇宋声教于海隅绝域。"
 
@@ -168,8 +164,6 @@
  xunjiansi_desc: "置司海隅，掌洋面巡徼、商舶盘验，剿捕海寇，绥靖航路，永固沧溟疆圉"
  rank_xunjiansi: "巡检司"
  rank_xunjiansi_ADJ: "巡检司"
- rank_xunjiansi_ruler_male: "转运使"
- rank_xunjiansi_ruler_female: "转运使"
  grant_xunjiansi: "设为巡检司"
  grant_xunjiansi_desc: "置司海隅，掌洋面巡徼、商舶盘验，剿捕海寇，绥靖航路，永固沧溟疆圉"
 
@@ -288,7 +282,7 @@
  yufu_desc: "汴梁太庙旧藏玉斧，和阗良玉精琢而成，温润莹澈，锋棱隐然。世传烛影摇红之夜，禁闼斧声隐闻，即为此物。历宋世深藏内廷，为宫禁秘传重器，南渡之际随銮迁至澳洲，千载之下犹存开国初叶史迹余韵。"
 
  aosong_jiaozi: "澳宋交子"
- aosong_jiaozi_desc: "南渡之后铜钱不继，行在仿蜀中交子旧法，造楮券以权百货之通：商旅赍券而行，无劳辇载，市易遂繁。然楮之为物，造之易而收之难，行之既久则币轻物重，不可不察。"
+ aosong_jiaozi_desc: "南渡之后铜钱不继，行在仿蜀中交子旧法，造楮券以权百货之通：商旅赍券而行，无劳辇载，市易遂繁。楮券、白银、铜钱三品并行，皆充鼓铸之资。然楮之为物，造之易而收之难，行之既久则币轻物重，不可不察。"
 
  cb_GSG_hainan: "经略海南"
  cb_GSG_hainan_desc: "珠崖、儋耳自汉武置郡，历世为中国之土；崖山既败，海北海南遂委于他人。今朝廷议复故疆，命水师经略琼崖，唯取海南一区，不务广地。"

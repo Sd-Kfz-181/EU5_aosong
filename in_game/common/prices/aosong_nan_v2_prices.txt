@@ -1,0 +1,21 @@
+﻿# 2026-11-28 v2.1.13 南天朝两个新行动的价目
+# 2026-12-02 加 aosong_nan_governor_price（改为天朝总督政体）
+# 写法照抄 prices/00_hardcoded.txt（gold 固定值）与 hire_artist（prestige）。
+# 天朝威仪那部分不走价目，在行动 effect 里用 change_nan_celestial_authority 扣。
+aosong_nan_culture_price = {
+	gold = 50
+	prestige = 5
+}
+aosong_nan_religion_price = {
+	gold = 50
+	prestige = 5
+}
+aosong_nan_ennoble_price = {
+	gold = 150
+	prestige = 15
+}
+
+aosong_nan_governor_price = {
+	gold = 100
+	prestige = 10
+}
