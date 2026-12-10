@@ -163,10 +163,12 @@ aosong_society.2 = { # 括户登籍
 		custom_tooltip = {
 			text = aosong_society.2.a_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:jiageku
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				# 【2026-12-10 作者定】给建筑的入口改为立即建好，不进建造队列。
+				# 依据：原版 generic_actions/church_power.txt:55 的
+				#   change_building_level_in_location = { building = ... value = -1 } 同族写法。
+				change_building_level_in_location = {
+					building = building_type:jiageku
+					value = 1
 				}
 			}
 		}

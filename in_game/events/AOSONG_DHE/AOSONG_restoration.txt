@@ -92,10 +92,12 @@ aosong_restoration.1 = { # 枢密院之复（改革）
 		custom_tooltip = {
 			text = aosong_restoration.1.building_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:shumiyuanfu
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				# 【2026-12-10 作者定】给建筑的入口改为立即建好，不进建造队列。
+				# 依据：原版 generic_actions/church_power.txt:55 的
+				#   change_building_level_in_location = { building = ... value = -1 } 同族写法。
+				change_building_level_in_location = {
+					building = building_type:shumiyuanfu
+					value = 1
 				}
 			}
 		}
@@ -192,10 +194,9 @@ aosong_restoration.2 = { # 中书门下之复（改革 + 二府三司法条）
 		custom_tooltip = {
 			text = aosong_restoration.2.building_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:zhengshitang
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				change_building_level_in_location = {
+					building = building_type:zhengshitang
+					value = 1
 				}
 			}
 		}
@@ -297,10 +298,9 @@ aosong_restoration.7 = { # 三司之立（改革）
 		custom_tooltip = {
 			text = aosong_restoration.7.building_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:sansiyuan
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				change_building_level_in_location = {
+					building = building_type:sansiyuan
+					value = 1
 				}
 			}
 		}
@@ -395,10 +395,9 @@ aosong_restoration.3 = { # 大宋律之定（法条）
 		custom_tooltip = {
 			text = aosong_restoration.3.building_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:dalisi
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				change_building_level_in_location = {
+					building = building_type:dalisi
+					value = 1
 				}
 			}
 		}
@@ -491,10 +490,9 @@ aosong_restoration.4 = { # 六部之序（法条）
 		custom_tooltip = {
 			text = aosong_restoration.4.building_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:liubuyamen
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				change_building_level_in_location = {
+					building = building_type:liubuyamen
+					value = 1
 				}
 			}
 		}
@@ -918,10 +916,9 @@ aosong_restoration.10 = { # 澳州行在（法条）
 		custom_tooltip = {
 			text = aosong_restoration.10.building_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:huangcheng
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				change_building_level_in_location = {
+					building = building_type:huangcheng
+					value = 1
 				}
 			}
 		}

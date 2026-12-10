@@ -105,8 +105,8 @@ GSG_zhengfu_war_goal = {
 	ticking_war_score = 0.5
 }
 
-# 经略海南：只能割取「海北海南」一区之地（allow_locations 在地点作用域判定，
-# 写法照抄本文件 GSG_dayang_war_goal 的 area = area:xxx）
+# 经略海南：只能割取海南岛三府（琼州 / 南宁军 / 万安军）之地。
+# 【2026-12-10 作者定】原为「海北海南」全区（含雷州/海北），改为只限岛内三府。
 GSG_hainan_war_goal = {
 	type = take_province
 
@@ -115,7 +115,11 @@ GSG_hainan_war_goal = {
 		subjugate_cost = 1
 		antagonism = 0.75
 		allowed_locations = {
-			area = area:haibei_hainan_area
+			OR = {
+				province_definition = province_definition:qiongzhou_province
+				province_definition = province_definition:nanningjun_province
+				province_definition = province_definition:wananjun_province
+			}
 		}
 	}
 

@@ -36,12 +36,6 @@ aosong_tuozhi = {
 
 	price = price:aosong_tuozhi_price
 
-	# 【2026-11-26 平衡复审】每省一次不够，再加 5 年全局冷却
-	cooldown = {
-		type = aosong_tuozhi
-		years = 5
-	}
-
 	# ---- 第一段：钉在灾难面板上 ----
 	select_trigger = {
 		looking_for_a = disaster
@@ -151,12 +145,6 @@ aosong_zhucheng = {
 
 	price = price:aosong_zhucheng_price
 
-	# 【2026-11-26 平衡复审】每省一次不够，再加 5 年全局冷却
-	cooldown = {
-		type = aosong_zhucheng
-		years = 5
-	}
-
 	# ---- 第一段：钉在灾难面板上 ----
 	select_trigger = {
 		looking_for_a = disaster
@@ -227,12 +215,10 @@ aosong_zhucheng = {
 					size = 5
 				}
 				change_development = 2
-				# 即刻兴工筑镇（进入建造队列，不瞬间完成）
-				# 语义确证：CONSTRUCT_LOCATION_RANK_EFFECT =
-				#   "Starts a construction to become a [TARGET_LOCATION_RANK.GetName]"
-				# 语法按同族的 change_location_rank = location_rank:town 推定
-				# （全库无脚本用例；若报错，退回 change_location_rank = location_rank:town 即可瞬间成镇）
-				construct_location_rank = location_rank:town
+				# 【2026-12-10 作者定】立镇直接成镇，不进建造队列。
+				# 依据：原版 colonial_charter_goals/expand_subject.txt:81 与
+				#   form_colonial_nation.txt:55 均用 change_location_rank = location_rank:town 即时生效。
+				change_location_rank = location_rank:town
 				# 打标记：此省已择地立镇，不可再择
 				set_variable = aosong_zhucheng_done
 			}

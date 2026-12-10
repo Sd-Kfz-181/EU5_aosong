@@ -1,0 +1,35 @@
+﻿# ===== 南洋十二国的释放闸 =====
+#
+# 【2026-12-10 作者定】GSA–GSM 这十二国在 setup 里只有「核心、无地」，
+#   引擎的「释放国家」会按核心把它们实体化；作者要求：只允许玩家创建/释放，
+#   AI 不得通过外交界面把它们提前放出来。
+#
+# 作用域（subject_types/readme.txt:11）：
+#   root = 释放方（overlord），scope:target = 被释放国（potential subject）。
+#
+# 用法：由 subject_types/zz_aosong_release_gate.txt 用 INJECT 挂到原版属国类型的
+#   release_country_enabled 上。
+aosong_may_release_nanyang = {
+	OR = {
+		NOT = { is_ai = yes }
+
+		NOT = {
+			scope:target = {
+				OR = {
+					tag = GSA
+					tag = GSB
+					tag = GSC
+					tag = GSD
+					tag = GSE
+					tag = GSF
+					tag = GSH
+					tag = GSI
+					tag = GSJ
+					tag = GSK
+					tag = GSL
+					tag = GSM
+				}
+			}
+		}
+	}
+}

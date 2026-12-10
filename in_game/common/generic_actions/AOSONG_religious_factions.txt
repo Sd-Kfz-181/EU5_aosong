@@ -341,10 +341,11 @@ aosong_establish_yuanxue_sect = {
 
 	allow = {
 		scope:actor = {
-			NOT = {
-				any_international_organizations_member_of = {
-					international_organization_has_policy = policy:aosong_yuanxue_policy
-				}
+			# 【2026-12-10 作者定】原学直接替代「儒」：只要儒宗派仍在（尚未改宗）即可再点一次，
+			#   改宗后此条件不再成立，天然成为「一生一次」。
+			any_international_organization = {
+				international_organization_type = international_organization_type:sect
+				international_organization_has_policy = policy:confucianism_policy
 			}
 		}
 	}
@@ -355,33 +356,16 @@ aosong_establish_yuanxue_sect = {
 	price = price:aosong_establish_yuanxue_sect
 
 	effect = {
-		scope:actor ?= {
-			if = {
-				limit = {
-					NOT = {
-						any_international_organization = {
-							international_organization_type = international_organization_type:sect
-							international_organization_has_policy = policy:aosong_yuanxue_policy
-						}
-					}
-				}
-				create_international_organization = {
-					type = international_organization_type:sect
-					add_policy_to_international_organization = policy:aosong_yuanxue_policy
-					set_variable = { name = sect_favor value = 0.10 }
-					set_variable = { name = religion value = religion:sanjiao }
-					add_country_to_international_organization = scope:actor
-				}
+		# 【2026-12-10 作者定】原学直接替代「儒」宗派：把儒的律令换成原学，不新建宗派。
+		#   原因：三教 max_sects = 3，开局儒/道已占两席，第四个宗派建不出来；
+		#   成员、声望、区域表全部沿用，等于「儒改为原学」。
+		every_international_organization = {
+			limit = {
+				international_organization_type = international_organization_type:sect
+				international_organization_has_policy = policy:confucianism_policy
 			}
-			else = {
-				random_international_organization = {
-					limit = {
-						international_organization_type = international_organization_type:sect
-						international_organization_has_policy = policy:aosong_yuanxue_policy
-					}
-					add_country_to_international_organization = scope:actor
-				}
-			}
+			remove_policy_from_international_organization = policy:confucianism_policy
+			add_policy_to_international_organization = policy:aosong_yuanxue_policy
 		}
 	}
 

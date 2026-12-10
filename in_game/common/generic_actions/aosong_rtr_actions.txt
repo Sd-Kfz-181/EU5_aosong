@@ -121,45 +121,27 @@ aosong_zhaomin_liumin = {
 						limit = { prosperity < -0.5 }
 						every_pop = { add_pop_size = { value = pop_size  multiply = -0.25 } }
 						change_development = development_mild_penalty
-						scope:actor = {
-							capital = {
-								add_pop = {
-									culture = scope:actor.culture
-									religion = scope:actor.religion
-									type = pop_type:peasants
-									size = 3
-								}
-							}
-						}
 					}
 					else_if = {
 						limit = { prosperity < -0.25 }
 						every_pop = { add_pop_size = { value = pop_size  multiply = -0.15 } }
 						change_development = development_mild_penalty
-						scope:actor = {
-							capital = {
-								add_pop = {
-									culture = scope:actor.culture
-									religion = scope:actor.religion
-									type = pop_type:peasants
-									size = 2
-								}
-							}
-						}
 					}
 					else = {
 						every_pop = { add_pop_size = { value = pop_size  multiply = -0.10 } }
 						change_development = development_weak_penalty
-						scope:actor = {
-							capital = {
-								add_pop = {
-									culture = scope:actor.culture
-									religion = scope:actor.religion
-									type = pop_type:peasants
-									size = 1
-								}
-							}
-						}
+					}
+				}
+			}
+
+			# 【2026-12-10 作者定】不再把人口塞进首都（首都在澳洲会爆满）：
+			#   改为给本国的澳大利亚地块挂一年期地点级人口增长。
+			region:australia_region = {
+				every_location_in_region = {
+					limit = { is_ownable = yes  owner = scope:actor }
+					add_location_modifier = {
+						modifier = aosong_zhaomin_refugee_growth
+						years = 1
 					}
 				}
 			}
@@ -474,8 +456,8 @@ aosong_jinglve_hainan = {
 	potential = {
 		scope:actor = {
 			has_or_had_tag = GSG
-			# 须先有「北望中原」之志（military.2 甲案），方有经略海南之请
-			has_variable = aosong_northern_resolve
+			# 【2026-12-10 作者定】不再要求「北望中原」甲案：原先该门槛极少满足，
+			#   玩家拿不到这条宣战理由，只能回去用间谍网叠 20 手动造宣称。
 		}
 	}
 

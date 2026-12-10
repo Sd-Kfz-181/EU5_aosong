@@ -77,10 +77,12 @@ aosong_economy.1 = { # 通南洋之舶
 		custom_tooltip = {
 			text = aosong_economy.1.a_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:shibosi
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				# 【2026-12-10 作者定】给建筑的入口改为立即建好，不进建造队列。
+				# 依据：原版 generic_actions/church_power.txt:55 的
+				#   change_building_level_in_location = { building = ... value = -1 } 同族写法。
+				change_building_level_in_location = {
+					building = building_type:shibosi
+					value = 1
 				}
 			}
 		}
@@ -238,7 +240,6 @@ aosong_economy.3 = { # 铜钱不足，市易为梗
 
 	option = { # 敕所在铸钱，新旧兼行
 		name = aosong_economy.3.a
-		historical_option = yes
 		change_gold_effect = { scale = -2 }
 		add_country_modifier = {
 			modifier = aosong_coin_reform
@@ -252,6 +253,8 @@ aosong_economy.3 = { # 铜钱不足，市易为梗
 
 	option = { # 行交子：造楮券以通有无
 		name = aosong_economy.3.b
+		# 【2026-12-10 作者定】历史选择应是「行交子」，原先错挂在铸钱甲案上
+		historical_option = yes
 		change_gold_effect = { scale = -1 }
 		# 交子须先解锁而后颁行；与中兴诸律同例（unlock_policy_effect → add_policy）
 		unlock_policy_effect = { type = aosong_jiaozi }
@@ -308,12 +311,11 @@ aosong_economy.4 = { # 择一海口经理其事
 		current_date >= 1344.1.1
 		current_date < 1650.1.1
 		has_ruler = yes
-		# 只就「天然良港」之处经理：须其地本有港口之宜（harbor_suitability > 0），
-		# 仿原版 rise_of_the_ottomans 择港之法（modifier:harbor_suitability 读地点修正值）
+		# 【2026-12-10 作者定：海口的判定位置】改判「有港口设施」的沿海地块。
+		#   原写法读 modifier:harbor_suitability，该值主要来自建筑/地形，
+		#   1337 年绝大多数地块为 0，导致本事件几乎不可触发。
 		any_owned_location = {
-			is_coastal = yes
-			has_owner = yes
-			modifier:harbor_suitability > 0
+			is_port = yes
 		}
 	}
 
@@ -335,10 +337,8 @@ aosong_economy.4 = { # 择一海口经理其事
 		historical_option = yes
 		random_owned_location = {
 			limit = {
-				is_coastal = yes
-				has_owner = yes
-				# 择其本有港口之宜者（良港），与上面的触发条件保持一致
-				modifier:harbor_suitability > 0
+				# 与触发条件同口径：有港口设施的沿海地块
+				is_port = yes
 			}
 			trigger_event_non_silently = { id = aosong_economy.5 days = { 15 45 } }
 		}
@@ -404,10 +404,9 @@ aosong_economy.5 = { # 就该海口修泊造船
 			change_gold_effect = { scale = -1 }
 			set_variable = aosong_unlock_shibogang
 		}
-		construct_building = {
-			building_type = building_type:shibogang
-			cost_multiplier = 0
-			cost_multiplier_reason = "game_concept_event"
+		change_building_level_in_location = {
+			building = building_type:shibogang
+			value = 1
 		}
 		custom_tooltip = aosong_economy.5.a_tt
 		change_development = development_weak_bonus
@@ -452,10 +451,9 @@ aosong_economy.5 = { # 就该海口修泊造船
 					location_rank = location_rank:megalopolis
 				}
 			}
-			construct_building = {
-				building_type = building_type:merchants_quarters
-				cost_multiplier = 0
-				cost_multiplier_reason = "game_concept_event"
+			change_building_level_in_location = {
+				building = building_type:merchants_quarters
+				value = 1
 			}
 			# 会馆一并起到十级（起造为 1 级，再加 9 级），受建筑等级上限约束，超出部分自动截断
 			change_building_level_in_location = {

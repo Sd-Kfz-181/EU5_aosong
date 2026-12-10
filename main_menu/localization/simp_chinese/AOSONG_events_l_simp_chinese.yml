@@ -229,7 +229,9 @@
  STATIC_MODIFIER_NAME_aosong_keju_opened: "海外开科"
  STATIC_MODIFIER_NAME_aosong_menpin_privileged: "门荫之旧"
  STATIC_MODIFIER_NAME_aosong_new_court_town: "新营行在"
- STATIC_MODIFIER_DESC_aosong_new_court_town: "行宫既立于海口，水师亦得增置治所：海军府（沿海制置使司）名额 +1。"
+ STATIC_MODIFIER_DESC_aosong_new_court_town: "行宫既立于海口，朝廷声教所及，控制力与威望日增。"
+ STATIC_MODIFIER_NAME_aosong_new_court_governor: "新营行在·水师治所"
+ STATIC_MODIFIER_DESC_aosong_new_court_governor: "行宫既立于海口，水师亦得增置治所：海军府（沿海制置使司）名额 +1。（永久）"
 
  # 社会族群
  STATIC_MODIFIER_NAME_aosong_marriage_ban: "番汉之防"

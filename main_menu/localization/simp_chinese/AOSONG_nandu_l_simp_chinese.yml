@@ -44,7 +44,7 @@
  aosong_zhucheng_desc: "选择一个还没有城镇的省份，在省内选定地块立镇并设为省会，便利商旅往来，统一管理赋役。仅限南洋、澳洲，开国故地不可使用；每个省份只能选择一处地块。"
  aosong_zhucheng_select_location: "选择要立镇的地块"
  aosong_zhucheng_no_locations: "@trigger_no! 目前没有可用的地块 —— 目标地块必须位于南洋与澳洲、不属于开国故地、归我国所有、可以居住，它所在的省还没有城镇，且这个省之前没有选过地块立镇。"
- aosong_zhucheng_effect_tt: "向该地块迁入劳工并提升发展度，立即开始建造城镇并设为省会。执行后此省不能再选地块立镇。"
+ aosong_zhucheng_effect_tt: "向该地块迁入劳工并提升发展度，立即成为城镇并设为省会。执行后此省不能再选地块立镇。"
 
  # 价目（prices/aosong_tuozhi.txt）
  aosong_tuozhi_price: "拓殖花费"

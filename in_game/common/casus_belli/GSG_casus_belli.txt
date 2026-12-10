@@ -184,9 +184,9 @@ cb_GSG_zhengfu = {
 
 # 经略海南 —— 仿原版「恢复罗马疆界」（D008_restore_roman_borders.txt）：
 #   create_visible / declare_enabled / create_enabled / speed / war_goal_type
-# 与罗马那条的差别：罗马以 scripted_geography 界定，此处以 area:haibei_hainan_area 界定，
-# 且须先在红巾军局势中点「经略海南」解锁（has_unlocked_casus_belli_trigger）。
-# 战争目标只许割取该区之地（GSG_hainan_war_goal 的 allowed_locations）。
+# 与罗马那条的差别：罗马以 scripted_geography 界定；此处以海南岛三府
+# （qiongzhou / nanningjun / wanjunjun_province）界定，且须先点「经略海南」解锁。
+# 战争目标只许割取这三府之地（GSG_hainan_war_goal 的 allowed_locations）。
 cb_GSG_hainan = {
 	create_visible = {
 		OR = {
@@ -210,7 +210,11 @@ cb_GSG_hainan = {
 			}
 			NOT = { is_subject_of = root }
 			any_owned_location = {
-				area = area:haibei_hainan_area
+				OR = {
+					province_definition = province_definition:qiongzhou_province
+					province_definition = province_definition:nanningjun_province
+					province_definition = province_definition:wananjun_province
+				}
 			}
 		}
 	}
@@ -229,7 +233,11 @@ cb_GSG_hainan = {
 			}
 			NOT = { is_subject_of = root }
 			any_owned_location = {
-				area = area:haibei_hainan_area
+				OR = {
+					province_definition = province_definition:qiongzhou_province
+					province_definition = province_definition:nanningjun_province
+					province_definition = province_definition:wananjun_province
+				}
 			}
 		}
 	}
@@ -248,8 +256,13 @@ cb_GSG_hainan = {
 		}
 	}
 
+	# 【2026-12-10 作者定】CB 的目标省只限海南岛三府
 	province = {
-		area = area:haibei_hainan_area
+		OR = {
+			province_definition = province_definition:qiongzhou_province
+			province_definition = province_definition:nanningjun_province
+			province_definition = province_definition:wananjun_province
+		}
 	}
 
 	speed = 10

@@ -157,10 +157,12 @@ aosong_religion.2 = { # 于新都立孔庙
 		custom_tooltip = {
 			text = aosong_religion.2.a_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:guozijian
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				# 【2026-12-10 作者定】给建筑的入口改为立即建好，不进建造队列。
+				# 依据：原版 generic_actions/church_power.txt:55 的
+				#   change_building_level_in_location = { building = ... value = -1 } 同族写法。
+				change_building_level_in_location = {
+					building = building_type:guozijian
+					value = 1
 				}
 			}
 		}
@@ -242,10 +244,9 @@ aosong_religion.3 = { # 番僧赍经至
 		custom_tooltip = {
 			text = aosong_religion.3.a_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:boguyuan
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				change_building_level_in_location = {
+					building = building_type:boguyuan
+					value = 1
 				}
 			}
 		}
