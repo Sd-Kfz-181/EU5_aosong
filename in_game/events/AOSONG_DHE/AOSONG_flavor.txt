@@ -266,10 +266,12 @@ aosong_flavor.3 = { # 开科取士
 		custom_tooltip = {
 			text = aosong_flavor.3.a_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:sitianjian
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				# 【2026-12-10 作者定】给建筑的入口改为立即建好，不进建造队列。
+				# 依据：原版 generic_actions/church_power.txt:55 的
+				#   change_building_level_in_location = { building = ... value = -1 } 同族写法。
+				change_building_level_in_location = {
+					building = building_type:sitianjian
+					value = 1
 				}
 			}
 		}
@@ -369,6 +371,10 @@ aosong_flavor.4 = { # 营建新行在
 			modifier = aosong_new_court_town
 			years = 20
 			mode = add_and_extend
+		}
+		# 【2026-12-10 作者定】海军治所名额永久（不带 years = 永久修正）
+		add_country_modifier = {
+			modifier = aosong_new_court_governor
 		}
 		set_variable = aosong_unlock_danei
 		custom_tooltip = aosong_flavor.4.a_tt

@@ -70,10 +70,12 @@ aosong_military.1 = { # 海船多朽
 		custom_tooltip = {
 			text = aosong_military.1.a_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:shuishifu
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				# 【2026-12-10 作者定】给建筑的入口改为立即建好，不进建造队列。
+				# 依据：原版 generic_actions/church_power.txt:55 的
+				#   change_building_level_in_location = { building = ... value = -1 } 同族写法。
+				change_building_level_in_location = {
+					building = building_type:shuishifu
+					value = 1
 				}
 			}
 		}
@@ -370,10 +372,9 @@ aosong_military.4 = { # 番部遣使入贡
 		custom_tooltip = {
 			text = aosong_military.4.a_tt
 			capital ?= {
-				construct_building = {
-					building_type = building_type:sifangguan
-					cost_multiplier = 0
-					cost_multiplier_reason = "game_concept_event"
+				change_building_level_in_location = {
+					building = building_type:sifangguan
+					value = 1
 				}
 			}
 		}

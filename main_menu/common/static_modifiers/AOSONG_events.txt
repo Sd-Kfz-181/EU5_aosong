@@ -74,7 +74,14 @@ aosong_new_court_town = {
 	}
 	global_monthly_control = 0.005
 	monthly_prestige = 0.03
-	# 行宫既在海口，水师亦得增置治所：海军府（沿海制置使司）名额 +1
+}
+
+# 行宫既在海口，水师亦得增置治所：海军府（沿海制置使司）名额 +1
+# 【2026-12-10 作者定】此名额改为永久：原先挂在 20 年的「新营行在」上，20 年后名额凭空消失。
+aosong_new_court_governor = {
+	game_data = {
+		category = country
+	}
 	num_naval_governors = 1
 }
 
@@ -89,7 +96,7 @@ aosong_marriage_ban = {
 		category = country
 	}
 	clergy_estate_target_satisfaction = small_permanent_target_satisfaction
-	global_population_growth = -0.0001
+	global_population_growth = -0.001	# 【2026-12-10】-0.0001 → -0.001（−0.1%/年）
 }
 
 # 许军民与番部通婚
@@ -97,7 +104,7 @@ aosong_marriage_allow = {
 	game_data = {
 		category = country
 	}
-	global_population_growth = 0.0002
+	global_population_growth = 0.002	# 【2026-12-10】0.0002 → 0.002（+0.2%/年）
 	global_pop_assimilation_speed_modifier = 0.15
 	pop_join_rebel_threshold = 0.02
 	clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
@@ -322,6 +329,9 @@ aosong_northern_aspiration = {
 	monthly_prestige = 0.05
 	land_morale_modifier = 0.05
 	global_manpower_modifier = 0.10
+	# 【2026-12-10 作者定】buff 加外交范围，让澳宋能直接与大元等中国诸国建交
+	# （原版参照：auto_modifiers/country.txt 基础 1000、country_ranks 1000/500/200）
+	diplomatic_range = 2000
 	global_estate_target_satisfaction = small_permanent_target_satisfaction
 }
 

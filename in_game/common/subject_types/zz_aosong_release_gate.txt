@@ -1,0 +1,37 @@
+﻿# ===== 释放闸：南洋十二国只许玩家释放 =====
+#
+# 【2026-12-10 作者定】AI 不得通过外交界面把 GSA–GSM 释放出来（见
+#   scripted_triggers/aosong_release_triggers.txt 的 aosong_may_release_nanyang）。
+#
+# 用 INJECT 往原版属国类型里追加 release_country_enabled，避免整文件覆盖
+# （引擎语法：DLC D008 的 INJECT:beards / INJECT_OR_CREATE:headwear 同款）。
+#
+# 只挂「没有自带释放闸」且确实会被用来释放国家的类型；其余类型原版已有
+# release_country_enabled（本身就带条件），不动，以免出现重复键。
+#
+# 若日后原版给这些类型加了 release_country_enabled，error.log 会报
+# Duplicated key —— 那时把对应 INJECT 删掉即可。
+
+INJECT:vassal = {
+	release_country_enabled = {
+		aosong_may_release_nanyang = yes
+	}
+}
+
+INJECT:march = {
+	release_country_enabled = {
+		aosong_may_release_nanyang = yes
+	}
+}
+
+INJECT:tributary = {
+	release_country_enabled = {
+		aosong_may_release_nanyang = yes
+	}
+}
+
+INJECT:samanta = {
+	release_country_enabled = {
+		aosong_may_release_nanyang = yes
+	}
+}

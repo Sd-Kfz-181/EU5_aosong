@@ -1023,19 +1023,6 @@ tidni_province
 		}
 	}
 
-	add_international_organization = { #原学（取自小说《绍宋》中赵玖所立的原学）
-		type = sect
-		creation_date = 1.1.1
-		laws = {
-			aosong_yuanxue_policy
-		}
-		icon = aosong_yuanxue
-		variables = {
-			sect_favor = 50
-			religion = religion:sanjiao
-		}
-	}
-
 	add_international_organization = { #Pure Land Buddhism
 		type = sect
 		creation_date = 1.1.1

@@ -54,37 +54,22 @@ shibogang = { # 市舶港 —— 大宋专属港口
 		has_variable = aosong_unlock_shibogang
 	}
 
-	# 【2026-11-28 定】限沿海，且必须是「市场中心 / 首都 / 大都市」三者之一
+	# 【2026-12-10 作者定】它是「船埠 wharf」的替代品，不是特殊建筑：
+	#   判据与原版 wharf 完全一致（仅沿海），不再要求市场中心/首都/大都市。
 	location_potential = {
 		is_coastal = yes
-		OR = {
-			is_market_center = yes
-			is_capital = yes
-			location_rank = location_rank:megalopolis
-		}
 	}
 
 	remove_if = {
-		# 两条任一成立即拆：所有者不再是宋，或地点不再满足「市场中心 / 首都 / 大都市」
-		OR = {
-			owner = {
-				NOT = {
-					OR = {
-						tag = GSG
+		# 仅一条：所有者不再是宋才拆（不再因地点等级变化而拆）
+		owner = {
+			NOT = {
+				OR = {
+					tag = GSG
 
-						AND = {
-							tag = CHI
-							has_or_had_tag = GSG
-						}
-					}
-				}
-			}
-			location = {
-				NOT = {
-					OR = {
-						is_market_center = yes
-						is_capital = yes
-						location_rank = location_rank:megalopolis
+					AND = {
+						tag = CHI
+						has_or_had_tag = GSG
 					}
 				}
 			}
