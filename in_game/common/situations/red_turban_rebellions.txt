@@ -416,6 +416,66 @@
 			}
 			custom_tooltip = RTR_NEUTRAL
 		}
+		if = {
+			limit = { rtr_warlord_preview_location = { tag = CSO seat = qiaoxian } }
+			custom_tooltip = RTR_SPAWN_CSO_TT
+		}
+		else_if = {
+			limit = { rtr_jurchen_preview_location = yes }
+			custom_tooltip = RTR_SPAWN_JURCHEN_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CTW seat = hanchuan } }
+			custom_tooltip = RTR_SPAWN_CTW_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CHE seat = dehua_jiujiang } }
+			custom_tooltip = RTR_SPAWN_CHE_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = WUU seat = gaoyou } }
+			custom_tooltip = RTR_SPAWN_WUU_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CFN seat = yongjia } }
+			custom_tooltip = RTR_SPAWN_CFN_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CMO seat = zichuan } }
+			custom_tooltip = RTR_SPAWN_CMO_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CXI seat = baxian } }
+			custom_tooltip = RTR_SPAWN_CXI_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CGU seat = zhongli } }
+			custom_tooltip = RTR_SPAWN_CGU_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = MNG seat = shangyuan } }
+			custom_tooltip = RTR_SPAWN_MNG_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CNP seat = nanping } }
+			custom_tooltip = RTR_SPAWN_CNP_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CDN seat = dongguan } }
+			custom_tooltip = RTR_SPAWN_CDN_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CSI seat = jingzhao } }
+			custom_tooltip = RTR_SPAWN_CSI_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CKO seat = kaifeng } }
+			custom_tooltip = RTR_SPAWN_CKO_TT
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CNA seat = liaoyang } }
+			custom_tooltip = RTR_SPAWN_CNA_TT
+		}
 	}
 	map_color = {
 		if = {
@@ -475,6 +535,69 @@
 				}
 			}
 			value = rtr_neutral_color
+		}
+	}
+	
+	secondary_map_color = {
+		if = {
+			limit = { rtr_warlord_preview_location = { tag = CSO seat = qiaoxian } }
+			value = map_CSO
+		}
+		else_if = {
+			limit = { rtr_jurchen_preview_location = yes }
+			value = map_jurchen
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CTW seat = hanchuan } }
+			value = map_CTW
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CHE seat = dehua_jiujiang } }
+			value = map_CHE
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = WUU seat = gaoyou } }
+			value = map_WUU
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CFN seat = yongjia } }
+			value = map_CFN
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CMO seat = zichuan } }
+			value = map_CMO
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CXI seat = baxian } }
+			value = map_CXI
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CGU seat = zhongli } }
+			value = map_CGU
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = MNG seat = shangyuan } }
+			value = map_MNG
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CNP seat = nanping } }
+			value = map_CNP
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CDN seat = dongguan } }
+			value = map_CDN
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CSI seat = jingzhao } }
+			value = map_CSI
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CKO seat = kaifeng } }
+			value = map_CKO
+		}
+		else_if = {
+			limit = { rtr_warlord_preview_location = { tag = CNA seat = liaoyang } }
+			value = map_CNA
 		}
 	}
 	
