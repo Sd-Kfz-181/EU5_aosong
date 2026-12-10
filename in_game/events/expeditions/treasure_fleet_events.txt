@@ -33,6 +33,18 @@ scripted_effect give_gold_to_expedition = {
 	}
 }
 
+scripted_effect add_gifts_to_expedition = {
+	custom_description = {
+		text = give_gold_to_expedition
+		value = $value$
+		scope:expedition_initiator = {
+			change_variable = {
+				name = gifts_received
+				add = $value$
+			}
+		}
+	}
+}
 
 # Script effects for setting the variables to the visited country when visiting
 scripted_effect set_visiting_variables = {
@@ -1570,7 +1582,7 @@ treasure_fleet_events.31 = {
 		change_amount_of_treasure_voyage = {
 			value = local_var:curio_spend
 		}
-		give_gold_to_expedition = {
+		add_gifts_to_expedition = {
 			value = local_var:curio_gain
 		}
 	}
