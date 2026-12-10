@@ -4,7 +4,7 @@
 
   in_game\\ / main_menu\\ / .metadata\\ / README.txt
 
-仓库级文件（README.md、CHANGELOG.md、dev\\、.gitignore、.gitattributes）不会被改动。
+仓库级文件（README.md、CHANGELOG.md、dev\\、.github\\、.gitignore、.gitattributes）不会被改动。
 脚本不自动提交：同步后自行 `git status` 复核，再按 Conventional Commits 提交。
 
 用法：
@@ -19,7 +19,7 @@ import shutil
 import sys
 
 DEFAULT_SRC = os.environ.get('AOSONG_SRC') or os.path.join(os.path.expanduser('~'), 'Documents', 'EU5', 'mods', 'aosong_144', 'src')
-KEEP = {'.git', '.gitattributes', '.gitignore', 'README.md', 'CHANGELOG.md', 'dev'}
+KEEP = {'.git', '.gitattributes', '.gitignore', 'README.md', 'CHANGELOG.md', 'dev', '.github'}
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
