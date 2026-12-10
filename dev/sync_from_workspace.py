@@ -4,7 +4,8 @@
 
   in_game\\ / main_menu\\ / .metadata\\ / README.txt
 
-仓库级文件（README.md、CHANGELOG.md、dev\\、.gitignore、.gitattributes）不会被改动。
+同步范围由 MOD_ROOTS / MOD_FILES 白名单决定：其余顶层条目一律视为仓库自有文件，永不被删改
+（README.md、CHANGELOG.md、AUTHORS.md、CONTRIBUTING.md、dev\\、.gitignore、.gitattributes）。
 脚本不自动提交：同步后自行 `git status` 复核，再按 Conventional Commits 提交。
 
 用法：
@@ -19,7 +20,11 @@ import shutil
 import sys
 
 DEFAULT_SRC = os.environ.get('AOSONG_SRC') or os.path.join(os.path.expanduser('~'), 'Documents', 'EU5', 'mods', 'aosong_144', 'src')
-KEEP = {'.git', '.gitattributes', '.gitignore', 'README.md', 'CHANGELOG.md', 'dev'}
+# 模组本体：只有这些顶层条目算「同步范围」，其余顶层文件是仓库自有文件，脚本一律不碰。
+MOD_ROOTS = {'in_game', 'main_menu', '.metadata'}
+MOD_FILES = {'README.txt'}          # 工坊包里的说明，随构建更新
+KEEP = {'.git', '.gitattributes', '.gitignore', 'README.md', 'CHANGELOG.md',
+        'AUTHORS.md', 'CONTRIBUTING.md', 'dev'}
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -41,7 +46,8 @@ def main():
         sys.exit('源目录不存在: ' + a.src)
 
     want = {rel: p for rel, p in walk(a.src)}
-    have = {rel: p for rel, p in walk(REPO) if rel.split('/')[0] not in KEEP}
+    have = {rel: p for rel, p in walk(REPO)
+            if rel.split('/')[0] in MOD_ROOTS or rel in MOD_FILES}
 
     add = sorted(set(want) - set(have))
     rem = sorted(set(have) - set(want))
