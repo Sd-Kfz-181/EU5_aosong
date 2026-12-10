@@ -23,6 +23,9 @@
   `secondary_map_color_override` / `tooltip` / `secondary_map_color` 三处地图预览块
   与 TIM 称号条目，无功能块缺失，本轮不动。
 - 全仓静态体检（4.4 万标识符 × 1.4.10 全树 103.6 万 token）：**0 条悬空引用**。
+- **旧的自撰远航事件退役**（v2.1.23 的做法回移到这条线）：`aosong_nan_voyage.1/.2`
+  自 v2.1.21 起已无人调用，实机会报 `orphaned event` 与变量设而未用，连同其专属静态修正
+  `aosong_voyage_returns` 一并移除。
 - 本版是「宝船 only」线，**不含 v2.1.22–24 的平衡改动**；适配结果随后合回 `main`。
 
 ## v2.1.24 · 宝船加平衡（tag `v2.1.24`）
