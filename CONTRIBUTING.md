@@ -7,9 +7,8 @@
 
 | 分支 | 用途 |
 | --- | --- |
-| `1.4.10` | **当前维护线**，默认分支，跟随游戏 1.4.10 |
-| `main` | 保留「宝船 + 平衡」线（v2.1.24），不随 1.4.10 前进 |
-| `feat/*` `fix/*` `docs/*` | 主题分支，改完开 PR 指向 `1.4.10` |
+| `main` | 唯一主干，也是默认分支，跟随游戏 1.4.10 |
+| `feat/*` `fix/*` `docs/*` | 主题分支，改完开 PR 指向 `main` |
 
 ## 仓库结构
 
@@ -63,18 +62,18 @@ git clone git@github.com:<你的账号>/EU5_aosong.git
 cd EU5_aosong
 git remote add upstream git@github.com:Sd-Kfz-181/EU5_aosong.git
 
-# 2. 从当前维护线开分支
+# 2. 从主干开分支
 git fetch upstream
-git switch -c fix/<主题> upstream/1.4.10
+git switch -c fix/<主题> upstream/main
 # …改…
 git add <具体文件>
 git commit -m "fix(loc): 补 12 条兵种维护名"
 
-# 3. 推到自己的 fork，在网页上开 PR 指向 Sd-Kfz-181/EU5_aosong:1.4.10
+# 3. 推到自己的 fork，在网页上开 PR 指向 Sd-Kfz-181/EU5_aosong:main
 git push -u origin fix/<主题>
 ```
 
-后续跟进上游：`git fetch upstream && git rebase upstream/1.4.10`，再 `git push -f` 到**你自己的
+后续跟进上游：`git fetch upstream && git rebase upstream/main`，再 `git push -f` 到**你自己的
 fork**（这条 force 只作用于你的 fork，安全）。
 
 ### 提交约定
