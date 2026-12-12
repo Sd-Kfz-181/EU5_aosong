@@ -77,7 +77,7 @@ aosong_economy.1 = { # 通南洋之舶
 		custom_tooltip = {
 			text = aosong_economy.1.a_tt
 			capital ?= {
-				# 【2026-12-10 作者定】给建筑的入口改为立即建好，不进建造队列。
+				# 【2026-12-10 定案】给建筑的入口改为立即建好，不进建造队列。
 				# 依据：原版 generic_actions/church_power.txt:55 的
 				#   change_building_level_in_location = { building = ... value = -1 } 同族写法。
 				change_building_level_in_location = {
@@ -253,7 +253,7 @@ aosong_economy.3 = { # 铜钱不足，市易为梗
 
 	option = { # 行交子：造楮券以通有无
 		name = aosong_economy.3.b
-		# 【2026-12-10 作者定】历史选择应是「行交子」，原先错挂在铸钱甲案上
+		# 【2026-12-10 定案】历史选择应是「行交子」，原先错挂在铸钱甲案上
 		historical_option = yes
 		change_gold_effect = { scale = -1 }
 		# 交子须先解锁而后颁行；与中兴诸律同例（unlock_policy_effect → add_policy）
@@ -311,7 +311,7 @@ aosong_economy.4 = { # 择一海口经理其事
 		current_date >= 1344.1.1
 		current_date < 1650.1.1
 		has_ruler = yes
-		# 【2026-12-10 作者定：海口的判定位置】改判「有港口设施」的沿海地块。
+		# 【2026-12-10 定案：海口的判定位置】改判「有港口设施」的沿海地块。
 		#   原写法读 modifier:harbor_suitability，该值主要来自建筑/地形，
 		#   1337 年绝大多数地块为 0，导致本事件几乎不可触发。
 		any_owned_location = {

@@ -1,7 +1,7 @@
 ﻿# ============================================================
 # 羁縻四司 · 附庸类型（覆盖作者 1.4.9/2026-10-30 版同名文件）
 #
-# 2026-12-02 用户定（相对上一轮我方平衡稿）：
+# 2026-12-02 定（相对上一轮我方平衡稿）：
 #   1. annexation_speed 三司回调到 2（经略司不可外交吞并，不再写此字段）
 #   2. 四司一律 government = republic（执政官制）
 #   3. 执政官只能是本国当前主流文化 + 主流宗教之人：
@@ -361,7 +361,7 @@ tuozhisi = {
 	has_overlords_religion = yes
 	will_join_independence_wars = yes
 	can_be_annexed = no
-	# 不可外交吞并，故不写 annexation_speed（2026-12-02 用户定，原先只为口径统一）
+	# 不可外交吞并，故不写 annexation_speed（2026-12-02 定，原先只为口径统一）
 	overlord_can_cancel = no
 	subject_can_cancel = no
 

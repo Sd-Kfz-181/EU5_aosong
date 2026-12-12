@@ -90,7 +90,7 @@ sansi = {
 		has_unlocked_government_reform_trigger = { type = sansi }
 	}
 	country_modifier = {
-		# 【2026-12-10 作者定】回调：45583a6（v2.1.21 平衡轮）曾由 3 压到 1，此处恢复 3（净 +2 个官僚部门）
+		# 【2026-12-10 定案】回调：45583a6（v2.1.21 平衡轮）曾由 3 压到 1，此处恢复 3（净 +2 个官僚部门）
 		global_max_bureaucracy_slots = 3
 		global_max_control = 0.025
 		global_distance_from_capital_speed_propagation = 0.1

@@ -77,7 +77,7 @@ aosong_new_court_town = {
 }
 
 # 行宫既在海口，水师亦得增置治所：海军府（沿海制置使司）名额 +1
-# 【2026-12-10 作者定】此名额改为永久：原先挂在 20 年的「新营行在」上，20 年后名额凭空消失。
+# 【2026-12-10 定案】此名额改为永久：原先挂在 20 年的「新营行在」上，20 年后名额凭空消失。
 aosong_new_court_governor = {
 	game_data = {
 		category = country
@@ -329,7 +329,7 @@ aosong_northern_aspiration = {
 	monthly_prestige = 0.05
 	land_morale_modifier = 0.05
 	global_manpower_modifier = 0.10
-	# 【2026-12-10 作者定】buff 加外交范围，让澳宋能直接与大元等中国诸国建交
+	# 【2026-12-10 定案】buff 加外交范围，让澳宋能直接与大元等中国诸国建交
 	# （原版参照：auto_modifiers/country.txt 基础 1000、country_ranks 1000/500/200）
 	diplomatic_range = 2000
 	global_estate_target_satisfaction = small_permanent_target_satisfaction

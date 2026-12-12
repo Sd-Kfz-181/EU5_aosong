@@ -1,5 +1,5 @@
 ﻿# ===== 大宋专属局势：人定胜天（澳洲原产改造）=====
-# 设计稿：tools/_staging/aosong_tianren_plan.md（2026-11-27 定案）
+# 设计稿：澳洲原产改造局势，2026-11-27 定案
 #
 # 解锁：events/aosong_nandu.txt 的 .2（南渡两线俱成）——
 #       给国家变量 aosong_tianren_unlocked → activate_situation → 弹 aosong_tianren.1
@@ -9,7 +9,7 @@
 #
 # 计数变量挂在本局势身上（situation scope），由行动 effect 每次 +1：
 #   aosong_tianren_count —— 已改造地块数，仅用于面板表头显示。
-#   （2026-11-28 用户定：原 5 / 15 / 30 三档里程碑修正整条删除 —— 不再有任何
+#   （2026-11-28 定：原 5 / 15 / 30 三档里程碑修正整条删除 —— 不再有任何
 #     里程碑事件、不再发任何国家修正；改造的唯一收益就是地块原产本身变好。）
 #
 # 原版参照：situations/rise_of_timur.txt（事件激活的专属局势 + 局势变量）
@@ -51,7 +51,7 @@ aosong_tianren = {
 		set_variable = { name = aosong_tianren_count value = 0 }
 	}
 
-	# 【2026-11-28 用户定：去掉全部里程碑】
+	# 【2026-11-28 定：去掉全部里程碑】
 	#   原先 5 / 15 / 30 次各给一档永久国家修正（原料生产产出 / 人口增长 / 加工生产效率）。
 	#   用户确认「这个不需要有」，故整条里程碑链删除：
 	#     · 本文件不再有 on_monthly（局势本身不需要每月做事）

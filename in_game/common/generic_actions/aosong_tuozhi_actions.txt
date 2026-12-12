@@ -215,7 +215,7 @@ aosong_zhucheng = {
 					size = 5
 				}
 				change_development = 2
-				# 【2026-12-10 作者定】立镇直接成镇，不进建造队列。
+				# 【2026-12-10 定案】立镇直接成镇，不进建造队列。
 				# 依据：原版 colonial_charter_goals/expand_subject.txt:81 与
 				#   form_colonial_nation.txt:55 均用 change_location_rank = location_rank:town 即时生效。
 				change_location_rank = location_rank:town

@@ -1,5 +1,5 @@
 ﻿# ===== 大宋局势「人定胜天」专用脚本触发器 =====
-# 设计稿 §2 / §3.1（tools/_staging/aosong_tianren_plan.md）
+# 设计稿 §2 / §3.1：原产白名单、矿产黑名单与水土劳力判据（2026-11-27 定案）
 #
 # 三个判据全部只在地点作用域使用（由 generic_actions/aosong_tianren_actions.txt
 # 的地块 select_trigger 调用）：

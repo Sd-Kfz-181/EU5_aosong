@@ -1,6 +1,6 @@
 ﻿# ===== 南洋十二国的释放闸 =====
 #
-# 【2026-12-10 作者定】GSA–GSM 这十二国只允许玩家创建/释放，AI 不得通过外交界面
+# 【2026-12-10 定案】GSA–GSM 这十二国只允许玩家创建/释放，AI 不得通过外交界面
 #   把它们放出来。
 # 【2026-12-11 改造后】setup 里的 `our_cores_conquered_by_others` 已整段删除 ——
 #   开局这些国家零痕迹，改由大宋的 12 道决议（decisions/aosong_nanyang_decisions.txt）
