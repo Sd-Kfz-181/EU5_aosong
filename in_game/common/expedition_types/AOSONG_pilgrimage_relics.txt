@@ -1,0 +1,119 @@
+﻿# ============================================================================
+# 澳宋 · 朝谒宋迹（2026-12-13）
+#
+# 故都临安、绍兴攒宫、崖山故垒 —— 三处宋室旧迹，遣使次第朝谒。
+#
+# 与既有内容的分工（避免重复）：
+#   · aosong_military.6「赎买新会 / 就地立祠」是**一次性**事件，拿到地方才立祠，
+#     给 20～30 年的 aosong_yashan_memorial；
+#   · 本远征是**可重复**的定期朝谒，终点在崖山续期同一修正，
+#     即「祠已立，岁岁遣使致祭」的那一层。
+#
+# 技术要点：
+#   · 三站均为内陆或非港口地点（临安、绍兴非港；新会港 suitability 0），
+#     故 travel_mode = both，按使团陆路行进处理；
+#   · 静态 waypoints + returns_home 时引擎会反序补返程，返程仍触发
+#     on_arrive_to_waypoint，故各站效果一律加 expedition_is_returning 守卫，
+#     否则每站结算两次。
+# ============================================================================
+
+aosong_pilgrimage_relics_expedition = {
+	unique = yes
+	repeatable = yes
+	returns_home = yes
+	travel_speed = 0.8
+	origin = capital
+	travel_mode = both
+	category = religious
+
+	waypoints = {
+		linan
+		shaoxing
+		xinhui
+	}
+
+	potential = {
+		OR = {
+			tag = GSG
+
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+	}
+
+	can_start = {
+		at_war = no
+		gold >= 60
+		NOT = { has_cooldown = aosong_pilgrimage_relics_cooldown }
+	}
+
+	# 朝谒是礼事，遣文臣而非君主
+	leader = {
+		is_adult = yes
+		is_alive = yes
+		is_ruler = no
+		is_female = no
+		is_expedition_leader = no
+	}
+
+	utility = {
+		value = 4
+		if = {
+			limit = { has_cooldown = aosong_pilgrimage_relics_cooldown }
+			subtract = 100
+		}
+	}
+
+	on_start = {
+		add_cooldown = {
+			type = aosong_pilgrimage_relics_cooldown
+			years = 10
+		}
+		scope:expedition = {
+			pause_expedition = 5
+		}
+	}
+
+	# 逐迹致祭；返程不再重复
+	on_arrive_to_waypoint = {
+		if = {
+			limit = {
+				NOT = { scope:expedition = { expedition_is_returning = yes } }
+			}
+			if = {
+				# 临安：故都宫阙虽墟，遗制犹在
+				limit = { scope:location = location:linan }
+				add_prestige = prestige_weak_bonus
+				add_legitimacy = legitimacy_weak_bonus
+			}
+			else_if = {
+				# 绍兴攒宫：六陵所在，典籍礼器多萃于此
+				limit = { scope:location = location:shaoxing }
+				add_prestige = prestige_weak_bonus
+				add_legitimacy = legitimacy_mild_bonus
+			}
+			else_if = {
+				# 崖山：十万军民蹈海处，致祭而祠祀续期
+				limit = { scope:location = location:xinhui }
+				add_country_modifier = {
+					modifier = aosong_yashan_memorial
+					years = 15
+					mode = add_and_extend
+				}
+				add_prestige = prestige_mild_bonus
+			}
+		}
+	}
+
+	on_end = {
+		# 三迹既遍，归而奏之：正统与威望俱有增益
+		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_mild_bonus
+	}
+
+	on_fail = {
+		add_prestige = prestige_weak_penalty
+	}
+}

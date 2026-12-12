@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+ aosong_seek_remnants_expedition: "循海访宋"
+ aosong_seek_remnants_expedition_desc: "崖山之后，宗室播迁，士民散之海外。宋廷既立，遣使循南洋诸港访求遗民，问其谱牒、验其衣冠；得其实则归而奏之，伪托者亦足乱其耳目。"
+ aosong_seek_remnants_expedition_outcome_overview: "使团遍历南洋四港，所得线索愈多，归航时携回的遗民与典籍愈盛；线索不足者空手而归。"
+ aosong_remnant_leads: "所得线索"
+ aosong_remnant_leads_desc: "本次访求所得的遗民线索。伪托冒认者会使线索减少；归航时线索愈多，结果愈好。"
+ aosong_pilgrimage_relics_expedition: "朝谒宋迹"
+ aosong_pilgrimage_relics_expedition_desc: "故都临安、绍兴攒宫、崖山故垒 —— 三处宋室旧迹，遣使次第朝谒。既至崖山，则续致祠祀，以慰十万蹈海之军民。"
+ aosong_pilgrimage_relics_expedition_outcome_overview: "使团遍谒三迹，归航后正统与威望俱增；崖山一祭更可续其祠祀。"
+ aosong_pilgrimage_relics_cooldown: "朝谒宋迹"
+ STATIC_MODIFIER_NAME_aosong_remnants_found: "遗民来归"
+ STATIC_MODIFIER_DESC_aosong_remnants_found: "南洋遗民携谱牒衣冠归附：同化与改宗皆速，正统月有所增。"
