@@ -106,4 +106,10 @@ jobs:
           EOF
           printf '**sha256**：`%s`\n\n---\n\n' "$(sha256sum "aosong_144_${tag}.zip" | cut -d' ' -f1)" >> body.md
           cat section.md >> body.md
-          gh release create "${tag}" "aosong_144_${tag}.zip" --verify-tag --title "${title}" --notes-file body.md
+          # 预览版（beta/alpha/rc）标成 Pre-release，否则最新一条会把正式版的 Latest 顶掉
+          prerelease=""
+          case "${tag}" in
+            *beta*|*alpha*|*rc*) prerelease="--prerelease" ;;
+          esac
+          gh release create "${tag}" "aosong_144_${tag}.zip" --verify-tag \
+            --title "${title}" --notes-file body.md ${prerelease}
