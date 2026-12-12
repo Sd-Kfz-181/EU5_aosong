@@ -1,0 +1,452 @@
+﻿# ===== 南洋十二国 · 设督决议（2026-12-11 用户定）=====
+#
+# 一国一道决议，门槛：该国地盘的 30%（按可拥有地点计，分母见 scripted_geography
+#   aosong_ny_*_geography）。满门槛后决议出现，点开弹出事件，由玩家择定总督名分（属国类型）。
+#
+# 只认宋一系（has_or_had_tag = GSG）：变身中华（CHI）后仍可用。
+# 造过就用国家变量关门（不靠 country_exists —— 该 tag 在 setup 里仍有定义，
+#   存在性语义不牢）。AI 一律不点。
+
+aosong_declare_GSA_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSA }
+		scripted_geography:aosong_ny_GSA_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSA_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSA_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.1
+		}
+	}
+}
+
+aosong_declare_GSB_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSB }
+		scripted_geography:aosong_ny_GSB_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSB_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSB_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.2
+		}
+	}
+}
+
+aosong_declare_GSC_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSC }
+		scripted_geography:aosong_ny_GSC_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSC_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSC_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.3
+		}
+	}
+}
+
+aosong_declare_GSD_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSD }
+		scripted_geography:aosong_ny_GSD_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSD_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSD_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.4
+		}
+	}
+}
+
+aosong_declare_GSE_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSE }
+		scripted_geography:aosong_ny_GSE_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSE_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSE_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.5
+		}
+	}
+}
+
+aosong_declare_GSF_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSF }
+		scripted_geography:aosong_ny_GSF_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSF_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSF_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.6
+		}
+	}
+}
+
+aosong_declare_GSH_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSH }
+		scripted_geography:aosong_ny_GSH_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSH_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSH_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.7
+		}
+	}
+}
+
+aosong_declare_GSI_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSI }
+		scripted_geography:aosong_ny_GSI_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSI_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSI_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.8
+		}
+	}
+}
+
+aosong_declare_GSJ_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSJ }
+		scripted_geography:aosong_ny_GSJ_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSJ_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSJ_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.9
+		}
+	}
+}
+
+aosong_declare_GSK_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSK }
+		scripted_geography:aosong_ny_GSK_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSK_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSK_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.10
+		}
+	}
+}
+
+aosong_declare_GSL_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSL }
+		scripted_geography:aosong_ny_GSL_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSL_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSL_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.11
+		}
+	}
+}
+
+aosong_declare_GSM_subject = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_ny_founded_GSM }
+		scripted_geography:aosong_ny_GSM_geography = {
+			any_location_in_scripted_geography = {
+				percent >= 0.3
+				owner = root
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = {
+		name = aosong_declare_GSM_subject.a
+		ai_chance = { value = 0 }
+		effect = {
+			custom_tooltip = aosong_declare_GSM_subject.a_tt
+			trigger_event_non_silently = aosong_nanyang_subjects.12
+		}
+	}
+}

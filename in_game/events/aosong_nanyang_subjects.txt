@@ -1,0 +1,548 @@
+﻿# ===== 南洋十二国 · 设督事件（2026-12-11 用户定）=====
+#
+# 由决议 aosong_declare_<TAG>_subject 的选项 trigger_event_non_silently 触发，
+#   一次只放一国；四个选项对应四种属国类型（附庸 / 卫戍国 / 朝贡国 / 三曼多）。
+#
+# 效果全在 scripted_effects/aosong_nanyang_effects.txt，本文件只做选择。
+
+namespace = aosong_nanyang_subjects
+
+aosong_nanyang_subjects.1 = { # GSA 爪哇
+	type = country_event
+	title = aosong_nanyang_subjects.1.title
+	desc = aosong_nanyang_subjects.1.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSA = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSA = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSA = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSA = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.2 = { # GSB 渤泥
+	type = country_event
+	title = aosong_nanyang_subjects.2.title
+	desc = aosong_nanyang_subjects.2.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSB = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSB = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSB = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSB = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.3 = { # GSC 吕宋
+	type = country_event
+	title = aosong_nanyang_subjects.3.title
+	desc = aosong_nanyang_subjects.3.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSC = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSC = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSC = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSC = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.4 = { # GSD 旧港
+	type = country_event
+	title = aosong_nanyang_subjects.4.title
+	desc = aosong_nanyang_subjects.4.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSD = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSD = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSD = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSD = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.5 = { # GSE 海峡
+	type = country_event
+	title = aosong_nanyang_subjects.5.title
+	desc = aosong_nanyang_subjects.5.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSE = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSE = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSE = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSE = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.6 = { # GSF 林海
+	type = country_event
+	title = aosong_nanyang_subjects.6.title
+	desc = aosong_nanyang_subjects.6.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSF = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSF = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSF = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSF = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.7 = { # GSH 东洲
+	type = country_event
+	title = aosong_nanyang_subjects.7.title
+	desc = aosong_nanyang_subjects.7.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSH = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSH = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSH = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSH = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.8 = { # GSI 东海
+	type = country_event
+	title = aosong_nanyang_subjects.8.title
+	desc = aosong_nanyang_subjects.8.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSI = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSI = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSI = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSI = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.9 = { # GSJ 西洋
+	type = country_event
+	title = aosong_nanyang_subjects.9.title
+	desc = aosong_nanyang_subjects.9.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSJ = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSJ = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSJ = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSJ = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.10 = { # GSK 昆仑
+	type = country_event
+	title = aosong_nanyang_subjects.10.title
+	desc = aosong_nanyang_subjects.10.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSK = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSK = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSK = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSK = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.11 = { # GSL 大洋
+	type = country_event
+	title = aosong_nanyang_subjects.11.title
+	desc = aosong_nanyang_subjects.11.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSL = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSL = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSL = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSL = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}
+
+aosong_nanyang_subjects.12 = { # GSM 琼台琉
+	type = country_event
+	title = aosong_nanyang_subjects.12.title
+	desc = aosong_nanyang_subjects.12.desc
+	outcome = neutral
+
+	illustration_tags = {
+		10 = exterior
+		10 = regular
+	}
+
+	option = { # 附庸
+		name = aosong_nanyang_subjects.opt.vassal
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.vassal_tt
+		aosong_found_nanyang_GSM = { SUBJECT_TYPE = subject_type:vassal }
+	}
+
+	option = { # 卫戍国
+		name = aosong_nanyang_subjects.opt.march
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.march_tt
+		aosong_found_nanyang_GSM = { SUBJECT_TYPE = subject_type:march }
+	}
+
+	option = { # 朝贡国
+		name = aosong_nanyang_subjects.opt.tributary
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.tributary_tt
+		aosong_found_nanyang_GSM = { SUBJECT_TYPE = subject_type:tributary }
+	}
+
+	option = { # 三曼多
+		name = aosong_nanyang_subjects.opt.samanta
+		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
+		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
+		custom_tooltip = aosong_nanyang_subjects.opt.samanta_tt
+		aosong_found_nanyang_GSM = { SUBJECT_TYPE = subject_type:samanta }
+	}
+
+}

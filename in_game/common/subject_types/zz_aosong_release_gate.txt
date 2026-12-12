@@ -2,6 +2,8 @@
 #
 # 【2026-12-10 作者定】AI 不得通过外交界面把 GSA–GSM 释放出来（见
 #   scripted_triggers/aosong_release_triggers.txt 的 aosong_may_release_nanyang）。
+# 【2026-12-11 改造后】这十二国开局已无核心、无地，本身释放不出来；造国改走
+#   大宋的决议设督（decisions/aosong_nanyang_decisions.txt）。本闸门保留作兜底。
 #
 # 用 INJECT 往原版属国类型里追加 release_country_enabled，避免整文件覆盖
 # （引擎语法：DLC D008 的 INJECT:beards / INJECT_OR_CREATE:headwear 同款）。

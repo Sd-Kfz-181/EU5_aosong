@@ -1,0 +1,491 @@
+﻿# ===== 南洋十二国 · 设督效果（2026-12-11 用户定）=====
+#
+# 由 decisions/aosong_nanyang_decisions.txt 的决议 → events/aosong_nanyang_subjects.txt
+#   的选项调用；$SUBJECT_TYPE$ 由选项传入（subject_type:vassal / march / tributary / samanta）。
+#
+# 三步：① 只把「我们已拥有、且属于该国」的地块记为其核心；② 从核心造国；
+#       ③ 政体/军阶对齐 setup 预设，再立为属国。原版同款管线见
+#       events/DHE/flavor_mol.txt:243（add_core → create_country_from_cores_in_our_locations
+#       → make_subject_of）。
+#
+# 已存在则跳过造国（国家可能因别处事件先被造出来），但仍补核心与属国关系。
+
+aosong_found_nanyang_GSA = {
+	scripted_geography:aosong_ny_GSA_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSA
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSA } }
+		create_country_from_cores_in_our_locations = c:GSA
+	}
+	c:GSA = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSA }
+		scripted_geography:aosong_ny_GSA_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSA
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSA value = yes }
+}
+
+aosong_found_nanyang_GSB = {
+	scripted_geography:aosong_ny_GSB_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSB
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSB } }
+		create_country_from_cores_in_our_locations = c:GSB
+	}
+	c:GSB = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSB }
+		scripted_geography:aosong_ny_GSB_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSB
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSB value = yes }
+}
+
+aosong_found_nanyang_GSC = {
+	scripted_geography:aosong_ny_GSC_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSC
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSC } }
+		create_country_from_cores_in_our_locations = c:GSC
+	}
+	c:GSC = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSC }
+		scripted_geography:aosong_ny_GSC_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSC
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSC value = yes }
+}
+
+aosong_found_nanyang_GSD = {
+	scripted_geography:aosong_ny_GSD_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSD
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSD } }
+		create_country_from_cores_in_our_locations = c:GSD
+	}
+	c:GSD = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSD }
+		scripted_geography:aosong_ny_GSD_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSD
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSD value = yes }
+}
+
+aosong_found_nanyang_GSE = {
+	scripted_geography:aosong_ny_GSE_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSE
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSE } }
+		create_country_from_cores_in_our_locations = c:GSE
+	}
+	c:GSE = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSE }
+		scripted_geography:aosong_ny_GSE_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSE
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSE value = yes }
+}
+
+aosong_found_nanyang_GSF = {
+	scripted_geography:aosong_ny_GSF_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSF
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSF } }
+		create_country_from_cores_in_our_locations = c:GSF
+	}
+	c:GSF = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSF }
+		scripted_geography:aosong_ny_GSF_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSF
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSF value = yes }
+}
+
+aosong_found_nanyang_GSH = {
+	scripted_geography:aosong_ny_GSH_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSH
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSH } }
+		create_country_from_cores_in_our_locations = c:GSH
+	}
+	c:GSH = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSH }
+		scripted_geography:aosong_ny_GSH_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSH
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSH value = yes }
+}
+
+aosong_found_nanyang_GSI = {
+	scripted_geography:aosong_ny_GSI_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSI
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSI } }
+		create_country_from_cores_in_our_locations = c:GSI
+	}
+	c:GSI = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSI }
+		scripted_geography:aosong_ny_GSI_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSI
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSI value = yes }
+}
+
+aosong_found_nanyang_GSJ = {
+	scripted_geography:aosong_ny_GSJ_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSJ
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSJ } }
+		create_country_from_cores_in_our_locations = c:GSJ
+	}
+	c:GSJ = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSJ }
+		scripted_geography:aosong_ny_GSJ_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSJ
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSJ value = yes }
+}
+
+aosong_found_nanyang_GSK = {
+	scripted_geography:aosong_ny_GSK_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSK
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSK } }
+		create_country_from_cores_in_our_locations = c:GSK
+	}
+	c:GSK = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSK }
+		scripted_geography:aosong_ny_GSK_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSK
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSK value = yes }
+}
+
+aosong_found_nanyang_GSL = {
+	scripted_geography:aosong_ny_GSL_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSL
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSL } }
+		create_country_from_cores_in_our_locations = c:GSL
+	}
+	c:GSL = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSL }
+		scripted_geography:aosong_ny_GSL_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSL
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSL value = yes }
+}
+
+aosong_found_nanyang_GSM = {
+	scripted_geography:aosong_ny_GSM_geography = {
+		every_location_in_scripted_geography = {
+			if = {
+				limit = { owner = root }
+				add_core = c:GSM
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = c:GSM } }
+		create_country_from_cores_in_our_locations = c:GSM
+	}
+	c:GSM = {
+		change_government_type = government_type:monarchy
+		set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
+		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
+		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
+		make_subject_of = {
+			target = root
+			type = $SUBJECT_TYPE$
+		}
+	}
+	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
+	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
+	if = {
+		limit = { country_exists = c:GSM }
+		scripted_geography:aosong_ny_GSM_geography = {
+			every_location_in_scripted_geography = {
+				if = {
+					limit = { owner = root }
+					change_location_owner = c:GSM
+				}
+			}
+		}
+	}
+	set_variable = { name = aosong_ny_founded_GSM value = yes }
+}
