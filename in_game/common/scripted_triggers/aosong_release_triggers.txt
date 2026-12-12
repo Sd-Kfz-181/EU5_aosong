@@ -4,7 +4,7 @@
 #   把它们放出来。
 # 【2026-12-11 改造后】setup 里的 `our_cores_conquered_by_others` 已整段删除 ——
 #   开局这些国家零痕迹，改由大宋的 12 道决议（decisions/aosong_nanyang_decisions.txt）
-#   设督创建。本闸门因此只对「已存在的这十二国再被转手」起兜底作用（AI 仍不得
+#   置司创建。本闸门因此只对「已存在的这十二国再被转手」起兜底作用（AI 仍不得
 #   主动释放它们），造国本身走决议，不再经过原版释放界面。
 #
 # 作用域（subject_types/readme.txt:11）：
