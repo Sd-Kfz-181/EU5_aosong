@@ -53,24 +53,20 @@ aosong_gtgl_appoint_officials = {
 	allow_multiple = yes
 
 	potential = {
-		scope:actor = {
-			is_leader_of_international_organization = international_organization:southern_middle_kingdom
-		}
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
 	}
 
 	allow = {
-		scope:actor = {
-			at_war = no
-			any_subject = {
-				OR = {
-					is_subject_type = duhufu
-					is_subject_type = xuanweisi
-					is_subject_type = xunjiansi
-					is_subject_type = tuozhisi
-				}
-				NOT = { has_variable = aosong_gtgl_stage }
-				count > 0
+		at_war = no
+		any_subject = {
+			OR = {
+				is_subject_type = duhufu
+				is_subject_type = xuanweisi
+				is_subject_type = xunjiansi
+				is_subject_type = tuozhisi
 			}
+			NOT = { has_variable = aosong_gtgl_stage }
+			count > 0
 		}
 	}
 
@@ -141,24 +137,20 @@ aosong_gtgl_register_households = {
 	allow_multiple = yes
 
 	potential = {
-		scope:actor = {
-			is_leader_of_international_organization = international_organization:southern_middle_kingdom
-		}
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
 	}
 
 	allow = {
-		scope:actor = {
-			at_war = no
-			any_subject = {
-				OR = {
-					is_subject_type = duhufu
-					is_subject_type = xuanweisi
-					is_subject_type = xunjiansi
-					is_subject_type = tuozhisi
-				}
-				var:aosong_gtgl_stage = 1
-				count > 0
+		at_war = no
+		any_subject = {
+			OR = {
+				is_subject_type = duhufu
+				is_subject_type = xuanweisi
+				is_subject_type = xunjiansi
+				is_subject_type = tuozhisi
 			}
+			var:aosong_gtgl_stage = 1
+			count > 0
 		}
 	}
 
@@ -231,24 +223,20 @@ aosong_gtgl_establish_county = {
 	allow_multiple = yes
 
 	potential = {
-		scope:actor = {
-			is_leader_of_international_organization = international_organization:southern_middle_kingdom
-		}
+		is_leader_of_international_organization = international_organization:southern_middle_kingdom
 	}
 
 	allow = {
-		scope:actor = {
-			at_war = no
-			any_subject = {
-				OR = {
-					is_subject_type = duhufu
-					is_subject_type = xuanweisi
-					is_subject_type = xunjiansi
-					is_subject_type = tuozhisi
-				}
-				var:aosong_gtgl_stage = 2
-				count > 0
+		at_war = no
+		any_subject = {
+			OR = {
+				is_subject_type = duhufu
+				is_subject_type = xuanweisi
+				is_subject_type = xunjiansi
+				is_subject_type = tuozhisi
 			}
+			var:aosong_gtgl_stage = 2
+			count > 0
 		}
 	}
 
