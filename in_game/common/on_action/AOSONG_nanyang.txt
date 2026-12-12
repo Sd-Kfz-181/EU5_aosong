@@ -1,0 +1,28 @@
+###############################################################
+# 澳宋 · 南洋十二国年度脉冲挂载（宋制骨架复查）
+#
+# 【铁律】与 on_action/AOSONG_nandu.txt 相同：不要给 yearly_country_pulse 的
+#   **本体**加 trigger —— 原版共用脉冲没有 trigger，一旦发生「覆盖」而非「累加」，
+#   会让整个原版年度脉冲只对澳宋生效。闸门一律下沉到专用子 on_action。
+#
+# 十二国建国时在属国身上打 aosong_nanyang_estate 标记（见
+#   scripted_effects/aosong_nanyang_effects.txt），这里以它作闸门，
+#   不对其它国家产生任何开销。
+#
+# 频率：一年一次（用户 2026-12-12 定）。
+###############################################################
+
+yearly_country_pulse = {
+	on_actions = {
+		aosong_nanyang_estate_pulse
+	}
+}
+
+aosong_nanyang_estate_pulse = {
+	trigger = {
+		has_variable = aosong_nanyang_estate
+	}
+	effect = {
+		aosong_nanyang_estate_maintain = yes
+	}
+}
