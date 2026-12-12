@@ -1,16 +1,16 @@
 ﻿# ============================================================================
-# 澳宋 · 五条远洋探路 事件链（2026-12-13）
+# 澳宋 · 五条远洋探路 事件链（2026-12-13 扩展版）
 #
-# 五条远征各三事，自成一小组：
-#   南溟探路  .1 备航 / .2 长白云之乡 / .3 归航
-#   太平探航  .4 备航 / .5 塔希提与夏威夷 / .6 归航
-#   西岸访胜  .7 备航 / .8 南美西岸 / .9 归航
-#   西洋探路  .10 备航 / .11 印度洋 / .12 归航
-#   东非探路  .13 备航 / .14 东非沿岸 / .15 归航
+# 按原版远洋探索的线性规格铺开，每条线自成一组、地理顺序推进：
+#   南溟探路（新西兰）  .1 备航 / .2 北角 / .3 丰盛湾 / .4 南岛 / .5 峡湾 / .6 归航
+#   太平探航            .7 备航 / .8 库克群岛 / .9 塔希提 / .10 复活节岛 / .11 归航
+#   西岸访胜            .12 备航 / .13 瓦尔帕莱索 / .14 圣地亚哥 / .15 安第斯 / .16 归航
+#   西洋探路            .17 备航 / .18 马六甲 / .19 果阿 / .20 忽鲁谟斯 / .21 归航
+#   东非探路            .22 备航 / .23 摩加迪沙 / .24 蒙巴萨 / .25 桑给巴尔
+#                        / .26 马达加斯加 / .27 好望角 / .28 归航
 #
-# 出发与抵达均给选项：备足粮秣（费金而稳）或轻装速行（省钱而有险）；
-# 抵达则由「绘图」与「采风」二择 —— 前者献图得威望，后者录俗得正统。
-# 由 expedition_types/AOSONG_voyages.txt 的 on_start / on_arrive / on_end 触发。
+# 每段留二择：备航费金或省钱、抵站绘图或采风、归航献图或市货。
+# .27 好望角另设「见西洋巨舰」一支 —— 宋人首次遇见欧洲船队。
 # ============================================================================
 
 namespace = aosong_voyage
@@ -19,7 +19,7 @@ aosong_voyage.1 = {
 	type = country_event
 	title = aosong_voyage.1.title
 	desc = aosong_voyage.1.desc
-	outcome = positive
+	outcome = p
 
 	option = {
 		name = aosong_voyage.1.a
@@ -37,11 +37,11 @@ aosong_voyage.2 = {
 	type = country_event
 	title = aosong_voyage.2.title
 	desc = aosong_voyage.2.desc
-	outcome = positive
+	outcome = n
 
 	option = {
 		name = aosong_voyage.2.a
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
@@ -54,7 +54,7 @@ aosong_voyage.3 = {
 	type = country_event
 	title = aosong_voyage.3.title
 	desc = aosong_voyage.3.desc
-	outcome = neutral
+	outcome = n
 
 	option = {
 		name = aosong_voyage.3.a
@@ -63,7 +63,10 @@ aosong_voyage.3 = {
 
 	option = {
 		name = aosong_voyage.3.b
-		add_legitimacy = legitimacy_weak_bonus
+		random_list = {
+			55 = { add_legitimacy = legitimacy_weak_bonus }
+			45 = { change_gold_effect = { scale = -1 } }
+		}
 	}
 }
 
@@ -71,17 +74,16 @@ aosong_voyage.4 = {
 	type = country_event
 	title = aosong_voyage.4.title
 	desc = aosong_voyage.4.desc
-	outcome = positive
+	outcome = n
 
 	option = {
 		name = aosong_voyage.4.a
-		change_gold_effect = { scale = -1 }
-		add_prestige = prestige_weak_bonus
+		change_gold_effect = { scale = 1 }
 	}
 
 	option = {
 		name = aosong_voyage.4.b
-		add_prestige = prestige_weak_penalty
+		add_prestige = prestige_weak_bonus
 	}
 }
 
@@ -89,7 +91,7 @@ aosong_voyage.5 = {
 	type = country_event
 	title = aosong_voyage.5.title
 	desc = aosong_voyage.5.desc
-	outcome = positive
+	outcome = p
 
 	option = {
 		name = aosong_voyage.5.a
@@ -98,10 +100,7 @@ aosong_voyage.5 = {
 
 	option = {
 		name = aosong_voyage.5.b
-		random_list = {
-			55 = { add_prestige = prestige_weak_bonus }
-			45 = { change_gold_effect = { scale = -2 } }
-		}
+		add_legitimacy = legitimacy_weak_bonus
 	}
 }
 
@@ -109,7 +108,7 @@ aosong_voyage.6 = {
 	type = country_event
 	title = aosong_voyage.6.title
 	desc = aosong_voyage.6.desc
-	outcome = neutral
+	outcome = n
 
 	option = {
 		name = aosong_voyage.6.a
@@ -126,7 +125,7 @@ aosong_voyage.7 = {
 	type = country_event
 	title = aosong_voyage.7.title
 	desc = aosong_voyage.7.desc
-	outcome = positive
+	outcome = p
 
 	option = {
 		name = aosong_voyage.7.a
@@ -144,16 +143,16 @@ aosong_voyage.8 = {
 	type = country_event
 	title = aosong_voyage.8.title
 	desc = aosong_voyage.8.desc
-	outcome = positive
+	outcome = n
 
 	option = {
 		name = aosong_voyage.8.a
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
 		name = aosong_voyage.8.b
-		add_legitimacy = legitimacy_weak_bonus
+		change_gold_effect = { scale = 1 }
 	}
 }
 
@@ -161,16 +160,16 @@ aosong_voyage.9 = {
 	type = country_event
 	title = aosong_voyage.9.title
 	desc = aosong_voyage.9.desc
-	outcome = neutral
+	outcome = p
 
 	option = {
 		name = aosong_voyage.9.a
-		add_prestige = prestige_weak_bonus
+		add_prestige = prestige_mild_bonus
 	}
 
 	option = {
 		name = aosong_voyage.9.b
-		change_gold_effect = { scale = 2 }
+		add_legitimacy = legitimacy_weak_bonus
 	}
 }
 
@@ -178,17 +177,16 @@ aosong_voyage.10 = {
 	type = country_event
 	title = aosong_voyage.10.title
 	desc = aosong_voyage.10.desc
-	outcome = positive
+	outcome = p
 
 	option = {
 		name = aosong_voyage.10.a
-		change_gold_effect = { scale = -1 }
-		add_prestige = prestige_weak_bonus
+		add_legitimacy = legitimacy_mild_bonus
 	}
 
 	option = {
 		name = aosong_voyage.10.b
-		add_prestige = prestige_weak_penalty
+		add_prestige = prestige_weak_bonus
 	}
 }
 
@@ -196,16 +194,16 @@ aosong_voyage.11 = {
 	type = country_event
 	title = aosong_voyage.11.title
 	desc = aosong_voyage.11.desc
-	outcome = positive
+	outcome = n
 
 	option = {
 		name = aosong_voyage.11.a
-		add_prestige = prestige_mild_bonus
+		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
 		name = aosong_voyage.11.b
-		add_legitimacy = legitimacy_weak_bonus
+		change_gold_effect = { scale = 2 }
 	}
 }
 
@@ -213,16 +211,17 @@ aosong_voyage.12 = {
 	type = country_event
 	title = aosong_voyage.12.title
 	desc = aosong_voyage.12.desc
-	outcome = neutral
+	outcome = p
 
 	option = {
 		name = aosong_voyage.12.a
+		change_gold_effect = { scale = -1 }
 		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
 		name = aosong_voyage.12.b
-		change_gold_effect = { scale = 2 }
+		add_prestige = prestige_weak_penalty
 	}
 }
 
@@ -230,17 +229,16 @@ aosong_voyage.13 = {
 	type = country_event
 	title = aosong_voyage.13.title
 	desc = aosong_voyage.13.desc
-	outcome = positive
+	outcome = n
 
 	option = {
 		name = aosong_voyage.13.a
-		change_gold_effect = { scale = -1 }
 		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
 		name = aosong_voyage.13.b
-		add_prestige = prestige_weak_penalty
+		change_gold_effect = { scale = 1 }
 	}
 }
 
@@ -248,16 +246,16 @@ aosong_voyage.14 = {
 	type = country_event
 	title = aosong_voyage.14.title
 	desc = aosong_voyage.14.desc
-	outcome = positive
+	outcome = n
 
 	option = {
 		name = aosong_voyage.14.a
-		add_prestige = prestige_mild_bonus
+		add_legitimacy = legitimacy_weak_bonus
 	}
 
 	option = {
 		name = aosong_voyage.14.b
-		change_gold_effect = { scale = 3 }
+		add_prestige = prestige_weak_bonus
 	}
 }
 
@@ -265,15 +263,239 @@ aosong_voyage.15 = {
 	type = country_event
 	title = aosong_voyage.15.title
 	desc = aosong_voyage.15.desc
-	outcome = neutral
+	outcome = p
 
 	option = {
 		name = aosong_voyage.15.a
-		add_prestige = prestige_weak_bonus
+		add_prestige = prestige_mild_bonus
 	}
 
 	option = {
 		name = aosong_voyage.15.b
+		add_legitimacy = legitimacy_mild_bonus
+	}
+}
+
+aosong_voyage.16 = {
+	type = country_event
+	title = aosong_voyage.16.title
+	desc = aosong_voyage.16.desc
+	outcome = n
+
+	option = {
+		name = aosong_voyage.16.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.16.b
+		change_gold_effect = { scale = 3 }
+	}
+}
+
+aosong_voyage.17 = {
+	type = country_event
+	title = aosong_voyage.17.title
+	desc = aosong_voyage.17.desc
+	outcome = p
+
+	option = {
+		name = aosong_voyage.17.a
+		change_gold_effect = { scale = -1 }
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.17.b
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+aosong_voyage.18 = {
+	type = country_event
+	title = aosong_voyage.18.title
+	desc = aosong_voyage.18.desc
+	outcome = n
+
+	option = {
+		name = aosong_voyage.18.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.18.b
 		add_legitimacy = legitimacy_weak_bonus
+	}
+}
+
+aosong_voyage.19 = {
+	type = country_event
+	title = aosong_voyage.19.title
+	desc = aosong_voyage.19.desc
+	outcome = n
+
+	option = {
+		name = aosong_voyage.19.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.19.b
+		change_gold_effect = { scale = 2 }
+	}
+}
+
+aosong_voyage.20 = {
+	type = country_event
+	title = aosong_voyage.20.title
+	desc = aosong_voyage.20.desc
+	outcome = p
+
+	option = {
+		name = aosong_voyage.20.a
+		add_legitimacy = legitimacy_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.20.b
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+aosong_voyage.21 = {
+	type = country_event
+	title = aosong_voyage.21.title
+	desc = aosong_voyage.21.desc
+	outcome = n
+
+	option = {
+		name = aosong_voyage.21.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.21.b
+		change_gold_effect = { scale = 3 }
+	}
+}
+
+aosong_voyage.22 = {
+	type = country_event
+	title = aosong_voyage.22.title
+	desc = aosong_voyage.22.desc
+	outcome = p
+
+	option = {
+		name = aosong_voyage.22.a
+		change_gold_effect = { scale = -1 }
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.22.b
+		add_prestige = prestige_weak_penalty
+	}
+}
+
+aosong_voyage.23 = {
+	type = country_event
+	title = aosong_voyage.23.title
+	desc = aosong_voyage.23.desc
+	outcome = n
+
+	option = {
+		name = aosong_voyage.23.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.23.b
+		change_gold_effect = { scale = 1 }
+	}
+}
+
+aosong_voyage.24 = {
+	type = country_event
+	title = aosong_voyage.24.title
+	desc = aosong_voyage.24.desc
+	outcome = n
+
+	option = {
+		name = aosong_voyage.24.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.24.b
+		add_legitimacy = legitimacy_weak_bonus
+	}
+}
+
+aosong_voyage.25 = {
+	type = country_event
+	title = aosong_voyage.25.title
+	desc = aosong_voyage.25.desc
+	outcome = n
+
+	option = {
+		name = aosong_voyage.25.a
+		change_gold_effect = { scale = 2 }
+	}
+
+	option = {
+		name = aosong_voyage.25.b
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+aosong_voyage.26 = {
+	type = country_event
+	title = aosong_voyage.26.title
+	desc = aosong_voyage.26.desc
+	outcome = p
+
+	option = {
+		name = aosong_voyage.26.a
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = aosong_voyage.26.b
+		change_gold_effect = { scale = 2 }
+	}
+}
+
+aosong_voyage.27 = {
+	type = country_event
+	title = aosong_voyage.27.title
+	desc = aosong_voyage.27.desc
+	outcome = p
+
+	option = {
+		name = aosong_voyage.27.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_mild_bonus
+	}
+
+	option = {
+		name = aosong_voyage.27.b
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+aosong_voyage.28 = {
+	type = country_event
+	title = aosong_voyage.28.title
+	desc = aosong_voyage.28.desc
+	outcome = n
+
+	option = {
+		name = aosong_voyage.28.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.28.b
+		change_gold_effect = { scale = 3 }
 	}
 }
