@@ -101,35 +101,10 @@ aosong_seek_remnants_expedition = {
 
 	on_end = {
 		trigger_event_non_silently = aosong_remnants.6
-		if = {
-			limit = { scope:expedition = { var:aosong_remnant_leads >= 3 } }
-			# 得其大宗：遗民数千归附，典籍人口俱来
-			capital ?= {
-				add_pop = {
-					culture = root.culture
-					religion = root.religion
-					type = pop_type:peasants
-					size = 3
-				}
-			}
-			add_country_modifier = {
-				modifier = aosong_remnants_found
-				years = 20
-				mode = add_and_extend
-			}
-			add_prestige = prestige_mild_bonus
-			add_legitimacy = legitimacy_mild_bonus
-		}
-		else_if = {
-			limit = { scope:expedition = { var:aosong_remnant_leads >= 1 } }
-			# 只得零星故老，口传而已
-			add_prestige = prestige_weak_bonus
-			add_legitimacy = legitimacy_weak_bonus
-		}
-		else = {
-			# 空手而归：所访皆伪，徒耗国帑
-			add_prestige = prestige_weak_penalty
-		}
+
+		# 访宋既毕，朝谒宋迹方有名义
+		#（AOSONG_pilgrimage_relics 的 potential 看这个变量）
+		set_variable = aosong_remnants_done
 	}
 
 	on_fail = {

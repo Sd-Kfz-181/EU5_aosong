@@ -126,14 +126,82 @@ aosong_remnants.5 = {
 	}
 }
 
-# .6 归航奏报
+# .6 归航奏报 —— 按线索分档结算
 aosong_remnants.6 = {
 	type = country_event
 	title = aosong_remnants.6.title
 	desc = aosong_remnants.6.desc
 	outcome = neutral
 
+	# 线索 >= 5：得其大宗，遗民数千携谱牒衣冠来归，且有故家子弟入仕
 	option = {
 		name = aosong_remnants.6.a
+		trigger = {
+			scope:expedition = { var:aosong_remnant_leads >= 5 }
+		}
+		capital = {
+			add_pop = {
+				culture = root.culture
+				religion = root.religion
+				type = pop_type:peasants
+				size = { value = 6 }
+			}
+			add_pop = {
+				culture = root.culture
+				religion = root.religion
+				type = pop_type:burghers
+				size = { value = 2 }
+			}
+		}
+		create_character = {
+			age = { 28 48 }
+			culture = root.culture
+			religion = root.religion
+			estate = estate_type:nobles_estate
+			male = yes
+		}
+		add_country_modifier = {
+			modifier = aosong_remnants_found
+			years = 20
+			mode = add_and_extend
+		}
+		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_mild_bonus
+	}
+
+	# 线索 3~4：得其中家，遗民数百来归
+	option = {
+		name = aosong_remnants.6.b
+		trigger = {
+			scope:expedition = { var:aosong_remnant_leads >= 3 }
+		}
+		capital = {
+			add_pop = {
+				culture = root.culture
+				religion = root.religion
+				type = pop_type:peasants
+				size = { value = 3 }
+			}
+		}
+		add_legitimacy = legitimacy_weak_bonus
+		add_prestige = prestige_weak_bonus
+	}
+
+	# 线索 1~2：只得零星故老，口传而已
+	option = {
+		name = aosong_remnants.6.c
+		trigger = {
+			scope:expedition = { var:aosong_remnant_leads >= 1 }
+		}
+		add_prestige = prestige_weak_bonus
+	}
+
+	# 线索 <= 0：所访皆伪，空手而归
+	option = {
+		name = aosong_remnants.6.d
+		trigger = {
+			NOT = { scope:expedition = { var:aosong_remnant_leads >= 1 } }
+		}
+		add_prestige = prestige_weak_penalty
 	}
 }
