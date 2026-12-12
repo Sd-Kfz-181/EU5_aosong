@@ -53,6 +53,7 @@ aosong_voyage_pacific = {
 	category = exploration
 	waypoints = {
 		tahiti
+		hilo
 	}
 	potential = {
 		OR = { tag = GSG
