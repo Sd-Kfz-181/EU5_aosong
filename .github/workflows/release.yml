@@ -1,7 +1,8 @@
 # 推 v* 标签即发版：把「模组本体」打成干净 zip 挂到 Release。
 #
 # 只收 in_game / main_menu / .metadata / README.txt —— 仓库文档（README.md、
-# CHANGELOG.md）、dev 脚本、.git* 一律不进包；包内顶层目录固定 aosong_144。
+# CHANGELOG.md）、dev 脚本、.git* 一律不进包；资产名 aosong_v<版本>.zip（不带 _144），
+# 包内顶层目录仍固定 aosong_144（metadata id / 播放集路径，不能改）。
 # 用仓库自带 GITHUB_TOKEN，不依赖任何本地凭据。
 name: release
 
@@ -49,7 +50,7 @@ jobs:
           root = pathlib.Path('aosong_144')
           files = sorted((p for p in root.rglob('*') if p.is_file()),
                          key=lambda p: p.relative_to(root).as_posix())
-          out = pathlib.Path(f'aosong_144_{tag}.zip')
+          out = pathlib.Path(f'aosong_{tag}.zip')
           with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
               for p in files:
                   z.write(p, p.as_posix())
@@ -101,12 +102,12 @@ jobs:
           启动器里启用即可。界面语言用简体中文（`l_simp_chinese`）。
 
           EOF
-          printf '**sha256**：`%s`\n\n---\n\n' "$(sha256sum "aosong_144_${tag}.zip" | cut -d' ' -f1)" >> body.md
+          printf '**sha256**：`%s`\n\n---\n\n' "$(sha256sum "aosong_${tag}.zip" | cut -d' ' -f1)" >> body.md
           cat section.md >> body.md
           # 预览版（beta/alpha/rc）标成 Pre-release，否则最新一条会把正式版的 Latest 顶掉
           prerelease=""
           case "${tag}" in
             *beta*|*alpha*|*rc*) prerelease="--prerelease" ;;
           esac
-          gh release create "${tag}" "aosong_144_${tag}.zip" --verify-tag \
+          gh release create "${tag}" "aosong_${tag}.zip" --verify-tag \
             --title "${title}" --notes-file body.md ${prerelease}
