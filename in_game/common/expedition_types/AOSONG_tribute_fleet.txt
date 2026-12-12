@@ -1,0 +1,183 @@
+﻿# ============================================================================
+# 澳宋 · 贡舶（2026-12-13）
+#
+# 南洋属国岁输贡赋，宋廷遣使循海就而收之，归输京师（大梁 / 兴都）。
+# 复用原版 expedition_types 一整套真实远征：全动态航线、逐属国港口停靠、
+# 抵港即取其贡、返航折银。
+#
+# 入口：原版通用「派遣远征」行动（generic_actions/expeditions.txt 的
+#       start_expedition，type = owncountry），凡 potential 通过的远征类型
+#       都会出现在其类型列表里，故本类型**不需要**自建 generic_action。
+#
+# 与宝船（treasure_fleet）的区别：
+#   · 宝船是外交远征，送礼换威望与朝贡关系；
+#   · 贡舶是收租远征，不花钱，按属国体量收贡，回来折银。
+#
+# 字段口径全部照 expedition_types/readme.txt：
+#   dynamic_first_waypoint = yes 要求 origin = none 且航线在 on_start 现搭；
+#   returns_home = yes 会在最后由引擎补返程（本类型 should_end_at_last_waypoint 取默认 yes）。
+# ============================================================================
+
+aosong_tribute_fleet_expedition = {
+	unique = yes
+	repeatable = yes
+	returns_home = yes
+	travel_speed = 0.85
+	dynamic_first_waypoint = yes
+	origin = none
+	travel_mode = sea
+	category = diplomatic
+	icon = category_diplomatic
+
+	# 本类型未自建启程/归航事件，故保留引擎默认的两条通知
+	# （show_start_message / show_end_message 均不设，等同 yes）
+
+	# 本国为宋（或已入主中原的宋），且至少还有一个南洋属国
+	potential = {
+		OR = {
+			tag = GSG
+
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		any_subject = {
+			OR = {
+				is_subject_type = duhufu
+				is_subject_type = xuanweisi
+				is_subject_type = xunjiansi
+				is_subject_type = tuozhisi
+			}
+		}
+	}
+
+	can_start = {
+		at_war = no
+		has_non_rural_port = yes
+		NOT = { has_cooldown = aosong_tribute_fleet_cooldown }
+		any_subject = {
+			OR = {
+				is_subject_type = duhufu
+				is_subject_type = xuanweisi
+				is_subject_type = xunjiansi
+				is_subject_type = tuozhisi
+			}
+			capital ?= { is_port = yes }
+		}
+	}
+
+	# 遣使：不用君主本人（君主在朝理事），也不占正在出使的使臣
+	leader = {
+		is_adult = yes
+		is_alive = yes
+		is_ruler = no
+		is_female = no
+		is_expedition_leader = no
+	}
+
+	# 面板上的两条槽：已收贡赋 / 已到属国数
+	variables = {
+		aosong_tribute_haul = {
+			start = 0
+			min = 0
+		}
+		aosong_ports_collected = {
+			start = 0
+			min = 0
+		}
+	}
+
+	utility = {
+		value = 6
+		if = {
+			limit = { has_cooldown = aosong_tribute_fleet_cooldown }
+			subtract = 100
+		}
+	}
+
+	on_start = {
+		add_cooldown = {
+			type = aosong_tribute_fleet_cooldown
+			years = 5
+		}
+
+		scope:expedition = {
+			pause_expedition = 7
+		}
+
+		# 出发港：京师本身是港口，就自京师发舶；否则取发展度最高的自有港口
+		if = {
+			limit = { capital = { is_port = yes } }
+			scope:expedition = { add_new_waypoint = root.capital }
+		}
+		else = {
+			ordered_owned_location = {
+				limit = { is_port = yes }
+				order_by = development
+				max = 1
+				scope:expedition = { add_new_waypoint = prev }
+			}
+		}
+
+		# 逐属国取其都城为航站（只收四种南洋属国，且其都城须是港口）
+		every_subject = {
+			limit = {
+				OR = {
+					is_subject_type = duhufu
+					is_subject_type = xuanweisi
+					is_subject_type = xunjiansi
+					is_subject_type = tuozhisi
+				}
+			}
+			capital ?= {
+				limit = { is_port = yes }
+				scope:expedition = { add_new_waypoint = prev }
+			}
+		}
+	}
+
+	# 抵属国都城即取其贡：贡额随该地发展度走（一样是「富庶之地出贡多」）
+	on_arrive_to_waypoint = {
+		if = {
+			limit = {
+				scope:location.owner ?= {
+					is_subject_of = root
+					OR = {
+						is_subject_type = duhufu
+						is_subject_type = xuanweisi
+						is_subject_type = xunjiansi
+						is_subject_type = tuozhisi
+					}
+				}
+			}
+			scope:expedition = {
+				change_variable = {
+					name = aosong_tribute_haul
+					add = {
+						value = scope:location.development
+						multiply = 0.5
+						add = 1
+					}
+				}
+				change_variable = { name = aosong_ports_collected add = 1 }
+			}
+		}
+	}
+
+	on_end = {
+		# 贡赋折银入内库；另得威望与正统 —— 四夷来贡，本即是正统之证
+		add_gold = {
+			value = scope:expedition.var:aosong_tribute_haul
+			multiply = 2
+			max = 3000
+		}
+		add_prestige = prestige_mild_bonus
+		add_legitimacy = legitimacy_mild_bonus
+	}
+
+	# 中途失败时清掉冷却之外的状态（变量随远征消亡，无需手工清）
+	on_fail = {
+		add_prestige = prestige_weak_penalty
+	}
+}
