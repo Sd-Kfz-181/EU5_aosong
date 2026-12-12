@@ -20,24 +20,21 @@ aosong_pilgrimage_kaifeng_expedition = {
 	travel_mode = both
 	category = diplomatic
 
-	waypoints = {
-		kaifeng
-	}
+	# 全动态航线：出发港与目的地都在 on_start 现定
+	#   —— 新朝定都何处便赴何处，不写死汴梁（大明多都南京 / 北京）
+	dynamic_first_waypoint = yes
+	origin = none
 
 	potential = {
+		# 朝谒杭州所得（aosong_relics.3.b）
 		has_variable = aosong_may_seek_kaifeng
 
-		OR = {
-			AND = {
-				tag = CHI
-				has_or_had_tag = GSG
-			}
+		# 本国须仍为宋（尚未入主中原 —— 否则所朝者即自身）
+		tag = GSG
+		has_variable = enabled_aosong_voyages
 
-			AND = {
-				tag = GSG
-				has_variable = enabled_aosong_voyages
-			}
-		}
+		# 中原须有汉人新朝可朝
+		country_exists = c:CHI
 	}
 
 	can_start = {
@@ -57,6 +54,28 @@ aosong_pilgrimage_kaifeng_expedition = {
 	on_start = {
 		scope:expedition = {
 			pause_expedition = 7
+		}
+
+		# 出发港：发展度最高的自有港口
+		ordered_owned_location = {
+			limit = { is_port = yes }
+			order_by = development
+			max = 1
+			scope:expedition = { add_new_waypoint = prev }
+		}
+
+		# 目的地：中华天子的都城（c:CHI 的首都，定都何处便赴何处）
+		if = {
+			limit = { country_exists = c:CHI }
+			c:CHI ?= {
+				capital ?= {
+					scope:expedition = { add_new_waypoint = prev }
+				}
+			}
+		}
+		else = {
+			# 兜底：中原暂无统一之朝，仍赴汴梁故都
+			scope:expedition = { add_new_waypoint = location:kaifeng }
 		}
 	}
 
