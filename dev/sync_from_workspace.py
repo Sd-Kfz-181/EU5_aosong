@@ -4,13 +4,14 @@
 
   in_game\\ / main_menu\\ / .metadata\\ / README.txt
 
-仓库级文件（README.md、CHANGELOG.md、dev\\、.github\\、.gitignore、.gitattributes）不会被改动。
+同步范围由 MOD_ROOTS / MOD_FILES 白名单决定：其余顶层条目一律视为仓库自有文件，永不被删改
+（README.md、CHANGELOG.md、AUTHORS.md、CONTRIBUTING.md、dev\\、.github\\、.gitignore、.gitattributes）。
 脚本不自动提交：同步后自行 `git status` 复核，再按 Conventional Commits 提交。
 
 用法：
-  python dev/sync_from_workspace.py             # 用默认工作区路径
-  python dev/sync_from_workspace.py --src <目录>
-  python dev/sync_from_workspace.py --dry-run   # 只报告将新增/更新/删除的文件
+  python dev/sync_from_workspace.py --src <目录>   # 指定构建输出目录
+  python dev/sync_from_workspace.py                # 读环境变量 AOSONG_SRC
+  python dev/sync_from_workspace.py --dry-run      # 只报告将新增/更新/删除的文件
 """
 import argparse
 import filecmp
@@ -18,8 +19,15 @@ import os
 import shutil
 import sys
 
-DEFAULT_SRC = os.environ.get('AOSONG_SRC') or os.path.join(os.path.expanduser('~'), 'Documents', 'EU5', 'mods', 'aosong_144', 'src')
-KEEP = {'.git', '.gitattributes', '.gitignore', 'README.md', 'CHANGELOG.md', 'dev', '.github'}
+# 构建输出目录：优先取 --src，其次环境变量 AOSONG_SRC，最后按用户主目录推导。
+# 不要在这里写死本机绝对路径 —— 仓库对外公开，路径里带着本机账号名。
+DEFAULT_SRC = os.environ.get('AOSONG_SRC') or os.path.join(
+    os.path.expanduser('~'), 'Documents', 'EU5', 'mods', 'aosong_144', 'src')
+# 模组本体：只有这些顶层条目算「同步范围」，其余顶层文件是仓库自有文件，脚本一律不碰。
+MOD_ROOTS = {'in_game', 'main_menu', '.metadata'}
+MOD_FILES = {'README.txt'}          # 工坊包里的说明，随构建更新
+KEEP = {'.git', '.gitattributes', '.gitignore', 'README.md', 'CHANGELOG.md',
+        'AUTHORS.md', 'CONTRIBUTING.md', 'dev', '.github'}
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -41,7 +49,8 @@ def main():
         sys.exit('源目录不存在: ' + a.src)
 
     want = {rel: p for rel, p in walk(a.src)}
-    have = {rel: p for rel, p in walk(REPO) if rel.split('/')[0] not in KEEP}
+    have = {rel: p for rel, p in walk(REPO)
+            if rel.split('/')[0] in MOD_ROOTS or rel in MOD_FILES}
 
     add = sorted(set(want) - set(have))
     rem = sorted(set(have) - set(want))
