@@ -32,13 +32,19 @@ aosong_pilgrimage_relics_expedition = {
 		xinhui
 	}
 
+	# 朝谒旧迹须先有「宋室已立」之名分：
+	#   已入主中原（变身后），或南渡功成（enabled_aosong_voyages 已打上）。
+	# 开局仅有澳洲一隅时，尚不足以言「朝谒故都」。
 	potential = {
 		OR = {
-			tag = GSG
-
 			AND = {
 				tag = CHI
 				has_or_had_tag = GSG
+			}
+
+			AND = {
+				tag = GSG
+				has_variable = enabled_aosong_voyages
 			}
 		}
 	}
