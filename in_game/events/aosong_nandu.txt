@@ -120,7 +120,7 @@ aosong_nandu.2 = {
 		trigger_event_non_silently = aosong_tianren.1
 	}
 
-	# 【2026-11-29】旗章三选一已移出本事件（用户定）：换旗改由常驻决议
+	# 【2026-11-29】旗章三选一已移出本事件（定）：换旗改由常驻决议
 	#   aosong_change_flag_decision → 事件 aosong_flag.1 负责，开局即可用、可反复点。
 	#   本事件只结算「南天朝成立」的奖励，不再改旗、不再动 aosong_huanghan_flag_*。
 	option = {

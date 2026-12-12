@@ -4,7 +4,7 @@
 # 只被 in_game/common/generic_actions/aosong_renaissance_actions.txt（六步进度）
 # 与 in_game/common/scripted_effects/aosong_renaissance_effects.txt（告成结算）引用。
 #
-# 【2026-11-27 六合一（用户定案）】
+# 【2026-11-27 六合一（定案）】
 #   原先六个阶段各挂一条永久修正（遗经复出 / 稷下复起 / 格物制器 / 名实有征 /
 #   九译通辞 / 九流化成），国家修正面板里同时躺 6 条，识字上限还分散在 2 条里，
 #   既难核也难看。现合并为一条「兴复绝学」，只在九流化成告成时一次性授予，

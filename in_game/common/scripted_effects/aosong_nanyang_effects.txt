@@ -1,4 +1,4 @@
-﻿# ===== 南洋十二国 · 设督效果（2026-12-11 用户定）=====
+﻿# ===== 南洋十二国 · 设督效果（2026-12-11 定）=====
 #
 # 由 decisions/aosong_nanyang_decisions.txt 的决议 → events/aosong_nanyang_subjects.txt
 #   的选项调用；$SUBJECT_TYPE$ 由选项传入（subject_type:vassal / march / tributary / samanta）。

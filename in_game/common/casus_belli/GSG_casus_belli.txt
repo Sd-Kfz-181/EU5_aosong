@@ -256,7 +256,7 @@ cb_GSG_hainan = {
 		}
 	}
 
-	# 【2026-12-10 作者定】CB 的目标省只限海南岛三府
+	# 【2026-12-10 定案】CB 的目标省只限海南岛三府
 	province = {
 		OR = {
 			province_definition = province_definition:qiongzhou_province

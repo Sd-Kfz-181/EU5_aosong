@@ -341,7 +341,7 @@ aosong_establish_yuanxue_sect = {
 
 	allow = {
 		scope:actor = {
-			# 【2026-12-10 作者定】原学直接替代「儒」：只要儒宗派仍在（尚未改宗）即可再点一次，
+			# 【2026-12-10 定案】原学直接替代「儒」：只要儒宗派仍在（尚未改宗）即可再点一次，
 			#   改宗后此条件不再成立，天然成为「一生一次」。
 			any_international_organization = {
 				international_organization_type = international_organization_type:sect
@@ -356,7 +356,7 @@ aosong_establish_yuanxue_sect = {
 	price = price:aosong_establish_yuanxue_sect
 
 	effect = {
-		# 【2026-12-10 作者定】原学直接替代「儒」宗派：把儒的律令换成原学，不新建宗派。
+		# 【2026-12-10 定案】原学直接替代「儒」宗派：把儒的律令换成原学，不新建宗派。
 		#   原因：三教 max_sects = 3，开局儒/道已占两席，第四个宗派建不出来；
 		#   成员、声望、区域表全部沿用，等于「儒改为原学」。
 		every_international_organization = {

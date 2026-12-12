@@ -6,7 +6,7 @@
  #   rank_*_ruler_* 原本也定义在作者的 AFcountry_names_l_simp_chinese.yml 里，
  #   过去靠「后加载同键覆盖」，代价是引擎每次启动为这 6 个键报
  #   pdx_localize.cpp:221 Duplicate localization key（12 行），且最终取值取决于
- #   加载顺序。现由 tools\build_aosong_144.py 的 strip_obsolete_rank_titles()
+ #   加载顺序。现由构建期步骤 strip_obsolete_rank_titles()
  #   在构建时把作者那 6 行删掉（其余 240 余键照旧跟随上游，不整份覆盖），
  #   本文件成为这 6 个键的唯一定义。
  #   引擎把 country_flavor 选中的键后缀 _ruler_male/_ruler_female 作为统治者

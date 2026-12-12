@@ -1,6 +1,6 @@
 ﻿# 澳宋：旗章（三选旗 + 通用属国藩旗）
 #
-# 1) 换旗已从「成立南天朝」事件里拆出来，改成常驻决议（2026-11-29 用户定）：
+# 1) 换旗已从「成立南天朝」事件里拆出来，改成常驻决议（2026-11-29 定）：
 #    决议 aosong_change_flag_decision → 事件 aosong_flag.1 → 三选一。
 #    三张旗各用一张旗键列表，键由 scripted_effects/AOSONG_flag.txt 的
 #    aosong_apply_country_flag 按国家变量切换：

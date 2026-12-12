@@ -1,5 +1,5 @@
 ﻿# ===== 大宋局势「人定胜天」唯一行动：改天换地 =====
-# 设计稿 §2（tools/_staging/aosong_tianren_plan.md）
+# 设计稿 §2：四段 select_trigger 与换地后效（2026-11-27 定案）
 #
 # 结构照抄原版 generic_actions/columbian_exchange.txt 的 move_ow_good_to_new_location：
 #   ① 选局势（本局势唯一，自动选中）

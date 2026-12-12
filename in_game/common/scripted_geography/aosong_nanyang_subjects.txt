@@ -1,4 +1,4 @@
-﻿# ===== 南洋十二国 · 设督用地理（2026-12-11 用户定）=====
+﻿# ===== 南洋十二国 · 设督用地理（2026-12-11 定）=====
 #
 # 一国一份，只含「可拥有」地点（已剔除湖泊与无 culture 的地点 26 个）——
 #   any_location_in_scripted_geography 的 percent 以本表全部地点为分母，
@@ -6,8 +6,8 @@
 #
 # 名单来自 setup/1337/10b_aosong_countries.txt 原 `our_cores_conquered_by_others`
 #   （该段已随本次改造删除，本文件自此是唯一权威）。
-# 本文件由 tools/_oneoff/20261211_nanyang_subjects/gen_nanyang_subjects.py 生成，
-#   改范围请改生成器并重跑，不要手改。
+# 本文件为生成产物：改范围请改生成器重跑，不要手改；
+#   十二份表各自只含该国「可拥有」地点，是 30% 门槛的唯一权威。
 
 aosong_ny_GSA_geography = { # 爪哇
 	location = {
