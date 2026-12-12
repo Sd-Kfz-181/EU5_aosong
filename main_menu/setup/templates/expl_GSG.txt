@@ -1,6 +1,5 @@
-discovered_regions = {
-	somalia_region
-}
+# 澳洲已辟之地。原首行 discovered_regions = { somalia_region } 已移除：
+# 索马里与澳洲无涉，且「探索非洲」应由远征自行探明（2026-12-13）。
 
 discovered_areas = {
 	bismarck_area

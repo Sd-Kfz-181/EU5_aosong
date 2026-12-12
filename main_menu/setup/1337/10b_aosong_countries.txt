@@ -27,12 +27,9 @@ countries = {
 		}
 
 	
-        include = "expl_mongols"
+        include = "expl_aosong_core"
          include = "expl_GSG"
 		include = "GSG_monarchy"
-		include = "expl_silk_road_west"
-		include = "expl_silk_road_center"
-		include = "expl_silk_road_east"
 		government = {
 			
 
@@ -57,10 +54,9 @@ countries = {
 		country_name = "GSG"
 	}
 	GSA = { #爪哇
-	    include = "expl_mongols"
+	    include = "expl_aosong_core"
         include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -74,10 +70,9 @@ countries = {
 		country_name = "GSA"
 	}
 	GSB = { #渤泥
-	    include = "expl_mongols"
+	    include = "expl_aosong_core"
         include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -91,10 +86,9 @@ countries = {
 		country_name = "GSB"
 	}
 	GSC = { #吕宋
-	    include = "expl_mongols"
+	    include = "expl_aosong_core"
         include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -108,10 +102,9 @@ countries = {
 		country_name = "GSC"
 	}
 	GSD = {# 旧港
-	    include = "expl_mongols"
+	    include = "expl_aosong_core"
         include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -125,10 +118,9 @@ countries = {
 		country_name = "GSD"
 	}
 	GSE = { # 海峡
-	    include = "expl_mongols"
+	    include = "expl_aosong_core"
         include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -142,10 +134,9 @@ countries = {
 		country_name = "GSE"
 	}
 	GSF = { #林海
-	    include = "expl_mongols"
+	    include = "expl_aosong_core"
         include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -159,10 +150,9 @@ countries = {
 		country_name = "GSF"
 	}
 	GSH = { #东洲
-	    include = "expl_mongols"
+	    include = "expl_aosong_core"
         include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -177,10 +167,9 @@ countries = {
 		discovered_regions = { new_zealand_region }
 	}
 	GSI = { #东海
-	    include = "expl_mongols"
+	    include = "expl_aosong_core"
         include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -194,10 +183,9 @@ countries = {
 		country_name = "GSI"
 	}
 	GSJ = { #西洋
-	    include = "expl_mongols"
+	    include = "expl_aosong_core"
         include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -211,10 +199,9 @@ countries = {
 		country_name = "GSJ"
 	}
 	GSK = { #昆仑
-	    include = "expl_mongols"
+	    include = "expl_aosong_core"
         include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -229,10 +216,9 @@ countries = {
 		discovered_regions = { madagascar_region }
 	}
 		GSL = { # 大洋
-		include = "expl_mongols"
+		include = "expl_aosong_core"
 		include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
@@ -248,10 +234,9 @@ countries = {
 	}
 
 		GSM = { # 琼台琉（海南 + 台湾 + 琉球）
-		include = "expl_mongols"
+		include = "expl_aosong_core"
 		include = "expl_GSG"
 		include = "chinese_monarchy"
-		include = "expl_silk_road_west"
 		include = "expl_silk_road_center"
 		include = "expl_silk_road_east"
 		government = {
