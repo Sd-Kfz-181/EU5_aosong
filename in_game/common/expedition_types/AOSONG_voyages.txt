@@ -85,6 +85,9 @@ aosong_voyage_pacific = {
 		rarotonga_atoll
 		tahiti
 		rapa_nui
+		hilo
+		tongatapu
+		savaii
 	}
 	potential = {
 		OR = { tag = GSG
@@ -125,10 +128,22 @@ aosong_voyage_pacific = {
 				limit = { scope:location = location:rapa_nui }
 				trigger_event_non_silently = aosong_voyage.10
 			}
+			else_if = {
+				limit = { scope:location = location:hilo }
+				trigger_event_non_silently = aosong_voyage.11
+			}
+			else_if = {
+				limit = { scope:location = location:tongatapu }
+				trigger_event_non_silently = aosong_voyage.12
+			}
+			else_if = {
+				limit = { scope:location = location:savaii }
+				trigger_event_non_silently = aosong_voyage.13
+			}
 		}
 	}
 	on_end = {
-		trigger_event_non_silently = aosong_voyage.11
+		trigger_event_non_silently = aosong_voyage.14
 		add_prestige = prestige_mild_bonus
 	}
 }
@@ -161,7 +176,7 @@ aosong_voyage_andean = {
 	on_start = {
 		add_cooldown = { type = aosong_voyage_andean_cooldown  years = 5 }
 		scope:expedition = { pause_expedition = 5 }
-		trigger_event_non_silently = aosong_voyage.12
+		trigger_event_non_silently = aosong_voyage.15
 	}
 	on_arrive_to_new_location = {
 		scope:location = { discover_location = root }
@@ -175,20 +190,20 @@ aosong_voyage_andean = {
 			}
 			if = {
 				limit = { scope:location = location:valparaiso }
-				trigger_event_non_silently = aosong_voyage.13
+				trigger_event_non_silently = aosong_voyage.16
 			}
 			else_if = {
 				limit = { scope:location = location:santiago }
-				trigger_event_non_silently = aosong_voyage.14
+				trigger_event_non_silently = aosong_voyage.17
 			}
 			else_if = {
 				limit = { scope:location = location:tiwanaku }
-				trigger_event_non_silently = aosong_voyage.15
+				trigger_event_non_silently = aosong_voyage.18
 			}
 		}
 	}
 	on_end = {
-		trigger_event_non_silently = aosong_voyage.16
+		trigger_event_non_silently = aosong_voyage.19
 		add_prestige = prestige_mild_bonus
 	}
 }
@@ -221,7 +236,7 @@ aosong_voyage_indian_ocean = {
 	on_start = {
 		add_cooldown = { type = aosong_voyage_indian_ocean_cooldown  years = 5 }
 		scope:expedition = { pause_expedition = 5 }
-		trigger_event_non_silently = aosong_voyage.17
+		trigger_event_non_silently = aosong_voyage.20
 	}
 	on_arrive_to_new_location = {
 		scope:location = { discover_location = root }
@@ -235,20 +250,20 @@ aosong_voyage_indian_ocean = {
 			}
 			if = {
 				limit = { scope:location = location:malacca }
-				trigger_event_non_silently = aosong_voyage.18
+				trigger_event_non_silently = aosong_voyage.21
 			}
 			else_if = {
 				limit = { scope:location = location:goa }
-				trigger_event_non_silently = aosong_voyage.19
+				trigger_event_non_silently = aosong_voyage.22
 			}
 			else_if = {
 				limit = { scope:location = location:hormuz }
-				trigger_event_non_silently = aosong_voyage.20
+				trigger_event_non_silently = aosong_voyage.23
 			}
 		}
 	}
 	on_end = {
-		trigger_event_non_silently = aosong_voyage.21
+		trigger_event_non_silently = aosong_voyage.24
 		add_prestige = prestige_mild_bonus
 	}
 }
@@ -283,7 +298,7 @@ aosong_voyage_east_africa = {
 	on_start = {
 		add_cooldown = { type = aosong_voyage_east_africa_cooldown  years = 5 }
 		scope:expedition = { pause_expedition = 5 }
-		trigger_event_non_silently = aosong_voyage.22
+		trigger_event_non_silently = aosong_voyage.25
 	}
 	on_arrive_to_new_location = {
 		scope:location = { discover_location = root }
@@ -297,28 +312,28 @@ aosong_voyage_east_africa = {
 			}
 			if = {
 				limit = { scope:location = location:mogadishu }
-				trigger_event_non_silently = aosong_voyage.23
-			}
-			else_if = {
-				limit = { scope:location = location:mombasa }
-				trigger_event_non_silently = aosong_voyage.24
-			}
-			else_if = {
-				limit = { scope:location = location:zanzibar }
-				trigger_event_non_silently = aosong_voyage.25
-			}
-			else_if = {
-				limit = { scope:location = location:antananarivo }
 				trigger_event_non_silently = aosong_voyage.26
 			}
 			else_if = {
-				limit = { scope:location = location:table_bay }
+				limit = { scope:location = location:mombasa }
 				trigger_event_non_silently = aosong_voyage.27
+			}
+			else_if = {
+				limit = { scope:location = location:zanzibar }
+				trigger_event_non_silently = aosong_voyage.28
+			}
+			else_if = {
+				limit = { scope:location = location:antananarivo }
+				trigger_event_non_silently = aosong_voyage.29
+			}
+			else_if = {
+				limit = { scope:location = location:table_bay }
+				trigger_event_non_silently = aosong_voyage.30
 			}
 		}
 	}
 	on_end = {
-		trigger_event_non_silently = aosong_voyage.28
+		trigger_event_non_silently = aosong_voyage.31
 		add_prestige = prestige_mild_bonus
 	}
 }
