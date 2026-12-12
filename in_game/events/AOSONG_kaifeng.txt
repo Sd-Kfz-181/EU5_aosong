@@ -1,0 +1,92 @@
+﻿# ============================================================================
+# 澳宋 · 北上朝觐 事件链（2026-12-13）
+#
+#   .1 入汴     —— 抵开封，见故都易主
+#   .2 朝觐     —— 礼仪之争：宾礼 / 臣礼 / 折中（由 .1 的选项决定见不见礼官）
+#   .3 通使     —— 归航后议通使之约：互派使者 / 只通市易 / 绝之
+#
+# 由 expedition_types/AOSONG_kaifeng.txt 触发（.1 抵站、.3 归航）。
+# ============================================================================
+
+namespace = aosong_kaifeng
+
+# .1 入汴
+aosong_kaifeng.1 = {
+	type = country_event
+	title = aosong_kaifeng.1.title
+	desc = aosong_kaifeng.1.desc
+	outcome = neutral
+
+	option = {
+		name = aosong_kaifeng.1.a
+		trigger_event_silently = aosong_kaifeng.2
+	}
+
+	option = {
+		name = aosong_kaifeng.1.b
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# .2 礼仪之争
+aosong_kaifeng.2 = {
+	type = country_event
+	title = aosong_kaifeng.2.title
+	desc = aosong_kaifeng.2.desc
+	outcome = neutral
+
+	# 争宾礼：宋为故国，不当屈膝 —— 正统大增，然易失欢于新朝
+	option = {
+		name = aosong_kaifeng.2.a
+		add_legitimacy = legitimacy_severe_bonus
+		add_prestige = prestige_mild_bonus
+		change_gold_effect = { scale = -2 }
+	}
+
+	# 从臣礼：俯就新朝，得其实利 —— 正统受损，然通使可成
+	option = {
+		name = aosong_kaifeng.2.b
+		add_legitimacy = legitimacy_mild_penalty
+		change_gold_effect = { scale = 4 }
+	}
+
+	# 折中：以宾礼相见、以臣礼纳贡，各让一步
+	option = {
+		name = aosong_kaifeng.2.c
+		add_legitimacy = legitimacy_weak_bonus
+		add_prestige = prestige_weak_bonus
+		change_gold_effect = { scale = 1 }
+	}
+}
+
+# .3 通使
+aosong_kaifeng.3 = {
+	type = country_event
+	title = aosong_kaifeng.3.title
+	desc = aosong_kaifeng.3.desc
+	outcome = neutral
+
+	# 互派使者：往来不绝，得长期之利
+	option = {
+		name = aosong_kaifeng.3.a
+		add_country_modifier = {
+			modifier = aosong_kaifeng_embassy
+			years = 25
+			mode = add_and_extend
+		}
+		add_prestige = prestige_weak_bonus
+	}
+
+	# 只通市易：不涉礼数，唯利是图
+	option = {
+		name = aosong_kaifeng.3.b
+		change_gold_effect = { scale = 2 }
+	}
+
+	# 绝之：义不事二君
+	option = {
+		name = aosong_kaifeng.3.c
+		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_weak_penalty
+	}
+}

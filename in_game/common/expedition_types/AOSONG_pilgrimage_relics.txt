@@ -27,15 +27,19 @@ aosong_pilgrimage_relics_expedition = {
 	category = religious
 
 	waypoints = {
-		linan
-		shaoxing
 		xinhui
+		shaoxing
+		hangzhou
 	}
 
 	# 朝谒旧迹须先有「宋室已立」之名分：
 	#   已入主中原（变身后），或南渡功成（enabled_aosong_voyages 已打上）。
 	# 开局仅有澳洲一隅时，尚不足以言「朝谒故都」。
 	potential = {
+		# 须先循海访宋毕（其远征 on_end 打上 aosong_remnants_done），
+		# 知遗民之所在，方有朝谒旧迹之名分
+		has_variable = aosong_remnants_done
+
 		OR = {
 			AND = {
 				tag = CHI
@@ -89,18 +93,18 @@ aosong_pilgrimage_relics_expedition = {
 				NOT = { scope:expedition = { expedition_is_returning = yes } }
 			}
 			if = {
-				# 临安：故都宫阙虽墟，遗制犹在
-				limit = { scope:location = location:linan }
+				# 崖山：十万军民蹈海处，自南而北第一站
+				limit = { scope:location = location:xinhui }
 				trigger_event_non_silently = aosong_relics.1
 			}
 			else_if = {
-				# 绍兴攒宫：六陵所在，典籍礼器多萃于此
+				# 绍兴攒宫：六陵所在
 				limit = { scope:location = location:shaoxing }
 				trigger_event_non_silently = aosong_relics.2
 			}
 			else_if = {
-				# 崖山：十万军民蹈海处，致祭而祠祀续期
-				limit = { scope:location = location:xinhui }
+				# 杭州：凤凰山故基，按中原归属分支
+				limit = { scope:location = location:hangzhou }
 				trigger_event_non_silently = aosong_relics.3
 			}
 		}

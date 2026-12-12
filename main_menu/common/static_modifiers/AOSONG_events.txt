@@ -373,6 +373,15 @@ aosong_remnants_found = {
 	monthly_legitimacy = 0.02
 }
 
+# 北上朝觐·互派使者：南北通使，往来不绝
+aosong_kaifeng_embassy = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 1
+	monthly_prestige = 0.02
+}
+
 # 岛屿之寇·乙案：官给牌照，听其出海为私掠（私掠船存续之力）
 aosong_privateer_patron = {
 	game_data = {

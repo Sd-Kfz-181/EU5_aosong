@@ -1,40 +1,42 @@
 ﻿# ============================================================================
-# 澳宋 · 朝谒宋迹 事件链（2026-12-13）
+# 澳宋 · 朝谒宋迹 事件链（2026-12-13 重排）
+#
+# 路线改为「先崖山，再绍兴，终杭州」—— 自南而北，由殉国之地而陵寝，
+# 而故都。三站各一事件；杭州一站按中原归属分两支：
+#   · 元廷尚在（c:YNJ 存在）→ 须避其耳目，有被察觉之险
+#   · 中原已非元有        → 可遥祭故都，并遣使北探，开启「北上朝觐」
 #
 # 由 expedition_types/AOSONG_pilgrimage_relics.txt 的 on_arrive_to_waypoint
-# 在抵达三处旧迹时触发；返程由 expedition_is_returning 守卫拦住，不重复。
-#
-# 三站各一事件，选项决定当场收益：
-#   .1 临安 —— 修葺或录图
-#   .2 绍兴 —— 致祭或收器
-#   .3 崖山 —— 续祠或立碑
-# 归航的正统与威望另在远征 on_end 结算。
+# 按地点触发；返程由 expedition_is_returning 守卫拦住。
 # ============================================================================
 
 namespace = aosong_relics
 
-# 临安：故都宫阙虽墟，市井犹存
+# .1 崖山
 aosong_relics.1 = {
 	type = country_event
 	title = aosong_relics.1.title
 	desc = aosong_relics.1.desc
-	outcome = neutral
+	outcome = positive
 
 	option = {
 		name = aosong_relics.1.a
-		change_gold_effect = { scale = -2 }
+		add_country_modifier = {
+			modifier = aosong_yashan_memorial
+			years = 15
+			mode = add_and_extend
+		}
 		add_legitimacy = legitimacy_mild_bonus
-		add_prestige = prestige_weak_bonus
 	}
 
 	option = {
 		name = aosong_relics.1.b
-		add_legitimacy = legitimacy_weak_bonus
-		add_prestige = prestige_weak_bonus
+		add_legitimacy = legitimacy_severe_bonus
+		add_prestige = prestige_mild_bonus
 	}
 }
 
-# 绍兴：攒宫六陵在焉
+# .2 绍兴攒宫
 aosong_relics.2 = {
 	type = country_event
 	title = aosong_relics.2.title
@@ -54,26 +56,41 @@ aosong_relics.2 = {
 	}
 }
 
-# 崖山：十万军民蹈海处
+# .3 杭州：凤凰山故基 —— 按中原归属分两支
 aosong_relics.3 = {
 	type = country_event
 	title = aosong_relics.3.title
 	desc = aosong_relics.3.desc
-	outcome = positive
+	outcome = neutral
 
+	# 元廷尚在：潜行祭奠，有被察觉之险
 	option = {
 		name = aosong_relics.3.a
-		add_country_modifier = {
-			modifier = aosong_yashan_memorial
-			years = 15
-			mode = add_and_extend
+		trigger = { country_exists = c:YNJ }
+		random_list = {
+			55 = {
+				# 潜行得脱
+				add_legitimacy = legitimacy_mild_bonus
+			}
+			45 = {
+				# 为元廷逻卒所觉
+				change_gold_effect = { scale = -2 }
+				add_prestige = prestige_weak_penalty
+			}
 		}
-		add_legitimacy = legitimacy_mild_bonus
 	}
 
+	# 中原已非元有：可遥祭故都，并遣使北探
 	option = {
 		name = aosong_relics.3.b
-		add_legitimacy = legitimacy_severe_bonus
-		add_prestige = prestige_mild_bonus
+		trigger = { NOT = { country_exists = c:YNJ } }
+		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_weak_bonus
+		set_variable = aosong_may_seek_kaifeng
+	}
+
+	# 兜底：还舟南归
+	option = {
+		name = aosong_relics.3.c
 	}
 }

@@ -1,0 +1,75 @@
+# ============================================================================
+# 澳宋 · 北上朝觐（2026-12-13）
+#
+# 元廷既亡、中原易主，宋使可自杭州北上，入汴梁故都朝觐新朝。
+# 由此引发「礼仪之争」：宋以故国自居，新朝以正统自居，宾礼与臣礼之争，
+# 以及随后的通使、互派、交好或交恶。
+#
+# 入口条件：朝谒宋迹至杭州，若 c:YNJ 已不存在，其 .3.b 选项会打上
+#           aosong_may_seek_kaifeng 变量，本远征方出现。
+# 一次性（repeatable = no）：朝觐之礼，不可屡行。
+# 陆海混合（travel_mode = both）：汴梁在内陆。
+# ============================================================================
+
+aosong_pilgrimage_kaifeng_expedition = {
+	unique = yes
+	repeatable = no
+	returns_home = yes
+	travel_speed = 0.8
+	origin = closest_non_rural_port
+	travel_mode = both
+	category = diplomatic
+
+	waypoints = {
+		kaifeng
+	}
+
+	potential = {
+		has_variable = aosong_may_seek_kaifeng
+
+		OR = {
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+
+			AND = {
+				tag = GSG
+				has_variable = enabled_aosong_voyages
+			}
+		}
+	}
+
+	can_start = {
+		at_war = no
+		gold >= 80
+	}
+
+	# 朝觐遣文臣，非君主亲往
+	leader = {
+		is_adult = yes
+		is_alive = yes
+		is_ruler = no
+		is_female = no
+		is_expedition_leader = no
+	}
+
+	on_start = {
+		scope:expedition = {
+			pause_expedition = 7
+		}
+	}
+
+	on_arrive_to_waypoint = {
+		if = {
+			limit = {
+				NOT = { scope:expedition = { expedition_is_returning = yes } }
+			}
+			trigger_event_non_silently = aosong_kaifeng.1
+		}
+	}
+
+	on_end = {
+		trigger_event_non_silently = aosong_kaifeng.3
+	}
+}
