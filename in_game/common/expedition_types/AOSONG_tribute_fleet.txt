@@ -101,6 +101,7 @@ aosong_tribute_fleet_expedition = {
 			type = aosong_tribute_fleet_cooldown
 			years = 5
 		}
+		trigger_event_non_silently = aosong_tribute.1
 
 		scope:expedition = {
 			pause_expedition = 7
@@ -137,35 +138,60 @@ aosong_tribute_fleet_expedition = {
 		}
 	}
 
-	# 抵属国都城即取其贡：贡额随该地发展度走（一样是「富庶之地出贡多」）
+	# 抵属国都城即取其贡：贡额随该地发展度走（一样是「富庶之地出贡多」）。
+	# 叙事外壳由 events/AOSONG_tribute.txt 承担 —— 收贡必弹 .2，
+	# 另按权重抽途中事：奇珍 .3 / 诉困 .4 / 海盗 .5 / 风涛 .6。
 	on_arrive_to_waypoint = {
 		if = {
 			limit = {
-				scope:location.owner ?= {
-					is_subject_of = root
-					OR = {
-						is_subject_type = duhufu
-						is_subject_type = xuanweisi
-						is_subject_type = xunjiansi
-						is_subject_type = tuozhisi
-					}
-				}
+				NOT = { scope:expedition = { expedition_is_returning = yes } }
 			}
-			scope:expedition = {
-				change_variable = {
-					name = aosong_tribute_haul
-					add = {
-						value = scope:location.development
-						multiply = 0.5
-						add = 1
+			if = {
+				limit = {
+					scope:location.owner ?= {
+						is_subject_of = root
+						OR = {
+							is_subject_type = duhufu
+							is_subject_type = xuanweisi
+							is_subject_type = xunjiansi
+							is_subject_type = tuozhisi
+						}
 					}
 				}
-				change_variable = { name = aosong_ports_collected add = 1 }
+				scope:expedition = {
+					change_variable = {
+						name = aosong_tribute_haul
+						add = {
+							value = scope:location.development
+							multiply = 0.5
+							add = 1
+						}
+					}
+					change_variable = { name = aosong_ports_collected add = 1 }
+				}
+				trigger_event_non_silently = aosong_tribute.2
+				random_list = {
+					25 = {
+						trigger_event_non_silently = aosong_tribute.3
+					}
+					25 = {
+						trigger_event_non_silently = aosong_tribute.4
+					}
+					15 = {
+						trigger_event_non_silently = aosong_tribute.5
+					}
+					15 = {
+						trigger_event_non_silently = aosong_tribute.6
+					}
+					20 = {
+					}
+				}
 			}
 		}
 	}
 
 	on_end = {
+		trigger_event_non_silently = aosong_tribute.7
 		# 贡赋折银入内库；另得威望与正统 —— 四夷来贡，本即是正统之证
 		add_gold = {
 			value = scope:expedition.var:aosong_tribute_haul

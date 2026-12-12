@@ -1,0 +1,152 @@
+﻿# ============================================================================
+# 澳宋 · 贡舶 事件链（2026-12-13）
+#
+# 仿原版黄金舰队（gold_fleet_*）的模块化结构 —— 那是 repeatable 型远征的
+# 正确写法：不写线性剧情，只把「发舶 / 收贡 / 途中 / 风险 / 归航」拆成可复用
+# 的模块，每趟远航按同一套流程走，靠随机抽取制造差异。
+#
+#   .1 发舶       —— on_start 固定触发
+#   .2 纳贡       —— 每抵一个属国都城固定触发（收贡的叙事外壳）
+#   .3 奇珍 / .4 诉困 —— 途中随机（各 25%）
+#   .5 海盗 / .6 风涛 —— 风险随机（各 15%）
+#   .7 归航       —— on_end 触发
+# ============================================================================
+
+namespace = aosong_tribute
+
+# .1 发舶
+aosong_tribute.1 = {
+	type = country_event
+	title = aosong_tribute.1.title
+	desc = aosong_tribute.1.desc
+	outcome = positive
+
+	option = {
+		name = aosong_tribute.1.a
+	}
+
+	option = {
+		name = aosong_tribute.1.b
+		change_gold_effect = { scale = -1 }
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# .2 纳贡
+aosong_tribute.2 = {
+	type = country_event
+	title = aosong_tribute.2.title
+	desc = aosong_tribute.2.desc
+	outcome = neutral
+
+	option = {
+		name = aosong_tribute.2.a
+	}
+
+	option = {
+		name = aosong_tribute.2.b
+		add_legitimacy = legitimacy_weak_bonus
+	}
+}
+
+# .3 奇珍
+aosong_tribute.3 = {
+	type = country_event
+	title = aosong_tribute.3.title
+	desc = aosong_tribute.3.desc
+	outcome = positive
+
+	option = {
+		name = aosong_tribute.3.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_tribute.3.b
+		add_legitimacy = legitimacy_weak_bonus
+	}
+}
+
+# .4 诉困
+aosong_tribute.4 = {
+	type = country_event
+	title = aosong_tribute.4.title
+	desc = aosong_tribute.4.desc
+	outcome = negative
+
+	option = {
+		name = aosong_tribute.4.a
+		change_gold_effect = { scale = -1 }
+		add_legitimacy = legitimacy_weak_bonus
+	}
+
+	option = {
+		name = aosong_tribute.4.b
+		change_gold_effect = { scale = 1 }
+		add_legitimacy = legitimacy_weak_penalty
+	}
+}
+
+# .5 海盗
+aosong_tribute.5 = {
+	type = country_event
+	title = aosong_tribute.5.title
+	desc = aosong_tribute.5.desc
+	outcome = negative
+
+	option = {
+		name = aosong_tribute.5.a
+		random_list = {
+			55 = {
+				add_prestige = prestige_weak_bonus
+			}
+			45 = {
+				change_gold_effect = { scale = -3 }
+				add_prestige = prestige_weak_penalty
+			}
+		}
+	}
+
+	option = {
+		name = aosong_tribute.5.b
+		change_gold_effect = { scale = -2 }
+	}
+}
+
+# .6 风涛
+aosong_tribute.6 = {
+	type = country_event
+	title = aosong_tribute.6.title
+	desc = aosong_tribute.6.desc
+	outcome = negative
+
+	option = {
+		name = aosong_tribute.6.a
+		change_gold_effect = { scale = -1 }
+	}
+
+	option = {
+		name = aosong_tribute.6.b
+		random_list = {
+			50 = {
+				add_prestige = prestige_weak_bonus
+			}
+			50 = {
+				change_gold_effect = { scale = -3 }
+				add_prestige = prestige_weak_penalty
+			}
+		}
+	}
+}
+
+# .7 归航
+aosong_tribute.7 = {
+	type = country_event
+	title = aosong_tribute.7.title
+	desc = aosong_tribute.7.desc
+	outcome = positive
+
+	option = {
+		name = aosong_tribute.7.a
+	}
+}

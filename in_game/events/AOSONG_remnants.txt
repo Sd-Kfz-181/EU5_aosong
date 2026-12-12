@@ -1,0 +1,139 @@
+﻿# ============================================================================
+# 澳宋 · 循海访宋 事件链（2026-12-13）
+#
+# 线性叙事，仿原版 western_ocean_voyage（西渡大洋）的结构：
+#   .1 发舶 → .2~.5 四港各一遇 → .6 归航奏报
+# 每站的选项决定线索（aosong_remnant_leads）增损；线索在归航时结算。
+# 由 expedition_types/AOSONG_seek_remnants.txt 的 on_start /
+# on_arrive_to_waypoint / on_end 触发。
+# ============================================================================
+
+namespace = aosong_remnants
+
+# .1 发舶
+aosong_remnants.1 = {
+	type = country_event
+	title = aosong_remnants.1.title
+	desc = aosong_remnants.1.desc
+	outcome = positive
+
+	option = {
+		name = aosong_remnants.1.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_remnants.1.b
+		change_gold_effect = { scale = -1 }
+		scope:expedition = {
+			change_variable = { name = aosong_remnant_leads add = 1 }
+		}
+	}
+}
+
+# .2 马六甲
+aosong_remnants.2 = {
+	type = country_event
+	title = aosong_remnants.2.title
+	desc = aosong_remnants.2.desc
+	outcome = neutral
+
+	option = {
+		name = aosong_remnants.2.a
+		scope:expedition = {
+			change_variable = { name = aosong_remnant_leads add = 1 }
+		}
+	}
+
+	option = {
+		name = aosong_remnants.2.b
+		scope:expedition = {
+			change_variable = { name = aosong_remnant_leads subtract = 1 }
+		}
+	}
+}
+
+# .3 旧港
+aosong_remnants.3 = {
+	type = country_event
+	title = aosong_remnants.3.title
+	desc = aosong_remnants.3.desc
+	outcome = neutral
+
+	option = {
+		name = aosong_remnants.3.a
+		scope:expedition = {
+			change_variable = { name = aosong_remnant_leads add = 1 }
+		}
+		add_legitimacy = legitimacy_weak_bonus
+	}
+
+	option = {
+		name = aosong_remnants.3.b
+		change_gold_effect = { scale = -1 }
+		scope:expedition = {
+			change_variable = { name = aosong_remnant_leads add = 2 }
+		}
+	}
+}
+
+# .4 万丹
+aosong_remnants.4 = {
+	type = country_event
+	title = aosong_remnants.4.title
+	desc = aosong_remnants.4.desc
+	outcome = neutral
+
+	option = {
+		name = aosong_remnants.4.a
+		random_list = {
+			60 = {
+				scope:expedition = {
+					change_variable = { name = aosong_remnant_leads add = 2 }
+				}
+			}
+			40 = {
+				scope:expedition = {
+					change_variable = { name = aosong_remnant_leads subtract = 1 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = aosong_remnants.4.b
+	}
+}
+
+# .5 锦石
+aosong_remnants.5 = {
+	type = country_event
+	title = aosong_remnants.5.title
+	desc = aosong_remnants.5.desc
+	outcome = positive
+
+	option = {
+		name = aosong_remnants.5.a
+		add_legitimacy = legitimacy_mild_bonus
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_remnants.5.b
+		scope:expedition = {
+			change_variable = { name = aosong_remnant_leads add = 1 }
+		}
+	}
+}
+
+# .6 归航奏报
+aosong_remnants.6 = {
+	type = country_event
+	title = aosong_remnants.6.title
+	desc = aosong_remnants.6.desc
+	outcome = neutral
+
+	option = {
+		name = aosong_remnants.6.a
+	}
+}
