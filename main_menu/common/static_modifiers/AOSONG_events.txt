@@ -363,6 +363,16 @@ aosong_yashan_memorial = {
 	burghers_estate_target_satisfaction = small_permanent_target_satisfaction
 }
 
+# 循海访宋·得其大宗：遗民携谱牒衣冠来归，同文同种，自易相化
+aosong_remnants_found = {
+	game_data = {
+		category = country
+	}
+	global_pop_assimilation_speed_modifier = 0.1
+	global_pop_conversion_speed_modifier = 0.1
+	monthly_legitimacy = 0.02
+}
+
 # 岛屿之寇·乙案：官给牌照，听其出海为私掠（私掠船存续之力）
 aosong_privateer_patron = {
 	game_data = {

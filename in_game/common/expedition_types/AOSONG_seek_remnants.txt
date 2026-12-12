@@ -1,0 +1,132 @@
+﻿# ============================================================================
+# 澳宋 · 循海访宋（2026-12-13）
+#
+# 崖山之后，宗室播迁、士民散之海外。宋廷既立，遣使循南洋诸港访求遗民，
+# 问其谱牒、验其衣冠，得其实则归而奏之。
+#
+# 取材自 D009 七城远征的「线索」模型（leads_found）：
+#   · 每到一个访点，随机得线索（+1）或遇伪托者（-1），也可能空手；
+#   · 返航时按线索总数分档结算 —— 线索足者得遗民归附，线索不足空手而归；
+#   · repeatable = no：一次机会用完即止（与七城同为「一次性探索」）。
+#
+# 入口：原版通用「派遣远征」行动（expeditions.txt 的 start_expedition），
+#       本类型 potential 通过即出现在类型列表，无需另建 generic_action。
+# ============================================================================
+
+aosong_seek_remnants_expedition = {
+	unique = yes
+	repeatable = no
+	returns_home = yes
+	travel_speed = 0.9
+	origin = closest_non_rural_port
+	travel_mode = sea
+	category = exploration
+
+	# 南洋四港：马六甲 → 旧港 → 万丹 → 锦石
+	waypoints = {
+		malacca
+		palembang
+		banten
+		gresik
+	}
+
+	# 宋室中兴之后方有「访求遗民」之名分
+	potential = {
+		OR = {
+			tag = GSG
+
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_variable = enabled_aosong_voyages
+	}
+
+	can_start = {
+		at_war = no
+		gold >= 100
+		has_non_rural_port = yes
+	}
+
+	# 使者不必是探险家：这是「访求」，不是「勘探」
+	leader = {
+		is_adult = yes
+		is_alive = yes
+		is_ruler = no
+		is_female = no
+		is_expedition_leader = no
+	}
+
+	# 线索：可正可负（伪托者会误导使团）
+	variables = {
+		aosong_remnant_leads = {
+			start = 0
+			min = -5
+			max = 10
+		}
+	}
+
+	on_arrive_to_waypoint = {
+		# 返程不重复搜访
+		if = {
+			limit = {
+				NOT = { scope:expedition = { expedition_is_returning = yes } }
+			}
+			random_list = {
+				45 = {
+					# 得谱牒衣冠之实，线索 +1
+					scope:expedition = {
+						change_variable = { name = aosong_remnant_leads add = 1 }
+					}
+				}
+				30 = {
+					# 遇伪托冒认者，线索 -1
+					scope:expedition = {
+						change_variable = { name = aosong_remnant_leads subtract = 1 }
+					}
+				}
+				25 = {
+					# 一无所获
+				}
+			}
+		}
+	}
+
+	on_end = {
+		if = {
+			limit = { scope:expedition = { var:aosong_remnant_leads >= 3 } }
+			# 得其大宗：遗民数千归附，典籍人口俱来
+			capital ?= {
+				add_pop = {
+					culture = root.culture
+					religion = root.religion
+					type = pop_type:peasants
+					size = 3
+				}
+			}
+			add_country_modifier = {
+				modifier = aosong_remnants_found
+				years = 20
+				mode = add_and_extend
+			}
+			add_prestige = prestige_mild_bonus
+			add_legitimacy = legitimacy_mild_bonus
+		}
+		else_if = {
+			limit = { scope:expedition = { var:aosong_remnant_leads >= 1 } }
+			# 只得零星故老，口传而已
+			add_prestige = prestige_weak_bonus
+			add_legitimacy = legitimacy_weak_bonus
+		}
+		else = {
+			# 空手而归：所访皆伪，徒耗国帑
+			add_prestige = prestige_weak_penalty
+		}
+	}
+
+	on_fail = {
+		# 使团失事，声望小损
+		add_prestige = prestige_weak_penalty
+	}
+}
