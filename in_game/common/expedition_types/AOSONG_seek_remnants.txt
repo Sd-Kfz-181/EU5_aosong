@@ -67,33 +67,40 @@ aosong_seek_remnants_expedition = {
 		}
 	}
 
+	on_start = {
+		scope:expedition = {
+			pause_expedition = 5
+		}
+		trigger_event_non_silently = aosong_remnants.1
+	}
+
+	# 每港一遇，选项决定线索增损（见 events/AOSONG_remnants.txt）；返程不重复
 	on_arrive_to_waypoint = {
-		# 返程不重复搜访
 		if = {
 			limit = {
 				NOT = { scope:expedition = { expedition_is_returning = yes } }
 			}
-			random_list = {
-				45 = {
-					# 得谱牒衣冠之实，线索 +1
-					scope:expedition = {
-						change_variable = { name = aosong_remnant_leads add = 1 }
-					}
-				}
-				30 = {
-					# 遇伪托冒认者，线索 -1
-					scope:expedition = {
-						change_variable = { name = aosong_remnant_leads subtract = 1 }
-					}
-				}
-				25 = {
-					# 一无所获
-				}
+			if = {
+				limit = { scope:location = location:malacca }
+				trigger_event_non_silently = aosong_remnants.2
+			}
+			else_if = {
+				limit = { scope:location = location:palembang }
+				trigger_event_non_silently = aosong_remnants.3
+			}
+			else_if = {
+				limit = { scope:location = location:banten }
+				trigger_event_non_silently = aosong_remnants.4
+			}
+			else_if = {
+				limit = { scope:location = location:gresik }
+				trigger_event_non_silently = aosong_remnants.5
 			}
 		}
 	}
 
 	on_end = {
+		trigger_event_non_silently = aosong_remnants.6
 		if = {
 			limit = { scope:expedition = { var:aosong_remnant_leads >= 3 } }
 			# 得其大宗：遗民数千归附，典籍人口俱来
