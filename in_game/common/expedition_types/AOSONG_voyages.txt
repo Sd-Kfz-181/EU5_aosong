@@ -1,0 +1,189 @@
+﻿# ============================================================================
+# 澳宋 · 远洋探路五条（2026-12-13）
+#
+# 南渡之后所辖者澳洲一隅、所知者中华与南洋。太平洋诸岛、南美西岸、印度洋、
+# 东非、新西兰，皆须遣使自行探明 —— 每至一地即 discover_location，
+# 逐步揭开地图。均为一次性探路（repeatable = no），各自独立冷却。
+#
+# 海路皆 travel_mode = sea，领队须为探险家（远洋无名师不可行）。
+# ============================================================================
+
+aosong_voyage_zealandia = {
+	unique = yes
+	repeatable = no
+	returns_home = yes
+	travel_speed = 0.7
+	origin = closest_non_rural_port
+	travel_mode = sea
+	category = exploration
+	waypoints = {
+		wellington
+	}
+	potential = {
+		OR = { tag = GSG
+			AND = { tag = CHI  has_or_had_tag = GSG } }
+		has_variable = enabled_aosong_voyages
+	}
+	can_start = {
+		at_war = no
+		gold >= 80
+		has_non_rural_port = yes
+		NOT = { has_cooldown = aosong_voyage_zealandia_cooldown }
+	}
+	leader = { is_explorer = yes  is_adult = yes  is_alive = yes  is_ruler = no  is_expedition_leader = no }
+	on_start = {
+		add_cooldown = { type = aosong_voyage_zealandia_cooldown  years = 5 }
+		scope:expedition = { pause_expedition = 5 }
+	}
+	on_arrive_to_new_location = {
+		scope:location = { discover_location = root }
+	}
+	on_end = {
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+aosong_voyage_pacific = {
+	unique = yes
+	repeatable = no
+	returns_home = yes
+	travel_speed = 0.65
+	origin = closest_non_rural_port
+	travel_mode = sea
+	category = exploration
+	waypoints = {
+		tahiti
+	}
+	potential = {
+		OR = { tag = GSG
+			AND = { tag = CHI  has_or_had_tag = GSG } }
+		has_variable = enabled_aosong_voyages
+	}
+	can_start = {
+		at_war = no
+		gold >= 100
+		has_non_rural_port = yes
+		NOT = { has_cooldown = aosong_voyage_pacific_cooldown }
+	}
+	leader = { is_explorer = yes  is_adult = yes  is_alive = yes  is_ruler = no  is_expedition_leader = no }
+	on_start = {
+		add_cooldown = { type = aosong_voyage_pacific_cooldown  years = 5 }
+		scope:expedition = { pause_expedition = 5 }
+	}
+	on_arrive_to_new_location = {
+		scope:location = { discover_location = root }
+	}
+	on_end = {
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+aosong_voyage_andean = {
+	unique = yes
+	repeatable = no
+	returns_home = yes
+	travel_speed = 0.65
+	origin = closest_non_rural_port
+	travel_mode = sea
+	category = exploration
+	waypoints = {
+		valparaiso
+		santiago
+	}
+	potential = {
+		OR = { tag = GSG
+			AND = { tag = CHI  has_or_had_tag = GSG } }
+		has_variable = enabled_aosong_voyages
+	}
+	can_start = {
+		at_war = no
+		gold >= 120
+		has_non_rural_port = yes
+		NOT = { has_cooldown = aosong_voyage_andean_cooldown }
+	}
+	leader = { is_explorer = yes  is_adult = yes  is_alive = yes  is_ruler = no  is_expedition_leader = no }
+	on_start = {
+		add_cooldown = { type = aosong_voyage_andean_cooldown  years = 5 }
+		scope:expedition = { pause_expedition = 5 }
+	}
+	on_arrive_to_new_location = {
+		scope:location = { discover_location = root }
+	}
+	on_end = {
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+aosong_voyage_indian_ocean = {
+	unique = yes
+	repeatable = no
+	returns_home = yes
+	travel_speed = 0.75
+	origin = closest_non_rural_port
+	travel_mode = sea
+	category = exploration
+	waypoints = {
+		goa
+		hormuz
+		zanzibar
+	}
+	potential = {
+		OR = { tag = GSG
+			AND = { tag = CHI  has_or_had_tag = GSG } }
+		has_variable = enabled_aosong_voyages
+	}
+	can_start = {
+		at_war = no
+		gold >= 100
+		has_non_rural_port = yes
+		NOT = { has_cooldown = aosong_voyage_indian_ocean_cooldown }
+	}
+	leader = { is_explorer = yes  is_adult = yes  is_alive = yes  is_ruler = no  is_expedition_leader = no }
+	on_start = {
+		add_cooldown = { type = aosong_voyage_indian_ocean_cooldown  years = 5 }
+		scope:expedition = { pause_expedition = 5 }
+	}
+	on_arrive_to_new_location = {
+		scope:location = { discover_location = root }
+	}
+	on_end = {
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+aosong_voyage_east_africa = {
+	unique = yes
+	repeatable = no
+	returns_home = yes
+	travel_speed = 0.75
+	origin = closest_non_rural_port
+	travel_mode = sea
+	category = exploration
+	waypoints = {
+		mombasa
+		sofala
+		zanzibar
+	}
+	potential = {
+		OR = { tag = GSG
+			AND = { tag = CHI  has_or_had_tag = GSG } }
+		has_variable = enabled_aosong_voyages
+	}
+	can_start = {
+		at_war = no
+		gold >= 100
+		has_non_rural_port = yes
+		NOT = { has_cooldown = aosong_voyage_east_africa_cooldown }
+	}
+	leader = { is_explorer = yes  is_adult = yes  is_alive = yes  is_ruler = no  is_expedition_leader = no }
+	on_start = {
+		add_cooldown = { type = aosong_voyage_east_africa_cooldown  years = 5 }
+		scope:expedition = { pause_expedition = 5 }
+	}
+	on_arrive_to_new_location = {
+		scope:location = { discover_location = root }
+	}
+	on_end = {
+		add_prestige = prestige_mild_bonus
+	}
+}
