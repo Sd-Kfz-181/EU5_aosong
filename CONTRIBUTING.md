@@ -107,6 +107,8 @@ fork**（这条 force 只作用于你的 fork，安全）。
 - 正式版为 `x.y.z`，预览版为 `<下一号>betaN`（如 `2.1.27beta1`），不要为文案或小修直接推正式号；
 - 发版前置：`CHANGELOG.md` 顶部有本版段落，标题格式 `## v<版本> · <一句话>`，
   CI 取该段作 Release 正文与标题；
+- **该段落玩家会原样读到**：只写玩法、数值与已知限制；脚本键名、文件路径、日志行数、
+  自检脚本名这类工程细节写在 PR 描述或维护者文档里，不进 CHANGELOG；
 - 发版：提交 `chore(release): x.y.z` → `git tag -a vx.y.z -m "…"` → `git push origin vx.y.z`，
   `.github/workflows/release.yml` 会自动打包（只收 `in_game` / `main_menu` / `.metadata` /
   `README.txt`）并发布。标签名必须等于 `v` + 元数据版本，否则工作流直接失败；
