@@ -82,7 +82,7 @@ aosong_pilgrimage_relics_expedition = {
 		}
 	}
 
-	# 逐迹致祭；返程不再重复
+	# 逐迹致祭；返程不再重复。各站弹事件，收益由选项决定（见 events/AOSONG_relics.txt）
 	on_arrive_to_waypoint = {
 		if = {
 			limit = {
@@ -91,24 +91,17 @@ aosong_pilgrimage_relics_expedition = {
 			if = {
 				# 临安：故都宫阙虽墟，遗制犹在
 				limit = { scope:location = location:linan }
-				add_prestige = prestige_weak_bonus
-				add_legitimacy = legitimacy_weak_bonus
+				trigger_event_non_silently = aosong_relics.1
 			}
 			else_if = {
 				# 绍兴攒宫：六陵所在，典籍礼器多萃于此
 				limit = { scope:location = location:shaoxing }
-				add_prestige = prestige_weak_bonus
-				add_legitimacy = legitimacy_mild_bonus
+				trigger_event_non_silently = aosong_relics.2
 			}
 			else_if = {
 				# 崖山：十万军民蹈海处，致祭而祠祀续期
 				limit = { scope:location = location:xinhui }
-				add_country_modifier = {
-					modifier = aosong_yashan_memorial
-					years = 15
-					mode = add_and_extend
-				}
-				add_prestige = prestige_mild_bonus
+				trigger_event_non_silently = aosong_relics.3
 			}
 		}
 	}
