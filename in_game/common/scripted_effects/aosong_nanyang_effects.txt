@@ -24,15 +24,23 @@ aosong_found_nanyang_GSA = {
 		create_country_from_cores_in_our_locations = c:GSA
 	}
 	c:GSA = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -64,15 +72,23 @@ aosong_found_nanyang_GSB = {
 		create_country_from_cores_in_our_locations = c:GSB
 	}
 	c:GSB = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -104,15 +120,23 @@ aosong_found_nanyang_GSC = {
 		create_country_from_cores_in_our_locations = c:GSC
 	}
 	c:GSC = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -144,15 +168,23 @@ aosong_found_nanyang_GSD = {
 		create_country_from_cores_in_our_locations = c:GSD
 	}
 	c:GSD = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -184,15 +216,23 @@ aosong_found_nanyang_GSE = {
 		create_country_from_cores_in_our_locations = c:GSE
 	}
 	c:GSE = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -224,15 +264,23 @@ aosong_found_nanyang_GSF = {
 		create_country_from_cores_in_our_locations = c:GSF
 	}
 	c:GSF = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -264,15 +312,23 @@ aosong_found_nanyang_GSH = {
 		create_country_from_cores_in_our_locations = c:GSH
 	}
 	c:GSH = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -304,15 +360,23 @@ aosong_found_nanyang_GSI = {
 		create_country_from_cores_in_our_locations = c:GSI
 	}
 	c:GSI = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -344,15 +408,23 @@ aosong_found_nanyang_GSJ = {
 		create_country_from_cores_in_our_locations = c:GSJ
 	}
 	c:GSJ = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -384,15 +456,23 @@ aosong_found_nanyang_GSK = {
 		create_country_from_cores_in_our_locations = c:GSK
 	}
 	c:GSK = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -424,15 +504,23 @@ aosong_found_nanyang_GSL = {
 		create_country_from_cores_in_our_locations = c:GSL
 	}
 	c:GSL = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。
@@ -464,15 +552,23 @@ aosong_found_nanyang_GSM = {
 		create_country_from_cores_in_our_locations = c:GSM
 	}
 	c:GSM = {
-		change_government_type = government_type:monarchy
+		# 【2026-12-12 定】政体固定共和（执政官制）、军阶固定王国；
+		#   四司属国类型自带 can_change_rank = no，故军阶在此一次设定即可。
+		change_government_type = government_type:republic
 		set_country_rank_effect = { rank = country_rank:rank_kingdom }
-		# 三省制（government_reform:three_departments_system）加不上：其 potential 要求
-		#   中华语言家族或「华化」社值，而新造属国按地盘多数文化建国（爪哇、渤泥等）。
-		#   要宋制只能由玩家后续改制 —— 这是造国机制的固有限制，不是疏漏。
 		make_subject_of = {
 			target = root
 			type = $SUBJECT_TYPE$
 		}
+		# 【2026-12-12 定】立为属国后，四司的 on_enable 已把宫廷语言与主流文化
+		#   改成宗主（大宋）那一套、宗教随宗主，三省六部制的前置（中华语言家族）
+		#   由此成立 —— 此处补授宋制；此后由年度脉冲复查改革是否在位
+		#   （on_action/AOSONG_nanyang.txt，每年一次）。
+		if = {
+			limit = { NOT = { has_reform = government_reform:three_departments_system } }
+			add_reform = government_reform:three_departments_system
+		}
+		set_variable = { name = aosong_nanyang_estate value = yes }
 	}
 	# 兜底：造国效果若没把地块划过去（国家此前已被别处造出来的情形），
 	#   这里按「我们已拥有」把地块正式划归，避免放出空壳。

@@ -1,0 +1,29 @@
+# ============================================================
+# 南洋十二国 · 宋制骨架的年度复查（2026-12-12 定）
+#
+# 十二国建为四司属国（都护府 / 宣慰司 / 巡检司 / 经略司）：
+#   · 四司类型的 on_enable 会把宫廷语言与主流文化改成宗主那一套、宗教随宗主
+#     （has_overlords_religion），并调 aosong_subject_republic_on_enable
+#     —— 共和政体 + 天朝总督改革 + 宋制选举（执政官即总督）；
+#   · 建国效果随后补授三省六部制，前置（中华语言家族）由上面的改文化满足。
+#
+# 本文件负责「每年复查一次」：若三省六部制不在位就补回。
+#   · 频率：一年一次，挂 yearly_country_pulse（见 on_action/AOSONG_nanyang.txt）；
+#   · 口径同羁縻四司：属国若日后自行改宗改俗、文化离开中华语言家族，
+#     不再强行加回（那时该改革的前置本就不成立）；
+#   · 不碰现任执政官，只保制度骨架。
+# ============================================================
+
+aosong_nanyang_estate_maintain = {
+	if = {
+		limit = {
+			NOT = { has_reform = government_reform:three_departments_system }
+			NOT = { has_variable = locked_mandarin_language_reforms }
+			OR = {
+				culture.language.language_family ?= language_family:chinese_language_family
+				court_language.language_family ?= language_family:chinese_language_family
+			}
+		}
+		add_reform = government_reform:three_departments_system
+	}
+}
