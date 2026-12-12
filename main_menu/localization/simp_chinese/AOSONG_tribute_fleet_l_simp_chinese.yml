@@ -1,0 +1,9 @@
+﻿l_simp_chinese:
+ aosong_tribute_fleet_expedition: "贡舶"
+ aosong_tribute_fleet_expedition_desc: "南洋诸属国岁有贡赋，宋廷遣使循海就而收之，归输京师。使船循属国都邑逐港停泊，每至一地即取其贡；抵京之日，贡赋折银入库。"
+ aosong_tribute_fleet_expedition_outcome_overview: "循海收诸属国之贡，返航后折银入库，并得威望与正统。"
+ aosong_tribute_haul: "已收贡赋"
+ aosong_tribute_haul_desc: "本次远航自诸属国所收贡赋之数，归航后按二倍折银，至多三千。"
+ aosong_ports_collected: "已到属国"
+ aosong_ports_collected_desc: "本次远航已经停靠收贡的属国数目。"
+ aosong_tribute_fleet_cooldown: "贡舶"
