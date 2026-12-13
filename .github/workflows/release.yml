@@ -4,6 +4,9 @@
 # CHANGELOG.md）、dev 脚本、.git* 一律不进包；资产名 aosong_v<版本>.zip（不带 _144），
 # 包内顶层目录仍固定 aosong_144（metadata id / 播放集路径，不能改）。
 # 用仓库自带 GITHUB_TOKEN，不依赖任何本地凭据。
+#
+# 发版规则见 CONTRIBUTING.md「版本与发版」：每个新版本号必须先发 vx.y.zbeta1
+# 预览版；正式版 vx.y.z 只有在同名 beta1 已存在时才允许打包。本工作流强制检查。
 name: release
 
 on:
@@ -19,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 需要读取历史 tag，校验正式版是否已有 beta1
 
       - name: 校验标签与 metadata 版本一致
         run: |
@@ -29,6 +34,24 @@ jobs:
             exit 1
           fi
           echo "版本一致：${ver}"
+
+      - name: 正式版必须先有 beta1 预览
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          case "${tag}" in
+            *beta*|*alpha*|*rc*)
+              echo "预览版 ${tag}：跳过 beta1 前置校验"
+              exit 0
+              ;;
+          esac
+          if git rev-parse -q --verify "refs/tags/${tag}beta1" >/dev/null; then
+            echo "前置预览 ${tag}beta1 已存在"
+          else
+            echo "拒绝发布正式版 ${tag}：仓库里没有 ${tag}beta1。" >&2
+            echo "新版本必须先发 ${tag}beta1 预览，验证通过后再发正式版。" >&2
+            exit 1
+          fi
 
       - name: 打包干净 mod 包
         run: |
