@@ -10,9 +10,9 @@
 #      原版天朝是「天子付钱给众属国」，故原版把「付款国/受款国」标签对调；
 #      南天朝是「属国纳贡于天子」（aosong_nan_tribute），付款方本就是众属国、
 #      受款方本就是天子，用 panels/organization 的默认块即为正解。
-#   3. 「探索」页签不再用原版天朝的宝船巡行（那套写死 middle_kingdom），
-#      改挂澳宋自家的远航：可见性由天子身上的 enabled_aosong_voyages 变量控制，
-#      内容显示 chinese_treasure_voyage_running 全局量（原版宝船远征的在场国）所代表的状态。
+#   3. 「探索」页签：宝船自 v2.1.25 起改用原版真实远征（expedition_type:treasure_fleet_expedition），
+#      故页签恢复原版天朝的四块实况（提督 / 航程进度 / 礼金回赐 / 到访国），另加两张自有状态卡
+#      （无在途 / 他国在途）；末尾 expand = {} 撑开剩余高度。
 # ============================================================
 organization_geodiplomatic_theme = {
 	blockoverride "organization_laws_tab_text" {
@@ -224,11 +224,167 @@ organization_geodiplomatic_theme = {
 	}
 
 	blockoverride "organization_custom_content" {
+		# ----------------------------------------------------------------
+		# 【2026-12-12】补回原版天朝「探索」页签的四块实况：提督卡、航程进度、
+		#   礼金/回赐、到访国。四块逐字照抄 middle_kingdom.gui；数据由原版远征类型
+		#   treasure_fleet 与事件链维护（本 mod 不覆盖 expedition_types），只在本国
+		#   （天子）确有 treasure_fleet_expedition 时出现。
+		#   此前这里只剩一张状态卡且缺 expand 撑板，卡片被挤到面板底部，
+		#   页签中间整块空着（2026-12-12 玩家反馈）。
+		# ----------------------------------------------------------------
 		spacing = 5
+		io_character_card = {
+			visible = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.GetExpeditionOfType('treasure_fleet_expedition').IsValid]"
+			layoutpolicy_vertical = fixed
+			size = { -1 72 }
+			datacontext = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.GetExpeditionOfType('treasure_fleet_expedition').GetLeader]"
+			blockoverride io_character_card_header_color {
+				using = bg_card_header_01_geopolitics
+				background = {
+					texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
+					texture_density = 2
+					spriteType = corneredstretched
+					spriteborder = {20 20}
+				}
+			}
+			#The following two is to block error log spam
+			blockoverride "name_highlight" {}
+            blockoverride "character_entry_name_sort_by_highlight" {}
+		}
 
-		# 有远航在途
+		alt_scroll_card_progress_bar = {
+			visible = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.GetExpeditionOfType('treasure_fleet_expedition').IsValid]"
+			blockoverride left_top_text {
+				text = "[Select_CString(InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.GetExpeditionOfType('treasure_fleet_expedition').IsReturning, InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('chinese_treasure_target_location').GetLocation.GetName, InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('chinese_treasure_start_location').GetLocation.GetName)]"
+			}
+			blockoverride central_top_text {
+				text = "TREASURE_EXPLORATION_PROGRESS"
+			}
+			blockoverride alt_scroll_card_progress_bar_value {
+				min = 0
+				max = 1
+				value = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('chinese_treasure_leg_progress').GetValue]"
+			}
+			blockoverride right_top_text {
+				text = "[Select_CString(InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.GetExpeditionOfType('treasure_fleet_expedition').IsReturning, InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('chinese_treasure_start_location').GetLocation.GetName, InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('chinese_treasure_target_location').GetLocation.GetName)]"
+			}
+			blockoverride alt_scroll_card_progress_bar_below {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					datamodel = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.GetExpeditions]"
+					item = {
+						text_single = {
+							visible = "[And(Expedition.IsType('treasure_fleet_expedition'), Expedition.IsPaused)]"
+							layoutpolicy_horizontal = expanding
+							size = { -1 18 }
+							align = center|nobaseline
+							using = Font_Size_Small
+							default_format = "#subtle_name"
+							text = "TREASURE_EXPEDITION_PAUSED_FOR"
+						}
+					}
+				}
+			}
+		}
+
+		simple_two_line_card = {
+			visible = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.GetExpeditionOfType('treasure_fleet_expedition').IsValid]"
+			blockoverride left_element {
+				icon = {
+					texture = "gfx/interface/icons/trade_goods/_default.dds"
+					texture_density = 2
+				}
+			}
+			blockoverride "left_content" {
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					text_single = {
+						text = "VOYAGE_CARGO"
+						autoresize = yes
+						align = left|nobaseline
+						default_format = "#yellow_titles"
+					}
+				}
+	
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+					text_single = {
+						text = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('chinese_treasure_voyage_cargo').GetValue|2]"
+					}
+					expand = {}
+				}
+			}
+
+			blockoverride "right_content" {
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					text_single = {
+						text = "GIFTS_RECEIVED"
+						align = right|nobaseline
+						default_format = "#yellow_titles"
+					}
+				}
+				
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+					expand = {}
+					text_single = {
+						text = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('gifts_received').GetValue|2]"
+					}
+				}
+			}
+
+			blockoverride "right_element" {
+				icon = {
+					texture = "gfx/interface/icons/resources/treasury.dds"
+					texture_density = 2
+					size = {40 40}
+				}
+			}
+		}
+
+		card_common = {
+			visible = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.GetExpeditionOfType('treasure_fleet_expedition').IsValid]"
+			blockoverride common_header_back_decor {
+				using = bg_card_header_01_geopolitics
+				background = {
+					texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
+					texture_density = 2
+					spriteType = corneredstretched
+					spriteborder = {20 20}
+				}
+			}
+			blockoverride common_header_icon_texture {
+				texture = "gfx/interface/icons/flat_icons/country.dds"
+			}
+			blockoverride common_header_text {
+				text = "COUNTRIES_VISITED"
+			}
+			blockoverride common_bottom_content {
+				#List of countries
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					margin = {10 10}
+					dynamicgridbox = {
+						flipdirection = yes
+						datamodel_wrap = 12
+						datamodel = "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetList('visited_countries')]"
+						item = {
+							country_flag_small = {
+								datacontext = "[Scope.GetCountry]"
+							}
+						}
+					}
+				}
+			}
+		}
+
+		# 他国宝船在途：自家天子尚未出海，但全球宝船槽（原版全局量）已被占
 		info_list_dump_card = {
-			visible = "[GetGlobalVariable('chinese_treasure_voyage_running').IsSet]"
+			visible = "[And(GetGlobalVariable('chinese_treasure_voyage_running').IsSet,
+				Not(InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.GetExpeditionOfType('treasure_fleet_expedition').IsValid))]"
 			blockoverride bg_sit_info_list_color {
 				using = bg_card_header_01_geopolitics
 				background = {
@@ -242,7 +398,7 @@ organization_geodiplomatic_theme = {
 				text = "AOSONG_NAN_EXPEDITION_RUNNING"
 			}
 			blockoverride card_subtitle {
-				text = "AOSONG_NAN_EXPEDITION_HOW_TO"
+				text = "AOSONG_NAN_EXPEDITION_OTHER"
 			}
 			blockoverride info_content {
 				text_multi = {
@@ -283,5 +439,8 @@ organization_geodiplomatic_theme = {
 				}
 			}
 		}
+
+		# 撑开剩余高度：缺这一块时卡片会被挤到面板底部（原版 middle_kingdom.gui 同款）
+		expand = {}
 	}
 }
