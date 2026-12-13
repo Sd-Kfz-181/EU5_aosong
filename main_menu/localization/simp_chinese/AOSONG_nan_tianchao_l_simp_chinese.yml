@@ -213,6 +213,7 @@
  AOSONG_NAN_EXPEDITION_TT_FLAVOR: "“涉沧溟十万余里，观夫海洋，洪涛接天，巨浪如山。”"
  AOSONG_NAN_EXPEDITION_RUNNING: "有宝船在途"
  AOSONG_NAN_NO_EXPEDITION: "当前没有在途的宝船"
+ AOSONG_NAN_EXPEDITION_OTHER: "宝船槽全球仅一支：待那支船队归航之后，方能再遣。"
  AOSONG_NAN_EXPEDITION_HOW_TO: "可通过$OVERVIEW$面板中的[ShowGenericActionName('aosong_start_nan_voyage')][action|e]遣宝船出海。"
  AOSONG_NAN_EXPEDITIONS_INFO: "宝船将赍金币以往，历风涛而归。归来之日，天子得声望与正统之益，市舶之利亦随之而广。"
 
