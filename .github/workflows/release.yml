@@ -5,8 +5,8 @@
 # 包内顶层目录仍固定 aosong_144（metadata id / 播放集路径，不能改）。
 # 用仓库自带 GITHUB_TOKEN，不依赖任何本地凭据。
 #
-# 发版规则见 CONTRIBUTING.md「版本与发版」：每个新版本号必须先发 vx.y.zbeta1
-# 预览版；正式版 vx.y.z 只有在同名 beta1 已存在时才允许打包。本工作流强制检查。
+# 发版规则见 CONTRIBUTING.md「版本与发版」：每个新版本号必须先发 vx.y.z-preview.1
+# 预览版；正式版 vx.y.z 只有在同名预览 tag 已存在时才允许打包。本工作流强制检查。
 name: release
 
 on:
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # 需要读取历史 tag，校验正式版是否已有 beta1
+          fetch-depth: 0   # 需要读取历史 tag，校验正式版是否已有预览 tag
 
       - name: 校验标签与 metadata 版本一致
         run: |
@@ -35,21 +35,24 @@ jobs:
           fi
           echo "版本一致：${ver}"
 
-      - name: 正式版必须先有 beta1 预览
+      - name: 正式版必须先有预览版
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
           case "${tag}" in
-            *beta*|*alpha*|*rc*)
-              echo "预览版 ${tag}：跳过 beta1 前置校验"
+            *preview*|*beta*|*alpha*|*rc*)
+              echo "预览版 ${tag}：跳过预览前置校验"
               exit 0
               ;;
           esac
-          if git rev-parse -q --verify "refs/tags/${tag}beta1" >/dev/null; then
-            echo "前置预览 ${tag}beta1 已存在"
+          base="${tag#v}"
+          previews="$(git tag --list "v${base}-preview.*")"
+          if [ -n "${previews}" ]; then
+            echo "前置预览已存在："
+            echo "${previews}"
           else
-            echo "拒绝发布正式版 ${tag}：仓库里没有 ${tag}beta1。" >&2
-            echo "新版本必须先发 ${tag}beta1 预览，验证通过后再发正式版。" >&2
+            echo "拒绝发布正式版 ${tag}：仓库里没有 v${base}-preview.* 预览 tag。" >&2
+            echo "新版本必须先发 v${base}-preview.1 预览，验证通过后再发正式版。" >&2
             exit 1
           fi
 
@@ -130,7 +133,7 @@ jobs:
           # 预览版（beta/alpha/rc）标成 Pre-release，否则最新一条会把正式版的 Latest 顶掉
           prerelease=""
           case "${tag}" in
-            *beta*|*alpha*|*rc*) prerelease="--prerelease" ;;
+            *preview*|*beta*|*alpha*|*rc*) prerelease="--prerelease" ;;
           esac
           gh release create "${tag}" "aosong_${tag}.zip" --verify-tag \
             --title "${title}" --notes-file body.md ${prerelease}

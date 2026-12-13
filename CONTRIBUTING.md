@@ -109,43 +109,44 @@ fork**（这条 force 只作用于你的 fork，安全）。
 ### 版本号
 
 - 版本号只改 `.metadata\metadata.json` 的 `version`，它是包名、tag 名与 CI 校验的唯一来源；
-- 正式版 `x.y.z`，预览版 `<同一版本号>betaN`（如 `2.1.28beta1`、`2.1.28beta2`）；
-  每个新版本号的第一个 tag 必须是 `vx.y.zbeta1`；
+- 正式版 `x.y.z`，预览版 `<同一版本号>-preview.N`（如 `2.1.28-preview.1`、
+  `2.1.28-preview.2`）；每个新版本号的第一个 tag 必须是 `vx.y.z-preview.1`；
 - 换版本号时同步四处，缺一处 CI 或玩家侧就会对不上：
   `.metadata\metadata.json`、`CHANGELOG.md` 顶部段落、`README.txt` 的「本说明对应版本」、
   `README.md` 版本线表格；
-- `README.txt` 的预览版写法：`本说明对应版本：v2.1.28beta1（2.1.28 的预览版）`；
+- `README.txt` 的预览版写法：`本说明对应版本：v2.1.28-preview.1（2.1.28 的预览版）`；
 - 预览版不得标成正式版、不得上传创意工坊；正式版发布后再把 `README.txt` 与版本线改成正式号。
 
 ### 发布预览版（每个新版本的第一步）
 
-1. 确认 `main` 上内容完整，`CHANGELOG.md` 顶部有 `## vx.y.zbeta1 · <一句话>` 段落，并带
-   `> **beta 预览**：本版为 x.y.z 的预览，……正式 x.y.z 另行发布。` 引言；
-2. 提交 `chore(release): x.y.zbeta1`；
-3. `git tag -a vx.y.zbeta1 -m "…"` → `git push origin main` → `git push origin vx.y.zbeta1`；
-4. CI 自动打包并发 **Pre-release**（标签含 `beta` / `alpha` / `rc` 时）；
+1. 确认 `main` 上内容完整，`CHANGELOG.md` 顶部有 `## vx.y.z-preview.N · <一句话>` 段落，并带
+   `> **预览**：本版为 x.y.z 的预览，……正式 x.y.z 另行发布。` 引言；
+2. 提交 `chore(release): x.y.z-preview.N`；
+3. `git tag -a vx.y.z-preview.N -m "…"` → `git push origin main` → `git push origin vx.y.z-preview.N`；
+4. CI 自动打包并发 **Pre-release**（标签含 `preview` / `beta` / `alpha` / `rc` 时）；
 5. 把 Release 链接交给测试者，**不动创意工坊**。
 
 ### 发布正式版
 
-正式版的前提是**同一版本号的 beta1 已存在且验证通过**：
+正式版的前提是**同一版本号的 preview.N 已存在且验证通过**：
 
-- CI 在打包前检查 `vx.y.zbeta1` 是否存在，不存在直接失败（硬门禁，绕不过）；
+- CI 在打包前检查 `vx.y.z-preview.*` 是否存在，不存在直接失败（硬门禁，绕不过）；
 - 正式 tag 仍须满足「tag 名 = `v` + metadata 版本」「`CHANGELOG.md` 有同 tag 段落」；
 - 正式版才上传创意工坊，且必须是 CI 或维护者本地产出的干净包
   （只含 `in_game\` / `main_menu\` / `.metadata\` / `README.txt`），不得把仓库根目录、
   `.git\`、`dev\`、`CHANGELOG.md`、`README.md` 一起传上去；
-- 发布后把 `README.txt` 与 `README.md` 的预览标注改成正式号，CHANGELOG 保留 beta 段落。
+- 发布后把 `README.txt` 与 `README.md` 的预览标注改成正式号，CHANGELOG 保留 preview 段落。
 
 ### 发版纪律
 
 - 协作者只改内容、开 PR；版本号与 tag 由主维护者确认后统一打，避免预览 / 正式错位。
 - **已发布的 tag 不移动、不重建**；`main` 只前进。
 - 误把预览内容发成正式版时，唯一允许的补救：**撤下该 Release（Delete release）并删除对应
-  tag**，把版本号改为 beta1、补预览标注后重发。此操作只限主维护者，且必须在发布后尽快做；
+  tag**，把版本号改为 x.y.z-preview.1（或对应的 preview.N）、补预览标注后重发。此操作只限
+  主维护者，且必须在发布后尽快做；
   删 tag 前先确认没有外部引用（安装说明、工坊公告等）。
 - 版本号、tag 名、CHANGELOG 标题、Release 标题四者必须一致；预览版不得出现「正式版」字样。
-- 带 `beta` / `alpha` / `rc` 的标签自动发成 **Pre-release**，不会顶掉最新正式版。
+- 带 `preview` / `beta` / `alpha` / `rc` 的标签自动发成 **Pre-release**，不会顶掉最新正式版。
 - **创意工坊只上传最新正式版**；预览版只在 Releases 里发 Pre-release，不上工坊，
   也不建议用它跑长期存档。
 - **该段落玩家会原样读到**：只写玩法、数值与已知限制；脚本键名、文件路径、日志行数、
@@ -154,10 +155,10 @@ fork**（这条 force 只作用于你的 fork，安全）。
 ### 发版检查表
 
 - [ ] `metadata.json` 的 `version` 与准备打的 tag 一致（`v` + 版本号）
-- [ ] 新版本号已有 `vx.y.zbeta1`，且 beta1 已验证（正式版）
+- [ ] 新版本号已有 `vx.y.z-preview.N`，且预览已验证（正式版）
 - [ ] `CHANGELOG.md` 顶部有同 tag 段落，无脚本键名 / 文件路径 / 日志行数
 - [ ] `README.txt`、`README.md` 的版本标注与预览 / 正式身份一致
-- [ ] 提交信息 `chore(release): x.y.z[betaN]`
+- [ ] 提交信息 `chore(release): x.y.z` 或 `x.y.z-preview.N`
 - [ ] `git status --short` 干净，未夹带未完成改动
 
 ## 维护者本机同步
