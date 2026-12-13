@@ -16,7 +16,7 @@ aosong_declare_GSA_subject = {
 		scripted_geography:aosong_ny_GSA_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -53,7 +53,7 @@ aosong_declare_GSB_subject = {
 		scripted_geography:aosong_ny_GSB_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -90,7 +90,7 @@ aosong_declare_GSC_subject = {
 		scripted_geography:aosong_ny_GSC_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -127,7 +127,7 @@ aosong_declare_GSD_subject = {
 		scripted_geography:aosong_ny_GSD_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -164,7 +164,7 @@ aosong_declare_GSE_subject = {
 		scripted_geography:aosong_ny_GSE_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -201,7 +201,7 @@ aosong_declare_GSF_subject = {
 		scripted_geography:aosong_ny_GSF_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -238,7 +238,7 @@ aosong_declare_GSH_subject = {
 		scripted_geography:aosong_ny_GSH_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -275,7 +275,7 @@ aosong_declare_GSI_subject = {
 		scripted_geography:aosong_ny_GSI_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -312,7 +312,7 @@ aosong_declare_GSJ_subject = {
 		scripted_geography:aosong_ny_GSJ_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -349,7 +349,7 @@ aosong_declare_GSK_subject = {
 		scripted_geography:aosong_ny_GSK_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -386,7 +386,7 @@ aosong_declare_GSL_subject = {
 		scripted_geography:aosong_ny_GSL_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -423,7 +423,7 @@ aosong_declare_GSM_subject = {
 		scripted_geography:aosong_ny_GSM_geography = {
 			any_location_in_scripted_geography = {
 				percent >= 0.3
-				owner = root
+				owner ?= root
 			}
 		}
 	}
