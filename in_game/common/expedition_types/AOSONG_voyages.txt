@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# 澳宋 · 远洋探路五条（2026-12-13）
+# 澳宋 · 远洋探路六条（2026-12-13；第六条「泰西远航」为和平访问线）
 #
 # 南渡之后所辖者澳洲一隅、所知者中华与南洋。太平洋诸岛、南美西岸、印度洋、
 # 东非、新西兰，皆须遣使自行探明 —— 每至一地即 discover_location，
@@ -335,5 +335,517 @@ aosong_voyage_east_africa = {
 	on_end = {
 		trigger_event_non_silently = aosong_voyage.31
 		add_prestige = prestige_mild_bonus
+	}
+}
+
+# 泰西远航（第 6 条）：自南洋西行，绕好望角，穿直布罗陀，访泰西诸国。
+# 一次性；前置 = 东非线（桌湾巨舰）+ 远洋科技 + 文教改革；明细见设计文档 §3.2 / §3.3。
+aosong_voyage_taixi = {
+	unique = yes
+	repeatable = no
+	returns_home = yes
+	travel_speed = 1.2
+	origin = closest_non_rural_port
+	travel_mode = sea
+	category = exploration
+	show_start_message = no
+	show_end_message = no
+	waypoints = {
+		malacca
+		kozhikode
+		mogadishu
+		mombasa
+		zanzibar
+		table_bay
+		luanda
+		sao_tome
+		sevilla
+		lisbon
+		bordeaux
+		london
+		rome
+	}
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_east_africa_done
+		has_variable = aosong_renaissance_completed
+		has_advance = aosong_yuanhang_advance
+	}
+	can_start = {
+		at_war = no
+		gold >= 150
+		has_non_rural_port = yes
+		NOT = { has_cooldown = aosong_voyage_taixi_cooldown }
+	}
+	leader = { is_explorer = yes  is_adult = yes  is_alive = yes  is_ruler = no  is_expedition_leader = no }
+	on_start = {
+		add_cooldown = { type = aosong_voyage_taixi_cooldown  years = 5 }
+		# 一 · 越令：海图尽处（起航即叙）
+		trigger_event_non_silently = aosong_voyage.32
+	}
+	on_arrive_to_new_location = {
+		scope:location = { discover_location = root }
+	}
+
+	# 抵站一叙，按地点取对应事件；返程不重复
+	on_arrive_to_waypoint = {
+		if = {
+			limit = {
+				NOT = { scope:expedition = { expedition_is_returning = yes } }
+			}
+			# 一 · 越令：层期引水（摩加迪沙 / 蒙巴萨）
+			if = {
+				limit = { OR = { scope:location = location:mogadishu  scope:location = location:mombasa } }
+				trigger_event_non_silently = aosong_voyage.33
+			}
+			# 一 · 越令：风暴角（桑给巴尔 / 桌湾）→ 九旬后 .35 越令之议
+			else_if = {
+				limit = { OR = { scope:location = location:zanzibar  scope:location = location:table_bay } }
+				trigger_event_non_silently = aosong_voyage.34
+			}
+			# 二 · 初抵泰西：塞维利亚 → 卅日后 .37 番王之礼
+			else_if = {
+				limit = { scope:location = location:sevilla }
+				trigger_event_non_silently = aosong_voyage.36
+			}
+			# 二 · 初抵泰西：里斯本
+			else_if = {
+				limit = { scope:location = location:lisbon }
+				trigger_event_non_silently = aosong_voyage.38
+			}
+			# 二 · 初抵泰西：波尔多 → 卅日后 .40 泰西图志
+			else_if = {
+				limit = { scope:location = location:bordeaux }
+				trigger_event_non_silently = aosong_voyage.39
+			}
+			# 三 · 诸国通好：伦敦（抉择四）→ 卅日后 .42 商贾之约
+			else_if = {
+				limit = { scope:location = location:london }
+				trigger_event_non_silently = aosong_voyage.41
+			}
+			# 三 · 诸国通好：罗马 → 卅日后 .44 教廷接见 → .45 西儒东来
+			else_if = {
+				limit = { scope:location = location:rome }
+				trigger_event_non_silently = aosong_voyage.43
+			}
+		}
+	}
+	on_end = {
+		aosong_taixi_insight_effect = yes
+		# 泰西既至：欧洲从此知道远东有个大宋（设计 §16.3；1470 年极西人上书的前提）
+		set_variable = { name = aosong_known_in_europe value = yes }
+		# 五 · 归航：宝船归朝
+		trigger_event_non_silently = aosong_voyage.52
+	}
+	on_fail = {
+		# 失败不入结算：队长身亡由引擎自动换将，玩家可再发一次
+	}
+}
+
+# ============================================================================
+# 环球远征（第七条）：大宋自建环球线，东向航行 ——
+# 南洋 → 太平洋 → 美洲西岸 → 南端海峡 → 大西洋 → 好望角 → 印度洋 → 香料群岛 → 归国。
+#
+# 复制原版 circumnavigation_expedition 改造（13 航点、四项仪表、月度事件、
+# 首次环球修正），方向与原版相反：泰西线向西、本线向东，两条合起来才是绕地一周。
+# 航点全为海区（travel_mode = sea 下陆地非港口点会寻路失败）；不写 returns_home，
+# 依原版做法以「最后航点即归航」，末站近大宋海区收尾。
+#
+# 前置：新大陆情报 + 泰西线已完成 + 远洋科技；不指定队长（郑和 / 哥伦布 /
+# 麦哲伦 / 自选探险家皆可）。明细见设计文档 §16.5。
+# 事件 .61~.70 由事件批次负责，本文件只接线。
+# ============================================================================
+aosong_voyage_global = {
+	unique = yes
+	repeatable = no
+	travel_speed = 1.0
+	origin = closest_non_rural_port
+	travel_mode = sea
+	category = exploration
+	show_start_message = no
+	show_end_message = no
+
+	# 13 站航序（东向）：南洋启航 → 太平洋 → 美洲东岸 → 南端海峡 → 大西洋
+	# → 好望角 → 印度洋 → 香料群岛 → 近大宋海区归航。全为海区。
+	#   samar_sea 菲律宾以东 · pago_bay 关岛 · caroline_coast 加罗林
+	#   puka_puka_coast 土阿莫土 · colcolo_bay 南端海峡 · lomas_bay 南美东岸
+	#   la_plata_river_mouth 拉普拉塔河口 · frio_cape / pititinga_coast 巴西
+	#   good_hope_cape 好望角 · indian_ocean2 印度洋 · dadinga_bay 香料群岛
+	#   sulu_sea 近大宋海区（归航收尾）
+	waypoints = {
+		samar_sea
+		pago_bay
+		caroline_coast
+		puka_puka_coast
+		colcolo_bay
+		lomas_bay
+		la_plata_river_mouth
+		frio_cape
+		pititinga_coast
+		good_hope_cape
+		indian_ocean2
+		dadinga_bay
+		sulu_sea
+	}
+
+	# 四项仪表照抄原版 circumnavigation_expedition：变量名与 monthly_change 一致，
+	# 月度事件沿用原版 id（见 on_monthly），因此不可改名。
+	variables = {
+		provisions = {
+			display = piechart
+			icon = "gfx/interface/icons/unit_view/food.dds"
+			start = 100
+			min = 0
+			max = 100
+			change_format = "VARIABLE_CHANGE_FORMAT"
+			monthly_change = {
+				subtract = {
+					desc = "EXPEDITION_PROVISIONS_TRAVEL_DRAIN"
+					value = 0
+					if = {
+						limit = {
+							expedition_is_traveling = yes
+						}
+						add = 3
+					}
+				}
+			}
+		}
+		morale = {
+			display = piechart
+			icon = "gfx/interface/icons/flat_icons/navy_morale.dds"
+			start = 100
+			min = 0
+			max = 100
+			change_format = "VARIABLE_CHANGE_FORMAT"
+			monthly_change = {
+				subtract = {
+					desc = "EXPEDITION_MORALE_LOW_PROVISIONS"
+					value = 0
+					if = {
+						limit = {
+							expedition_is_traveling = yes
+							var:provisions < 50
+						}
+						add = 5
+					}
+				}
+			}
+		}
+		num_ships = {
+			display = fraction
+			icon = "gfx/interface/icons/control_groups/navy.dds"
+			start = 5
+			min = 0
+			max = 5
+		}
+		cargo = {
+			icon = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds"
+			start = 0
+			min = 0
+		}
+	}
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_new_world_known
+		has_variable = aosong_taixi_done
+		has_advance = aosong_yuanhang_advance
+	}
+
+	can_start = {
+		at_war = no
+		gold >= 200
+		has_non_rural_port = yes
+	}
+
+	# 环球线不锁定队长：郑和、哥伦布、麦哲伦或自选探险家皆可
+	leader = { is_explorer = yes  is_adult = yes  is_alive = yes  is_ruler = no  is_expedition_leader = no }
+
+	on_start = {
+		scope:expedition = {
+			# 队长离舰：与船队分开行动（原版同款）
+			if = {
+				limit = { exists = expedition_leader }
+				remove_commander = expedition_leader
+			}
+			# 原版在此设 circ_survival：到站事件的货物倍率要用它（原版 .21.b 直接乘）
+			set_variable = { name = circ_survival value = 1 }
+			# 东向起航：出发即入太平洋。原版方向相反（colcolo_bay 设、pago_bay 清），
+			# 本线改为开局设、到南端海峡时清（见 on_arrive_to_waypoint）。
+			set_variable = { name = circ_in_pacific value = 1 }
+		}
+		# 一 · 起航（事件批次负责 .61）
+		trigger_event_non_silently = aosong_voyage.61
+	}
+
+	# 月度事件：照抄原版逻辑与事件 id，只把作用域与变量对齐本类型
+	on_monthly = {
+		if = {
+			limit = { exists = scope:expedition }
+			if = {
+				limit = { scope:expedition = { var:num_ships <= 0 } }
+				fail_expedition = scope:expedition
+			}
+		}
+		scope:expedition = {
+			remove_variable = circ_monthly_event_claimed
+		}
+		# 哗变（士气低落）
+		if = {
+			limit = {
+				scope:expedition = {
+					expedition_is_traveling = yes
+					var:morale < 50
+					NOT = { has_variable = circ_mutiny_cooldown }
+				}
+			}
+			random = {
+				chance = {
+					value = 50
+					subtract = scope:expedition.var:morale
+					min = 1
+				}
+				scope:expedition = { set_variable = circ_monthly_event_claimed }
+				trigger_event_non_silently = circumnavigation_expedition_events.18
+			}
+		}
+		# 坏血病（补给不足）
+		if = {
+			limit = {
+				scope:expedition = {
+					expedition_is_traveling = yes
+					var:provisions < 55
+					NOT = { has_variable = circ_monthly_event_claimed }
+					NOT = { has_variable = circ_scurvy_done }
+				}
+			}
+			random = {
+				chance = {
+					value = 55
+					subtract = scope:expedition.var:provisions
+					min = 2
+				}
+				scope:expedition = { set_variable = circ_monthly_event_claimed }
+				trigger_event_non_silently = circumnavigation_expedition_events.21
+			}
+		}
+		# 风暴 / 蛀虫 / 无风 / 太平洋鱼群 / 补给变质 / 沿岸补给
+		if = {
+			limit = {
+				scope:expedition = {
+					expedition_is_traveling = yes
+					NOT = { has_variable = circ_monthly_event_claimed }
+				}
+			}
+			random_list = {
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = circ_tempest_done } } }
+					trigger_event_non_silently = circumnavigation_expedition_events.22
+				}
+				1 = {
+					trigger = {
+						scope:expedition = { NOT = { has_variable = circ_worm_done } }
+						scope:location = { climate = tropical }
+					}
+					trigger_event_non_silently = circumnavigation_expedition_events.23
+				}
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = circ_becalmed_done } } }
+					trigger_event_non_silently = circumnavigation_expedition_events.24
+				}
+				1 = {
+					trigger = {
+						scope:expedition = {
+							has_variable = circ_in_pacific
+							NOT = { has_variable = fish_shoal_done }
+						}
+					}
+					trigger_event_non_silently = pacific_crossing_events.12
+				}
+				1 = {
+					trigger = { scope:expedition = { NOT = { has_variable = spoiled_stores_done } } }
+					trigger_event_non_silently = pacific_crossing_events.13
+				}
+				1 = {
+					trigger = {
+						scope:expedition = {
+							var:provisions < 50
+							NOT = { has_variable = circ_resupply_cooldown }
+							NOT = { has_variable = circ_in_pacific }
+						}
+						scope:location = {
+							any_neighbor_location = { is_land = yes }
+						}
+					}
+					if = {
+						limit = {
+							scope:location = {
+								any_neighbor_location = {
+									is_land = yes
+									exists = owner
+									owner = { NOT = { is_enemy_of = root } }
+								}
+							}
+						}
+						trigger_event_non_silently = circumnavigation_expedition_events.28
+					}
+					else_if = {
+						limit = {
+							scope:location = {
+								any_neighbor_location = {
+									is_land = yes
+									has_owner = no
+								}
+							}
+						}
+						trigger_event_non_silently = circumnavigation_expedition_events.27
+					}
+				}
+				6 = {}
+			}
+		}
+	}
+
+	# 逐站揭图（原版同款）
+	on_arrive_to_new_location = {
+		scope:location = { discover_location = root }
+	}
+
+	# 到站只分派事件（不 stall、不暂停）；唯一的状态改动是南端海峡出太平洋
+	on_arrive_to_waypoint = {
+		# 一 · 南洋启航：萨马海（菲律宾以东）
+		if = {
+			limit = { scope:location = location:samar_sea }
+			trigger_event_non_silently = aosong_voyage.62
+		}
+		# 二 · 太平洋：关岛
+		else_if = {
+			limit = { scope:location = location:pago_bay }
+			trigger_event_non_silently = aosong_voyage.63
+		}
+		# 三 · 太平洋：土阿莫土
+		else_if = {
+			limit = { scope:location = location:puka_puka_coast }
+			trigger_event_non_silently = aosong_voyage.64
+		}
+		# 四 · 美洲西岸：洛马斯湾
+		else_if = {
+			limit = { scope:location = location:lomas_bay }
+			trigger_event_non_silently = aosong_voyage.65
+		}
+		# 五 · 拉普拉塔河口（已入大西洋）
+		else_if = {
+			limit = { scope:location = location:la_plata_river_mouth }
+			trigger_event_non_silently = aosong_voyage.66
+		}
+		# 六 · 好望角
+		else_if = {
+			limit = { scope:location = location:good_hope_cape }
+			trigger_event_non_silently = aosong_voyage.67
+		}
+		# 七 · 香料群岛（苏拉威西）
+		else_if = {
+			limit = { scope:location = location:dadinga_bay }
+			trigger_event_non_silently = aosong_voyage.68
+		}
+		# 南端海峡：出太平洋。清掉原版「在太平洋」标记，此后沿岸补给事件
+		# （circumnavigation_expedition_events.27/28）才会生效。
+		if = {
+			limit = { scope:location = location:colcolo_bay }
+			scope:expedition = { remove_variable = circ_in_pacific }
+		}
+	}
+
+	# 成功归国：首次环球修正 + 尾声事件 + 货物结算 + 清理仪表
+	on_end = {
+		# 首次环球：修正只发一次。完成变量 aosong_global_voyage_done 由事件 .69
+		# 的首选支落定（.69 同时给威望 / 正统性），本钩子只读、不写：
+		# 事件在 on_end 之后才结算，若在此先写变量，.69 的「首次」分支会判假，
+		# 首次环球的威望 / 正统性将永远拿不到。
+		if = {
+			limit = { NOT = { has_variable = aosong_global_voyage_done } }
+			add_country_modifier = {
+				modifier = aosong_first_circumnavigation
+				days = 10950
+			}
+		}
+		# 尾声（事件批次负责 .69）
+		trigger_event_non_silently = aosong_voyage.69
+		# 货物结算：照抄原版 —— 丁香按首都市场价折金，并计入首都市场供给
+		if = {
+			limit = {
+				scope:expedition = {
+					has_variable = cargo
+					var:cargo > 0
+				}
+			}
+			add_gold = {
+				value = scope:expedition.var:cargo
+				multiply = "capital.market.market_price(goods:cloves)"
+			}
+			capital.market = {
+				add_goods_supply = {
+					amount = scope:expedition.var:cargo
+					goods = goods:cloves
+				}
+			}
+		}
+		# 清理本轮全部仪表与原版 circ_* 标记
+		scope:expedition = {
+			remove_variable = circ_survival
+			remove_variable = provisions
+			remove_variable = cargo
+			remove_variable = morale
+			remove_variable = num_ships
+			remove_variable = circ_mutiny_cooldown
+			remove_variable = departure_port
+			remove_variable = circ_scurvy_done
+			remove_variable = circ_tempest_done
+			remove_variable = circ_worm_done
+			remove_variable = circ_becalmed_done
+			remove_variable = circ_resupply_cooldown
+			remove_variable = circ_in_pacific
+		}
+	}
+
+	on_fail = {
+		# 失败分支（事件批次负责 .70）
+		trigger_event_non_silently = aosong_voyage.70
+		scope:expedition = {
+			remove_variable = circ_survival
+			remove_variable = provisions
+			remove_variable = cargo
+			remove_variable = morale
+			remove_variable = num_ships
+			remove_variable = circ_mutiny_cooldown
+			remove_variable = departure_port
+			remove_variable = circ_scurvy_done
+			remove_variable = circ_tempest_done
+			remove_variable = circ_worm_done
+			remove_variable = circ_becalmed_done
+			remove_variable = circ_resupply_cooldown
+			remove_variable = circ_in_pacific
+		}
+	}
+
+	ai_chance_to_check = {
+		value = define:NAI|EXPEDITION_DEFAULT_CHANCE_TO_CHECK
+		if = {
+			limit = { any_character = { has_trait = navigator } }
+			multiply = 2
+		}
+	}
+
+	utility = {
+		value = 20
+	}
+
+	leader_utility = {
+		value = 1
+		if = {
+			limit = { has_trait = navigator }
+			add = 5
+		}
 	}
 }

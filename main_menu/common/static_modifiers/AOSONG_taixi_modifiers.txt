@@ -1,0 +1,60 @@
+﻿# ============================================================================
+# 澳宋 · 泰西远航「东方热」国家修正（2026-12-13）
+#
+# 施加对象：被访问的欧洲国家（每国只施一次，25 年后移除）。
+# 数值见设计文档 §18.2：茶叶按到站时代补差，把需求拉到专制时代（+50%）水平；
+# 精纺品 +15%、香料类各 +25%。修正键均取自原版 modifier_type_definitions。
+# 本轮只落数据，事件接线在后续批次。
+# ============================================================================
+
+# 茶叶（发现时代，原版 -10% → 补 +60%，净值 +50%）
+aosong_tea_heat_a3 = {
+	game_data = {
+		category = country
+	}
+	global_tea_pop_demand = 0.60
+}
+
+# 茶叶（宗教改革，原版 0 → 补 +50%，净值 +50%）
+aosong_tea_heat_a4 = {
+	game_data = {
+		category = country
+	}
+	global_tea_pop_demand = 0.50
+}
+
+# 精纺品（细布 / 紫布）
+aosong_finecloth_heat = {
+	game_data = {
+		category = country
+	}
+	global_fine_cloth_pop_demand = 0.15
+}
+
+# 香料（胡椒 / 丁香 / 藏红花）
+aosong_spice_heat = {
+	game_data = {
+		category = country
+	}
+	global_pepper_pop_demand = 0.25
+	global_cloves_pop_demand = 0.25
+	global_saffron_pop_demand = 0.25
+}
+
+# ============================================================================
+# 首次环球（2026-12-13，环球远征 aosong_voyage_global 的 on_end 奖励）
+#
+# 数值照抄原版 first_circumnavigation（main_menu\common\static_modifiers\country.txt）：
+# 衰减型、探索准备时间 −50%、探索维护效率 +25%、售价效率取原版小档。
+# 由国家变量 aosong_global_voyage_done 判定是否首次，全图只发一次。
+# ============================================================================
+aosong_first_circumnavigation = {
+	game_data = {
+		category = country
+		decaying = yes
+	}
+
+	exploration_preparation_time_modifier = -0.5
+	exploration_maintenance_efficiency = 0.25
+	selling_efficiency = small_selling_efficiency_bonus
+}

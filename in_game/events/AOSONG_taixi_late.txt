@@ -1,0 +1,457 @@
+﻿# ============================================================================
+# 澳宋 · 泰西远航（批次 2 · 后半）事件 .46~.60（2026-12-13）
+#
+# 与 AOSONG_taixi.txt（E1，.32~.45）共用命名空间 aosong_voyage。
+# 本文件只负责：
+#   第四幕延迟链  .46 东方热起（抉择五）→ .47 波尔多瓷茶 → .48 伦敦市舶
+#                 → .49 塞维利亚白银 → .50 罗马讲学 → .51 唯贤东渐（每步 60 天）
+#   第五幕归朝    .52 宝船归朝（远征 on_end 触发）→ .53 朝议越令 → .54 西儒入朝
+#                 → .55 天命远人 → .56 泰西余波（每步 60 天）
+#   航海家线      .58 泉州蕃商献海图（1437 后脉冲）/ .59 朝廷遣使下西洋（三门槛脉冲）
+#                 / .60 极西人上书（1470 后哥伦布、1510 后麦哲伦，脉冲）
+#
+# 接线说明（不在本文件内）：
+#   · .46 由 E1 的 .45（西儒东来）末尾排入；
+#   · .52 由 expedition_types\AOSONG_voyages.txt 的 aosong_voyage_taixi.on_end 触发；
+#   · .58 / .59 / .60 由 on_action\AOSONG_taixi_pulses.txt（E3）按月脉冲派发，
+#     本文件各事件自带同一套 trigger 闸门，重复派发也不会二次触发。
+#
+# 数值口径：一次性数值走即时效果（add_prestige / add_legitimacy /
+#   add_political_influence / change_gold_effect），长期修正一律引用 E3 在
+#   main_menu\common\static_modifiers\AOSONG_taixi_modifiers.txt 定义的真实修正键。
+#   不写 has_country_flag（引擎无此触发器）；outcome 只用 positive / neutral / negative 三值。
+# ============================================================================
+
+namespace = aosong_voyage
+
+# ---------------------------------------------------------------------------
+# 第四幕 · 东方热起（抉择五）
+# 推广方式三选一：官营（行政费）/ 许民商（正统性 −）/ 只赠不卖（无即时）。
+# aosong_tx_heat_policy：1 = 官营，2 = 许民商，3 = 只赠。
+# 东方热在被访国的实际施加在到站事件的即时效果里（E1），这里只落叙事与政策变量。
+# ---------------------------------------------------------------------------
+aosong_voyage.46 = {
+	type = country_event
+	title = aosong_voyage.46.title
+	desc = aosong_voyage.46.desc
+	outcome = neutral
+
+	option = {
+		name = aosong_voyage.46.a
+		# 官营市舶：设司置吏，一次行政费（政治影响力 −5，原版 political_influence_mild_penalty）
+		add_political_influence = political_influence_mild_penalty
+		set_variable = { name = aosong_tx_heat_policy value = 1 }
+	}
+
+	option = {
+		name = aosong_voyage.46.b
+		# 许民商出海：法禁松弛，正统性 −5（原版 legitimacy_weak_penalty）
+		add_legitimacy = legitimacy_weak_penalty
+		set_variable = { name = aosong_tx_heat_policy value = 2 }
+	}
+
+	option = {
+		name = aosong_voyage.46.c
+		# 只赠不卖：无即时效果
+		set_variable = { name = aosong_tx_heat_policy value = 3 }
+	}
+
+	after = {
+		trigger_event_non_silently = {
+			id = aosong_voyage.47
+			days = 60
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 第四幕 · 波尔多瓷茶
+# ---------------------------------------------------------------------------
+aosong_voyage.47 = {
+	type = country_event
+	title = aosong_voyage.47.title
+	desc = aosong_voyage.47.desc
+	outcome = positive
+
+	option = {
+		name = aosong_voyage.47.a
+		change_gold_effect = { scale = -1 }
+	}
+
+	option = {
+		name = aosong_voyage.47.b
+		add_prestige = prestige_weak_bonus
+	}
+
+	after = {
+		trigger_event_non_silently = {
+			id = aosong_voyage.48
+			days = 60
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 第四幕 · 伦敦市舶
+# ---------------------------------------------------------------------------
+aosong_voyage.48 = {
+	type = country_event
+	title = aosong_voyage.48.title
+	desc = aosong_voyage.48.desc
+	outcome = positive
+
+	option = {
+		name = aosong_voyage.48.a
+		change_gold_effect = { scale = 1 }
+	}
+
+	option = {
+		name = aosong_voyage.48.b
+		add_prestige = prestige_weak_bonus
+	}
+
+	after = {
+		trigger_event_non_silently = {
+			id = aosong_voyage.49
+			days = 60
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 第四幕 · 塞维利亚白银
+# ---------------------------------------------------------------------------
+aosong_voyage.49 = {
+	type = country_event
+	title = aosong_voyage.49.title
+	desc = aosong_voyage.49.desc
+	outcome = positive
+
+	option = {
+		name = aosong_voyage.49.a
+		change_gold_effect = { scale = 2 }
+	}
+
+	option = {
+		name = aosong_voyage.49.b
+		add_prestige = prestige_weak_bonus
+	}
+
+	after = {
+		trigger_event_non_silently = {
+			id = aosong_voyage.50
+			days = 60
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 第四幕 · 罗马讲学
+# 调和走作者既有封装（先判该国有 allow_harmony，防玩家改宗后失效）。
+# ---------------------------------------------------------------------------
+aosong_voyage.50 = {
+	type = country_event
+	title = aosong_voyage.50.title
+	desc = aosong_voyage.50.desc
+	outcome = positive
+
+	option = {
+		name = aosong_voyage.50.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.50.b
+		aosong_harmony_mild_equilibrium = yes
+	}
+
+	after = {
+		trigger_event_non_silently = {
+			id = aosong_voyage.51
+			days = 60
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 第四幕 · 唯贤东渐（单向）
+# 「给大宋小修正」落在任人唯贤思潮上：首都该思潮未满 100 才 +5 进度
+# （唯贤的传播本来就是「给地点加思潮进度」，见设计 §18 与 on_action\AOSONG_taixi_institutions.txt）。
+# ---------------------------------------------------------------------------
+aosong_voyage.51 = {
+	type = country_event
+	title = aosong_voyage.51.title
+	desc = aosong_voyage.51.desc
+	outcome = positive
+
+	option = {
+		name = aosong_voyage.51.a
+		if = {
+			limit = { exists = capital }
+			capital ?= {
+				if = {
+					limit = { institution_progress:meritocracy < 100 }
+					change_institution_progress = { type = institution:meritocracy value = 5 }
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 第五幕 · 宝船归朝（远征 on_end 触发，单向）
+# 威望 +10（prestige_mild_bonus）/ 正统性 +5（legitimacy_weak_bonus），按契约写在事件侧。
+# 【与 E3 的重复点，待 lead 定夺】
+#   E3 在 expedition_types\AOSONG_voyages.txt 的泰西 on_end 里已写 add_prestige =
+#   prestige_mild_bonus（沿用作者五条线的 on_end 惯例）并设了 aosong_known_in_europe；
+#   本事件再给一次威望后，归朝合计 +20（设计 §18.1 的口径是 +10）。
+#   若以设计口径为准，删掉 on_end 那条 add_prestige 即可；此处保留事件侧奖励是为了
+#   与契约表（.52 = 威望 +10 / 正统性 +5）逐条对齐。
+#   aosong_known_in_europe（.60 的前提）由 E3 的 on_end 在触发本事件前写入，本事件不重复写。
+# ---------------------------------------------------------------------------
+aosong_voyage.52 = {
+	type = country_event
+	title = aosong_voyage.52.title
+	desc = aosong_voyage.52.desc
+	outcome = positive
+
+	option = {
+		name = aosong_voyage.52.a
+		add_prestige = prestige_mild_bonus
+		add_legitimacy = legitimacy_weak_bonus
+		trigger_event_non_silently = {
+			id = aosong_voyage.53
+			days = 60
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 第五幕 · 朝议越令（叙功 / 追责 / 不置）
+# ---------------------------------------------------------------------------
+aosong_voyage.53 = {
+	type = country_event
+	title = aosong_voyage.53.title
+	desc = aosong_voyage.53.desc
+	outcome = neutral
+
+	option = {
+		name = aosong_voyage.53.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	option = {
+		name = aosong_voyage.53.b
+		add_legitimacy = legitimacy_weak_penalty
+	}
+
+	option = {
+		name = aosong_voyage.53.c
+	}
+
+	after = {
+		trigger_event_non_silently = {
+			id = aosong_voyage.54
+			days = 60
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 第五幕 · 西儒入朝（两条互斥路线：西学馆 / 三教并讲）
+# ---------------------------------------------------------------------------
+aosong_voyage.54 = {
+	type = country_event
+	title = aosong_voyage.54.title
+	desc = aosong_voyage.54.desc
+	outcome = positive
+
+	option = {
+		name = aosong_voyage.54.a
+		add_country_modifier = {
+			modifier = aosong_xixue_guan
+			years = 25
+		}
+	}
+
+	option = {
+		name = aosong_voyage.54.b
+		add_country_modifier = {
+			modifier = aosong_sanjiao_bingjiang
+			years = 25
+		}
+	}
+
+	after = {
+		trigger_event_non_silently = {
+			id = aosong_voyage.55
+			days = 60
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 第五幕 · 天命远人（单向，威望）
+# ---------------------------------------------------------------------------
+aosong_voyage.55 = {
+	type = country_event
+	title = aosong_voyage.55.title
+	desc = aosong_voyage.55.desc
+	outcome = positive
+
+	option = {
+		name = aosong_voyage.55.a
+		add_prestige = prestige_weak_bonus
+	}
+
+	after = {
+		trigger_event_non_silently = {
+			id = aosong_voyage.56
+			days = 60
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 第五幕 · 泰西余波（单向）
+# 永久小修正：东方热长期版（茶叶 / 瓷器 / 精纺品各 +5% 全国需求），由 E3 定义。
+# ---------------------------------------------------------------------------
+aosong_voyage.56 = {
+	type = country_event
+	title = aosong_voyage.56.title
+	desc = aosong_voyage.56.desc
+	outcome = positive
+
+	option = {
+		name = aosong_voyage.56.a
+		add_country_modifier = { modifier = aosong_dongfangre_long }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 航海家 · 泉州蕃商献海图（1437 年后由脉冲派发；两分支都写防重复变量）
+# 授水师都督 → E3 的 aosong_zhenghe_join_effect（造大宋版郑和、入朝、设
+#   aosong_zheng_he_in_court）；只录其图 → 不入朝，厚赐一笔金币。
+# aosong_zhenghe_done：无论哪支都设，防重复派发。
+# ---------------------------------------------------------------------------
+aosong_voyage.58 = {
+	type = country_event
+	title = aosong_voyage.58.title
+	desc = aosong_voyage.58.desc
+	outcome = neutral
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_year >= 1437
+		NOT = { has_variable = aosong_zhenghe_done }
+	}
+
+	option = {
+		name = aosong_voyage.58.a
+		aosong_zhenghe_join_effect = yes
+		set_variable = { name = aosong_zhenghe_done value = yes }
+	}
+
+	option = {
+		name = aosong_voyage.58.b
+		# 只录其图：不入朝，一次厚赐（金币）
+		change_gold_effect = { scale = 2 }
+		set_variable = { name = aosong_zhenghe_done value = yes }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 航海家 · 朝廷遣使下西洋（三门槛全满足时脉冲派发一次，单向）
+# 门槛与泰西远征 potential 完全一致：东非线 + 远洋科技（aosong_yuanhang_advance）
+#   + 文教改革（aosong_renaissance_completed）。
+# 两版文案：郑和在朝（aosong_zheng_he_in_court）→「遣郑和下西洋」；
+#   否则 →「议遣使西洋」，不提郑和。标题与正文都用 first_valid + triggered_desc。
+# 给 5 年小修正 aosong_tx_summon_boost（探索准备时间 −15%，E3 定义），
+#   并设 aosong_taixi_summoned 防重复。
+# ---------------------------------------------------------------------------
+aosong_voyage.59 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = aosong_zheng_he_in_court }
+				desc = aosong_voyage.59.title.zhenghe
+			}
+			triggered_desc = {
+				desc = aosong_voyage.59.title.envoy
+			}
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = aosong_zheng_he_in_court }
+				desc = aosong_voyage.59.desc.zhenghe
+			}
+			triggered_desc = {
+				desc = aosong_voyage.59.desc.envoy
+			}
+		}
+	}
+	outcome = positive
+
+	trigger = {
+		has_or_had_tag = GSG
+		has_variable = aosong_east_africa_done
+		has_variable = aosong_renaissance_completed
+		has_advance = aosong_yuanhang_advance
+		NOT = { has_variable = aosong_taixi_summoned }
+	}
+
+	option = {
+		name = aosong_voyage.59.a
+		add_country_modifier = {
+			modifier = aosong_tx_summon_boost
+			years = 5
+		}
+		set_variable = { name = aosong_taixi_summoned value = yes }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 航海家 · 极西人上书（1470 后哥伦布、1510 后麦哲伦；单向事件，两选项）
+# 前置：大宋已到过欧洲（aosong_known_in_europe，由 E3 的泰西 on_end 写）。
+# desc 用 current_year 分支：1510 起换麦哲伦版，否则哥伦布版。
+# 两支都给情报（aosong_new_world_known，解锁环球线）；资助另扣一笔金币，
+#   婉拒另掉一点威望（对齐原版「拒绝掉威望」的口径）。
+# ---------------------------------------------------------------------------
+aosong_voyage.60 = {
+	type = country_event
+	title = aosong_voyage.60.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { current_year >= 1510 }
+				desc = aosong_voyage.60.desc.magellan
+			}
+			triggered_desc = {
+				desc = aosong_voyage.60.desc.columbus
+			}
+		}
+	}
+	outcome = neutral
+
+	trigger = {
+		has_or_had_tag = GSG
+		has_variable = aosong_known_in_europe
+		current_year >= 1470
+		NOT = { has_variable = aosong_new_world_known }
+	}
+
+	option = {
+		name = aosong_voyage.60.a
+		change_gold_effect = { scale = -3 }
+		set_variable = { name = aosong_new_world_known value = yes }
+	}
+
+	option = {
+		name = aosong_voyage.60.b
+		add_prestige = prestige_weak_penalty
+		set_variable = { name = aosong_new_world_known value = yes }
+	}
+}

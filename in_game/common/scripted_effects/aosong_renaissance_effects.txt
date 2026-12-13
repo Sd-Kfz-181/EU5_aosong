@@ -1,9 +1,11 @@
 ﻿###############################################################
 # 大宋「东方文艺复兴」· 脚本效果
 #
-# 两个效果：
+# 四个效果：
 #   aosong_renaissance_finish_effect   告成结算（顺序见下，不可调换）
-#   aosong_renaissance_seed_effect     永久种子：已发源思潮在首都缓慢增长
+#   aosong_taixi_insight_effect        泰西探索完成：首都一次拿到发现时代三门
+#   aosong_renaissance_update_progress 面板进度 0~6（灾难面板直接读）
+#   aosong_renaissance_abandon_effect  灾难收场作废（清进度）
 #
 # 【告成顺序铁律】
 #   ① 先给思潮（首都三门各 +100）—— 首都还在才给
@@ -13,10 +15,6 @@
 #      started/pending/deferred/unfinished 已废弃，不再写入）
 #   反序会出现「变量落了、思潮没给」的假成功，与灾难 on_end 的「先判断后清变量」同构。
 #
-# 【种子速率】+0.5/月 = 每门约 16.7 年从 0 到 100（1.4.9 的 institution_progress 是
-#   定点数，原版 institution_progress_weak_bonus = 2.5 即小数先例）。
-#   18 门逐一判定：先在世界上发源（institution:X = { has_spawned = yes }），
-#   且首都该门未满 100，才加。
 ###############################################################
 
 # ===== 告成结算 =====
@@ -68,187 +66,6 @@ aosong_renaissance_finish_effect = {
 	}
 }
 
-# ===== 永久种子：已发源思潮在首都缓慢增长 =====
-aosong_renaissance_seed_effect = {
-	# W1 兜底：即便子 on_action 的 trigger 因跨文件合并未被评估，这里也只在告成后才灌
-	if = {
-		limit = { has_variable = aosong_renaissance_completed }
-	# ---- age_1 ----
-	if = {
-		limit = { institution:feudalism = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:feudalism < 100 }
-				change_institution_progress = { type = institution:feudalism value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:legalism = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:legalism < 100 }
-				change_institution_progress = { type = institution:legalism value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:meritocracy = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:meritocracy < 100 }
-				change_institution_progress = { type = institution:meritocracy value = 0.5 }
-			}
-		}
-	}
-
-	# ---- age_2 ----
-	if = {
-		limit = { institution:renaissance = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:renaissance < 100 }
-				change_institution_progress = { type = institution:renaissance value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:banking = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:banking < 100 }
-				change_institution_progress = { type = institution:banking value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:professional_armies = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:professional_armies < 100 }
-				change_institution_progress = { type = institution:professional_armies value = 0.5 }
-			}
-		}
-	}
-
-	# ---- age_3 ----
-	if = {
-		limit = { institution:new_world = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:new_world < 100 }
-				change_institution_progress = { type = institution:new_world value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:printing_press = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:printing_press < 100 }
-				change_institution_progress = { type = institution:printing_press value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:pike_and_shot = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:pike_and_shot < 100 }
-				change_institution_progress = { type = institution:pike_and_shot value = 0.5 }
-			}
-		}
-	}
-
-	# ---- age_4 ----
-	if = {
-		limit = { institution:confessionalism = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:confessionalism < 100 }
-				change_institution_progress = { type = institution:confessionalism value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:global_trade = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:global_trade < 100 }
-				change_institution_progress = { type = institution:global_trade value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:artillery_institution = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:artillery_institution < 100 }
-				change_institution_progress = { type = institution:artillery_institution value = 0.5 }
-			}
-		}
-	}
-
-	# ---- age_5 ----
-	if = {
-		limit = { institution:manufactories = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:manufactories < 100 }
-				change_institution_progress = { type = institution:manufactories value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:scientific_revolution = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:scientific_revolution < 100 }
-				change_institution_progress = { type = institution:scientific_revolution value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:military_revolution = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:military_revolution < 100 }
-				change_institution_progress = { type = institution:military_revolution value = 0.5 }
-			}
-		}
-	}
-
-	# ---- age_6 ----
-	if = {
-		limit = { institution:enlightenment = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:enlightenment < 100 }
-				change_institution_progress = { type = institution:enlightenment value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:industrialization = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:industrialization < 100 }
-				change_institution_progress = { type = institution:industrialization value = 0.5 }
-			}
-		}
-	}
-	if = {
-		limit = { institution:levee_en_masse = { has_spawned = yes } }
-		capital ?= {
-			if = {
-				limit = { institution_progress:levee_en_masse < 100 }
-				change_institution_progress = { type = institution:levee_en_masse value = 0.5 }
-			}
-		}
-	}
-	}
-}
-
 # ===== 面板进度：0~6（灾难面板「文教改革」卡直接读）=====
 aosong_renaissance_update_progress = {
 	set_variable = { name = aosong_wenjiao_steps value = 0 }
@@ -286,4 +103,23 @@ aosong_renaissance_abandon_effect = {
 	remove_variable = aosong_renaissance_s4
 	remove_variable = aosong_renaissance_s5
 	set_variable = { name = aosong_wenjiao_steps value = 0 }
+}
+
+# ===== 泰西探索完成：首都立刻拿到地理大发现时代三门 =====
+# 【调用点】expedition_types\AOSONG_voyages.txt 泰西线 on_end —— 抵京归朝那一步。
+#   整段包一层「未结算」闸门，重复调用空转；aosong_taixi_done 同时是
+#   on_action\AOSONG_taixi_institutions.txt 后续九门脉冲的开关。
+aosong_taixi_insight_effect = {
+	if = {
+		limit = { NOT = { has_variable = aosong_taixi_done } }
+		if = {
+			limit = { exists = capital }
+			capital ?= {
+				change_institution_progress = { type = institution:new_world value = 100 }
+				change_institution_progress = { type = institution:printing_press value = 100 }
+				change_institution_progress = { type = institution:pike_and_shot value = 100 }
+			}
+		}
+		set_variable = { name = aosong_taixi_done value = yes }
+	}
 }

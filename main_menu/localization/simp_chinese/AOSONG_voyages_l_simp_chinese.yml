@@ -19,3 +19,7 @@
  aosong_voyage_east_africa_desc: "循印度洋南下，抵东非诸港。其地多象牙、香料、黄金，遣使探之，兼绘海图。"
  aosong_voyage_east_africa_outcome_overview: "探明东非沿岸，揭开地图，得威望。"
  aosong_voyage_east_africa_cooldown: "东非探路"
+ aosong_voyage_taixi: "泰西远航"
+ aosong_voyage_taixi_desc: "自南洋西行，绕好望角，访泰西诸国；一路通好、观物产、问学问。"
+ aosong_voyage_taixi_outcome_overview: "远航归来，威望与正统性大增，并带回泰西诸国的见闻与商约。"
+ aosong_voyage_taixi_cooldown: "泰西远航冷却"

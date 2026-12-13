@@ -1,0 +1,11 @@
+﻿l_simp_chinese:
+ # ==========================================================
+ # 澳宋 · 环球远征（批次 3）· 类型与修正本地化
+ # in_game\common\expedition_types\AOSONG_voyages.txt 的 aosong_voyage_global
+ # main_menu\common\static_modifiers\AOSONG_taixi_modifiers.txt 的 aosong_first_circumnavigation
+ # 静态修正命名沿用原版两键：STATIC_MODIFIER_NAME_<键> / STATIC_MODIFIER_DESC_<键>
+ # ==========================================================
+ aosong_voyage_global: "环球远征"
+ aosong_voyage_global_desc: "自南洋扬帆东去，横绝太平洋，历关岛、土阿莫土而抵美洲西岸；循海南下，过南端海峡入大西洋，再沿巴西海岸东行，绕好望角入印度洋，经香料群岛归国。前代未有之航路，唯大宋水师能行之。"
+ STATIC_MODIFIER_NAME_aosong_first_circumnavigation: "首次环球"
+ STATIC_MODIFIER_DESC_aosong_first_circumnavigation: "大宋船队首次绕行地球一周，证明各大洋海路尽可通行。自此探索准备更省、船队维持更易、售货更得其利。"

@@ -1,0 +1,183 @@
+﻿###############################################################
+# 泰西之后：后续九门思潮跟着欧洲走（2026-12-13 定）
+#
+# 【规则】泰西线完成（变量 aosong_taixi_done）之后，只要**任一欧洲国家**接纳了某门
+#   后续时代思潮，大宋首都该门每月 +0.5（首都该门未满 100 才加）。
+#   九门 = 四 · 宗教改革 confessionalism / global_trade / artillery_institution
+#        + 五 · 专制     manufactories / scientific_revolution / military_revolution
+#        + 六 · 革命     enlightenment / industrialization / levee_en_masse
+#
+#   · 判据 any_country = { capital ?= { continent = continent:europe }
+#     has_embraced_institution = institution:X } —— 不写死国家、不写死年份，
+#     欧洲谁先接纳，大宋就跟谁走（设计 §17.4）。
+#   · 速率 +0.5/月，约 16.7 年满门（与被删掉的「永久种子」同速）。
+#   · institution_progress 是**地点**作用域触发器（原版 316 处全部包在 capital /
+#     any_owned_location 之类里）：所以「未满 100 才加」必须写在 capital 作用域内。
+#     若把它提到国家的 limit 里，会变成无效条件（静默不生效 / 刷 error.log）。
+#   · 发现时代三门不在这里 —— 泰西完成当刻由 aosong_taixi_insight_effect 一次给满。
+#
+# 【挂法】照 on_action\AOSONG_nandu.txt 的教训：monthly_country_pulse 的 on_actions
+#   是**跨文件累加**的，本体千万不要加 trigger = { }（一旦发生覆盖会把整个原版月度
+#   脉冲改成只对大宋生效）。闸门一律写在子 on_action 里。
+#
+# 【代价】每月 9 次 any_country 全量扫描；实机看帧率与 error.log，必要时合并成
+#   一次 any_country 逐门判定。
+###############################################################
+
+monthly_country_pulse = {
+	on_actions = {
+		aosong_taixi_institution_pulse
+	}
+}
+
+aosong_taixi_institution_pulse = {
+	trigger = {
+		tag = GSG
+		has_variable = aosong_taixi_done
+		exists = capital
+	}
+	effect = {
+		# 【兜底】历史上出现过跨文件合并后子 on_action 的 trigger 未被评估、effect
+		#   跑到所有国家的情况（见 AOSONG_nandu.txt / AOSONG_tianren.txt 的教训）：
+		#   effect 内再兜一层闸门，非大宋一律空转。
+		if = {
+			limit = {
+				tag = GSG
+				has_variable = aosong_taixi_done
+				exists = capital
+			}
+
+			# ---- 四 · 宗教改革 ----
+			if = {
+				limit = {
+					any_country = {
+						capital ?= { continent = continent:europe }
+						has_embraced_institution = institution:confessionalism
+					}
+				}
+				capital ?= {
+					if = {
+						limit = { institution_progress:confessionalism < 100 }
+						change_institution_progress = { type = institution:confessionalism value = 0.5 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					any_country = {
+						capital ?= { continent = continent:europe }
+						has_embraced_institution = institution:global_trade
+					}
+				}
+				capital ?= {
+					if = {
+						limit = { institution_progress:global_trade < 100 }
+						change_institution_progress = { type = institution:global_trade value = 0.5 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					any_country = {
+						capital ?= { continent = continent:europe }
+						has_embraced_institution = institution:artillery_institution
+					}
+				}
+				capital ?= {
+					if = {
+						limit = { institution_progress:artillery_institution < 100 }
+						change_institution_progress = { type = institution:artillery_institution value = 0.5 }
+					}
+				}
+			}
+
+			# ---- 五 · 专制 ----
+			if = {
+				limit = {
+					any_country = {
+						capital ?= { continent = continent:europe }
+						has_embraced_institution = institution:manufactories
+					}
+				}
+				capital ?= {
+					if = {
+						limit = { institution_progress:manufactories < 100 }
+						change_institution_progress = { type = institution:manufactories value = 0.5 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					any_country = {
+						capital ?= { continent = continent:europe }
+						has_embraced_institution = institution:scientific_revolution
+					}
+				}
+				capital ?= {
+					if = {
+						limit = { institution_progress:scientific_revolution < 100 }
+						change_institution_progress = { type = institution:scientific_revolution value = 0.5 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					any_country = {
+						capital ?= { continent = continent:europe }
+						has_embraced_institution = institution:military_revolution
+					}
+				}
+				capital ?= {
+					if = {
+						limit = { institution_progress:military_revolution < 100 }
+						change_institution_progress = { type = institution:military_revolution value = 0.5 }
+					}
+				}
+			}
+
+			# ---- 六 · 革命 ----
+			if = {
+				limit = {
+					any_country = {
+						capital ?= { continent = continent:europe }
+						has_embraced_institution = institution:enlightenment
+					}
+				}
+				capital ?= {
+					if = {
+						limit = { institution_progress:enlightenment < 100 }
+						change_institution_progress = { type = institution:enlightenment value = 0.5 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					any_country = {
+						capital ?= { continent = continent:europe }
+						has_embraced_institution = institution:industrialization
+					}
+				}
+				capital ?= {
+					if = {
+						limit = { institution_progress:industrialization < 100 }
+						change_institution_progress = { type = institution:industrialization value = 0.5 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					any_country = {
+						capital ?= { continent = continent:europe }
+						has_embraced_institution = institution:levee_en_masse
+					}
+				}
+				capital ?= {
+					if = {
+						limit = { institution_progress:levee_en_masse < 100 }
+						change_institution_progress = { type = institution:levee_en_masse value = 0.5 }
+					}
+				}
+			}
+		}
+	}
+}
