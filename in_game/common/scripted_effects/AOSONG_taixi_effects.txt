@@ -1,0 +1,143 @@
+﻿# ============================================================================
+# 澳宋 · 泰西远航（第 6 条远洋线）· 事件共用脚本效果（批次 2 / E3）
+#
+# 两个效果：
+#   aosong_taixi_visit_effect    到站结算：给被访问国的「东方热」与「任人唯贤」
+#   aosong_zhenghe_join_effect   泉州蕃商献海图：造大宋版郑和并入朝
+#
+# 【作用域前提】本效果从泰西线「抵站事件」（aosong_voyage.36 / .39 / .41）里调用。
+#   非静默触发的事件**继承**触发它的远征钩子作用域（原版
+#   in_game\events\expeditions\cape_route_to_india_events.txt 的选项里直接写
+#   scope:location = { ... } 即为先例），所以 scope:location / scope:expedition
+#   在事件里都可用。
+#
+# 【东方热】设计 §6 / §18.2：只补早期缺口，不给永久修正、不改 goods 基础值。
+#   · 到站时代是「发现 / 宗教改革」→ 施加；「专制 / 革命」→ 原版茶叶已是
+#     +50% / +150%，补 0，整段不施（不加国家修正、也不加市场临时需求）。
+#   · 茶叶按时代补差：发现 +60%（原版 −10%）、宗教改革 +50%（原版 0），25 年。
+#   · 精纺品 +15%、香料各 +25%：两者没有原版时代曲线，只做 25 年临时冲击。
+#   · 瓷器 / 精纺品 / 香料另加市场临时需求 300 个月（25 年），只挂到**该港口
+#     所在市场**（scope:location.market），不扩散到别国市场。
+#
+# 【任人唯贤】设计 §7.1：进度挂在**地点**上，接纳才是国家行为。
+#   institution_progress 是地点作用域触发器 —— 「未满 100 才加」必须写在
+#   capital ?= { } 里面（原版 316 处全部如此）；提到国家 limit 里会静默失效。
+#   本批次只做「首都先出一笔」；向全国逐点扩散的月度脉冲不在本轮（红线 §7.3）。
+#
+# 【同一国只施一次】国家变量 aosong_tx_visited 既是闸门，也是「已访问国」名单
+#   （日后扩散脉冲用 has_variable = aosong_tx_visited 过滤）。
+#   波尔多 / 伦敦同属一国、塞维利亚 / 里斯本同属一国时，第二次到站自动空转。
+# ============================================================================
+
+aosong_taixi_visit_effect = {
+	# ① 取被访国：港口所属国；若该港属某属国，则沿宗主上溯（属国的市场与国库
+	#    实际挂在宗主身上，修正给属国既不显示也没效果）。
+	scope:location.owner ?= {
+		if = {
+			limit = { exists = overlord }
+			overlord ?= { save_scope_as = aosong_tx_host }
+		}
+		else = {
+			save_scope_as = aosong_tx_host
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:aosong_tx_host
+			NOT = { scope:aosong_tx_host = { has_variable = aosong_tx_visited } }
+			# 港口若已是大宋自己的（玩家把欧洲港口打下来了），东方热没有意义：
+			# 异域珍玩变成本国产出，不给自己加需求
+			NOT = { scope:aosong_tx_host = { this = root } }
+		}
+		scope:aosong_tx_host ?= {
+			# ② 盖戳：先落变量再给数值 —— 同一国只施一次
+			set_variable = { name = aosong_tx_visited value = yes }
+
+			# ③ 任人唯贤：被访国首都 +2（未满 100 才加；地点作用域触发器）
+			capital ?= {
+				if = {
+					limit = { institution_progress:meritocracy < 100 }
+					change_institution_progress = { type = institution:meritocracy value = 2 }
+				}
+			}
+
+			# ④ 东方热 · 国家修正（25 年，按到站时代选档）
+			if = {
+				limit = { current_age = age_3_discovery }
+				add_country_modifier = { modifier = aosong_tea_heat_a3 years = 25 }
+				add_country_modifier = { modifier = aosong_finecloth_heat years = 25 }
+				add_country_modifier = { modifier = aosong_spice_heat years = 25 }
+			}
+			else_if = {
+				limit = { current_age = age_4_reformation }
+				add_country_modifier = { modifier = aosong_tea_heat_a4 years = 25 }
+				add_country_modifier = { modifier = aosong_finecloth_heat years = 25 }
+				add_country_modifier = { modifier = aosong_spice_heat years = 25 }
+			}
+
+			# ⑤ 东方热 · 港口市场临时需求（300 个月 = 25 年）
+			#    瓷器：发现 +20 / 宗教改革 +10（专制以后不施）；精纺品 +0.5；香料各 +1
+			#    先判 has_temporary_demand：塞维利亚与里斯本若同属一个市场，
+			#    第二个到站的国家不会把同一笔需求再叠一遍（原版 situation_effects.txt
+			#    的 add_temporary_demand 也是这么防重复的）。
+			scope:location.market ?= {
+				if = {
+					limit = {
+						current_age = age_3_discovery
+						NOT = { has_temporary_demand = demand:aosong_porcelain_heat_a3 }
+					}
+					add_temporary_demand = { type = demand:aosong_porcelain_heat_a3 months = 300 }
+				}
+				else_if = {
+					limit = {
+						current_age = age_4_reformation
+						NOT = { has_temporary_demand = demand:aosong_porcelain_heat_a4 }
+					}
+					add_temporary_demand = { type = demand:aosong_porcelain_heat_a4 months = 300 }
+				}
+				if = {
+					limit = { NOT = { has_temporary_demand = demand:aosong_finecloth_heat } }
+					add_temporary_demand = { type = demand:aosong_finecloth_heat months = 300 }
+				}
+				if = {
+					limit = { NOT = { has_temporary_demand = demand:aosong_spice_heat } }
+					add_temporary_demand = { type = demand:aosong_spice_heat months = 300 }
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 泉州蕃商献海图（事件 aosong_voyage.58「授水师都督」选项）
+#
+# 设计 §16.2：复用原版立绘（script = chi_zheng_he 只是 persistent_dna 立绘），
+#   新建角色键 aosong_zheng_he，不动原版明朝那位；架空设定为泉州回族穆斯林
+#   海商之子，1437 年登场时 27 岁。
+# 名字取原版郑和的同一组名字键（flavor_chi.22 里 first_name = name_he /
+#   last_name = name_zheng），不另建中文名键。
+# 进朝后自闭「已入朝」变量，重复调用空转（选项可点两次也不出第二个郑和）。
+# ============================================================================
+aosong_zhenghe_join_effect = {
+	if = {
+		limit = { NOT = { has_variable = aosong_zheng_he_in_court } }
+		create_character = {
+			first_name = name_he
+			last_name = name_zheng
+			age = 27
+			culture = culture:hui_muslim_culture
+			religion = religion:sunni
+			estate = estate_type:nobles_estate
+			trait_category = explorer
+			adm = 75
+			dip = 90
+			mil = 75
+			script = chi_zheng_he
+			save_scope_as = aosong_zhenghe
+			create_in_limbo = yes
+		}
+		scope:aosong_zhenghe ?= { move_country = root }
+		set_variable = { name = aosong_zheng_he_in_court value = yes }
+	}
+}

@@ -521,11 +521,13 @@ aosong_voyage.30 = {
 	option = {
 		name = aosong_voyage.30.a
 		add_legitimacy = legitimacy_weak_bonus
+		set_variable = { name = aosong_east_africa_done value = yes }
 	}
 
 	option = {
 		name = aosong_voyage.30.b
 		add_prestige = prestige_weak_bonus
+		set_variable = { name = aosong_east_africa_done value = yes }
 	}
 }
 

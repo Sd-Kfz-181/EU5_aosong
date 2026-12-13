@@ -14,6 +14,8 @@
 			# 【澳宋 2026-12-07】南天朝既立，中华天子不再另派宝船
 			#   全球宝船槽只有一个（chinese_treasure_voyage_running），留给宋家
 			NOT = { exists = international_organization:southern_middle_kingdom }
+			# 【澳宋 2026-12-13】大宋（GSG）在时，大明同样不派宝船 —— 宝船槽留给宋家
+			NOT = { country_exists = c:GSG }
 			# 【澳宋 2026-12-07】第三时代（发现时代，1437）起才可远航 ——
 			#   1437 是南渡危局结果的最晚判定点，此前大明不得插队
 			current_age_or_later = { age = age_3_discovery }

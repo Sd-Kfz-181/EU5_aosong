@@ -1,0 +1,60 @@
+﻿# ============================================================================
+# 澳宋 · 泰西远航的好感理由（批次 2 / E3）
+#
+# 位置：in_game\common\biases\ —— EU5 **没有** opinion_modifiers 目录，
+#   原版所有好感理由（opinion_* / antagonism_* / io_opinion_*）都在这里。
+# 定义字段（原版 01_opinion_scripted_diplomacy.txt / 03_opinion_from_events.txt）：
+#   value（一次性增减）/ months（多久后自然移除）/ yearly_decay（每年衰减）
+#   负值不写 max（钳制方向不确定，仓库既有约定见 AOSONG_rtr_biases.txt）。
+#   定义里**没有 target 字段** —— target 是 add_opinion **效果**的参数：
+#     add_opinion = { target = c:POR  modifier = aosong_tx_mingpao }
+#   （原版写法：in_game\common\scripted_effects\country_effects.txt:629、
+#     841 的 add_opinion = { modifier = ... target = ... }）
+#
+# 本地化：键名即 loc 键（原版 opinions_l_english.yml 的写法
+#   opinion_raid_capital: "Raided our Capital"），中文名见
+#   AOSONG_taixi_modifiers_l_simp_chinese.yml 同键。
+#
+# 按「理由」建、不按「对象」建：同一个理由可用于任何被访国 / 教廷领袖国。
+#   · 港主国、通好国：直接 add_opinion（source 是被访国，target 是大宋）
+#   · 教廷：加好感不能指向国际组织，必须 add_opinion 给
+#     international_organization:catholic_church.leader_country
+# ============================================================================
+
+# ---- 鸣炮示仪（抉择二「番王之礼」选鸣炮）：仪仗震港，港主国反感 ----
+# 原版标尺：opinion_diplomatic_move = 20、opinion_rtr_granted_titles = 25、
+#   opinion_raid_capital = -80；这里取 -25，两年衰减完
+aosong_tx_mingpao = {
+	value = -25
+	months = 120
+	yearly_decay = 2
+}
+
+# ---- 仪礼失当（抉择三「教廷接见」选平礼 / 场面失仪）：观感轻伤 ----
+aosong_tx_liyi_shidang = {
+	value = -15
+	months = 120
+	yearly_decay = 1
+}
+
+# ---- 叩礼畏服（抉择三「教廷接见」选三跪九叩）：教廷见「屈礼」，好感上升 ----
+# 代价（南天朝威仪 −、调和 −）由事件选项的即时效果给，不在本修正里
+aosong_tx_kouli = {
+	value = 15
+	months = 120
+	yearly_decay = 1
+}
+
+# ---- 互市之约（抉择四之后「商贾之约」立约）：互利，好感较实 ----
+aosong_tx_hushi = {
+	value = 20
+	months = 300
+	yearly_decay = 1
+}
+
+# ---- 西学东传（抉择六「西儒东来」聘西儒）：教廷不满西儒受聘于宋 ----
+aosong_tx_xixue = {
+	value = -15
+	months = 180
+	yearly_decay = 1
+}

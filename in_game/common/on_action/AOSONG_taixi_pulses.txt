@@ -1,0 +1,132 @@
+﻿# ============================================================================
+# 澳宋 · 泰西远航三处月度派发（批次 2 / E3）
+#
+#   aosong_tx_zhenghe_pulse   1437 年起：泉州蕃商献海图（事件 aosong_voyage.58）
+#   aosong_tx_summon_pulse    东非线 + 远洋科技 + 文教改革：朝廷遣使下西洋（.59）
+#   aosong_tx_western_pulse   已知泰西 + 1470 年起：极西人上书（.60）
+#
+# 【挂法】照 AOSONG_nandu.txt / AOSONG_taixi_institutions.txt 的教训：
+#   monthly_country_pulse 的 on_actions 跨文件累加，本体**不要**写 trigger = { }
+#   （一旦发生覆盖会把整个原版月度脉冲改成只对大宋生效）；闸门一律写进子
+#   on_action，并在 effect 内再兜一层（历史上出现过子 on_action 的 trigger 未被
+#   评估、effect 跑到所有国家的情况）。
+#
+# 【大宋 tag 闸门】用仓库既有写法（AOSONG_nandu.txt:36-40 的教训，Round 44 踩过）：
+#   OR = { tag = GSG  AND = { tag = CHI  has_or_had_tag = GSG } }
+#   —— 入主中原后 tag 变 CHI；只写 tag = GSG 的话脉冲当场断掉，事件 trigger
+#   写得再对也永远不弹。AND 里的 has_or_had_tag 顺带挡住原版大明误触发。
+#
+# 【防重复派发】非静默事件会立即开启；三个事件的「已触发」变量都写在**选项**里
+#   （.58 的 aosong_zhenghe_done / .59 的 aosong_taixi_summoned /
+#   .60 的 aosong_new_world_known），玩家没点的那一个月脉冲会再派一次（同一事件
+#   开两窗）。所以本文件另用一组内部派发闸门 aosong_tx_*_dispatched，在
+#   trigger_event 之前落章 —— 只派一次。
+#   注意与业务变量分工不同：业务变量由事件自己写（契约 §四），本文件只读**不写**
+#   —— 写在前头会把事件自己的 trigger = { NOT = { has_variable = ... } } 撞死
+#   （引擎对脚本直接发起的事件同样评估 trigger，见 $GAME\in_game\events\readme.txt
+#   的 trigger 说明与 on_trigger_fail 注释）。
+#
+# 【本轮不做】1510 年起的麦哲伦版本（.60 已有 current_year >= 1510 的文案分支，
+#   但第二条独立的上书事件 aosong_declined_magellan）留待 M6 与环球线一起做。
+# ============================================================================
+
+monthly_country_pulse = {
+	on_actions = {
+		aosong_tx_zhenghe_pulse
+		aosong_tx_summon_pulse
+		aosong_tx_western_pulse
+	}
+}
+
+# ---- 1437 年起：泉州蕃商献海图（大宋版郑和登场）----
+# 设计 §16.2 / §16.6：1437 年（发现时代开启）登场一次，27 岁。
+aosong_tx_zhenghe_pulse = {
+	trigger = {
+		OR = {
+			tag = GSG
+			AND = { tag = CHI  has_or_had_tag = GSG }
+		}
+		current_year >= 1437
+		NOT = { has_variable = aosong_zhenghe_done }
+	}
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					tag = GSG
+					AND = { tag = CHI  has_or_had_tag = GSG }
+				}
+				current_year >= 1437
+				NOT = { has_variable = aosong_zhenghe_done }
+				NOT = { has_variable = aosong_tx_zhenghe_dispatched }
+			}
+			set_variable = { name = aosong_tx_zhenghe_dispatched value = yes }
+			trigger_event_non_silently = aosong_voyage.58
+		}
+	}
+}
+
+# ---- 三线齐备：朝廷遣使下西洋（解锁提示，远征仍要玩家自己点）----
+# 设计 §16.6：东非线（aosong_east_africa_done）+ 远洋科技（aosong_yuanhang_advance）
+#   + 文教改革（aosong_renaissance_completed）三条全满足才派发一次，
+#   **不要求郑和在朝**（在朝与否只影响 .59 的文案，见事件里 first_valid 两版）。
+aosong_tx_summon_pulse = {
+	trigger = {
+		OR = {
+			tag = GSG
+			AND = { tag = CHI  has_or_had_tag = GSG }
+		}
+		has_variable = aosong_east_africa_done
+		has_advance = aosong_yuanhang_advance
+		has_variable = aosong_renaissance_completed
+		NOT = { has_variable = aosong_taixi_summoned }
+	}
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					tag = GSG
+					AND = { tag = CHI  has_or_had_tag = GSG }
+				}
+				has_variable = aosong_east_africa_done
+				has_advance = aosong_yuanhang_advance
+				has_variable = aosong_renaissance_completed
+				NOT = { has_variable = aosong_taixi_summoned }
+				NOT = { has_variable = aosong_tx_summon_dispatched }
+			}
+			set_variable = { name = aosong_tx_summon_dispatched value = yes }
+			trigger_event_non_silently = aosong_voyage.59
+		}
+	}
+}
+
+# ---- 1470 年起：极西人上书（哥伦布先上书大宋）----
+# 设计 §16.3 / §16.6：只在「大宋到过欧洲」（aosong_known_in_europe，由泰西线
+#   on_end 写入）之后才可能发生；没去过欧洲则原版流程一字不改。
+aosong_tx_western_pulse = {
+	trigger = {
+		OR = {
+			tag = GSG
+			AND = { tag = CHI  has_or_had_tag = GSG }
+		}
+		has_variable = aosong_known_in_europe
+		current_year >= 1470
+		NOT = { has_variable = aosong_new_world_known }
+	}
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					tag = GSG
+					AND = { tag = CHI  has_or_had_tag = GSG }
+				}
+				has_variable = aosong_known_in_europe
+				current_year >= 1470
+				NOT = { has_variable = aosong_new_world_known }
+				NOT = { has_variable = aosong_tx_western_dispatched }
+			}
+			set_variable = { name = aosong_tx_western_dispatched value = yes }
+			trigger_event_non_silently = aosong_voyage.60
+		}
+	}
+}

@@ -1,0 +1,41 @@
+﻿# ============================================================================
+# 澳宋 · 泰西远航「东方热」市场需求（2026-12-13）
+#
+# 数值见设计文档 §18.2：瓷器 / 精纺品 / 香料无原版时代曲线，
+# 故只做 25 年（300 个月）的临时市场冲击；茶叶走国家修正补差（见静态修正文件）。
+# 一律不给永久修正、不改 goods 基础值。本轮只落数据，事件接线在后续批次。
+# 格式照 $GAME/in_game/common/goods_demand/from_events.txt。
+# ============================================================================
+
+# 瓷器：发现时代 +20 / 宗教改革 +10（专制与革命时代 0，不施）
+aosong_porcelain_heat_a3 = {
+	porcelain = 20
+
+	hidden = yes
+	category = special_demands
+}
+
+aosong_porcelain_heat_a4 = {
+	porcelain = 10
+
+	hidden = yes
+	category = special_demands
+}
+
+# 精纺品（细布 / 紫布）：无时代曲线，临时 +0.5
+aosong_finecloth_heat = {
+	fine_cloth = 0.5
+
+	hidden = yes
+	category = special_demands
+}
+
+# 香料：胡椒 / 丁香 / 藏红花各 +1
+aosong_spice_heat = {
+	pepper = 1
+	cloves = 1
+	saffron = 1
+
+	hidden = yes
+	category = special_demands
+}

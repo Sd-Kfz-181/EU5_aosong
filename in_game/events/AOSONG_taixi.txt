@@ -1,0 +1,531 @@
+﻿# ============================================================================
+# 澳宋 · 泰西远航（和平访问线）事件 —— 第一至三幕：aosong_voyage.32 ~ .45
+#
+# 设计真相：.agents/docs/design-taixi.md §5（事件链 / 六抉择 / 文案与键名）、§18（数值）
+# 接口契约：.agents/docs/plan-batch2-contract.md（文件归属 / 效果名 / 事件表）
+#
+# 触发接线由 E3 在 in_game/common/expedition_types/AOSONG_voyages.txt 完成：
+#   on_start                                  → .32 海图尽处
+#   抵站（摩加迪沙 / 蒙巴萨）                  → .33 层期引水
+#   抵站（桑给巴尔 / 桌湾）                    → .34 风暴之角 ──(90 天)──→ .35 越令之议（抉择一）
+#   抵站（塞维利亚）                           → .36 泰西初港 ──(30 天)──→ .37 番王之礼（抉择二）
+#   抵站（里斯本）                             → .38 泰西旧图
+#   抵站（波尔多）                             → .39 钟楼十字 ──(30 天)──→ .40 泰西图志
+#   抵站（伦敦）                               → .41 诸国争宋（抉择四）──(30 天)──→ .42 商贾之约
+#   抵站（罗马）                               → .43 使入罗马 ──(30 天)──→ .44 教廷接见（抉择三）
+#                                              ──(30 天)──→ .45 西儒东来（抉择六）
+#   .45 末尾排第四幕延迟链：.46 东方热起（60 天，由 E2 实现）
+#
+# 外部依赖（契约内已约定，不在本文件定义）：
+#   aosong_taixi_visit_effect    E3 scripted_effects：到站施加东方热 + 任人唯贤，
+#                                按 scope:location 取被访问国（.36 / .39 / .41 的 immediate 调用）
+#   aosong_yueling_zhuoli        E3 static_modifiers：越令著例（开始探险花费 −10%，永久）
+#   aosong_xixue_guan            E3 static_modifiers：西学馆（25 年）
+#   aosong_voyage.46             E2 事件：第四幕延迟链起点
+#
+# 写法要点：
+#   · 一次性数值一律走即时效果（add_legitimacy / add_prestige / add_harmony /
+#     change_nan_celestial_authority / change_gold_effect），长期走 add_country_modifier。
+#   · 南天朝威仪用澳宋自建效果 change_nan_celestial_authority —— 原版 change_celestial_authority
+#     写死「中华天下」，澳宋走南天朝，直接沿用会落错组织。
+#   · 好感用 add_opinion = { target = ... modifier = ... }，理由只取原版已有条目
+#     （opinion_pleased +20 / opinion_insulted −20，见 in_game/common/biases/03_opinion_from_events.txt）。
+#   · 被访问国一律动态取：scope:location.owner（到站事件）或
+#     scope:expedition.expedition_current_location.owner（延迟事件）；国家 tag 引用一律 ?= 空值安全。
+#   · 延迟链统一排在 immediate，两个/三个选项都会续上下一幕。
+#   · 不写 outcome = p / n（仓库规范：neutral | positive | negative）。
+#   · 14 个事件一律 fire_only_once：泰西线是一次性远航（远征类型 repeatable = no），
+#     万一中途失败重发，事件不再重复，避免双份奖励与重复抉择。
+# ============================================================================
+
+namespace = aosong_voyage
+
+
+# 第一幕 · 越令
+# ----------------------------------------------------------------------------
+# 起航：海图尽处（单向）
+aosong_voyage.32 = {
+	type = country_event
+	title = aosong_voyage.32.title
+	desc = aosong_voyage.32.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = aosong_voyage.32.a
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# 抵摩加迪沙 / 蒙巴萨：层期引水
+aosong_voyage.33 = {
+	type = country_event
+	title = aosong_voyage.33.title
+	desc = aosong_voyage.33.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = { # 厚谢引水
+		name = aosong_voyage.33.a
+		scope:expedition ?= {
+			expedition_current_location ?= {
+				owner ?= {
+					add_opinion = { target = root modifier = opinion_pleased }
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 报以货
+		name = aosong_voyage.33.b
+		change_gold_effect = { scale = -1 }
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+# 抵桑给巴尔 / 桌湾：风暴角 →（90 天）越令之议
+aosong_voyage.34 = {
+	type = country_event
+	title = aosong_voyage.34.title
+	desc = aosong_voyage.34.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	immediate = {
+		trigger_event_non_silently = { id = aosong_voyage.35 days = 90 }
+	}
+
+	option = { # 泊岸待霁：不动
+		name = aosong_voyage.34.a
+		ai_chance = {
+			base = 45
+		}
+	}
+
+	option = { # 破浪疾行
+		name = aosong_voyage.34.b
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			base = 55
+		}
+	}
+}
+
+# 越令之议（抉择一）：追认 / 召还 / 留章不发
+aosong_voyage.35 = {
+	type = country_event
+	title = aosong_voyage.35.title
+	desc = aosong_voyage.35.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = { # 追认其行：越令著例
+		name = aosong_voyage.35.a
+		historical_option = yes
+		add_legitimacy = legitimacy_mild_penalty
+		add_country_modifier = {
+			modifier = aosong_yueling_zhuoli
+			years = -1
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = { # 召还舟师：整条线关闭
+		name = aosong_voyage.35.b
+		fail_expedition = scope:expedition
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = { # 留章不发：隐匿，事觉分支留给后续事件
+		name = aosong_voyage.35.c
+		set_variable = { name = aosong_yueling_secret value = yes }
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+
+# 第二幕 · 初抵泰西
+# ----------------------------------------------------------------------------
+# 抵塞维利亚：泰西初港 →（30 天）番王之礼
+aosong_voyage.36 = {
+	type = country_event
+	title = aosong_voyage.36.title
+	desc = aosong_voyage.36.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	immediate = {
+		# 到站机制：scope:location 由远征钩子继承（E3 的 visit 效果按它取被访问国）；
+		# 仅在缺失时从远征当前位置补齐，不覆盖钩子已给的作用域
+		if = {
+			limit = { NOT = { exists = scope:location } }
+			scope:expedition ?= {
+				expedition_current_location ?= { save_scope_as = location }
+			}
+		}
+		aosong_taixi_visit_effect = yes
+		trigger_event_non_silently = { id = aosong_voyage.37 days = 30 }
+	}
+
+	option = { # 依礼通款
+		name = aosong_voyage.36.a
+		scope:location ?= {
+			owner ?= {
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
+		}
+		ai_chance = {
+			base = 65
+		}
+	}
+
+	option = { # 泊舟观市：不惊动港主
+		name = aosong_voyage.36.b
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+# 番王之礼（抉择二）：鸣炮 / 陈仪仗 / 先遣通语
+aosong_voyage.37 = {
+	type = country_event
+	title = aosong_voyage.37.title
+	desc = aosong_voyage.37.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = { # 鸣炮示仪：声势夺人，礼数却失
+		name = aosong_voyage.37.a
+		add_prestige = prestige_weak_penalty
+		scope:expedition ?= {
+			expedition_current_location ?= {
+				owner ?= {
+					add_opinion = { target = root modifier = opinion_insulted }
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = { # 陈仪仗：费金而示富
+		name = aosong_voyage.37.b
+		change_gold_effect = { scale = -2 }
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # 先遣通语：不设仪注
+		name = aosong_voyage.37.c
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# 抵里斯本：泰西旧图
+aosong_voyage.38 = {
+	type = country_event
+	title = aosong_voyage.38.title
+	desc = aosong_voyage.38.desc
+	outcome = positive
+	fire_only_once = yes
+
+	option = { # 借抄其图
+		name = aosong_voyage.38.a
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = { # 只观不录
+		name = aosong_voyage.38.b
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# 抵波尔多：钟楼十字 →（30 天）泰西图志
+aosong_voyage.39 = {
+	type = country_event
+	title = aosong_voyage.39.title
+	desc = aosong_voyage.39.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = scope:location } }
+			scope:expedition ?= {
+				expedition_current_location ?= { save_scope_as = location }
+			}
+		}
+		aosong_taixi_visit_effect = yes
+		trigger_event_non_silently = { id = aosong_voyage.40 days = 30 }
+	}
+
+	option = { # 与市人易货
+		name = aosong_voyage.39.a
+		change_gold_effect = { scale = 1 }
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 只录钟漏之制
+		name = aosong_voyage.39.b
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# 泰西图志
+aosong_voyage.40 = {
+	type = country_event
+	title = aosong_voyage.40.title
+	desc = aosong_voyage.40.desc
+	outcome = positive
+	fire_only_once = yes
+
+	option = { # 出金购之
+		name = aosong_voyage.40.a
+		change_gold_effect = { scale = -1 }
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 不购
+		name = aosong_voyage.40.b
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+
+# 第三幕 · 诸国通好
+# ----------------------------------------------------------------------------
+# 抵伦敦：诸国争宋（抉择四）→（30 天）商贾之约
+aosong_voyage.41 = {
+	type = country_event
+	title = aosong_voyage.41.title
+	desc = aosong_voyage.41.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = scope:location } }
+			scope:expedition ?= {
+				expedition_current_location ?= { save_scope_as = location }
+			}
+		}
+		aosong_taixi_visit_effect = yes
+		trigger_event_non_silently = { id = aosong_voyage.42 days = 30 }
+	}
+
+	option = { # 许葡萄牙通市
+		name = aosong_voyage.41.a
+		set_variable = { name = aosong_tx_ally_por value = yes }
+		c:POR ?= {
+			add_opinion = { target = root modifier = opinion_pleased }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # 许英格兰通市
+		name = aosong_voyage.41.b
+		set_variable = { name = aosong_tx_ally_eng value = yes }
+		c:ENG ?= {
+			add_opinion = { target = root modifier = opinion_pleased }
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # 许西班牙通市
+		name = aosong_voyage.41.c
+		set_variable = { name = aosong_tx_ally_spa value = yes }
+		c:SPA ?= {
+			add_opinion = { target = root modifier = opinion_pleased }
+		}
+		# 西班牙系成立国，未成立时落到卡斯蒂利亚（两 tag 均在游戏内有定义）
+		if = {
+			limit = { NOT = { country_exists = c:SPA } }
+			c:CAS ?= {
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+# 商贾之约
+aosong_voyage.42 = {
+	type = country_event
+	title = aosong_voyage.42.title
+	desc = aosong_voyage.42.desc
+	outcome = positive
+	fire_only_once = yes
+
+	option = { # 与之立约
+		name = aosong_voyage.42.a
+		add_prestige = prestige_weak_bonus
+		c:ENG ?= {
+			add_opinion = { target = root modifier = opinion_pleased }
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = { # 不立
+		name = aosong_voyage.42.b
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# 抵罗马：使入罗马 →（30 天）教廷接见
+aosong_voyage.43 = {
+	type = country_event
+	title = aosong_voyage.43.title
+	desc = aosong_voyage.43.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	immediate = {
+		trigger_event_non_silently = { id = aosong_voyage.44 days = 30 }
+	}
+
+	option = { # 递国书于教廷
+		name = aosong_voyage.43.a
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = { # 只留使节候命
+		name = aosong_voyage.43.b
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# 教廷接见（抉择三）→（30 天）西儒东来
+aosong_voyage.44 = {
+	type = country_event
+	title = aosong_voyage.44.title
+	desc = aosong_voyage.44.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	immediate = {
+		trigger_event_non_silently = { id = aosong_voyage.45 days = 30 }
+	}
+
+	option = { # 三跪九叩：礼过其分，士论讥为屈礼
+		name = aosong_voyage.44.a
+		change_nan_celestial_authority = { value = celestial_authority_mild_penalty }
+		add_harmony = harmony_mild_penalty
+		# 教廷取天主教组织的领袖国（不能对国际组织直接加好感）
+		international_organization:catholic_church ?= {
+			leader_country ?= {
+				add_opinion = { target = root modifier = opinion_pleased }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # 单膝为礼：折中
+		name = aosong_voyage.44.b
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = { # 平揖不跪
+		name = aosong_voyage.44.c
+		international_organization:catholic_church ?= {
+			leader_country ?= {
+				add_opinion = { target = root modifier = opinion_insulted }
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# 西儒东来（抉择六）：聘西儒 / 只取书器 / 拒之，并排第四幕延迟链
+aosong_voyage.45 = {
+	type = country_event
+	title = aosong_voyage.45.title
+	desc = aosong_voyage.45.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	immediate = {
+		# 第四幕延迟链起点（.46 东方热起，由 E2 实现）
+		trigger_event_non_silently = { id = aosong_voyage.46 days = 60 }
+	}
+
+	option = { # 聘西儒入馆：西学馆
+		name = aosong_voyage.45.a
+		add_country_modifier = {
+			modifier = aosong_xixue_guan
+			years = 25
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+
+	option = { # 只取书器：三教并讲之资
+		name = aosong_voyage.45.b
+		set_variable = { name = aosong_tx_west_books value = yes }
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # 谢而遣之：西学线关闸
+		name = aosong_voyage.45.c
+		set_variable = { name = aosong_tx_west_refused value = yes }
+		ai_chance = {
+			base = 20
+		}
+	}
+}

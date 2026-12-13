@@ -1,0 +1,38 @@
+﻿l_simp_chinese:
+
+ # ==========================================================
+ # 澳宋「泰西远航」· 静态命名修正与好感理由（批次 2 / E3）
+ # main_menu/common/static_modifiers/AOSONG_taixi_choices.txt
+ # in_game/common/biases/AOSONG_taixi_biases.txt
+ #
+ # 静态命名修正：STATIC_MODIFIER_NAME_<键> / STATIC_MODIFIER_DESC_<键>（原版同款两键）
+ # 好感理由：键名即 loc 键（原版 opinions_l_english.yml 的写法），
+ #   事件里 add_opinion = { target = <国家> modifier = <键> } 调用。
+ # ==========================================================
+
+ # ---- 抉择一「越令」· 追认 ----
+ STATIC_MODIFIER_NAME_aosong_yueling_zhuoli: "越令著例"
+ STATIC_MODIFIER_DESC_aosong_yueling_zhuoli: "矫诏西行既得追认，遂成著例：凡越令而能成事者，朝廷不复深诘。此后奏请出海，议速而费省。"
+
+ # ---- 抉择六「西儒东来」· 聘西儒 ----
+ STATIC_MODIFIER_NAME_aosong_xixue_guan: "西学之馆"
+ STATIC_MODIFIER_DESC_aosong_xixue_guan: "聘西儒入馆，译历算、制器、水法之书。士子习其术者渐多，内阁亦借其算学核钱谷、验天时。"
+
+ # ---- 抉择六「西儒东来」· 拒之（改走三教并讲）----
+ STATIC_MODIFIER_NAME_aosong_sanjiao_bingjiang: "三教并讲"
+ STATIC_MODIFIER_DESC_aosong_sanjiao_bingjiang: "既不专任西儒，亦不废其学：儒、释、道与西学并讲于学宫，士论稍平，讲席不辍。"
+
+ # ---- 抉择五「东方热」· 长期小版 ----
+ STATIC_MODIFIER_NAME_aosong_dongfangre_long: "东方物产"
+ STATIC_MODIFIER_DESC_aosong_dongfangre_long: "茶叶、瓷器、细布渐入泰西市肆，习用既久，需求自增；然不过一时之好，久则如常。"
+
+ # ---- 事件 .59「朝廷遣使下西洋」· 五年筹备 ----
+ STATIC_MODIFIER_NAME_aosong_tx_summon_boost: "朝廷遣使"
+ STATIC_MODIFIER_DESC_aosong_tx_summon_boost: "朝廷明诏遣使下西洋，舟师筹备皆循旧章，桅樯粮糗先期而集，出海之期为之缩短。"
+
+ # ---- 好感理由（in_game/common/biases/AOSONG_taixi_biases.txt）----
+ aosong_tx_mingpao: "鸣炮示仪"
+ aosong_tx_liyi_shidang: "仪礼失当"
+ aosong_tx_kouli: "叩礼畏服"
+ aosong_tx_hushi: "互市之约"
+ aosong_tx_xixue: "西儒东去"

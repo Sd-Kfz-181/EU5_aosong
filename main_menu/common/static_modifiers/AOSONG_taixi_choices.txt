@@ -1,0 +1,65 @@
+﻿# ============================================================================
+# 澳宋 · 泰西远航「六抉择」静态命名修正（批次 2 / E3）
+#
+# 施加方式：事件选项里 add_country_modifier = { modifier = <键> years = N }
+#   （永久项写 months = -1，与仓库既有写法一致）。
+# 命名本地化：STATIC_MODIFIER_NAME_<键> / STATIC_MODIFIER_DESC_<键>，
+#   写在 main_menu\localization\simp_chinese\AOSONG_taixi_modifiers_l_simp_chinese.yml。
+# 修正键均取自 main_menu\common\modifier_type_definitions\00_modifier_types.txt：
+#   开始探险花费（改「开始探险」行动的价格，基价 25 政治影响力）
+#   最大识字率（整数，+5 写 5）/ 内阁效率（百分比，+5% 写 0.05）
+#   每月仁义 / 每月调和（纯数值）/ 商品需求百分比 / 探索准备时间
+#
+# 本文件只放「六抉择」那一组；东方热给被访问国的那些（aosong_tea_heat_a3 …
+# aosong_spice_heat）在 AOSONG_taixi_modifiers.txt，别重复定义。
+# ============================================================================
+
+# ---- 抉择一「越令」· 追认：越令著例（永久，设计 §18.1）----
+# 原版对照：start_expedition_cost_modifier（开始探险花费）
+aosong_yueling_zhuoli = {
+	game_data = {
+		category = country
+	}
+	start_expedition_cost_modifier = -0.10
+}
+
+# ---- 抉择六「西儒东来」· 聘西儒：西学馆（25 年）----
+# 最大识字率写整数 5（写 0.05 会变成 +0.05）；内阁效率 +5% 写 0.05
+aosong_xixue_guan = {
+	game_data = {
+		category = country
+	}
+	global_max_literacy = 5
+	country_cabinet_efficiency = 0.05
+}
+
+# ---- 抉择六「西儒东来」· 拒之：三教并讲（25 年）----
+# 「调和 −」那类一次性数值没有修正键，只能写事件里的即时效果；这里给长期小幅回补
+aosong_sanjiao_bingjiang = {
+	game_data = {
+		category = country
+	}
+	monthly_righteousness = 0.02
+	monthly_harmony = 0.02
+}
+
+# ---- 抉择五「东方热」· 长期小版（永久，设计 §18.1）----
+# 只做长期小加成；短期大冲击（按时代补差 / 市场临时需求）走被访问国那边，
+# 不叠加到永久项上，避免后期需求膨胀。
+aosong_dongfangre_long = {
+	game_data = {
+		category = country
+	}
+	global_tea_pop_demand = 0.05
+	global_porcelain_pop_demand = 0.05
+	global_fine_cloth_pop_demand = 0.05
+}
+
+# ---- 事件 .59「朝廷遣使下西洋」：五年筹备加速（5 年，由事件给 years = 5）----
+# 设计 §16.6：给 5 年小加成，远征仍要玩家自己点
+aosong_tx_summon_boost = {
+	game_data = {
+		category = country
+	}
+	exploration_preparation_time_modifier = -0.15
+}

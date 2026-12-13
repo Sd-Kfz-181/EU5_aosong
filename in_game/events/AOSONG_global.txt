@@ -1,0 +1,375 @@
+﻿# ============================================================================
+# 澳宋 · 环球远征事件 .61~.70（批次 3 · 2026-12-13）
+#
+# 与 AOSONG_taixi.txt / AOSONG_taixi_late.txt / AOSONG_voyages.txt 共用命名空间
+# aosong_voyage（本仓库既有做法：同一 namespace 由多个文件各自声明一次）。
+#
+# 触发接线由远征类型文件 in_game/common/expedition_types/AOSONG_voyages.txt 的
+# aosong_voyage_global 完成（不在本文件内）：
+#   on_start                → .61 宝船再发（东向环球）
+#   samar_sea               → .62 太平横渡
+#   pago_bay                → .63 中洋信风
+#   puka_puka_coast         → .64 孤岛取水
+#   lomas_bay               → .65 风雪海峡
+#   la_plata_river_mouth    → .66 南岸泊舟
+#   good_hope_cape          → .67 好望风角
+#   dadinga_bay             → .68 香料诸岛
+#   on_end                  → .69 舟师归朝
+#   on_fail                 → .70 舟师失道
+#
+# 写法要点（每一条都已在 $GAME 原版脚本里核实）：
+#   · 远征变量只认 change_variable + clamp_variable。全库 add_variable / subtract_variable
+#     **各 0 次出现**，故一律不用；范式照抄原版
+#     events/expeditions/circumnavigation_expedition_events.txt 的 .6 / .13：
+#       scope:expedition = {
+#           change_variable = { name = morale add = -15 }
+#           clamp_variable = { name = morale min = 0 max = 100 }
+#       }
+#     上限取自原版 circumnavigation_expedition 的 variables 块：士气 / 补给 0~100、船数 0~5。
+#     （若 E4 的环球类型改了上限，这里两处 clamp 的 max 要同步。）
+#   · tooltip 复用原版已带官方简中译文的键（circumnavigation_expedition_events.*_tt），
+#     数值与本文件实际加减逐条对齐；只有「补给 +20」无对应原版键，自建
+#     aosong_voyage.tt_provisions_up 一个（简中已写进 AOSONG_global_l_simp_chinese.yml）。
+#   · 不写 stall_expedition / resume_expedition：本 mod 现有远征钩子不做「抵站挂起」，
+#     单边挂起而没有配对恢复会把远征永久卡住；要耗时只用 pause_expedition（定时自恢复，
+#     本 mod 的 treasure_fleet_events.29 与各 on_start 已在用）。
+#   · 起航（.61）不给远征仪表：on_start 时士气 / 补给已是满值（start = 100），加减必被
+#     clamp 成空操作，故 .61 两支只给国家层威望 / 正统性；士气的加减放在仪表已消耗的
+#     .62 / .64 / .65 / .67。
+#   · scope 一律 ?= 空值安全；10 个事件全部 fire_only_once（远征类型 repeatable = no，
+#     中途失败重发也不会二次弹、不会重复结算）。
+# ============================================================================
+
+namespace = aosong_voyage
+
+
+# ---------------------------------------------------------------------------
+# 起航（on_start）：宝船再发，东向环球
+# ---------------------------------------------------------------------------
+aosong_voyage.61 = {
+	type = country_event
+	title = aosong_voyage.61.title
+	desc = aosong_voyage.61.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = { # 宣谕舟师：扬威于海
+		name = aosong_voyage.61.a
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 诏安其家室：使无内顾
+		name = aosong_voyage.61.b
+		add_legitimacy = legitimacy_weak_bonus
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 渡太平洋（samar_sea）：万里无岛
+# ---------------------------------------------------------------------------
+aosong_voyage.62 = {
+	type = country_event
+	title = aosong_voyage.62.title
+	desc = aosong_voyage.62.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = { # 循图东行：不泊一岛
+		name = aosong_voyage.62.a
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 泊舟候风：休其舟人
+		name = aosong_voyage.62.b
+		custom_tooltip = circumnavigation_expedition_events.morale_up_10_tt
+		scope:expedition ?= {
+			pause_expedition = 30
+			change_variable = { name = morale add = 10 }
+			clamp_variable = { name = morale min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 中太平洋信风 / 补给（pago_bay）：淡水将尽
+# ---------------------------------------------------------------------------
+aosong_voyage.63 = {
+	type = country_event
+	title = aosong_voyage.63.title
+	desc = aosong_voyage.63.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = { # 汲水补粮：先固其本
+		name = aosong_voyage.63.a
+		change_gold_effect = { scale = -1 }
+		custom_tooltip = circumnavigation_expedition_events.provisioned_tt
+		scope:expedition ?= {
+			change_variable = { name = provisions add = 30 }
+			clamp_variable = { name = provisions min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 不泊，持风径行
+		name = aosong_voyage.63.b
+		custom_tooltip = circumnavigation_expedition_events.supplies_down_10_tt
+		scope:expedition ?= {
+			change_variable = { name = provisions add = -10 }
+			clamp_variable = { name = provisions min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 南太平洋孤岛（puka_puka_coast）：椰影取水
+# ---------------------------------------------------------------------------
+aosong_voyage.64 = {
+	type = country_event
+	title = aosong_voyage.64.title
+	desc = aosong_voyage.64.desc
+	outcome = positive
+	fire_only_once = yes
+
+	option = { # 登岸取水，以物易物
+		name = aosong_voyage.64.a
+		add_prestige = prestige_weak_bonus
+		custom_tooltip = circumnavigation_expedition_events.morale_up_10_tt
+		scope:expedition ?= {
+			change_variable = { name = morale add = 10 }
+			clamp_variable = { name = morale min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 不停，直趋南美
+		name = aosong_voyage.64.b
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 南端海峡（lomas_bay）：风雪蔽天，海峡如门
+# 两支都照抄原版 .6 的数值：冒雪穿峡（费金 −3、威望 +10、补给 −10、士气 −15、折船 1），
+# 泊岸避风（费金 −2、泊九十日、补给 +20、士气 −5）。
+# ---------------------------------------------------------------------------
+aosong_voyage.65 = {
+	type = country_event
+	title = aosong_voyage.65.title
+	desc = aosong_voyage.65.desc
+	outcome = negative
+	fire_only_once = yes
+
+	option = { # 冒雪穿峡：险中求过
+		name = aosong_voyage.65.a
+		change_gold_effect = { scale = -3 }
+		add_prestige = prestige_mild_bonus
+		custom_tooltip = circumnavigation_expedition_events.morale_crash_15_tt
+		custom_tooltip = circumnavigation_expedition_events.ship_lost_tt
+		custom_tooltip = circumnavigation_expedition_events.supplies_down_10_tt
+		scope:expedition ?= {
+			change_variable = { name = provisions add = -10 }
+			clamp_variable = { name = provisions min = 0 max = 100 }
+			change_variable = { name = morale add = -15 }
+			clamp_variable = { name = morale min = 0 max = 100 }
+			change_variable = { name = num_ships add = -1 }
+			clamp_variable = { name = num_ships min = 0 max = 5 }
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+
+	option = { # 泊岸避风：待其霁
+		name = aosong_voyage.65.b
+		change_gold_effect = { scale = -2 }
+		custom_tooltip = circumnavigation_expedition_events.wintered_tt
+		custom_tooltip = circumnavigation_expedition_events.morale_down_5_tt
+		scope:expedition ?= {
+			pause_expedition = 90
+			change_variable = { name = provisions add = 20 }
+			clamp_variable = { name = provisions min = 0 max = 100 }
+			change_variable = { name = morale add = -5 }
+			clamp_variable = { name = morale min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 大西洋南岸（la_plata_river_mouth）：水色如泥，风涛渐缓
+# ---------------------------------------------------------------------------
+aosong_voyage.66 = {
+	type = country_event
+	title = aosong_voyage.66.title
+	desc = aosong_voyage.66.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = { # 泊岸补给，养其力
+		name = aosong_voyage.66.a
+		change_gold_effect = { scale = -1 }
+		custom_tooltip = aosong_voyage.tt_provisions_up
+		scope:expedition ?= {
+			change_variable = { name = provisions add = 20 }
+			clamp_variable = { name = provisions min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 顺流疾行，不暇停桡
+		name = aosong_voyage.66.b
+		add_prestige = prestige_weak_bonus
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 好望角（good_hope_cape）：巨浪拍崖，世谓之风门
+# ---------------------------------------------------------------------------
+aosong_voyage.67 = {
+	type = country_event
+	title = aosong_voyage.67.title
+	desc = aosong_voyage.67.desc
+	outcome = positive
+	fire_only_once = yes
+
+	option = { # 乘顺风绕角而东
+		name = aosong_voyage.67.a
+		add_prestige = prestige_weak_bonus
+		custom_tooltip = circumnavigation_expedition_events.morale_up_10_tt
+		scope:expedition ?= {
+			change_variable = { name = morale add = 10 }
+			clamp_variable = { name = morale min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 泊岸候霁，再图前进
+		name = aosong_voyage.67.b
+		custom_tooltip = aosong_voyage.tt_provisions_up
+		scope:expedition ?= {
+			pause_expedition = 60
+			change_variable = { name = provisions add = 20 }
+			clamp_variable = { name = provisions min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 香料群岛（dadinga_bay）：市声喧阗
+# ---------------------------------------------------------------------------
+aosong_voyage.68 = {
+	type = country_event
+	title = aosong_voyage.68.title
+	desc = aosong_voyage.68.desc
+	outcome = positive
+	fire_only_once = yes
+
+	option = { # 尽购香料，满载而归
+		name = aosong_voyage.68.a
+		change_gold_effect = { scale = -2 }
+		scope:expedition ?= {
+			change_variable = { name = cargo add = 2 }
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = { # 宣威收贡，不事贸易
+		name = aosong_voyage.68.b
+		add_prestige = prestige_mild_bonus
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 归航告成（on_end）：绕地一周而复泊泉州
+# 首次结算：只在没有 aosong_global_voyage_done 时给威望 / 正统性并落变量；
+# 「首次环球」衰减修正由 E4 的 on_end 按设计 §18.1 施加，本事件不重复给修正。
+# 【重复点】若 E4 的 on_end 自己也写了 add_prestige，则归朝合计会超出「大幅」口径，
+#   届时删掉 on_end 那条，保留事件侧这一条即可。
+# ---------------------------------------------------------------------------
+aosong_voyage.69 = {
+	type = country_event
+	title = aosong_voyage.69.title
+	desc = aosong_voyage.69.desc
+	outcome = positive
+	fire_only_once = yes
+
+	option = { # 献捷太庙，班赏舟师
+		name = aosong_voyage.69.a
+		if = {
+			limit = { NOT = { has_variable = aosong_global_voyage_done } }
+			add_prestige = prestige_ultimate_bonus
+			add_legitimacy = legitimacy_mild_bonus
+			set_variable = { name = aosong_global_voyage_done value = yes }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 舟师失道（on_fail）：失道而返，余船仅存
+# 惩罚不过重：只掉一点威望（或花一笔抚恤银，二选一）；失败分支的返航叙事即本事件。
+# ---------------------------------------------------------------------------
+aosong_voyage.70 = {
+	type = country_event
+	title = aosong_voyage.70.title
+	desc = aosong_voyage.70.desc
+	outcome = negative
+	fire_only_once = yes
+
+	option = { # 引咎于朝，自请薄谴
+		name = aosong_voyage.70.a
+		add_prestige = prestige_weak_penalty
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = { # 抚恤其家，不问其罪
+		name = aosong_voyage.70.b
+		change_gold_effect = { scale = -1 }
+		ai_chance = {
+			base = 40
+		}
+	}
+}

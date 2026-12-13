@@ -5,15 +5,14 @@
 #   闸门一律下沉到专用子 on_action。
 #
 # 2026-11-27 起六步改为面板行动（generic_actions\aosong_renaissance_actions.txt），
-# 这里只剩两个脉冲：
+# 这里只剩一个脉冲（2026-12-13：「永久种子」按用户要求整段删除）：
 #   aosong_nandu_wenjiao_pulse     刷新面板用的 x/6；灾难收场而文教未成时作废
-#   aosong_renaissance_seed_pulse  告成后的永久种子
+#   泰西线之后的后续九门思潮改由 on_action\AOSONG_taixi_institutions.txt 按月结算。
 ###############################################################
 
 monthly_country_pulse = {
 	on_actions = {
 		aosong_nandu_wenjiao_pulse
-		aosong_renaissance_seed_pulse
 	}
 }
 
@@ -53,16 +52,5 @@ aosong_nandu_wenjiao_pulse = {
 				aosong_renaissance_abandon_effect = yes
 			}
 		}
-	}
-}
-
-# ---- 永久种子：告成之后，凡已发源之思潮，首都每月 +0.5（约 16.7 年满门） ----
-aosong_renaissance_seed_pulse = {
-	trigger = {
-		has_variable = aosong_renaissance_completed
-		exists = capital
-	}
-	effect = {
-		aosong_renaissance_seed_effect = yes
 	}
 }

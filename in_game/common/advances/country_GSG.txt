@@ -246,6 +246,25 @@ putianzhixia_advance = {
 	antagonism_taking_land_giving_modifier = -0.05
 	unlock_casus_belli = cb_GSG_zhengfu
 }
+#远洋旧制（大宋专有基础科技：不受原版「新大陆」思潮链约束）
+# 【2026-12-13 定·设计 §16.8 A 方案】原版链是 mapmaking → new_world_advance
+#   （要求接纳「新大陆」制度，欧洲发源）→ explorer_commisions → open_sea_exploration；
+#   大宋等不起欧洲制度扩散，这里一次给齐三个开关。
+#   **故意不写 requires**（用户明确：不受任何思潮前置约束），depth = 0 即时代开局可点。
+aosong_yuanhang_advance = {
+	age = age_3_discovery
+	icon = maritime_advance_age_4
+	depth = 0
+
+	potential = {
+		has_or_had_tag = GSG
+	}
+	may_explore = yes
+	can_recruit_explorer = yes
+	allow_open_sea_exploration = yes
+	colonial_range = 1500
+	ai_preference_tags = { exploration }
+}
 #特殊兵种
 #时代1
 #饶野游骑
