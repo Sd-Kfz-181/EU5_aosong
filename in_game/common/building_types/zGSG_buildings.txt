@@ -201,9 +201,9 @@ gongsuo = { # 卫所
 		# 【2026-11-28 定】定位＝加强版执达署：原版三项（控制 +0.20 / 贵族权力 +1.00 / 农民自主 -0.10）
 		# 原样保留，另加 每月人力 +5（0.005 按千分位取整）与 本地叛乱度 -5%
 		local_max_control = 0.2
-		local_nobles_estate_power = 1.0
+		local_crown_estate_power = 0.2
 		local_peasant_enfranchisment = -0.1
-		local_manpower = 0.005
+		local_manpower = 0.001
 		local_unrest = -0.05
 	}
 }
