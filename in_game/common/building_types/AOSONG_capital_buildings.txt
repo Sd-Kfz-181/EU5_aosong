@@ -412,9 +412,8 @@ danei = { # 大内 —— capital.2
 	expensive = yes
 	build_time = large_capital_build_time
 
-	# 【2026-12-19 定】改「行在」：固定只能建在建业（kadjerong），不再限定 must-capital
 	location_potential = {
-		this = location:kadjerong
+		is_capital = yes
 	}
 
 	country_potential = {
@@ -429,21 +428,8 @@ danei = { # 大内 —— capital.2
 		has_variable = aosong_unlock_danei
 	}
 
-	# 【2026-12-19 定】行在建业、未必是首都，故不再按「丧失首都」拆；
-	# 只在所有者非宋系时拆（同 shibogang 口径）
 	remove_if = {
-		owner = {
-			NOT = {
-				OR = {
-					tag = GSG
-
-					AND = {
-						tag = CHI
-						has_or_had_tag = GSG
-					}
-				}
-			}
-		}
+		is_no_longer_capital = yes
 	}
 
 	capital_country_modifier = {

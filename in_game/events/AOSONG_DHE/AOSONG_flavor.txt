@@ -361,15 +361,8 @@ aosong_flavor.4 = { # 营建新行在
 		name = aosong_flavor.4.a
 		historical_option = yes
 		change_gold_effect = { scale = -2 }
-		# 【2026-12-19 定】先解锁（country_potential 需本变量），再即刻建造
-		set_variable = aosong_unlock_danei
 		scope:target_location = {
 			change_development = development_weak_bonus
-			# 【2026-12-19 定】即刻营造行在（原只解锁可建）
-			change_building_level_in_location = {
-				building = building_type:danei
-				value = 1
-			}
 		}
 		add_country_modifier = {
 			modifier = aosong_new_court_town
@@ -380,6 +373,7 @@ aosong_flavor.4 = { # 营建新行在
 		add_country_modifier = {
 			modifier = aosong_new_court_governor
 		}
+		set_variable = aosong_unlock_danei
 		custom_tooltip = aosong_flavor.4.a_tt
 		ai_chance = {
 			base = 45
