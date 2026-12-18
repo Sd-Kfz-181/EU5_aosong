@@ -102253,6 +102253,9 @@ bardi_australia  = {
 nimanburu = {
 	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
 	define_pop = {	type = peasants	size = 28.972	culture = song_culture	religion = sanjiao }
+	define_pop = {	type = burghers	size = 2	culture = song_culture	religion = sanjiao }
+	define_pop = {	type = laborers	size = 4	culture = song_culture	religion = sanjiao }
+	define_pop = {	type = nobles	size = 0.1	culture = song_culture	religion = sanjiao }
 }
 nyikina  = {
 	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
@@ -102415,7 +102418,8 @@ maung = {
 	define_pop = {	type = nobles	size = 0.358	culture = song_culture	religion = sanjiao }
 	define_pop = {	type = clergy	size = 0.996	culture = song_culture	religion = sanjiao }
 	define_pop = {	type = peasants	size = 53.979	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = burghers	size = 1.888	culture = song_culture	religion = sanjiao }
+	define_pop = {	type = burghers	size = 3.888	culture = song_culture	religion = sanjiao }
+	define_pop = {	type = laborers	size = 5	culture = song_culture	religion = sanjiao }
 }
 konbudj = {
 	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
@@ -102665,6 +102669,9 @@ yir_yoront = {
 koko_bera = {
 	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
 	define_pop = {	type = peasants	size = 28.744	culture = song_culture	religion = sanjiao }
+	define_pop = {	type = burghers	size = 2	culture = song_culture	religion = sanjiao }
+	define_pop = {	type = laborers	size = 4	culture = song_culture	religion = sanjiao }
+	define_pop = {	type = nobles	size = 0.1	culture = song_culture	religion = sanjiao }
 }
 wiknatanja = {
 	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
