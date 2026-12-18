@@ -3,7 +3,7 @@
 		category = country
 	}
 	# 【2026-12-19 定】兴学劝教：改加额外人口升级速度（原 research_speed_modifier）
-	global_pop_promotion_speed_modifier = 0.1
+	global_pop_promotion_speed_modifier = 0.25
 }
 
 aosong_literati_meritocracy_modifier = {
@@ -49,7 +49,7 @@ aosong_yuanxue_sichao_modifier = {
 	game_data = {
 		category = country
 	}
-	global_institution_growth_modifier = 0.1
+	global_institution_growth_modifier = 0.25
 }
 
 # 【2026-12-19 新增】清汰僧籍：宫廷花费效率（5 年）
