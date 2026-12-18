@@ -13,9 +13,9 @@
 	}
 
 	allow = {
-		# 【2026-12-19 定】同派系大类同时只能维持一种增益：对方增益在身时不可再选
+		# 【2026-12-19 再定】自身增益在身时不可重复点；对方在身仍可选（选相手→移除对方加自己，自由切换）
 		scope:actor = {
-			NOT = { has_country_modifier = aosong_literati_meritocracy_modifier }
+			NOT = { has_country_modifier = aosong_literati_education_modifier }
 		}
 	}
 
@@ -69,9 +69,9 @@ aosong_literati_meritocracy = {
 	}
 
 	allow = {
-		# 【2026-12-19 定】同派系大类同时只能维持一种增益：对方增益在身时不可再选
+		# 【2026-12-19 再定】自身增益在身时不可重复点；对方在身仍可选（选相手→移除对方加自己，自由切换）
 		scope:actor = {
-			NOT = { has_country_modifier = aosong_literati_education_modifier }
+			NOT = { has_country_modifier = aosong_literati_meritocracy_modifier }
 		}
 	}
 
@@ -125,6 +125,10 @@ aosong_sangha_clergy = {
 	}
 
 	allow = {
+		# 【2026-12-19 再定】自身增益在身时不可重复点；对方在身仍可选（选相手→移除对方加自己，自由切换）
+		scope:actor = {
+			NOT = { has_country_modifier = aosong_qingtai_sengji_modifier }
+		}
 	}
 
 
@@ -147,11 +151,10 @@ aosong_sangha_clergy = {
 
 	effect = {
 		scope:actor ?= {
+			remove_country_modifier = aosong_sangha_piety_modifier
 			# 【2026-12-19 定】优礼僧众 → 清汰僧籍：沙汰冒滥僧尼、勒令还俗归农
-			#   减业力，换安定与威望
+			#   减业力，换宫廷花费效率
 			add_karma = -10
-			add_stability = stability_mild_bonus
-			add_prestige = prestige_weak_bonus
 			# 【2026-12-19 定】额外：宫廷花费效率 buff（5 年）
 			add_country_modifier = {
 				modifier = aosong_qingtai_sengji_modifier
@@ -181,6 +184,10 @@ aosong_sangha_piety = {
 	}
 
 	allow = {
+		# 【2026-12-19 再定】自身增益在身时不可重复点；对方在身仍可选（选相手→移除对方加自己，自由切换）
+		scope:actor = {
+			NOT = { has_country_modifier = aosong_sangha_piety_modifier }
+		}
 	}
 
 
@@ -203,6 +210,7 @@ aosong_sangha_piety = {
 
 	effect = {
 		scope:actor ?= {
+			remove_country_modifier = aosong_qingtai_sengji_modifier
 			add_country_modifier = {
 				modifier = aosong_sangha_piety_modifier
 				years = 5
@@ -233,9 +241,9 @@ aosong_daoists_stability = {
 	}
 
 	allow = {
-		# 【2026-12-19 定】同派系大类同时只能维持一种增益：对方增益在身时不可再选
+		# 【2026-12-19 再定】自身增益在身时不可重复点；对方在身仍可选（选相手→移除对方加自己，自由切换）
 		scope:actor = {
-			NOT = { has_country_modifier = aosong_daoists_prosperity_modifier }
+			NOT = { has_country_modifier = aosong_daoists_stability_modifier }
 		}
 	}
 
@@ -290,9 +298,9 @@ aosong_daoists_prosperity = {
 	}
 
 	allow = {
-		# 【2026-12-19 定】同派系大类同时只能维持一种增益：对方增益在身时不可再选
+		# 【2026-12-19 再定】自身增益在身时不可重复点；对方在身仍可选（选相手→移除对方加自己，自由切换）
 		scope:actor = {
-			NOT = { has_country_modifier = aosong_daoists_stability_modifier }
+			NOT = { has_country_modifier = aosong_daoists_prosperity_modifier }
 		}
 	}
 
@@ -428,9 +436,9 @@ aosong_yuanxue_gewu = {
 	}
 
 	allow = {
-		# 【2026-12-19 定】原学同时只维持一种增益
+		# 【2026-12-19 再定】自身增益在身时不可重复点；对方在身仍可选（选相手→移除对方加自己，自由切换）
 		scope:actor = {
-			NOT = { has_country_modifier = aosong_yuanxue_sichao_modifier }
+			NOT = { has_country_modifier = aosong_yuanxue_gewu_modifier }
 		}
 	}
 
@@ -484,9 +492,9 @@ aosong_yuanxue_sichao = {
 	}
 
 	allow = {
-		# 【2026-12-19 定】原学同时只维持一种增益
+		# 【2026-12-19 再定】自身增益在身时不可重复点；对方在身仍可选（选相手→移除对方加自己，自由切换）
 		scope:actor = {
-			NOT = { has_country_modifier = aosong_yuanxue_gewu_modifier }
+			NOT = { has_country_modifier = aosong_yuanxue_sichao_modifier }
 		}
 	}
 

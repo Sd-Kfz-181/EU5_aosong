@@ -17,7 +17,7 @@ aosong_sangha_piety_modifier = {
 	game_data = {
 		category = country
 	}
-	monthly_religious_influence = 0.1
+	# 【2026-12-19】删 monthly_religious_influence（广修佛事不再给宗教影响力）
 	global_clergy_max_literacy = 5
 }
 
