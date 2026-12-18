@@ -334,9 +334,9 @@ aosong_flavor.4 = { # 营建新行在
 		current_date >= 1344.1.1
 		current_date < 1430.1.1
 		has_ruler = yes
-		any_owned_location = {
-			is_coastal = yes
-			NOT = { this = root.capital }
+		# 【2026-12-19 定】固定建业（不再随机择沿海非首都地）
+		location:kadjerong = {
+			owner = root
 		}
 	}
 
@@ -347,25 +347,29 @@ aosong_flavor.4 = { # 营建新行在
 
 	immediate = {
 		ruler ?= { save_scope_as = our_ruler }
-		random_owned_location = {
-			limit = {
-				is_coastal = yes
-				NOT = { this = root.capital }
-			}
+		# 【2026-12-19 定】固定建业
+		location:kadjerong = {
 			save_scope_as = target_location
-			event_illustration_estate_effect = {
-				foreground = estate_type:burghers_estate
-				background = estate_type:burghers_estate
-			}
+		}
+		event_illustration_estate_effect = {
+			foreground = estate_type:burghers_estate
+			background = estate_type:burghers_estate
 		}
 	}
 
-	option = { # 就该地营建行宫
+	option = { # 就建业营建行在
 		name = aosong_flavor.4.a
 		historical_option = yes
 		change_gold_effect = { scale = -2 }
+		# 【2026-12-19 定】先解锁（country_potential 需本变量），再即刻建造
+		set_variable = aosong_unlock_danei
 		scope:target_location = {
 			change_development = development_weak_bonus
+			# 【2026-12-19 定】即刻营造行在（原只解锁可建）
+			change_building_level_in_location = {
+				building = building_type:danei
+				value = 1
+			}
 		}
 		add_country_modifier = {
 			modifier = aosong_new_court_town
@@ -376,7 +380,6 @@ aosong_flavor.4 = { # 营建新行在
 		add_country_modifier = {
 			modifier = aosong_new_court_governor
 		}
-		set_variable = aosong_unlock_danei
 		custom_tooltip = aosong_flavor.4.a_tt
 		ai_chance = {
 			base = 45

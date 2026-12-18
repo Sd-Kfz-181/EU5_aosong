@@ -33,9 +33,9 @@
  # 行在之议
  aosong_flavor.4.title: "行在之议"
  aosong_flavor.4.entry: "$aosong_flavor.4.title$"
- aosong_flavor.4.desc: "行在僻在一隅，舟楫往来不便。有司请于濒海要地别营新宫，以便接诸州之奏报、待番舶之至。然土木之费不赀，司农难之。"
- aosong_flavor.4.a: "就海口营建新宫"
- aosong_flavor.4.a_tt: "解锁[ShowBuildingTypeName('danei')]，可自于[capital|e]起造；海军府（沿海制置使司）名额 +1，为期二十年"
+ aosong_flavor.4.desc: "行在僻在一隅，舟楫往来不便。有司请于建业别营新宫，以便接诸州之奏报、待番舶之至。然土木之费不赀，司农难之。"
+ aosong_flavor.4.a: "就建业营建行在"
+ aosong_flavor.4.a_tt: "于建业即刻营造[ShowBuildingTypeName('danei')]；海军府（沿海制置使司）名额 +1（永久）"
  aosong_flavor.4.b: "冗费可省，且仍旧贯"
 
 
