@@ -47,7 +47,6 @@ select_menu_left = {
 
 							# 三教并无「宗教影响力」，朝圣所得为「义」，图标改用仁义
 							hbox = {
-								parentanchor = left|vcenter
 								layoutpolicy_horizontal = fixed
 								layoutpolicy_vertical = fixed
 								spacing = 3
@@ -56,16 +55,14 @@ select_menu_left = {
 
 								icon = {
 									size = { 18 18 }
-									parentanchor = left|vcenter
 									texture = "gfx/interface/icons/religious_doctrines/confucian/righteousness.dds"
 								}
 
 								text_single = {
-									parentanchor = left|vcenter
 									autoresize = yes
 									align = left|nobaseline
 									# 与 effect 同一脚本值：路途越远，所得之义越多（上限 100）
-									raw_text = "+[GuiScope.AddScope('country', GetPlayer.MakeScope).AddScope('holy_site', HolySite.Self.MakeScope).ScriptValue('aosong_pilgrimage_righteousness_gain')|0]"
+									raw_text = "+[GuiScope.AddScope('country', GetPlayer.MakeScope).AddScope('holy_site', HolySite.MakeScope).ScriptValue('aosong_pilgrimage_righteousness_gain')|0]"
 									tooltip = "AOSONG_PILGRIMAGE_RIGHTEOUSNESS_GAIN_TT"
 								}
 							}
