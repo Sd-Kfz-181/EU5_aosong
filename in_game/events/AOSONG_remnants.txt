@@ -158,7 +158,7 @@ aosong_remnants.6 = {
 			culture = root.culture
 			religion = root.religion
 			estate = estate_type:nobles_estate
-			male = yes
+			female = no
 		}
 		add_country_modifier = {
 			modifier = aosong_remnants_found

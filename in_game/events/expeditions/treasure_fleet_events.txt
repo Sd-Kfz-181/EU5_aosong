@@ -783,7 +783,7 @@ treasure_fleet_events.10 = {
 			show_as_tooltip = {
 				if = {
 					limit = { exists = international_organization:southern_middle_kingdom }
-					international_organization:southern_middle_kingdom = {
+					international_organization:southern_middle_kingdom ?= {
 						add_country_to_international_organization = PREV
 					}
 				}

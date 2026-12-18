@@ -10,3 +10,10 @@
  AUTO_MODIFIER_NAME_aosong_institution_brake_asia: "思潮迟滞 · 亚洲"
  AUTO_MODIFIER_NAME_aosong_institution_brake_africa: "思潮迟滞 · 撒哈拉以南非洲"
  AUTO_MODIFIER_NAME_aosong_institution_brake_native_america: "思潮迟滞 · 美洲土著"
+
+ # ---- 游戏规则：可关闭本模组的思潮减速 ----
+ rule_aosong_institution_slowdown: "澳宋：思潮减速"
+ setting_aosong_institution_slowdown_enabled: "启用"
+ setting_aosong_institution_slowdown_enabled_desc: "非宋文化国家与暂未完成文教改革的宋文化国家，依文化圈受到原设定的思潮增长减速；文教改革告成后仍照常豁免。"
+ setting_aosong_institution_slowdown_disabled: "禁用"
+ setting_aosong_institution_slowdown_disabled_desc: "关闭本模组新增的全部思潮增长减速，不改动原版及其它模组的思潮机制。"

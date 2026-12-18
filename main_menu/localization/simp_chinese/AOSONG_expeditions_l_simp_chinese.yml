@@ -8,5 +8,8 @@
  aosong_pilgrimage_relics_expedition_desc: "故都临安、绍兴攒宫、崖山故垒 —— 三处宋室旧迹，遣使次第朝谒。既至崖山，则续致祠祀，以慰十万蹈海之军民。"
  aosong_pilgrimage_relics_expedition_outcome_overview: "使团遍谒三迹，归航后正统与威望俱增；崖山一祭更可续其祠祀。"
  aosong_pilgrimage_relics_cooldown: "朝谒宋迹"
+ aosong_pilgrimage_kaifeng_expedition: "北上朝觐"
+ aosong_pilgrimage_kaifeng_expedition_desc: "中原既易主，宋使可自杭州北上，入新朝都城朝觐。宾礼与臣礼之争、互派使者与只通市易之别，皆由使臣裁处。"
+ aosong_pilgrimage_kaifeng_expedition_outcome_overview: "朝觐新朝，议定礼仪与通使之约。"
  STATIC_MODIFIER_NAME_aosong_remnants_found: "遗民来归"
  STATIC_MODIFIER_DESC_aosong_remnants_found: "南洋遗民携谱牒衣冠归附：同化与改宗皆速，正统月有所增。"

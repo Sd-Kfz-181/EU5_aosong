@@ -232,7 +232,17 @@ aosong_voyage.52 = {
 aosong_voyage.53 = {
 	type = country_event
 	title = aosong_voyage.53.title
-	desc = aosong_voyage.53.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = aosong_yueling_secret }
+				desc = aosong_voyage.53.desc.secret
+			}
+			triggered_desc = {
+				desc = aosong_voyage.53.desc
+			}
+		}
+	}
 	outcome = neutral
 
 	option = {
@@ -250,9 +260,19 @@ aosong_voyage.53 = {
 	}
 
 	after = {
-		trigger_event_non_silently = {
-			id = aosong_voyage.54
-			days = 60
+		if = {
+			limit = { has_variable = aosong_tx_west_refused }
+			# 已谢而遣之：不再派「西儒入朝」，直接进入尾声。
+			trigger_event_non_silently = {
+				id = aosong_voyage.55
+				days = 60
+			}
+		}
+		else = {
+			trigger_event_non_silently = {
+				id = aosong_voyage.54
+				days = 60
+			}
 		}
 	}
 }
@@ -268,6 +288,8 @@ aosong_voyage.54 = {
 
 	option = {
 		name = aosong_voyage.54.a
+		# 只取书器而未聘西儒，不得回头再设西学馆。
+		trigger = { NOT = { has_variable = aosong_tx_west_books } }
 		add_country_modifier = {
 			modifier = aosong_xixue_guan
 			years = 25
@@ -319,7 +341,25 @@ aosong_voyage.55 = {
 aosong_voyage.56 = {
 	type = country_event
 	title = aosong_voyage.56.title
-	desc = aosong_voyage.56.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:aosong_tx_heat_policy = 1 }
+				desc = aosong_voyage.56.desc.office
+			}
+			triggered_desc = {
+				trigger = { var:aosong_tx_heat_policy = 2 }
+				desc = aosong_voyage.56.desc.merchant
+			}
+			triggered_desc = {
+				trigger = { var:aosong_tx_heat_policy = 3 }
+				desc = aosong_voyage.56.desc.gift
+			}
+			triggered_desc = {
+				desc = aosong_voyage.56.desc
+			}
+		}
+	}
 	outcome = positive
 
 	option = {

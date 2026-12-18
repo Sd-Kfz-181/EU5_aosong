@@ -18,7 +18,7 @@ aosong_voyage.1 = {
 	type = country_event
 	title = aosong_voyage.1.title
 	desc = aosong_voyage.1.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.1.a
@@ -36,7 +36,7 @@ aosong_voyage.2 = {
 	type = country_event
 	title = aosong_voyage.2.title
 	desc = aosong_voyage.2.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.2.a
@@ -53,7 +53,7 @@ aosong_voyage.3 = {
 	type = country_event
 	title = aosong_voyage.3.title
 	desc = aosong_voyage.3.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.3.a
@@ -70,7 +70,7 @@ aosong_voyage.4 = {
 	type = country_event
 	title = aosong_voyage.4.title
 	desc = aosong_voyage.4.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.4.a
@@ -87,7 +87,7 @@ aosong_voyage.5 = {
 	type = country_event
 	title = aosong_voyage.5.title
 	desc = aosong_voyage.5.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.5.a
@@ -104,7 +104,7 @@ aosong_voyage.6 = {
 	type = country_event
 	title = aosong_voyage.6.title
 	desc = aosong_voyage.6.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.6.a
@@ -121,7 +121,7 @@ aosong_voyage.7 = {
 	type = country_event
 	title = aosong_voyage.7.title
 	desc = aosong_voyage.7.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.7.a
@@ -139,7 +139,7 @@ aosong_voyage.8 = {
 	type = country_event
 	title = aosong_voyage.8.title
 	desc = aosong_voyage.8.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.8.a
@@ -156,7 +156,7 @@ aosong_voyage.9 = {
 	type = country_event
 	title = aosong_voyage.9.title
 	desc = aosong_voyage.9.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.9.a
@@ -173,7 +173,7 @@ aosong_voyage.10 = {
 	type = country_event
 	title = aosong_voyage.10.title
 	desc = aosong_voyage.10.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.10.a
@@ -190,7 +190,7 @@ aosong_voyage.11 = {
 	type = country_event
 	title = aosong_voyage.11.title
 	desc = aosong_voyage.11.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.11.a
@@ -207,7 +207,7 @@ aosong_voyage.12 = {
 	type = country_event
 	title = aosong_voyage.12.title
 	desc = aosong_voyage.12.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.12.a
@@ -224,7 +224,7 @@ aosong_voyage.13 = {
 	type = country_event
 	title = aosong_voyage.13.title
 	desc = aosong_voyage.13.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.13.a
@@ -241,7 +241,7 @@ aosong_voyage.14 = {
 	type = country_event
 	title = aosong_voyage.14.title
 	desc = aosong_voyage.14.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.14.a
@@ -258,7 +258,7 @@ aosong_voyage.15 = {
 	type = country_event
 	title = aosong_voyage.15.title
 	desc = aosong_voyage.15.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.15.a
@@ -276,7 +276,7 @@ aosong_voyage.16 = {
 	type = country_event
 	title = aosong_voyage.16.title
 	desc = aosong_voyage.16.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.16.a
@@ -293,7 +293,7 @@ aosong_voyage.17 = {
 	type = country_event
 	title = aosong_voyage.17.title
 	desc = aosong_voyage.17.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.17.a
@@ -310,7 +310,7 @@ aosong_voyage.18 = {
 	type = country_event
 	title = aosong_voyage.18.title
 	desc = aosong_voyage.18.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.18.a
@@ -327,7 +327,7 @@ aosong_voyage.19 = {
 	type = country_event
 	title = aosong_voyage.19.title
 	desc = aosong_voyage.19.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.19.a
@@ -344,7 +344,7 @@ aosong_voyage.20 = {
 	type = country_event
 	title = aosong_voyage.20.title
 	desc = aosong_voyage.20.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.20.a
@@ -362,7 +362,7 @@ aosong_voyage.21 = {
 	type = country_event
 	title = aosong_voyage.21.title
 	desc = aosong_voyage.21.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.21.a
@@ -379,7 +379,7 @@ aosong_voyage.22 = {
 	type = country_event
 	title = aosong_voyage.22.title
 	desc = aosong_voyage.22.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.22.a
@@ -396,7 +396,7 @@ aosong_voyage.23 = {
 	type = country_event
 	title = aosong_voyage.23.title
 	desc = aosong_voyage.23.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.23.a
@@ -413,7 +413,7 @@ aosong_voyage.24 = {
 	type = country_event
 	title = aosong_voyage.24.title
 	desc = aosong_voyage.24.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.24.a
@@ -430,7 +430,7 @@ aosong_voyage.25 = {
 	type = country_event
 	title = aosong_voyage.25.title
 	desc = aosong_voyage.25.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.25.a
@@ -448,7 +448,7 @@ aosong_voyage.26 = {
 	type = country_event
 	title = aosong_voyage.26.title
 	desc = aosong_voyage.26.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.26.a
@@ -465,7 +465,7 @@ aosong_voyage.27 = {
 	type = country_event
 	title = aosong_voyage.27.title
 	desc = aosong_voyage.27.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.27.a
@@ -482,7 +482,7 @@ aosong_voyage.28 = {
 	type = country_event
 	title = aosong_voyage.28.title
 	desc = aosong_voyage.28.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.28.a
@@ -499,7 +499,7 @@ aosong_voyage.29 = {
 	type = country_event
 	title = aosong_voyage.29.title
 	desc = aosong_voyage.29.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.29.a
@@ -516,7 +516,7 @@ aosong_voyage.30 = {
 	type = country_event
 	title = aosong_voyage.30.title
 	desc = aosong_voyage.30.desc
-	outcome = p
+	outcome = positive
 
 	option = {
 		name = aosong_voyage.30.a
@@ -535,7 +535,7 @@ aosong_voyage.31 = {
 	type = country_event
 	title = aosong_voyage.31.title
 	desc = aosong_voyage.31.desc
-	outcome = n
+	outcome = negative
 
 	option = {
 		name = aosong_voyage.31.a

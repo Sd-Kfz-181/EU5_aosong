@@ -28,8 +28,8 @@
 #     change_nan_celestial_authority / change_gold_effect），长期走 add_country_modifier。
 #   · 南天朝威仪用澳宋自建效果 change_nan_celestial_authority —— 原版 change_celestial_authority
 #     写死「中华天下」，澳宋走南天朝，直接沿用会落错组织。
-#   · 好感用 add_opinion = { target = ... modifier = ... }，理由只取原版已有条目
-#     （opinion_pleased +20 / opinion_insulted −20，见 in_game/common/biases/03_opinion_from_events.txt）。
+#   · 好感用 add_opinion = { target = ... modifier = ... }；泰西专属理由取
+#     in_game/common/biases/AOSONG_taixi_biases.txt，其余沿用原版条目。
 #   · 被访问国一律动态取：scope:location.owner（到站事件）或
 #     scope:expedition.expedition_current_location.owner（延迟事件）；国家 tag 引用一律 ?= 空值安全。
 #   · 延迟链统一排在 immediate，两个/三个选项都会续上下一幕。
@@ -177,6 +177,10 @@ aosong_voyage.36 = {
 				expedition_current_location ?= { save_scope_as = location }
 			}
 		}
+		# 记下塞维利亚港主：.37 在 30 天后弹出，不能再取当时的船位。
+		scope:location ?= {
+			owner ?= { set_variable = { name = aosong_tx_sevilla_host_mark value = yes } }
+		}
 		aosong_taixi_visit_effect = yes
 		trigger_event_non_silently = { id = aosong_voyage.37 days = 30 }
 	}
@@ -212,12 +216,9 @@ aosong_voyage.37 = {
 	option = { # 鸣炮示仪：声势夺人，礼数却失
 		name = aosong_voyage.37.a
 		add_prestige = prestige_weak_penalty
-		scope:expedition ?= {
-			expedition_current_location ?= {
-				owner ?= {
-					add_opinion = { target = root modifier = opinion_insulted }
-				}
-			}
+		every_country = {
+			limit = { has_variable = aosong_tx_sevilla_host_mark }
+			add_opinion = { target = root modifier = aosong_tx_mingpao }
 		}
 		ai_chance = {
 			base = 30
@@ -236,6 +237,13 @@ aosong_voyage.37 = {
 		name = aosong_voyage.37.c
 		ai_chance = {
 			base = 30
+		}
+	}
+
+	after = {
+		every_country = {
+			limit = { has_variable = aosong_tx_sevilla_host_mark }
+			remove_variable = aosong_tx_sevilla_host_mark
 		}
 	}
 }
@@ -398,8 +406,31 @@ aosong_voyage.42 = {
 	option = { # 与之立约
 		name = aosong_voyage.42.a
 		add_prestige = prestige_weak_bonus
-		c:ENG ?= {
-			add_opinion = { target = root modifier = opinion_pleased }
+		if = {
+			limit = { has_variable = aosong_tx_ally_por }
+			c:POR ?= {
+				add_opinion = { target = root modifier = aosong_tx_hushi }
+			}
+		}
+		else_if = {
+			limit = { has_variable = aosong_tx_ally_eng }
+			c:ENG ?= {
+				add_opinion = { target = root modifier = aosong_tx_hushi }
+			}
+		}
+		else_if = {
+			limit = { has_variable = aosong_tx_ally_spa }
+			if = {
+				limit = { country_exists = c:SPA }
+				c:SPA ?= {
+					add_opinion = { target = root modifier = aosong_tx_hushi }
+				}
+			}
+			else = {
+				c:CAS ?= {
+					add_opinion = { target = root modifier = aosong_tx_hushi }
+				}
+			}
 		}
 		ai_chance = {
 			base = 70
@@ -461,7 +492,7 @@ aosong_voyage.44 = {
 		# 教廷取天主教组织的领袖国（不能对国际组织直接加好感）
 		international_organization:catholic_church ?= {
 			leader_country ?= {
-				add_opinion = { target = root modifier = opinion_pleased }
+				add_opinion = { target = root modifier = aosong_tx_kouli }
 			}
 		}
 		ai_chance = {
@@ -480,7 +511,7 @@ aosong_voyage.44 = {
 		name = aosong_voyage.44.c
 		international_organization:catholic_church ?= {
 			leader_country ?= {
-				add_opinion = { target = root modifier = opinion_insulted }
+				add_opinion = { target = root modifier = aosong_tx_liyi_shidang }
 			}
 		}
 		ai_chance = {
@@ -507,6 +538,12 @@ aosong_voyage.45 = {
 		add_country_modifier = {
 			modifier = aosong_xixue_guan
 			years = 25
+		}
+		# 聘西儒入馆会触怒教廷。
+		international_organization:catholic_church ?= {
+			leader_country ?= {
+				add_opinion = { target = root modifier = aosong_tx_xixue }
+			}
 		}
 		ai_chance = {
 			base = 45

@@ -1,0 +1,14 @@
+﻿# 澳宋：游戏规则开关（2.1.29-preview.1）
+# 规则值以 setting id 暴露给脚本：has_game_rule = aosong_institution_slowdown_enabled/disabled
+
+aosong_institution_slowdown = {
+	default = aosong_institution_slowdown_enabled
+
+	aosong_institution_slowdown_enabled = {
+		flag = general_rule
+	}
+
+	aosong_institution_slowdown_disabled = {
+		flag = general_rule
+	}
+}

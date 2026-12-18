@@ -77,32 +77,41 @@ aosong_taixi_visit_effect = {
 			}
 
 			# ⑤ 东方热 · 港口市场临时需求（300 个月 = 25 年）
-			#    瓷器：发现 +20 / 宗教改革 +10（专制以后不施）；精纺品 +0.5；香料各 +1
+			#    仅在发现 / 宗教改革时代施加；专制以后整段不施。
+			#    瓷器：发现 +20 / 宗教改革 +10；精纺品 +0.5；香料各 +1。
 			#    先判 has_temporary_demand：塞维利亚与里斯本若同属一个市场，
 			#    第二个到站的国家不会把同一笔需求再叠一遍（原版 situation_effects.txt
 			#    的 add_temporary_demand 也是这么防重复的）。
 			scope:location.market ?= {
 				if = {
 					limit = {
-						current_age = age_3_discovery
-						NOT = { has_temporary_demand = demand:aosong_porcelain_heat_a3 }
+						OR = {
+							current_age = age_3_discovery
+							current_age = age_4_reformation
+						}
 					}
-					add_temporary_demand = { type = demand:aosong_porcelain_heat_a3 months = 300 }
-				}
-				else_if = {
-					limit = {
-						current_age = age_4_reformation
-						NOT = { has_temporary_demand = demand:aosong_porcelain_heat_a4 }
+					if = {
+						limit = {
+							current_age = age_3_discovery
+							NOT = { has_temporary_demand = demand:aosong_porcelain_heat_a3 }
+						}
+						add_temporary_demand = { type = demand:aosong_porcelain_heat_a3 months = 300 }
 					}
-					add_temporary_demand = { type = demand:aosong_porcelain_heat_a4 months = 300 }
-				}
-				if = {
-					limit = { NOT = { has_temporary_demand = demand:aosong_finecloth_heat } }
-					add_temporary_demand = { type = demand:aosong_finecloth_heat months = 300 }
-				}
-				if = {
-					limit = { NOT = { has_temporary_demand = demand:aosong_spice_heat } }
-					add_temporary_demand = { type = demand:aosong_spice_heat months = 300 }
+					else_if = {
+						limit = {
+							current_age = age_4_reformation
+							NOT = { has_temporary_demand = demand:aosong_porcelain_heat_a4 }
+						}
+						add_temporary_demand = { type = demand:aosong_porcelain_heat_a4 months = 300 }
+					}
+					if = {
+						limit = { NOT = { has_temporary_demand = demand:aosong_finecloth_heat } }
+						add_temporary_demand = { type = demand:aosong_finecloth_heat months = 300 }
+					}
+					if = {
+						limit = { NOT = { has_temporary_demand = demand:aosong_spice_heat } }
+						add_temporary_demand = { type = demand:aosong_spice_heat months = 300 }
+					}
 				}
 			}
 		}

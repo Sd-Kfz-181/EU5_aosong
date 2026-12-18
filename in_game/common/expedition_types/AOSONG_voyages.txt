@@ -5,7 +5,8 @@
 # 东非、新西兰，皆须遣使自行探明 —— 每至一地即 discover_location，
 # 逐步揭开地图。均为一次性探路（repeatable = no），各自独立冷却。
 #
-# 海路皆 travel_mode = sea，领队须为探险家（远洋无名师不可行）。
+# 多数海路用 travel_mode = sea；需登岸进入内陆的航点用 travel_mode = both，
+# 领队仍须为探险家（远洋无名师不可行）。
 # ============================================================================
 
 aosong_voyage_zealandia = {
@@ -14,7 +15,8 @@ aosong_voyage_zealandia = {
 	returns_home = yes
 	travel_speed = 0.7
 	origin = closest_non_rural_port
-	travel_mode = sea
+	# 末站峡湾（te_tai_aorere）没有港口，须登岸入内陆。
+	travel_mode = both
 	category = exploration
 	waypoints = {
 		waitangi
@@ -154,11 +156,14 @@ aosong_voyage_andean = {
 	returns_home = yes
 	travel_speed = 0.65
 	origin = closest_non_rural_port
-	travel_mode = sea
+	# 智利西岸没有名为 valparaiso / santiago 的可用港口：这两个键分别落在
+	# 巴西小镇与佛得角岛。改用智利沿岸的利马里（limari），再经阿雷基帕
+	# （arequipa）上到内陆的蒂亚瓦纳科（tiwanaku）。
+	travel_mode = both
 	category = exploration
 	waypoints = {
-		valparaiso
-		santiago
+		limari
+		arequipa
 		tiwanaku
 	}
 	potential = {
@@ -189,11 +194,11 @@ aosong_voyage_andean = {
 				NOT = { scope:expedition = { expedition_is_returning = yes } }
 			}
 			if = {
-				limit = { scope:location = location:valparaiso }
+				limit = { scope:location = location:limari }
 				trigger_event_non_silently = aosong_voyage.16
 			}
 			else_if = {
-				limit = { scope:location = location:santiago }
+				limit = { scope:location = location:arequipa }
 				trigger_event_non_silently = aosong_voyage.17
 			}
 			else_if = {
@@ -274,7 +279,8 @@ aosong_voyage_east_africa = {
 	returns_home = yes
 	travel_speed = 0.75
 	origin = closest_non_rural_port
-	travel_mode = sea
+	# 第 4 站马达加斯加内陆（antananarivo）没有港口，须登岸行进。
+	travel_mode = both
 	category = exploration
 	waypoints = {
 		mogadishu

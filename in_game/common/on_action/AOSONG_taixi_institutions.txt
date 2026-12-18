@@ -32,7 +32,10 @@ monthly_country_pulse = {
 
 aosong_taixi_institution_pulse = {
 	trigger = {
-		tag = GSG
+		OR = {
+			tag = GSG
+			AND = { tag = CHI  has_or_had_tag = GSG }
+		}
 		has_variable = aosong_taixi_done
 		exists = capital
 	}
@@ -42,7 +45,10 @@ aosong_taixi_institution_pulse = {
 		#   effect 内再兜一层闸门，非大宋一律空转。
 		if = {
 			limit = {
-				tag = GSG
+				OR = {
+					tag = GSG
+					AND = { tag = CHI  has_or_had_tag = GSG }
+				}
 				has_variable = aosong_taixi_done
 				exists = capital
 			}

@@ -132,8 +132,10 @@ aosong_tribute_fleet_expedition = {
 				}
 			}
 			capital ?= {
-				limit = { is_port = yes }
-				scope:expedition = { add_new_waypoint = prev }
+				if = {
+					limit = { is_port = yes }
+					scope:expedition = { add_new_waypoint = prev }
+				}
 			}
 		}
 	}
