@@ -28,67 +28,125 @@ organization_religious_theme = {
 			spacing = 5
 			visible = "[GetPlayer.HasRighteousness]"
 			datacontext = "[GetPlayer]"
-			tooltipwidget = { using = righteousness_tooltip }
-			using = bg_number_container_bckg
-			blockoverride "number_container_extra" {
-				margin = {-2 -2}
-			}
-			using = bg_frame_squared_brown
 
-			piechart = {
-				size = { 32 32 }
+			# 【2026-12-19 定】顶部三资源（仁义 / 业力 / 调和）各自带圈 + 数值 + 鼠标提示
+			hbox = {
+				using = bg_number_container_bckg
+				blockoverride "number_container_extra" {
+					margin = {-2 -2}
+				}
+				using = bg_frame_squared_brown
+				tooltipwidget = { using = righteousness_tooltip }
 
-				using = piechart_angles
-
-				icon = {
-					texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-					size = { 100% 100% }
-					parentanchor = center
-					color = { 0 0 0 1 }
+				piechart = {
+					size = { 32 32 }
+					using = piechart_angles
+					icon = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						size = { 100% 100% }
+						parentanchor = center
+						color = { 0 0 0 1 }
+					}
+					pieslice = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						value = "[GetPlayer.GetFixedPointCurrencyValue('righteousness')]"
+						using = color_value_progress_blue
+					}
+					pieslice = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						value = "[Subtract_float('(float)100.0', FixedPointToFloat(GetPlayer.GetFixedPointCurrencyValue('righteousness')))]"
+						using = color_value_progress_gray
+					}
+					icon = {
+						size = { 60% 60% }
+						parentanchor = center
+						texture = "gfx/interface/icons/religious_doctrines/confucian/righteousness.dds"
+					}
 				}
 
-				pieslice = {
-					texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-					value = "[GetPlayer.GetFixedPointCurrencyValue('righteousness')]"
-					using = color_value_progress_blue
-				}
-
-				pieslice = {
-					texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-					value = "[Subtract_float('(float)100.0', FixedPointToFloat(GetPlayer.GetFixedPointCurrencyValue('righteousness')))]"
-					using = color_value_progress_gray
-				}
-
-				icon = {
-					size = { 60% 60% }
-					parentanchor = center
-					texture = "gfx/interface/icons/religious_doctrines/confucian/righteousness.dds"
+				text_single = {
+					align = nobaseline
+					text = "[GetPlayer.GetCurrencyValue('righteousness')|W]"
 				}
 			}
+			hbox = {
+				using = bg_number_container_bckg
+				blockoverride "number_container_extra" {
+					margin = {-2 -2}
+				}
+				using = bg_frame_squared_brown
+				tooltipwidget = { using = karma_tooltip }
 
-			text_single = {
-				align = nobaseline
-				text = "[GetPlayer.GetCurrencyValue('righteousness')|W]"
-			}
+				piechart = {
+					size = { 32 32 }
+					using = piechart_angles
+					icon = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						size = { 100% 100% }
+						parentanchor = center
+						color = { 0 0 0 1 }
+					}
+					pieslice = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						value = "[GetPlayer.GetFixedPointCurrencyValue('karma')]"
+						using = color_value_progress_blue
+					}
+					pieslice = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						value = "[Subtract_float('(float)100.0', FixedPointToFloat(GetPlayer.GetFixedPointCurrencyValue('karma')))]"
+						using = color_value_progress_gray
+					}
+					icon = {
+						size = { 60% 60% }
+						parentanchor = center
+						texture = "gfx/interface/icons/religious_doctrines/theravada/karma.dds"
+					}
+				}
 
-			# 【2026-12-19 定】三教面板顶部：并显业力、调和（不只仁义）
-			icon = {
-				size = { 24 24 }
-				texture = "gfx/interface/icons/religious_doctrines/theravada/karma.dds"
+				text_single = {
+					align = nobaseline
+					text = "[GetPlayer.GetCurrencyValue('karma')|W]"
+				}
 			}
-			text_single = {
-				align = nobaseline
-				text = "[GetPlayer.GetCurrencyValue('karma')|W]"
-			}
-			icon = {
-				size = { 24 24 }
-				texture = "gfx/interface/icons/religious_doctrines/mahayana/harmony.dds"
-			}
-			text_single = {
-				align = nobaseline
-				text = "[GetPlayer.GetCurrencyValue('harmony')|W]"
-			}
+			hbox = {
+				using = bg_number_container_bckg
+				blockoverride "number_container_extra" {
+					margin = {-2 -2}
+				}
+				using = bg_frame_squared_brown
+				tooltipwidget = { using = harmony_tooltip }
 
+				piechart = {
+					size = { 32 32 }
+					using = piechart_angles
+					icon = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						size = { 100% 100% }
+						parentanchor = center
+						color = { 0 0 0 1 }
+					}
+					pieslice = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						value = "[GetPlayer.GetFixedPointCurrencyValue('harmony')]"
+						using = color_value_progress_blue
+					}
+					pieslice = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						value = "[Subtract_float('(float)100.0', FixedPointToFloat(GetPlayer.GetFixedPointCurrencyValue('harmony')))]"
+						using = color_value_progress_gray
+					}
+					icon = {
+						size = { 60% 60% }
+						parentanchor = center
+						texture = "gfx/interface/icons/religious_doctrines/mahayana/harmony.dds"
+					}
+				}
+
+				text_single = {
+					align = nobaseline
+					text = "[GetPlayer.GetCurrencyValue('harmony')|W]"
+				}
+			}
 			expand = {}
 		}
 	}
