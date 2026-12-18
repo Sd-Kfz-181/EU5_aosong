@@ -347,9 +347,36 @@ aosong_flavor.4 = { # 营建新行在
 
 	immediate = {
 		ruler ?= { save_scope_as = our_ruler }
-		# 【2026-12-19 定】固定建业
+		# 【2026-12-19 定】固定建业；触发即：免费升为城市，并补人口
 		location:kadjerong = {
 			save_scope_as = target_location
+			# 免费立即升格城市（town → city；已是城市/大都市则不动）
+			if = {
+				limit = {
+					NOT = { location_rank = location_rank:city }
+					NOT = { location_rank = location_rank:megalopolis }
+				}
+				change_location_rank_effect = { location_rank = location_rank:city }
+			}
+			# 补充人口：6000 农民 / 1000 市民 / 3000 劳工（size 以千计）
+			add_pop = {
+				culture = root.culture
+				religion = root.religion
+				type = pop_type:peasants
+				size = { value = 6 }
+			}
+			add_pop = {
+				culture = root.culture
+				religion = root.religion
+				type = pop_type:burghers
+				size = { value = 1 }
+			}
+			add_pop = {
+				culture = root.culture
+				religion = root.religion
+				type = pop_type:laborers
+				size = { value = 3 }
+			}
 		}
 		event_illustration_estate_effect = {
 			foreground = estate_type:burghers_estate
