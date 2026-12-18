@@ -426,6 +426,7 @@ aosong_yuanxue_gewu = {
 	type = religiousfaction
 
 	sound = UI_action_religion_generic
+	icon = aosong_yuanxue_gewu
 
 	potential = {
 		scope:actor = {
@@ -484,6 +485,7 @@ aosong_yuanxue_sichao = {
 	type = religiousfaction
 
 	sound = UI_action_religion_generic
+	icon = aosong_yuanxue_sichao
 
 	potential = {
 		scope:actor = {
