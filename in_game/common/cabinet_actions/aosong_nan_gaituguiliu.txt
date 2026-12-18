@@ -31,7 +31,7 @@ nan_gaituguiliu_policy = {
 
 	potential = {
 		exists = international_organization:southern_middle_kingdom
-		international_organization:southern_middle_kingdom = {
+		international_organization:southern_middle_kingdom ?= {
 			international_organization_has_leader = yes
 			leader_country = root
 			international_organization_has_policy = policy:nan_introduce_gaituguiliu_policy

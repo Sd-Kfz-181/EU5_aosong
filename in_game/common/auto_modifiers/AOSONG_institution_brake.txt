@@ -49,6 +49,7 @@ aosong_institution_brake_turkish = {
 	category = country
 
 	potential_trigger = {
+		has_game_rule = aosong_institution_slowdown_enabled
 		NOT = { has_variable = aosong_renaissance_exempt }
 		culture = { this = culture:turkish_culture }
 	}
@@ -61,6 +62,7 @@ aosong_institution_brake_mideast_north_africa = {
 	category = country
 
 	potential_trigger = {
+		has_game_rule = aosong_institution_slowdown_enabled
 		NOT = { has_variable = aosong_renaissance_exempt }
 		culture = {
 			OR = {
@@ -84,6 +86,7 @@ aosong_institution_brake_asia = {
 	category = country
 
 	potential_trigger = {
+		has_game_rule = aosong_institution_slowdown_enabled
 		NOT = { has_variable = aosong_renaissance_exempt }
 		culture = {
 			OR = {
@@ -142,6 +145,7 @@ aosong_institution_brake_africa = {
 	category = country
 
 	potential_trigger = {
+		has_game_rule = aosong_institution_slowdown_enabled
 		NOT = { has_variable = aosong_renaissance_exempt }
 		culture = {
 			OR = {
@@ -186,6 +190,7 @@ aosong_institution_brake_native_america = {
 	category = country
 
 	potential_trigger = {
+		has_game_rule = aosong_institution_slowdown_enabled
 		NOT = { has_variable = aosong_renaissance_exempt }
 		culture = { is_culture_native_american = yes }
 	}

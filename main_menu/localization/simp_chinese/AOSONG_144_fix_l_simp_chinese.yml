@@ -108,6 +108,8 @@
  STATIC_MODIFIER_DESC_aosong_zhaofu_refugee_boom: "招抚流亡之后，四方遗民携家来附，本国人口增长加快。"
  STATIC_MODIFIER_NAME_aosong_zhaofu_zhongyuan_drain: "中原失民"
  STATIC_MODIFIER_DESC_aosong_zhaofu_zhongyuan_drain: "南方招抚流亡，中原各地丁口外流，本地人口增长迟滞。"
+ STATIC_MODIFIER_NAME_aosong_zhaomin_refugee_growth: "招纳流民"
+ STATIC_MODIFIER_DESC_aosong_zhaomin_refugee_growth: "招徕中原流民安置于澳大利亚，当地人口增长加快。"
  # 招抚流亡专用价目的 cost modifier 类型（modifier_type_definitions/aosong_nan_tianchao.txt）
  MODIFIER_TYPE_NAME_aosong_zhaofu_price_cost_modifier: "招抚流亡费用"
  MODIFIER_TYPE_DESC_aosong_zhaofu_price_cost_modifier: "影响招抚流亡所需付出的稳定度与正统。"

@@ -30,6 +30,26 @@
  STATIC_MODIFIER_NAME_aosong_tx_summon_boost: "朝廷遣使"
  STATIC_MODIFIER_DESC_aosong_tx_summon_boost: "朝廷明诏遣使下西洋，舟师筹备皆循旧章，桅樯粮糗先期而集，出海之期为之缩短。"
 
+ # ---- 到站施加给被访问国的「东方热」静态修正 ----
+ STATIC_MODIFIER_NAME_aosong_tea_heat_a3: "东方热 · 茶叶（发现时代）"
+ STATIC_MODIFIER_DESC_aosong_tea_heat_a3: "被访问国的茶叶需求提高 60%，持续 25 年。"
+ STATIC_MODIFIER_NAME_aosong_tea_heat_a4: "东方热 · 茶叶（宗教改革时代）"
+ STATIC_MODIFIER_DESC_aosong_tea_heat_a4: "被访问国的茶叶需求提高 50%，持续 25 年。"
+ STATIC_MODIFIER_NAME_aosong_finecloth_heat: "东方热 · 精纺品"
+ STATIC_MODIFIER_DESC_aosong_finecloth_heat: "被访问国的精纺品需求提高 15%，持续 25 年。"
+ STATIC_MODIFIER_NAME_aosong_spice_heat: "东方热 · 香料"
+ STATIC_MODIFIER_DESC_aosong_spice_heat: "被访问国的胡椒、丁香与藏红花需求分别提高 25%，持续 25 年。"
+
+ # ---- 东方热临时市场需求的显示名（对应 AOSONG_taixi_demands.txt）----
+ aosong_porcelain_heat_a3: "东方热 · 瓷器（发现时代）"
+ aosong_porcelain_heat_a3_desc: "当地市场的瓷器需求增加 20，持续 25 年。"
+ aosong_porcelain_heat_a4: "东方热 · 瓷器（宗教改革时代）"
+ aosong_porcelain_heat_a4_desc: "当地市场的瓷器需求增加 10，持续 25 年。"
+ aosong_finecloth_heat: "东方热 · 精纺品市场"
+ aosong_finecloth_heat_desc: "当地市场的精纺品需求增加 0.5，持续 25 年。"
+ aosong_spice_heat: "东方热 · 香料市场"
+ aosong_spice_heat_desc: "当地市场的胡椒、丁香与藏红花需求各增加 1，持续 25 年。"
+
  # ---- 好感理由（in_game/common/biases/AOSONG_taixi_biases.txt）----
  aosong_tx_mingpao: "鸣炮示仪"
  aosong_tx_liyi_shidang: "仪礼失当"
