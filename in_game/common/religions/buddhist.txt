@@ -163,6 +163,7 @@ sanjiao = {
 		aosong_literati
 		aosong_sangha
 		aosong_daoists
+		aosong_yuanxue
 	}
 
 	opinions = {
