@@ -98,7 +98,7 @@ types OrganizationPanel
 														text_single = {
 															autoresize = yes
 															align = nobaseline
-															raw_text = "[SelectLocalization(Or(EqualTo_string(ReligiousFactionGlue.GetFaction.GetName, '士林'), EqualTo_string(ReligiousFactionGlue.GetFaction.GetName, '原学')), '15@righteousness!', '')]"
+															raw_text = "[SelectLocalization(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, '清汰僧籍'), '-10@karma!', SelectLocalization(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, '广修佛事'), '+10@karma!', SelectLocalization(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, '与民休息'), '-10@harmony!', SelectLocalization(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, '清静宁国'), '+10@harmony!', SelectLocalization(Or(EqualTo_string(ReligiousFactionGlue.GetFaction.GetName, '士林'), EqualTo_string(ReligiousFactionGlue.GetFaction.GetName, '原学')), '15@righteousness!', '')))))]"
 														}
 													}
 												}

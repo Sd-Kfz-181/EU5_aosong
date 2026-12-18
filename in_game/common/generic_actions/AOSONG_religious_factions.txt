@@ -19,10 +19,6 @@
 		}
 	}
 
-	cooldown = {
-		type = aosong_literati_education
-		years = 5
-	}
 
 	automation_tick = never
 	automation_tick_frequency = 12
@@ -79,10 +75,6 @@ aosong_literati_meritocracy = {
 		}
 	}
 
-	cooldown = {
-		type = aosong_literati_meritocracy
-		years = 5
-	}
 
 	automation_tick = never
 	automation_tick_frequency = 12
@@ -135,10 +127,6 @@ aosong_sangha_clergy = {
 	allow = {
 	}
 
-	cooldown = {
-		type = aosong_sangha_clergy
-		years = 2
-	}
 
 	automation_tick = never
 	automation_tick_frequency = 12
@@ -195,10 +183,6 @@ aosong_sangha_piety = {
 	allow = {
 	}
 
-	cooldown = {
-		type = aosong_sangha_piety
-		years = 5
-	}
 
 	automation_tick = never
 	automation_tick_frequency = 12
@@ -255,10 +239,6 @@ aosong_daoists_stability = {
 		}
 	}
 
-	cooldown = {
-		type = aosong_daoists_stability
-		years = 5
-	}
 
 	automation_tick = never
 	automation_tick_frequency = 12
@@ -316,10 +296,6 @@ aosong_daoists_prosperity = {
 		}
 	}
 
-	cooldown = {
-		type = aosong_daoists_prosperity
-		years = 5
-	}
 
 	automation_tick = never
 	automation_tick_frequency = 12
@@ -458,10 +434,6 @@ aosong_yuanxue_gewu = {
 		}
 	}
 
-	cooldown = {
-		type = aosong_yuanxue_gewu
-		years = 5
-	}
 
 	automation_tick = never
 	automation_tick_frequency = 12
@@ -518,10 +490,6 @@ aosong_yuanxue_sichao = {
 		}
 	}
 
-	cooldown = {
-		type = aosong_yuanxue_sichao
-		years = 5
-	}
 
 	automation_tick = never
 	automation_tick_frequency = 12
