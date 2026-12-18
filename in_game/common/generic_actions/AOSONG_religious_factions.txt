@@ -13,6 +13,10 @@
 	}
 
 	allow = {
+		# 【2026-12-19 定】同派系大类同时只能维持一种增益：对方增益在身时不可再选
+		scope:actor = {
+			NOT = { has_country_modifier = aosong_literati_meritocracy_modifier }
+		}
 	}
 
 	cooldown = {
@@ -40,6 +44,7 @@
 
 	effect = {
 		scope:actor ?= {
+			remove_country_modifier = aosong_literati_meritocracy_modifier
 			add_country_modifier = {
 				modifier = aosong_literati_education_modifier
 				years = 5
@@ -68,6 +73,10 @@ aosong_literati_meritocracy = {
 	}
 
 	allow = {
+		# 【2026-12-19 定】同派系大类同时只能维持一种增益：对方增益在身时不可再选
+		scope:actor = {
+			NOT = { has_country_modifier = aosong_literati_education_modifier }
+		}
 	}
 
 	cooldown = {
@@ -95,6 +104,7 @@ aosong_literati_meritocracy = {
 
 	effect = {
 		scope:actor ?= {
+			remove_country_modifier = aosong_literati_education_modifier
 			add_country_modifier = {
 				modifier = aosong_literati_meritocracy_modifier
 				years = 5
@@ -232,6 +242,10 @@ aosong_daoists_stability = {
 	}
 
 	allow = {
+		# 【2026-12-19 定】同派系大类同时只能维持一种增益：对方增益在身时不可再选
+		scope:actor = {
+			NOT = { has_country_modifier = aosong_daoists_prosperity_modifier }
+		}
 	}
 
 	cooldown = {
@@ -259,6 +273,7 @@ aosong_daoists_stability = {
 
 	effect = {
 		scope:actor ?= {
+			remove_country_modifier = aosong_daoists_prosperity_modifier
 			add_country_modifier = {
 				modifier = aosong_daoists_stability_modifier
 				years = 5
@@ -287,6 +302,10 @@ aosong_daoists_prosperity = {
 	}
 
 	allow = {
+		# 【2026-12-19 定】同派系大类同时只能维持一种增益：对方增益在身时不可再选
+		scope:actor = {
+			NOT = { has_country_modifier = aosong_daoists_stability_modifier }
+		}
 	}
 
 	cooldown = {
@@ -314,6 +333,7 @@ aosong_daoists_prosperity = {
 
 	effect = {
 		scope:actor ?= {
+			remove_country_modifier = aosong_daoists_stability_modifier
 			add_country_modifier = {
 				modifier = aosong_daoists_prosperity_modifier
 				years = 5

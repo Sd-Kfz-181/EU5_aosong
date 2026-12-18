@@ -139,6 +139,9 @@ sanjiao = {
 	# 【2026-12-19 定】3 → 4：儒、道之外留一席给「原学」新立（不再替代儒）
 	max_sects = 4
 	
+	# 【2026-12-19 定】三教兼摄净土，得业力资源（与满清、道流调和、儒家仁义并见）
+	has_karma = yes
+
 	religious_aspects = 4
 	
 	definition_modifier = {
