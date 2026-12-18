@@ -59,8 +59,15 @@ anfusi = { # 安抚使司 —— 大宋的「地方总督治所」（仿西班�
 		custom_tooltip = {
 			text = aosong_anfusi_tt
 			scope:actor = {
+				# 【2026-12-19 定】与总督 local_governor 共用名额；口径同原版 local_governor
+				#   （covered capital_buildings.txt：它也减 anfusi，双向共享）：
+				#   合计 = anfusi + local_governor < effective_num_local_governors
+				#          - lieutenancies_in_governor_pool - itinerant_court_seat - kings_manor
 				total_building_levels_including_construction:anfusi < {
-					value = modifier:num_local_governors
+					value = effective_num_local_governors
+					subtract = lieutenancies_in_governor_pool
+					subtract = total_building_levels_including_construction:itinerant_court_seat
+					subtract = total_building_levels_including_construction:kings_manor
 					subtract = total_building_levels_including_construction:local_governor
 				}
 			}
