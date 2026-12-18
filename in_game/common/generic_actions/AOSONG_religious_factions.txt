@@ -41,6 +41,8 @@
 	effect = {
 		scope:actor ?= {
 			remove_country_modifier = aosong_literati_meritocracy_modifier
+			remove_country_modifier = aosong_yuanxue_gewu_modifier
+			remove_country_modifier = aosong_yuanxue_sichao_modifier
 			add_country_modifier = {
 				modifier = aosong_literati_education_modifier
 				years = 5
@@ -97,6 +99,8 @@ aosong_literati_meritocracy = {
 	effect = {
 		scope:actor ?= {
 			remove_country_modifier = aosong_literati_education_modifier
+			remove_country_modifier = aosong_yuanxue_gewu_modifier
+			remove_country_modifier = aosong_yuanxue_sichao_modifier
 			add_country_modifier = {
 				modifier = aosong_literati_meritocracy_modifier
 				years = 5
@@ -467,6 +471,8 @@ aosong_yuanxue_gewu = {
 
 	effect = {
 		scope:actor ?= {
+			remove_country_modifier = aosong_literati_education_modifier
+			remove_country_modifier = aosong_literati_meritocracy_modifier
 			remove_country_modifier = aosong_yuanxue_sichao_modifier
 			add_country_modifier = {
 				modifier = aosong_yuanxue_gewu_modifier
@@ -526,6 +532,8 @@ aosong_yuanxue_sichao = {
 
 	effect = {
 		scope:actor ?= {
+			remove_country_modifier = aosong_literati_education_modifier
+			remove_country_modifier = aosong_literati_meritocracy_modifier
 			remove_country_modifier = aosong_yuanxue_gewu_modifier
 			add_country_modifier = {
 				modifier = aosong_yuanxue_sichao_modifier
