@@ -136,3 +136,8 @@ aosong_nan_governor_agenda_impact = {
 	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
 	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
 }
+
+aosong_yuanxue_gewu_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}

@@ -1354,3 +1354,34 @@ PERFORM_aosong_nan_adopt_celestial_governor_ACTION = {
 	pausepopup=no
 	message_category = government
 }
+
+# 【2026-12-19 新增】原学派系·格物致知
+WE_PERFORM_aosong_yuanxue_gewu_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_yuanxue_gewu_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_yuanxue_gewu_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
