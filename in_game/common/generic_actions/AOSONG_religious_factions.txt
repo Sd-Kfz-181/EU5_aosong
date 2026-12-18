@@ -341,7 +341,8 @@ aosong_daoists_prosperity = {
 }
 
 aosong_establish_yuanxue_sect = {
-	type = owncountry
+	# 【2026-12-19 定】改 type = religious → 显示在宗教面板「宗教行动」区（原 owncountry 不出现）
+	type = religious
 
 	sound = UI_action_religion_generic
 
