@@ -204,6 +204,8 @@
  aosong_military.5.a: "募死士浮海北去"
  aosong_military.5.b: "缮甲治兵，以待其衅"
  aosong_military.5.c: "力有未逮，且罢此念"
+ aosong_military.5.d: "择师进攻，先取琼崖"
+ aosong_military.5.d_tt: "立即获得对海南的宣战理由「经略海南」，不必再靠间谍网手动制造。"
 
  # 北探归报（military.5 甲案后续）
  aosong_military.6.title: "北探归报"

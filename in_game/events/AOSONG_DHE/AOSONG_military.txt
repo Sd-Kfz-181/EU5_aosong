@@ -409,29 +409,22 @@ aosong_military.5 = { # 遣人北探虚实
 	outcome = neutral
 
 	fire_only_once = yes
-	dynamic_historical_event = {
-		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
-		tag = CHI
-		from = 1352.1.1
-		to = 1580.1.1
-		monthly_chance = 6
-	}
+	# 【2026-12-19 定】不再走 DHE 月度随机：改由 on_action/AOSONG_beitan.txt 的
+	#   aosong_beitan_pulse 月度检查：对元（c:MNG）间谍网 >= 20 即派发。
 
 	trigger = {
 		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1352.1.1
 		current_date < 1580.1.1
 		has_ruler = yes
 		has_variable = aosong_northern_resolve
+		# 【2026-12-19 定】对元间谍网 >= 20（与脉冲同判）
+		country_exists = c:MNG
+		spy_network = {
+			target = c:MNG
+			value >= 20
+		}
 	}
 
 	illustration_tags = {
@@ -463,6 +456,17 @@ aosong_military.5 = { # 遣人北探虚实
 		add_navy_tradition = navy_tradition_weak_bonus
 		ai_chance = {
 			base = 45
+		}
+	}
+
+	# 【2026-12-19 定】择师进攻：当场造好海南宣战理由（不用玩家手动叠宣称）
+	option = { # 择师进攻，先取琼崖
+		name = aosong_military.5.d
+		unlock_casus_belli_effect = { type = cb_GSG_hainan }
+		add_prestige = prestige_weak_bonus
+		custom_tooltip = aosong_military.5.d_tt
+		ai_chance = {
+			base = 40
 		}
 	}
 
