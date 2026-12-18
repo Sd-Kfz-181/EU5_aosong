@@ -1,0 +1,8 @@
+﻿# 2026-12-19 新增：城级港模板（替代原版韩式 korean_city_port）。
+# 基模板 chinese_coastal_city 自带 zhixian（县衙）与 wharf；补 provincial_garrison
+# （戍营 = 城级驻军，原版 chinese_city 有而 coastal 版缺）以当大宋军营。
+# 无 korean_barracks（朝鲜训局）/ confucian_school。
+aosong_city_port = {
+	copy_from = chinese_coastal_city
+	provincial_garrison = 1
+}
