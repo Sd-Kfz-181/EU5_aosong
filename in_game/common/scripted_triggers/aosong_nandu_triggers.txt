@@ -10,7 +10,7 @@ aosong_nandu_target_reached = {
 	# var: 在 scripted_trigger 里的原版用例：disaster_triggers.txt:64
 	#   var:hacw_hook_faction_power >= 10
 	#
-	# 【2026-12-19 定】门槛 30% → 50%（进入地理大发现时代后的功成线）
+	# 【2026-12-19 定】门槛 30% → 50%（进入地理大发现时代后的功成线 = 失败线）
 	has_variable = aosong_nandu_progress
 	var:aosong_nandu_progress >= 0.5
 }
@@ -21,11 +21,6 @@ aosong_nandu_full_reached = {
 	var:aosong_nandu_progress >= 1.0
 }
 
-# 低谷 <30%：已进地理大发现时代后的失败线
-aosong_nandu_progress_low = {
-	has_variable = aosong_nandu_progress
-	var:aosong_nandu_progress < 0.3
-}
 
 # 时代已推进到「地理大发现」或之后 → 再没机会达标
 aosong_nandu_age_expired = {
@@ -62,14 +57,14 @@ aosong_nandu_won = {
 	}
 }
 
-# 【2026-12-19 新增】失败 = 已进入地理大发现，且
+# 【2026-12-19 再定】失败 = 已进入地理大发现，且
 #     · 「兴复绝学」未完成，或
-#     · 占领不足 30%
+#     · 占领不足 50%（进时代即判，无中间等待区）
 aosong_nandu_failed = {
 	aosong_nandu_age_expired = yes
 	OR = {
 		NOT = { has_variable = aosong_renaissance_completed }
-		aosong_nandu_progress_low = yes
+		NOT = { aosong_nandu_target_reached = yes }
 	}
 }
 
