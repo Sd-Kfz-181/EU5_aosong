@@ -311,11 +311,11 @@ aosong_economy.4 = { # 择一海口经理其事
 		current_date >= 1344.1.1
 		current_date < 1650.1.1
 		has_ruler = yes
-		# 【2026-12-10 定案：海口的判定位置】改判「有港口设施」的沿海地块。
-		#   原写法读 modifier:harbor_suitability，该值主要来自建筑/地形，
-		#   1337 年绝大多数地块为 0，导致本事件几乎不可触发。
-		any_owned_location = {
-			is_port = yes
+		# 【2026-12-19 定】判定固定在建业（kadjerong）：不再随机择海口。
+		#   （原判 any_owned_location { is_port = yes }；建业 harbour_suitability 0.00，
+		#    不按 is_port 走，改认「建业归属本国」。）
+		location:kadjerong = {
+			owner = root
 		}
 	}
 
@@ -335,11 +335,8 @@ aosong_economy.4 = { # 择一海口经理其事
 	option = { # 命有司就海口经理
 		name = aosong_economy.4.a
 		historical_option = yes
-		random_owned_location = {
-			limit = {
-				# 与触发条件同口径：有港口设施的沿海地块
-				is_port = yes
-			}
+		# 【2026-12-19 定】位置固定建业
+		location:kadjerong = {
 			trigger_event_non_silently = { id = aosong_economy.5 days = { 15 45 } }
 		}
 		ai_chance = {
@@ -380,7 +377,8 @@ aosong_economy.5 = { # 就该海口修泊造船
 		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1340.1.1
 		current_date < 1560.1.1
-		is_coastal = yes
+		# 【2026-12-19 定】固定建业（kadjerong）
+		this = location:kadjerong
 		has_owner = yes
 	}
 
