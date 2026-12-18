@@ -136,8 +136,8 @@ sanjiao = {
 
 	language = classical_chinese_language
 	
-	# 【2026-12-19 定】3 → 4：儒、道之外留一席给「原学」新立（不再替代儒）
-	max_sects = 4
+	# 【2026-12-19 复】恢复原版 3（max_sects 是「国家可加入宗派数」上限）
+	max_sects = 3
 	
 	# 【2026-12-19 定】三教兼摄净土，得业力资源（与满清、道流调和、儒家仁义并见）
 	has_karma = yes
