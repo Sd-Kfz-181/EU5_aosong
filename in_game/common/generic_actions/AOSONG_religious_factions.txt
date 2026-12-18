@@ -429,6 +429,8 @@ aosong_yuanxue_gewu = {
 	potential = {
 		scope:actor = {
 			religion = religion:sanjiao
+			# 【2026-12-19 保险】须先「设立原学」
+			has_variable = aosong_yuanxue_established
 		}
 		scope:actor.religion = {
 			has_religious_factions = yes
@@ -485,6 +487,8 @@ aosong_yuanxue_sichao = {
 	potential = {
 		scope:actor = {
 			religion = religion:sanjiao
+			# 【2026-12-19 保险】须先「设立原学」
+			has_variable = aosong_yuanxue_established
 		}
 		scope:actor.religion = {
 			has_religious_factions = yes
