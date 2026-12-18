@@ -639,7 +639,6 @@ society_view = {
 						text = "AOSONG_SANJIAO_AFFAIRS_TAB"
 					}
 					# 【2026-12-19 定】默认跳到「派系」标签（原默认无变量 → 落在成员）
-					onclick = "[InternationalOrganizationsView.Vars.Set('organizations','factions')]"
 					action_tooltip = {
 						title = "OPEN_TAB"
 						on_action = "[OpenInternationalOrganizationView(InternationalOrganization.Self)]"

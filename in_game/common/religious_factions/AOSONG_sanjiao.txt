@@ -42,5 +42,6 @@ aosong_yuanxue = {
 	}
 	actions = {
 		aosong_yuanxue_gewu
+		aosong_yuanxue_sichao
 	}
 }

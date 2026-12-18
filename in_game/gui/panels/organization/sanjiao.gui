@@ -68,11 +68,6 @@ organization_religious_theme = {
 
 			text_single = {
 				align = nobaseline
-				text = "game_concept_righteousness"
-			}
-
-			text_single = {
-				align = nobaseline
 				text = "[GetPlayer.GetCurrencyValue('righteousness')|W]"
 			}
 
