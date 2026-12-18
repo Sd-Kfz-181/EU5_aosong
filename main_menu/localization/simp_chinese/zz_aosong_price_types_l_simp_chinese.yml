@@ -55,3 +55,5 @@
  MODIFIER_TYPE_DESC_aosong_tuozhi_price_cost_modifier: "影响拓殖所需付出的代价。"
  MODIFIER_TYPE_NAME_aosong_zhucheng_price_cost_modifier: "筑城费用"
  MODIFIER_TYPE_DESC_aosong_zhucheng_price_cost_modifier: "影响筑城所需付出的代价。"
+MODIFIER_TYPE_NAME_aosong_yuanxue_gewu_cost_modifier: "原学格物费用"
+MODIFIER_TYPE_DESC_aosong_yuanxue_gewu_cost_modifier: "影响原学格物所需付出的代价。"
