@@ -1,20 +1,20 @@
-# 2026-11-27 自用版：除首都 maung 外，9 座城一律降为集镇（rank = town）。
-# 【2026-12-19 定】三座开局市场城：koko_bera、nimanburu 复升 city（用城级港模板 korean_city_port）；
-#   maung 仍 megalopolis。其余六城仍 town。
-# 4 个港城改用镇级港模板 aosong_town_port（= korea_town + wharf，wharf 本身 town = yes），
-# 避免 town 等级挂 korean_city_port 的 27 栋城级建筑；其余 5 镇沿用 korea_town。
+# 2026-11-27 自用版：9 座城原均为集镇。2026-12-19 定：
+#   城级港：maung（megalopolis）、koko_bera、nimanburu → aosong_city_port
+#           （chinese_coastal_city + provincial_garrison 戍营；无朝鲜训局）
+#   港镇：larrakia、yolngu → aosong_town_port（chinese_coastal_town + wharf）
+#   内陆镇：warwa、kadjerong、mangarayi、mara、anguthimri → chinese_town
 locations={
 
 larrakia =  { rank = town town_setup = aosong_town_port }
-koko_bera = { rank = city town_setup = korean_city_port }
-warwa =  { rank = town town_setup = korea_town }
-kadjerong =  { rank = town town_setup = korea_town }
-maung = { rank = megalopolis town_setup = korean_city_port }
-mangarayi =  { rank = town town_setup = korea_town }
+koko_bera = { rank = city town_setup = aosong_city_port }
+warwa =  { rank = town town_setup = chinese_town }
+kadjerong =  { rank = town town_setup = chinese_town }
+maung = { rank = megalopolis town_setup = aosong_city_port }
+mangarayi =  { rank = town town_setup = chinese_town }
 yolngu =  { rank = town town_setup = aosong_town_port }
-mara =  { rank = town town_setup = korea_town }
-anguthimri =  { rank = town town_setup = korea_town }
-nimanburu =  { rank = city town_setup = korean_city_port }
+mara =  { rank = town town_setup = chinese_town }
+anguthimri =  { rank = town town_setup = chinese_town }
+nimanburu =  { rank = city town_setup = aosong_city_port }
 
 }
 
