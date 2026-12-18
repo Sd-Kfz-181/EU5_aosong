@@ -18,6 +18,7 @@ aosong_general_actions_list = {
 		aosong_daoists_prosperity
 		aosong_establish_yuanxue_sect
 		aosong_yuanxue_gewu
+		aosong_yuanxue_sichao
 		aosong_zhaomin_liumin
 		aosong_yanlan_yimin
 		aosong_ceying_zhongyuan

@@ -141,3 +141,8 @@ aosong_yuanxue_gewu_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
 	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
 }
+
+aosong_yuanxue_sichao_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+	negative = "gfx/interface/icons/modifier_types/court_spending_cost.dds"
+}

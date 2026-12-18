@@ -275,3 +275,10 @@ aosong_yuanxue_gewu_cost_modifier={
 		category=country
 	}
 }
+
+aosong_yuanxue_sichao_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}

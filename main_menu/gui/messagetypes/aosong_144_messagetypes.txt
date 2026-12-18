@@ -1385,3 +1385,34 @@ PERFORM_aosong_yuanxue_gewu_ACTION = {
 	pausepopup=no
 	message_category = government
 }
+
+# 【2026-12-19 新增】原学派系·讲学传道
+WE_PERFORM_aosong_yuanxue_sichao_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_yuanxue_sichao_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_yuanxue_sichao_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}

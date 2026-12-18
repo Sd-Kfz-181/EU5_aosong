@@ -2,7 +2,8 @@
 	game_data = {
 		category = country
 	}
-	research_speed_modifier = 0.1
+	# 【2026-12-19 定】兴学劝教：改加额外人口升级速度（原 research_speed_modifier）
+	global_pop_promotion_speed_modifier = 0.1
 }
 
 aosong_literati_meritocracy_modifier = {
@@ -39,6 +40,22 @@ aosong_yuanxue_gewu_modifier = {
 	game_data = {
 		category = country
 	}
-	country_cabinet_efficiency = 0.05
-	monthly_righteousness = 0.02
+	# 【2026-12-19 定】原学·格物致知：研究速度
+	research_speed_modifier = 0.1
+}
+
+# 【2026-12-19 新增】原学·讲学传道：思潮传播速度
+aosong_yuanxue_sichao_modifier = {
+	game_data = {
+		category = country
+	}
+	global_institution_growth_modifier = 0.1
+}
+
+# 【2026-12-19 新增】清汰僧籍：宫廷花费效率（5 年）
+aosong_qingtai_sengji_modifier = {
+	game_data = {
+		category = country
+	}
+	court_spending_efficiency = 0.1
 }
