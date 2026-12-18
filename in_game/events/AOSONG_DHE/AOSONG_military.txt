@@ -161,6 +161,8 @@ aosong_military.2 = { # 恢复之议
 		}
 		add_prestige = prestige_weak_bonus
 		aosong_righteousness_weak_bonus = yes
+		# 【2026-12-19 定】注明后续门槛：对元间谍网 20 才触发北探虚实
+		custom_tooltip = aosong_military.2.a_tt
 		ai_chance = {
 			base = 50
 		}
