@@ -33,3 +33,12 @@ aosong_daoists_prosperity_modifier = {
 	}
 	global_monthly_prosperity = 0.001
 }
+
+# 【2026-12-19 新增】原学·格物致知（5 年）
+aosong_yuanxue_gewu_modifier = {
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = 0.05
+	monthly_righteousness = 0.02
+}

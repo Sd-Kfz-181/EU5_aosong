@@ -160,15 +160,16 @@ aosong_sangha_clergy = {
 
 	effect = {
 		scope:actor ?= {
-			add_estate_satisfaction = {
-				type = estate_type:clergy_estate
-				value = estate_satisfaction_mild_bonus
-			}
+			# 【2026-12-19 定】优礼僧众 → 清汰僧籍：沙汰冒滥僧尼、勒令还俗归农
+			#   减业力，换安定与威望
+			add_karma = -10
+			add_stability = stability_mild_bonus
+			add_prestige = prestige_weak_bonus
 		}
 	}
 
 	ai_will_do = {
-		add = "scope:actor.add_estate_satisfaction_utility(clergy_estate|0.1)"
+		add = 10
 	}
 }
 
@@ -219,6 +220,8 @@ aosong_sangha_piety = {
 				years = 5
 				mode = add_and_extend
 			}
+			# 【2026-12-19 定】广修佛事：额外得业力
+			add_karma = 10
 		}
 	}
 
@@ -339,6 +342,8 @@ aosong_daoists_prosperity = {
 				years = 5
 				mode = add_and_extend
 			}
+			# 【2026-12-19 定】清静宁国：清静无为，增调和
+			add_harmony = 10
 		}
 	}
 
@@ -377,10 +382,18 @@ aosong_establish_yuanxue_sect = {
 	price = price:aosong_establish_yuanxue_sect
 
 	effect = {
-		# 【2026-12-19 再定】恢复为「新建原学宗派」（配 max_sects 3→4，不夺儒）。
-		#   照 6103619^ 旧实现：全球尚无原学宗派则建之（sect_favor/.religion 两项
-		#   为 sect 组织所需变量，照抄原版 sect 机制惯例）；已有则径加入。
 		scope:actor ?= {
+			# 【2026-12-19 定】立原学 = 先退出儒家宗派，再加入原学宗派
+			#   ① 退出一切持儒家政令的 sect 组织（本为儒家子弟者）
+			every_international_organization = {
+				limit = {
+					international_organization_type = international_organization_type:sect
+					international_organization_has_policy = policy:confucianism_policy
+					has_member = scope:actor
+				}
+				remove_country_from_international_organization = scope:actor
+			}
+			#   ② 加入原学：全球尚无原学宗派则新立（含 sect_favor/religion 变量），有则径入
 			if = {
 				limit = {
 					NOT = {
@@ -407,10 +420,70 @@ aosong_establish_yuanxue_sect = {
 					add_country_to_international_organization = scope:actor
 				}
 			}
+			#   ③ 标记已立原学（原学派系显隐用）
+			set_variable = aosong_yuanxue_established
 		}
 	}
 
 	ai_will_do = {
 		add = 20
+	}
+}
+
+# ==========================================================
+# 【2026-12-19 新增】原学派系 —— 格物致知（创原学后出现；耗仁义，兴实学）
+# ==========================================================
+aosong_yuanxue_gewu = {
+	type = religiousfaction
+
+	sound = UI_action_religion_generic
+
+	potential = {
+		scope:actor = {
+			religion = religion:sanjiao
+		}
+		scope:actor.religion = {
+			has_religious_factions = yes
+		}
+	}
+
+	allow = {
+	}
+
+	cooldown = {
+		type = aosong_yuanxue_gewu
+		years = 5
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+
+	price = price:aosong_yuanxue_gewu
+
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = recipient
+		name = "choose_religion"
+		column = {
+			data = name
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_country_modifier = {
+				modifier = aosong_yuanxue_gewu_modifier
+				years = 5
+				mode = add_and_extend
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = "scope:actor.add_static_modifier_utility(aosong_yuanxue_gewu_modifier)"
 	}
 }

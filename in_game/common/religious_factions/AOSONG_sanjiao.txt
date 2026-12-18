@@ -30,3 +30,17 @@ aosong_daoists = {
 		aosong_daoists_prosperity
 	}
 }
+
+# 【2026-12-19 新增】原学派系：创立原学（aosong_yuanxue_established）后方可见
+aosong_yuanxue = {
+	visible = {
+		scope:actor = {
+			has_variable = aosong_yuanxue_established
+		}
+	}
+	enabled = {
+	}
+	actions = {
+		aosong_yuanxue_gewu
+	}
+}

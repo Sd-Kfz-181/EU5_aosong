@@ -76,6 +76,24 @@ organization_religious_theme = {
 				text = "[GetPlayer.GetCurrencyValue('righteousness')|W]"
 			}
 
+			# 【2026-12-19 定】三教面板顶部：并显业力、调和（不只仁义）
+			icon = {
+				size = { 24 24 }
+				texture = "gfx/interface/icons/religious_doctrines/theravada/karma.dds"
+			}
+			text_single = {
+				align = nobaseline
+				text = "[GetPlayer.GetCurrencyValue('karma')|W]"
+			}
+			icon = {
+				size = { 24 24 }
+				texture = "gfx/interface/icons/religious_doctrines/mahayana/harmony.dds"
+			}
+			text_single = {
+				align = nobaseline
+				text = "[GetPlayer.GetCurrencyValue('harmony')|W]"
+			}
+
 			expand = {}
 		}
 	}
