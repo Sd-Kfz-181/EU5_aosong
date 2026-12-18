@@ -1,0 +1,43 @@
+﻿# ============================================================================
+# 澳宋 · 北探虚实（aosong_military.5）的脉冲派发
+#   【2026-12-19 定】原为 DHE 月度 6% 随机；今改为：对元（c:MNG）间谍网 >= 20 时，
+#   月度脉冲检查命中即立即派发（于是玩家把间谍网叠到 20，事件马上就来）。
+# 挂法同 AOSONG_taixi_pulses.txt：闸门写子 on_action，effect 内再兜一层，
+# 与事件同判以防丢窗；aosong_beitan_dispatched 只派一次。
+# ============================================================================
+
+monthly_country_pulse = {
+	on_actions = {
+		aosong_beitan_pulse
+	}
+}
+
+aosong_beitan_pulse = {
+	trigger = {
+		OR = {
+			tag = GSG
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				has_variable = aosong_northern_resolve
+				NOT = { has_variable = aosong_beitan_dispatched }
+				has_ruler = yes
+				country_exists = c:MNG
+				current_date >= 1352.1.1
+				current_date < 1580.1.1
+				spy_network = {
+					target = c:MNG
+					value >= 20
+				}
+			}
+			set_variable = aosong_beitan_dispatched
+			trigger_event_non_silently = aosong_military.5
+		}
+	}
+}
