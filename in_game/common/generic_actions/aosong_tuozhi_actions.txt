@@ -82,7 +82,13 @@ aosong_tuozhi = {
 			}
 		}
 		enabled = {
-			always = yes
+			# 【2026-12-19 定】当地省无可殖民地点（可居而无主之地）才可使用
+			NOT = {
+				any_location_in_province = {
+					is_ownable = yes
+					NOT = { has_owner = yes }
+				}
+			}
 		}
 	}
 
@@ -174,6 +180,10 @@ aosong_zhucheng = {
 			NOT = { aosong_is_starting_province_location = yes }
 			is_ownable = yes
 			owner = scope:actor
+			# 【2026-12-19 定】所在省须已行「拓殖」方可立镇
+			province = {
+				any_location_in_province = { has_variable = aosong_tuozhi_done }
+			}
 			# 所在省尚无城镇（镇 / 城 / 巨邑）
 			province = {
 				NOT = {
@@ -194,7 +204,10 @@ aosong_zhucheng = {
 			}
 		}
 		enabled = {
-			always = yes
+			# 【2026-12-19 定】所在省须已行「拓殖」
+			province = {
+				any_location_in_province = { has_variable = aosong_tuozhi_done }
+			}
 		}
 	}
 

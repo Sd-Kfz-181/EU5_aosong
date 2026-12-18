@@ -10,10 +10,21 @@ aosong_nandu_target_reached = {
 	# var: 在 scripted_trigger 里的原版用例：disaster_triggers.txt:64
 	#   var:hacw_hook_faction_power >= 10
 	#
-	# 门槛 30%（原 80% → 2026-10-05 改 50% → 2026-10-13 再改 30%）
-	#   —— 南洋+澳洲合计约 1300 个地点，50% 要占 630 个，1437 年前不可能做到。
+	# 【2026-12-19 定】门槛 30% → 50%（进入地理大发现时代后的功成线）
 	has_variable = aosong_nandu_progress
-	var:aosong_nandu_progress >= 0.3
+	var:aosong_nandu_progress >= 0.5
+}
+
+# 满格 100%：未进地理大发现时代时提前功成之线
+aosong_nandu_full_reached = {
+	has_variable = aosong_nandu_progress
+	var:aosong_nandu_progress >= 1.0
+}
+
+# 低谷 <30%：已进地理大发现时代后的失败线
+aosong_nandu_progress_low = {
+	has_variable = aosong_nandu_progress
+	var:aosong_nandu_progress < 0.3
 }
 
 # 时代已推进到「地理大发现」或之后 → 再没机会达标
@@ -31,11 +42,35 @@ aosong_nandu_age_expired = {
 # 写法照抄 game/in_game/common/scripted_triggers/disaster_triggers.txt:678
 # （fate_of_the_phoenix_end_trigger）
 # 功成 = 两条战线都办成（2026-11-27 定）：
-#   一、生存空间：南洋+澳洲 30%
+#   一、生存空间：南洋+澳洲 50%（进时代后）/ 100%（未进时代提前）
 #   二、经济文教：「兴复绝学」告成（completed）
+# 【2026-12-19 改定】
+#   功成 = 「兴复绝学」完成 且
+#     · 已进入地理大发现：占领 >= 50%
+#     · 未进入地理大发现：占领 = 100%
 aosong_nandu_won = {
-	aosong_nandu_target_reached = yes
 	has_variable = aosong_renaissance_completed
+	OR = {
+		AND = {
+			aosong_nandu_age_expired = yes
+			aosong_nandu_target_reached = yes
+		}
+		AND = {
+			NOT = { aosong_nandu_age_expired = yes }
+			aosong_nandu_full_reached = yes
+		}
+	}
+}
+
+# 【2026-12-19 新增】失败 = 已进入地理大发现，且
+#     · 「兴复绝学」未完成，或
+#     · 占领不足 30%
+aosong_nandu_failed = {
+	aosong_nandu_age_expired = yes
+	OR = {
+		NOT = { has_variable = aosong_renaissance_completed }
+		aosong_nandu_progress_low = yes
+	}
 }
 
 aosong_nandu_end_trigger = {
@@ -46,7 +81,7 @@ aosong_nandu_end_trigger = {
 		}
 		custom_tooltip = {
 			text = aosong_nandu_fail_tt
-			aosong_nandu_age_expired = yes
+			aosong_nandu_failed = yes
 		}
 	}
 }

@@ -5,14 +5,14 @@
  # ==========================================================
  aosong_nandu: "南渡危局"
  aosong_nandu_desc: "崖山之后，宋军浮海南渡，朝廷辗转来到澳洲。这里尚未建起城镇、开辟农田，随行旧臣各有打算，周边番部也尚未归附。故土已经沦陷，这个新政权仍十分脆弱。若不能在泰西诸邦东来之前控制南洋、开发澳洲，赵氏一脉便只能继续漂泊海上。"
- aosong_nandu_monthly: "$BULLET$我国与藩属须控制南洋、澳洲可居住地块的 30%\n$BULLET$须完成「兴复绝学」六项议题（求书·讲学·观象·名辩·通译·告成）\n$BULLET$两者都须在[ShowAgeName('age_3_discovery')]之前完成"
- aosong_nandu_end_trigger_tt: "我国与藩属控制南洋、澳洲可居住地块的 30%，且完成「兴复绝学」；或已进入[ShowAgeName('age_3_discovery')]"
- aosong_nandu_target_reached_tt: "我国与藩属已控制南洋、澳洲可居住地块的 30%"
+ aosong_nandu_monthly: "$BULLET$进入[ShowAgeName('age_3_discovery')]后：我国与藩属控制南洋、澳洲可居住地块的 50%，且完成「兴复绝学」六项议题（求书·讲学·观象·名辩·通译·告成）\n$BULLET$未进入该时代时：若已控制 100% 且完成「兴复绝学」，亦告功成\n$BULLET$进入该时代后：若未完成「兴复绝学」或控制不足 30%，即告失败"
+ aosong_nandu_end_trigger_tt: "进入[ShowAgeName('age_3_discovery')]后：控制南洋、澳洲可居住地块的 50% 且完成「兴复绝学」则功成，未成事或控制不足 30% 则失败；未进该时代即控制 100% 且完成「兴复绝学」，亦告功成"
+ aosong_nandu_target_reached_tt: "我国与藩属已控制南洋、澳洲可居住地块的 50%"
 
  # ---- 事件 ----
  aosong_nandu.1.title: "南渡危局"
  aosong_nandu.1.entry: "$aosong_nandu.1.title$"
- aosong_nandu.1.desc: "宋室浮海南渡，行在刚刚迁至大梁，朝廷机构与各项制度仍未健全，府库空虚。崖山之后，故土已经沦陷；周边番部尚未归附，随驾南来的勋臣也各自结党。若只顾眼前苟安，这个新朝廷恐怕维持不了几年。\n\n必须在[ShowAgeName('age_3_discovery')]之前完成两件事：第一，我国与藩属控制南洋、澳洲可居住地块的 30%；第二，完成「兴复绝学」的六项议题（求书、讲学、观象、名辩、通译、告成）。两条战线都完成，才算走上中兴之路；只完成其中一条，进入发现时代后仍会失败。"
+ aosong_nandu.1.desc: "宋室浮海南渡，行在刚刚迁至大梁，朝廷机构与各项制度仍未健全，府库空虚。崖山之后，故土已经沦陷；周边番部尚未归附，随驾南来的勋臣也各自结党。若只顾眼前苟安，这个新朝廷恐怕维持不了几年。\n\n须在[ShowAgeName('age_3_discovery')]到来前完成两件事：第一，我国与藩属控制南洋、澳洲可居住地块的 50%；第二，完成「兴复绝学」的六项议题（求书、讲学、观象、名辩、通译、告成）。\n\n若未及完成便已踏入[ShowAgeName('age_3_discovery')]，仍有一线余地：占领已达 50% 且「兴复绝学」告成，仍算功成；占领若不足 30%，或「兴复绝学」未成，便即失败。若能抢在该时代之前夺尽 100% 并完成六项议题，则不必等待时代更易，当下便告中兴。"
  aosong_nandu.1.a: "先站稳脚跟"
 
  aosong_nandu.2.title: "南疆底定"
@@ -41,9 +41,9 @@
  aosong_tuozhi_effect_tt: "向该省份迁入少量移民并提升发展度，每个省份只能使用一次"
 
  aosong_zhucheng: "立镇"
- aosong_zhucheng_desc: "选择一个还没有城镇的省份，在省内选定地块立镇并设为省会，便利商旅往来，统一管理赋役。仅限南洋、澳洲，开国故地不可使用；每个省份只能选择一处地块。"
+ aosong_zhucheng_desc: "选择一个已行拓殖、还没有城镇的省份，在省内选定地块立镇并设为省会，便利商旅往来，统一管理赋役。仅限南洋、澳洲，开国故地不可使用；每个省份只能选择一处地块。"
  aosong_zhucheng_select_location: "选择要立镇的地块"
- aosong_zhucheng_no_locations: "@trigger_no! 目前没有可用的地块 —— 目标地块必须位于南洋与澳洲、不属于开国故地、归我国所有、可以居住，它所在的省还没有城镇，且这个省之前没有选过地块立镇。"
+ aosong_zhucheng_no_locations: "@trigger_no! 目前没有可用的地块 —— 目标地块必须位于南洋与澳洲、不属于开国故地、归我国所有、可以居住，它所在的省已行拓殖、还没有城镇，且这个省之前没有选过地块立镇。"
  aosong_zhucheng_effect_tt: "向该地块迁入劳工并提升发展度，立即成为城镇并设为省会。执行后此省不能再选地块立镇。"
 
  # 价目（prices/aosong_tuozhi.txt）
@@ -54,7 +54,7 @@
  WE_PERFORM_aosong_tuozhi_ACTION_SETUP: "当我们向已殖民完成的省份移民时。"
  WE_PERFORM_aosong_tuozhi_ACTION_HEADER: "$MESSENGER$"
  WE_PERFORM_aosong_tuozhi_ACTION_TITLE: "拓殖完成"
- WE_PERFORM_aosong_tuozhi_ACTION_DESC: "我们已向该省移民，省内每一处可居住的地块各增加 1000 农民、5 点发展度。"
+ WE_PERFORM_aosong_tuozhi_ACTION_DESC: "我们已向该省移民，省内每一处可居住的地块各增加 1000 农民、2 点发展度。"
  WE_PERFORM_aosong_tuozhi_ACTION_EFFECTS: "$EFFECT$"
  WE_PERFORM_aosong_tuozhi_ACTION_LOG: "我国已向该省移民，省内人口增加。"
  WE_PERFORM_aosong_tuozhi_ACTION_BTN1: "好的"
@@ -65,7 +65,7 @@
  WE_PERFORM_aosong_zhucheng_ACTION_SETUP: "当我们在还没有城镇的省里设立城镇时。"
  WE_PERFORM_aosong_zhucheng_ACTION_HEADER: "$MESSENGER$"
  WE_PERFORM_aosong_zhucheng_ACTION_TITLE: "立镇完成"
- WE_PERFORM_aosong_zhucheng_ACTION_DESC: "该地块已设为本省省会，增加 5000 劳工、5 点发展度，城镇建造已经开始。"
+ WE_PERFORM_aosong_zhucheng_ACTION_DESC: "该地块已设为本省省会，增加 5000 劳工、2 点发展度，城镇建造已经开始。"
  WE_PERFORM_aosong_zhucheng_ACTION_EFFECTS: "$EFFECT$"
  WE_PERFORM_aosong_zhucheng_ACTION_LOG: "我国已在该省设立城镇，城镇建造开始。"
  WE_PERFORM_aosong_zhucheng_ACTION_BTN1: "好的"
@@ -94,15 +94,15 @@
  # ==========================================================
  # 灾难面板：结束条件的两行可读文案（custom_tooltip 用）
  # ==========================================================
- aosong_nandu_success_tt: "达成条件：我国与藩属控制南洋、澳洲可居住地块的 30%，且完成「兴复绝学」（两者都须在[ShowAgeName('age_3_discovery')]之前完成）"
- aosong_nandu_fail_tt: "失败条件：已进入[ShowAgeName('age_3_discovery')]，且海外开拓与「兴复绝学」未能在期限前全部完成"
+ aosong_nandu_success_tt: "达成条件：进入[ShowAgeName('age_3_discovery')]后，控制南洋、澳洲可居住地块的 50% 且完成「兴复绝学」；或未进该时代即控制 100% 并完成「兴复绝学」"
+ aosong_nandu_fail_tt: "失败条件：已进入[ShowAgeName('age_3_discovery')]，且「兴复绝学」未成或控制不足 30%"
 
  # ==========================================================
  # 灾难面板 gui（in_game/gui/panels/disaster/aosong_nandu.gui）
  # ==========================================================
  AOSONG_NANDU_PROGRESS_TITLE: "南洋与澳洲"
- AOSONG_NANDU_PROGRESS_HINT: "目标是控制 30%，且须在[ShowAgeName('age_3_discovery')]之前达成"
- AOSONG_NANDU_PROGRESS_TT: "南洋（南洋诸岛、美拉尼西亚、马来半岛）与澳洲境内，凡是能居住、并且归我国或藩属控制的地块，都计入这个比例。\n\n进度条颜色代表当前进度：\n$BULLET$红色：已控制不足 12%\n$BULLET$橙色：已控制 12% 以上\n$BULLET$金色：已控制 18% 以上\n$BULLET$绿色：已控制 24% 以上\n$BULLET$满格即 30%，已达标，灾难即可收场"
+ AOSONG_NANDU_PROGRESS_HINT: "目标是进入[ShowAgeName('age_3_discovery')]后控制 50%；或在该时代之前即控制 100%"
+ AOSONG_NANDU_PROGRESS_TT: "南洋（南洋诸岛、美拉尼西亚、马来半岛）与澳洲境内，凡是能居住、并且归我国或藩属控制的地块，都计入这个比例。\n\n进度条颜色代表当前进度：\n$BULLET$红色：已控制不足 20%\n$BULLET$橙色：已控制 20% 以上\n$BULLET$金色：已控制 30% 以上\n$BULLET$绿色：已控制 40% 以上\n$BULLET$满格即 50%，已达标，灾难即可收场"
 
  # ==========================================================
  # 专用地理
