@@ -60,6 +60,12 @@ shibogang = { # 市舶港 —— 大宋专属港口
 		is_coastal = yes
 	}
 
+	# 【2026-12-19 定】须建在有港口之处：仅等级（town = no；city / megalopolis = yes）
+	#   还不够，该地本身要是港口（is_port）。无港口的城市/大都会不放出建造。
+	allow = {
+		is_port = yes
+	}
+
 	remove_if = {
 		# 仅一条：所有者不再是宋才拆（不再因地点等级变化而拆）
 		owner = {
