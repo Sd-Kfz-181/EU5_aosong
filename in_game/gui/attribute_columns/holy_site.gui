@@ -91,14 +91,12 @@
 
 			icon = {
 				size = { 20 20 }
-				parentanchor = left|vcenter
 				layoutpolicy_horizontal = fixed
 				layoutpolicy_vertical = fixed
 				texture = "gfx/interface/icons/religious_doctrines/confucian/righteousness.dds"
 			}
 
 			text_single = {
-				parentanchor = left|vcenter
 				autoresize = yes
 				align = nobaseline
 				# 与 effect 同一脚本值：路途越远，所得之义越多（上限 100）
