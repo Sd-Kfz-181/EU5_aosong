@@ -334,8 +334,9 @@ aosong_flavor.4 = { # 营建新行在
 		current_date >= 1344.1.1
 		current_date < 1430.1.1
 		has_ruler = yes
-		# 【2026-12-19 定】固定建业（不再随机择沿海非首都地）
-		location:kadjerong = {
+		# 【2026-12-19 定】固定悉尼（eora；原住民 Eora 之地 = 今悉尼湾）
+		#   「悉尼已殖民」= 该地归本国所有（owner = root）。
+		location:eora = {
 			owner = root
 		}
 	}
@@ -347,8 +348,8 @@ aosong_flavor.4 = { # 营建新行在
 
 	immediate = {
 		ruler ?= { save_scope_as = our_ruler }
-		# 【2026-12-19 定】固定建业；触发即：免费升为城市，并补人口
-		location:kadjerong = {
+		# 【2026-12-19 定】固定悉尼（eora）；触发即：免费升为城市，并补人口
+		location:eora = {
 			save_scope_as = target_location
 			# 免费立即升格城市（town → city；已是城市/大都市则不动）
 			if = {
@@ -384,7 +385,7 @@ aosong_flavor.4 = { # 营建新行在
 		}
 	}
 
-	option = { # 就建业营建行在
+	option = { # 就悉尼营建新宫
 		name = aosong_flavor.4.a
 		historical_option = yes
 		change_gold_effect = { scale = -2 }
