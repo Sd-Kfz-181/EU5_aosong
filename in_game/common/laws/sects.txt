@@ -114,6 +114,8 @@
 			country_cabinet_efficiency = 0.1	# 【2026-11-28 定值】0.1 → 0.1
 			monthly_legitimacy = 0.05
 			global_clergy_max_literacy = 5	# 【2026-11-27 定值】元学宗门 1 → 5（只加教士）
+			# 【2026-12-19 补】对齐儒家宗门：+每月发展 0.001（儒家原本就有，原学漏了）
+			global_monthly_development = 0.001
 			allow_righteousness = yes
 		}
 		country_modifier = {

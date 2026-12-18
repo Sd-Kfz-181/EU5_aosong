@@ -1,5 +1,13 @@
 ﻿aosong_literati = {
+	# 【2026-12-19 定】原学既立，士林派系撤去（原學派系取代）
 	visible = {
+		religion:sanjiao = {
+			NOT = {
+				any_country_in_religion = {
+					has_variable = aosong_yuanxue_established
+				}
+			}
+		}
 	}
 	enabled = {
 	}
@@ -33,9 +41,13 @@ aosong_daoists = {
 
 # 【2026-12-19 新增】原学派系：创立原学（aosong_yuanxue_established）后方可见
 aosong_yuanxue = {
+	# 【2026-12-19 修】派系 visible 是 IO triggers（原版神道写法），不能写 scope:actor：
+	#   照 shinto.txt：religion:<教> = { any_country_in_religion = { … } }
 	visible = {
-		scope:actor = {
-			has_variable = aosong_yuanxue_established
+		religion:sanjiao = {
+			any_country_in_religion = {
+				has_variable = aosong_yuanxue_established
+			}
 		}
 	}
 	enabled = {
