@@ -52,7 +52,10 @@ aosong_yuanxue = {
 	}
 	enabled = {
 	}
+	# 【2026-12-19 定】原学立后士林隐去：士林两行动并入书院（此派系显示名「书院」），四行动任选其一
 	actions = {
+		aosong_literati_education
+		aosong_literati_meritocracy
 		aosong_yuanxue_gewu
 		aosong_yuanxue_sichao
 	}
