@@ -201,12 +201,11 @@
  # 中原之问
  aosong_military.5.title: "遣人北探虚实"
  aosong_military.5.entry: "$aosong_military.5.title$"
- aosong_military.5.desc: "自公卿以下咸言中原可图，而未知其虚实。宜遣使浮海北去，历江淮、抵燕蓟，察其民情、观其守备，然后议进取。"
- aosong_military.5.a: "募死士浮海北去"
+ aosong_military.5.desc: "自公卿以下咸言中原可图，而未知其虚实。宜遣使浮海北去，历江淮、抵燕蓟，察其民情、观其守备，然后议进取。又念琼崖故疆，自崖山之后委于他人，宜乘此机并图之。"
+ aosong_military.5.a: "募死士浮海北去，审其虚实"
+ aosong_military.5.a_tt: "出金少许、增研究进度与威望；90–180 日后死士归报（北探归报）；并即刻获得对海南的宣战理由「经略海南」"
  aosong_military.5.b: "缮甲治兵，以待其衅"
  aosong_military.5.c: "力有未逮，且罢此念"
- aosong_military.5.d: "择师进攻，先取琼崖"
- aosong_military.5.d_tt: "立即获得对海南的宣战理由「经略海南」，不必再靠间谍网手动制造。"
 
  # 北探归报（military.5 甲案后续）
  aosong_military.6.title: "北探归报"

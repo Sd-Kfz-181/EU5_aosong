@@ -439,12 +439,15 @@ aosong_military.5 = { # 遣人北探虚实
 		ruler ?= { save_scope_as = our_ruler }
 	}
 
-	option = { # 募死士浮海北去，察其虚实
+	option = { # 募死士浮海北去，审其虚实
 		name = aosong_military.5.a
 		historical_option = yes
 		change_gold_effect = { scale = -1.5 }
 		add_research_progress = research_progress_mild_bonus
 		add_prestige = prestige_weak_bonus
+		# 【2026-12-19 定】北探既行，已知中原虚实、琼崖可取：并即刻得海南宣战理由
+		unlock_casus_belli_effect = { type = cb_GSG_hainan }
+		custom_tooltip = aosong_military.5.a_tt
 		# 死士北去，数月之后必有归报（aosong_military.6）
 		trigger_event_non_silently = { id = aosong_military.6 days = { 90 180 } }
 		ai_chance = {
@@ -458,17 +461,6 @@ aosong_military.5 = { # 遣人北探虚实
 		add_navy_tradition = navy_tradition_weak_bonus
 		ai_chance = {
 			base = 45
-		}
-	}
-
-	# 【2026-12-19 定】择师进攻：当场造好海南宣战理由（不用玩家手动叠宣称）
-	option = { # 择师进攻，先取琼崖
-		name = aosong_military.5.d
-		unlock_casus_belli_effect = { type = cb_GSG_hainan }
-		add_prestige = prestige_weak_bonus
-		custom_tooltip = aosong_military.5.d_tt
-		ai_chance = {
-			base = 40
 		}
 	}
 
