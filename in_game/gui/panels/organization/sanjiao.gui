@@ -38,30 +38,9 @@ organization_religious_theme = {
 				using = bg_frame_squared_brown
 				tooltipwidget = { using = righteousness_tooltip }
 
-				piechart = {
-					size = { 32 32 }
-					using = piechart_angles
-					icon = {
-						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-						size = { 100% 100% }
-						parentanchor = center
-						color = { 0 0 0 1 }
-					}
-					pieslice = {
-						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-						value = "[GetPlayer.GetFixedPointCurrencyValue('righteousness')]"
-						using = color_value_progress_blue
-					}
-					pieslice = {
-						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-						value = "[Subtract_float('(float)100.0', FixedPointToFloat(GetPlayer.GetFixedPointCurrencyValue('righteousness')))]"
-						using = color_value_progress_gray
-					}
-					icon = {
-						size = { 60% 60% }
-						parentanchor = center
-						texture = "gfx/interface/icons/religious_doctrines/confucian/righteousness.dds"
-					}
+				icon = {
+					size = { 24 24 }
+					texture = "gfx/interface/icons/religious_doctrines/confucian/righteousness.dds"
 				}
 
 				text_single = {
@@ -77,30 +56,9 @@ organization_religious_theme = {
 				using = bg_frame_squared_brown
 				tooltipwidget = { using = karma_tooltip }
 
-				piechart = {
-					size = { 32 32 }
-					using = piechart_angles
-					icon = {
-						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-						size = { 100% 100% }
-						parentanchor = center
-						color = { 0 0 0 1 }
-					}
-					pieslice = {
-						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-						value = "[GetPlayer.GetFixedPointCurrencyValue('karma')]"
-						using = color_value_progress_blue
-					}
-					pieslice = {
-						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-						value = "[Subtract_float('(float)100.0', FixedPointToFloat(GetPlayer.GetFixedPointCurrencyValue('karma')))]"
-						using = color_value_progress_gray
-					}
-					icon = {
-						size = { 60% 60% }
-						parentanchor = center
-						texture = "gfx/interface/icons/religious_doctrines/theravada/karma.dds"
-					}
+				icon = {
+					size = { 24 24 }
+					texture = "gfx/interface/icons/religious_doctrines/theravada/karma.dds"
 				}
 
 				text_single = {
@@ -116,30 +74,9 @@ organization_religious_theme = {
 				using = bg_frame_squared_brown
 				tooltipwidget = { using = harmony_tooltip }
 
-				piechart = {
-					size = { 32 32 }
-					using = piechart_angles
-					icon = {
-						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-						size = { 100% 100% }
-						parentanchor = center
-						color = { 0 0 0 1 }
-					}
-					pieslice = {
-						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-						value = "[GetPlayer.GetFixedPointCurrencyValue('harmony')]"
-						using = color_value_progress_blue
-					}
-					pieslice = {
-						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
-						value = "[Subtract_float('(float)100.0', FixedPointToFloat(GetPlayer.GetFixedPointCurrencyValue('harmony')))]"
-						using = color_value_progress_gray
-					}
-					icon = {
-						size = { 60% 60% }
-						parentanchor = center
-						texture = "gfx/interface/icons/religious_doctrines/mahayana/harmony.dds"
-					}
+				icon = {
+					size = { 24 24 }
+					texture = "gfx/interface/icons/religious_doctrines/mahayana/harmony.dds"
 				}
 
 				text_single = {

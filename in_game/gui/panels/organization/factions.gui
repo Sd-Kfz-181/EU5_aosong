@@ -95,11 +95,6 @@ types OrganizationPanel
 															align = nobaseline
 														}
 
-														text_single = {
-															autoresize = yes
-															align = nobaseline
-															raw_text = "[SelectLocalization(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, 'aosong_sangha_clergy'), 'AOSONG_FACTION_COST_KNEG10', SelectLocalization(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, 'aosong_sangha_piety'), 'AOSONG_FACTION_COST_KPOS10', SelectLocalization(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, 'aosong_daoists_stability'), 'AOSONG_FACTION_COST_HNEG10', SelectLocalization(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, 'aosong_daoists_prosperity'), 'AOSONG_FACTION_COST_HPOS10', SelectLocalization(Or(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, 'aosong_literati_education'), Or(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, 'aosong_literati_meritocracy'), Or(EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, 'aosong_yuanxue_gewu'), EqualTo_string(ReligiousFactionActionGlue.GetUIAction.GetTitle, 'aosong_yuanxue_sichao')))), 'AOSONG_FACTION_COST_R15', 'AOSONG_FACTION_COST_NONE')))))]"
-														}
 													}
 												}
 											}
