@@ -133,6 +133,17 @@ difangzhili_advance = {
 	num_naval_governors = 2
 	requires = guangbuwanghua_advance
 }
+
+#卫所
+weisuo_advance = {
+	age = age_2_renaissance
+	icon = tusi_titles
+	potential = {
+		has_or_had_tag = GSG
+	}
+	unlock_building = aosong_weisuo
+	requires = difangzhili_advance
+}
 #时代2
 #伏波新军
 fuboxinjun_advance = {

@@ -154,7 +154,7 @@ yamen = { # 县衙
 	}
 }
 
-gongsuo = { # 卫所
+gongsuo = { # 厢军（原「卫所」，执达署的升级版）
 	audio_tier = 2
 	is_foreign = no
 	max_levels = 1
@@ -182,7 +182,20 @@ gongsuo = { # 卫所
 		has_advance = difangzhili_advance
 	}
 
+	# 【2026-12-18 定】与执达署同款数量上限：本国厢军数须少于 num_bailiffs（非乡村地点数）
 	allow = {
+		custom_tooltip = {
+			text = local_gongsuo_tt
+			trigger_if = {
+				limit = { scope:actor = { modifier:num_bailiffs <= 0 } }
+				always = no
+			}
+			trigger_else = {
+				scope:actor = {
+					total_building_levels_including_construction:gongsuo < modifier:num_bailiffs
+				}
+			}
+		}
 		owner = scope:actor #not in subjects
 	}
 
@@ -198,12 +211,79 @@ gongsuo = { # 卫所
 	}
 
 	modifier = {
-		# 【2026-11-28 定】定位＝加强版执达署：原版三项（控制 +0.20 / 贵族权力 +1.00 / 农民自主 -0.10）
-		# 原样保留，另加 每月人力 +5（0.005 按千分位取整）与 本地叛乱度 -5%
+		# 【2026-12-18 定】定位＝执达署的升级版（厢军）：
+		#   原版执达署三项：控制 +0.20 / 贵族权力 +1.00 / 农民自主 -0.10；
+		#   厢军改为：王室力量 +0.1（取代贵族权力）、月人力 +0.001、本地叛乱 -5%
 		local_max_control = 0.2
-		local_crown_estate_power = 0.2
+		local_crown_estate_power = 0.1
 		local_peasant_enfranchisment = -0.1
 		local_manpower = 0.001
+		local_unrest = -0.05
+	}
+}
+
+aosong_weisuo = { # 卫所（厢军的升级版，须研究卫所科技）
+	audio_tier = 2
+	is_foreign = no
+	max_levels = 1
+	pop_type = soldiers
+
+	employment_size = bailiff_employment
+	category = government_category
+	obsolete = gongsuo
+
+	rural_settlement = yes
+	build_time = rural_build_time
+	expensive = yes
+
+	forbidden_for_estates = yes
+
+	country_potential = {
+		OR = {
+			tag = GSG
+
+			AND = {
+				tag = CHI
+				has_or_had_tag = GSG
+			}
+		}
+		has_advance = weisuo_advance
+	}
+
+	# 与执达署同款数量上限：本国卫所数须少于 num_bailiffs
+	allow = {
+		custom_tooltip = {
+			text = local_weisuo_tt
+			trigger_if = {
+				limit = { scope:actor = { modifier:num_bailiffs <= 0 } }
+				always = no
+			}
+			trigger_else = {
+				scope:actor = {
+					total_building_levels_including_construction:aosong_weisuo < modifier:num_bailiffs
+				}
+			}
+		}
+		owner = scope:actor #not in subjects
+	}
+
+	unique_production_methods = {
+		aosong_weisuo_input = {
+			paper = 0.1
+			tools = 0.15
+			weaponry = 0.35
+			stone = 0.1
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		# 卫所 = 厢军的进一步升级（2026-12-18 定数值）：
+		#   控制 +0.25、王室力量 +0.2、月人力 +5（0.005）、本地叛乱 -5%
+		local_max_control = 0.25
+		local_crown_estate_power = 0.2
+		local_peasant_enfranchisment = -0.1
+		local_manpower = 0.005
 		local_unrest = -0.05
 	}
 }
