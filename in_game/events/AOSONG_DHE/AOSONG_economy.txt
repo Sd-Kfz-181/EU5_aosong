@@ -311,10 +311,10 @@ aosong_economy.4 = { # 择一海口经理其事
 		current_date >= 1344.1.1
 		current_date < 1650.1.1
 		has_ruler = yes
-		# 【2026-12-19 定】判定固定在建业（kadjerong）：不再随机择海口。
-		#   （原判 any_owned_location { is_port = yes }；建业 harbour_suitability 0.00，
-		#    不按 is_port 走，改认「建业归属本国」。）
-		location:kadjerong = {
+		# 【2026-12-19 定】判定固定在悉尼（eora）：不再随机择海口。
+		#   （原判 any_owned_location { is_port = yes }；悉尼（eora）suitability 1.00，
+		#    改认「悉尼已殖民 / 归属本国」为唯一判据。）
+		location:eora = {
 			owner = root
 		}
 	}
@@ -332,11 +332,11 @@ aosong_economy.4 = { # 择一海口经理其事
 		ruler ?= { save_scope_as = our_ruler }
 	}
 
-	option = { # 命有司就海口经理
+	option = { # 命有司就悉尼经理
 		name = aosong_economy.4.a
 		historical_option = yes
-		# 【2026-12-19 定】位置固定建业
-		location:kadjerong = {
+		# 【2026-12-19 定】位置固定悉尼
+		location:eora = {
 			trigger_event_non_silently = { id = aosong_economy.5 days = { 15 45 } }
 		}
 		ai_chance = {
@@ -377,8 +377,8 @@ aosong_economy.5 = { # 就该海口修泊造船
 		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1340.1.1
 		current_date < 1560.1.1
-		# 【2026-12-19 定】固定建业（kadjerong）
-		this = location:kadjerong
+		# 【2026-12-19 定】固定悉尼（eora）
+		this = location:eora
 		has_owner = yes
 	}
 
