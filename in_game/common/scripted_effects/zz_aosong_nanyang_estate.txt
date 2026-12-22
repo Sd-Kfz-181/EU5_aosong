@@ -7,14 +7,19 @@
 #     —— 共和政体 + 天朝总督改革 + 宋制选举（执政官即总督）；
 #   · 建国效果随后补授三省六部制，前置（中华语言家族）由上面的改文化满足。
 #
-# 本文件负责「每年复查一次」：若三省六部制不在位就补回。
-#   · 频率：一年一次，挂 yearly_country_pulse（见 on_action/AOSONG_nanyang.txt）；
-#   · 口径同羁縻四司：属国若日后自行改宗改俗、文化离开中华语言家族，
-#     不再强行加回（那时该改革的前置本就不成立）；
-#   · 不碰现任执政官，只保制度骨架。
+# 本文件负责「每年复查一次」：
+#   · 若三省六部制不在位就补回。口径同羁縻四司：属国若日后自行改宗改俗、
+#     文化离开中华语言家族，不再强行加回（那时该改革的前置本就不成立）；
+#   · 【2026-12-23】给十二国全辖地续授核心：修复旧存档里已经建立的总督辖地
+#     只对已取得30%有核心的问题，并维持未取得地区的法理（脚本核心会到期）。
+#   · 不碰现任执政官，只保制度骨架与辖地法理。
+#   · 频率：一年一次，挂 yearly_country_pulse（见 on_action/AOSONG_nanyang.txt）。
 # ============================================================
 
 aosong_nanyang_estate_maintain = {
+	# 先续授全辖地核心（见文件下方），旧存档中已成立的十二国也会在下次年度脉冲补齐。
+	aosong_nanyang_restore_claims = yes
+
 	if = {
 		limit = {
 			NOT = { has_reform = government_reform:three_departments_system }
@@ -25,5 +30,107 @@ aosong_nanyang_estate_maintain = {
 			}
 		}
 		add_reform = government_reform:three_departments_system
+	}
+}
+
+
+# ---- 十二总督区：把脚本地理全表的可拥有地点续授为该属国的核心 ----
+# country scope，调用者已是 aosong_nanyang_estate 的属国；每个 tag 只跑自己的地理表。
+aosong_nanyang_restore_claims = {
+	if = {
+		limit = { tag = GSA }
+		scripted_geography:aosong_ny_GSA_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSA
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSB }
+		scripted_geography:aosong_ny_GSB_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSB
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSC }
+		scripted_geography:aosong_ny_GSC_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSC
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSD }
+		scripted_geography:aosong_ny_GSD_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSD
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSE }
+		scripted_geography:aosong_ny_GSE_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSE
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSF }
+		scripted_geography:aosong_ny_GSF_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSF
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSH }
+		scripted_geography:aosong_ny_GSH_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSH
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSI }
+		scripted_geography:aosong_ny_GSI_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSI
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSJ }
+		scripted_geography:aosong_ny_GSJ_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSJ
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSK }
+		scripted_geography:aosong_ny_GSK_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSK
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSL }
+		scripted_geography:aosong_ny_GSL_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSL
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = GSM }
+		scripted_geography:aosong_ny_GSM_geography = {
+			every_location_in_scripted_geography = {
+				add_core = c:GSM
+			}
+		}
 	}
 }

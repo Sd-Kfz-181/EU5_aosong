@@ -3,20 +3,28 @@
 # 由 decisions/aosong_nanyang_decisions.txt 的决议 → events/aosong_nanyang_subjects.txt
 #   的选项调用；$SUBJECT_TYPE$ 由选项传入（subject_type:vassal / march / tributary / samanta）。
 #
-# 三步：① 只把「我们已拥有、且属于该国」的地块记为其核心；② 从核心造国；
-#       ③ 政体/军阶对齐 setup 预设，再立为属国。原版同款管线见
-#       events/DHE/flavor_mol.txt:243（add_core → create_country_from_cores_in_our_locations
-#       → make_subject_of）。
+# 三步：① 把该辖地 geography 内全部可拥有地点记为新国家核心（不论现属何国）；
+#          ② 从我们已拥有的核心地造国；③ 政体/军阶对齐 setup 预设，再立为属国。
+#       原版同款管线见 events/DHE/flavor_mol.txt:243（add_core →
+#       create_country_from_cores_in_our_locations → make_subject_of）。
+#
+# 【2026-12-23 修：未取得地区没有核心】
+#   置司决议只要求我们拥有该辖地可拥有地点的 30%。原实现只在 owner = root 时
+#   add_core，所以新属国只对已经割走的那 30% 有核心，其余 70% 尚未取得之地
+#   永远没有法理。现在建国时对脚本地理全表 add_core（该表只列 is_ownable 地点）：
+#   · 我们已拥有的地点照样先上核心，供 create_country_from_cores_in_our_locations 造国；
+#   · 别国或无主之地也获得该属国的核心，日后可据此收复；
+#   · 后面的 change_location_owner 仍只转 owner = root 的地点，不会越权吞并别国土地。
+#   注：add_core 授予的是脚本核心（SCRIPTED_CORE_DURATION_YEARS，默认 100 年，
+#   届时若当地文化仍不相容可能到期）；建国时先补齐全辖地核心，之后由
+#   zz_aosong_nanyang_estate.txt 的年度维护续授（也负责给旧存档中的已建属国补核心）。
 #
 # 已存在则跳过造国（国家可能因别处事件先被造出来），但仍补核心与属国关系。
 
 aosong_found_nanyang_GSA = {
 	scripted_geography:aosong_ny_GSA_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSA
-			}
+			add_core = c:GSA
 		}
 	}
 	if = {
@@ -61,10 +69,7 @@ aosong_found_nanyang_GSA = {
 aosong_found_nanyang_GSB = {
 	scripted_geography:aosong_ny_GSB_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSB
-			}
+			add_core = c:GSB
 		}
 	}
 	if = {
@@ -109,10 +114,7 @@ aosong_found_nanyang_GSB = {
 aosong_found_nanyang_GSC = {
 	scripted_geography:aosong_ny_GSC_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSC
-			}
+			add_core = c:GSC
 		}
 	}
 	if = {
@@ -157,10 +159,7 @@ aosong_found_nanyang_GSC = {
 aosong_found_nanyang_GSD = {
 	scripted_geography:aosong_ny_GSD_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSD
-			}
+			add_core = c:GSD
 		}
 	}
 	if = {
@@ -205,10 +204,7 @@ aosong_found_nanyang_GSD = {
 aosong_found_nanyang_GSE = {
 	scripted_geography:aosong_ny_GSE_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSE
-			}
+			add_core = c:GSE
 		}
 	}
 	if = {
@@ -253,10 +249,7 @@ aosong_found_nanyang_GSE = {
 aosong_found_nanyang_GSF = {
 	scripted_geography:aosong_ny_GSF_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSF
-			}
+			add_core = c:GSF
 		}
 	}
 	if = {
@@ -301,10 +294,7 @@ aosong_found_nanyang_GSF = {
 aosong_found_nanyang_GSH = {
 	scripted_geography:aosong_ny_GSH_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSH
-			}
+			add_core = c:GSH
 		}
 	}
 	if = {
@@ -349,10 +339,7 @@ aosong_found_nanyang_GSH = {
 aosong_found_nanyang_GSI = {
 	scripted_geography:aosong_ny_GSI_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSI
-			}
+			add_core = c:GSI
 		}
 	}
 	if = {
@@ -397,10 +384,7 @@ aosong_found_nanyang_GSI = {
 aosong_found_nanyang_GSJ = {
 	scripted_geography:aosong_ny_GSJ_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSJ
-			}
+			add_core = c:GSJ
 		}
 	}
 	if = {
@@ -445,10 +429,7 @@ aosong_found_nanyang_GSJ = {
 aosong_found_nanyang_GSK = {
 	scripted_geography:aosong_ny_GSK_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSK
-			}
+			add_core = c:GSK
 		}
 	}
 	if = {
@@ -493,10 +474,7 @@ aosong_found_nanyang_GSK = {
 aosong_found_nanyang_GSL = {
 	scripted_geography:aosong_ny_GSL_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSL
-			}
+			add_core = c:GSL
 		}
 	}
 	if = {
@@ -541,10 +519,7 @@ aosong_found_nanyang_GSL = {
 aosong_found_nanyang_GSM = {
 	scripted_geography:aosong_ny_GSM_geography = {
 		every_location_in_scripted_geography = {
-			if = {
-				limit = { owner = root }
-				add_core = c:GSM
-			}
+			add_core = c:GSM
 		}
 	}
 	if = {

@@ -186,6 +186,7 @@ cb_GSG_zhengfu = {
 #   create_visible / declare_enabled / create_enabled / speed / war_goal_type
 # 与罗马那条的差别：罗马以 scripted_geography 界定；此处以海南岛三府
 # （qiongzhou / nanningjun / wanjunjun_province）界定，且须先点「经略海南」解锁。
+# 澳宋远在澳洲，不适用原版邻国/隔一海区的 create_enabled 门槛（只保留解锁与目标条件）。
 # 战争目标只许割取这三府之地（GSG_hainan_war_goal 的 allowed_locations）。
 cb_GSG_hainan = {
 	create_visible = {
@@ -242,18 +243,11 @@ cb_GSG_hainan = {
 		}
 	}
 
+	# 澳宋孤悬澳洲，与海南既不接壤，也不在同一海区；
+	# 原版「邻国或隔一海区」的通用制造门槛对澳宋恒假，导致已解锁的经略海南仍无法制造。
+	# create_visible 已限定：仅澳宋、已解锁「经略海南」、目标拥有海南三府且非附庸。
 	create_enabled = {
-		OR = {
-			is_neighbor_of_country_or_across_one_seazone = scope:target
-			scope:target = {
-				any_subject = {
-					is_neighbor_of_country_or_across_one_seazone = root
-				}
-			}
-			any_subject = {
-				is_neighbor_of_country_or_across_one_seazone = scope:target
-			}
-		}
+		always = yes
 	}
 
 	# 【2026-12-10 定案】CB 的目标省只限海南岛三府
