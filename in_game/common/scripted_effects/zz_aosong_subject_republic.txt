@@ -61,6 +61,16 @@ aosong_subject_republic_maintain = {
 		}
 		change_heir_selection = heir_selection:aosong_subject_republic_terms
 	}
+	# 四 · 【2026-12-23】旧存档里已成立的南洋总督辖地，次月先补一次全辖地核心。
+	#   新成立的已在 aosong_found_nanyang_* 建国时全授；年度复查继续续授。
+	if = {
+		limit = {
+			has_variable = aosong_nanyang_estate
+			NOT = { has_variable = aosong_ny_claims_full_seeded }
+		}
+		aosong_nanyang_restore_claims = yes
+		set_variable = aosong_ny_claims_full_seeded
+	}
 }
 
 # ---- 解除时：收掉本制度给的东西 ----

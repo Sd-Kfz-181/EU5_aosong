@@ -412,7 +412,7 @@ aosong_military.5 = { # 遣人北探虚实
 
 	fire_only_once = yes
 	# 【2026-12-19 定】不再走 DHE 月度随机：改由 on_action/AOSONG_beitan.txt 的
-	#   aosong_beitan_pulse 月度检查：对元（c:MNG）间谍网 >= 20 即派发。
+	#   aosong_beitan_pulse 月度检查：对元（c:CHI）间谍网 >= 20 即派发。
 
 	trigger = {
 		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
@@ -422,9 +422,9 @@ aosong_military.5 = { # 遣人北探虚实
 		has_ruler = yes
 		has_variable = aosong_northern_resolve
 		# 【2026-12-19 定】对元间谍网 >= 20（与脉冲同判）
-		country_exists = c:MNG
+		country_exists = c:CHI
 		spy_network = {
-			target = c:MNG
+			target = c:CHI
 			value >= 20
 		}
 	}
