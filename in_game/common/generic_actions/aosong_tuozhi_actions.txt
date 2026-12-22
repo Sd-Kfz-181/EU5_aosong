@@ -73,7 +73,10 @@ aosong_tuozhi = {
 			# 省内须有可居之地
 			any_location_in_province_definition = { is_ownable = yes }
 			# 本国须在此预设省份拥有至少一块地（否则拓殖无对象）
-			any_location_in_province_definition = { owner = scope:actor }
+			# 【2026-12-22 修复】无主地的 owner 是无效对象，直接 = 比较会报
+			#   Event target link 'owner' returned an invalid object 并刷屏；
+			#   用 ?= 安全比较（原版任何地点遍历里同样都写 owner ?= scope:actor）。
+			any_location_in_province_definition = { owner ?= scope:actor }
 			# 「已完全殖民」= 该预设省份内无一处「可居而无主」之地
 			# is_ownable / has_owner 都取自 cabinet_actions/settle_the_frontier.txt 的 is_finished
 			NOT = {
@@ -110,7 +113,7 @@ aosong_tuozhi = {
 					#   见 colonial_charters.txt:24、church_power.txt:341）。
 					limit = {
 						is_ownable = yes
-						owner = scope:actor
+						owner ?= scope:actor
 					}
 					add_pop = {
 						culture = scope:actor.culture
@@ -187,7 +190,7 @@ aosong_zhucheng = {
 			# 开国故地不得再用此令
 			NOT = { aosong_is_starting_province_location = yes }
 			is_ownable = yes
-			owner = scope:actor
+			owner ?= scope:actor
 			# 【2026-12-19 定 / 2026-12-21 改预设省份】所在预设省份须已行「拓殖」方可立镇
 			province_definition = {
 				any_location_in_province_definition = { has_variable = aosong_tuozhi_done }
