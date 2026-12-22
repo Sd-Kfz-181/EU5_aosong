@@ -1,8 +1,11 @@
-﻿
+﻿# 【2026-12-22 图标接线修复】政府改革不写 icon 时按改革键自动找同名 DDS；
+#   icon = X 是引用已有数据库对象（改革键），不是任意文件名。故本文件六项删去
+#   aosong_ 前缀 icon 字段、改用与改革键同名的插图，启动时不再报
+#   Icon doesn't have a matching database object。
+
 # 中书门下
 zhongshumengxia = {
 	unique = yes
-	icon = aosong_zhongshumengxia
 	potential = {
 		has_or_had_tag = GSG
 		has_unlocked_government_reform_trigger = { type = zhongshumengxia }
@@ -30,7 +33,6 @@ zhongshumengxia = {
 # 枢密院
 shumiyuan = {
 	unique = yes
-	icon = aosong_shumiyuan
 	potential = {
 		has_or_had_tag = GSG
 		has_unlocked_government_reform_trigger = { type = shumiyuan }
@@ -56,7 +58,6 @@ shumiyuan = {
 #海外天子
 haiwaitianzi = { 
 	unique = yes
-	icon = aosong_haiwaitianzi
 	potential = {
 		has_or_had_tag = GSG
 	}
@@ -84,7 +85,6 @@ haiwaitianzi = {
 #三司使
 sansi = { 
 	unique = yes
-	icon = aosong_sansi
 	potential = {
 		has_or_had_tag = GSG
 		has_unlocked_government_reform_trigger = { type = sansi }
@@ -111,7 +111,6 @@ sansi = {
 #且不具正制的辟举幕职之权。中兴事件 aosong_restoration.2 之后撤此而改正制。
 xing_zhongshumengxia = {
 	unique = yes
-	icon = aosong_xing_zhongshumengxia
 	potential = {
 		has_or_had_tag = GSG
 	}
@@ -139,7 +138,6 @@ xing_zhongshumengxia = {
 #中兴事件 aosong_restoration.1 之后撤此而改正制。
 xing_shumiyuan = {
 	unique = yes
-	icon = aosong_xing_shumiyuan
 	potential = {
 		has_or_had_tag = GSG
 	}
