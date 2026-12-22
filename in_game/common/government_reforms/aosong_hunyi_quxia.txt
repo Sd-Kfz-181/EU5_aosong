@@ -13,9 +13,10 @@
 # 故改用政府改革：改革天然永久、有面板显示、有图标。
 # 原版 primasgermaniae 事件（events/primasgermaniae.txt:54）也是这么干的。
 #
-# 【为什么不写 icon】
-# 原版 primas_germaniae（government_reforms/theocracy.txt:80）就没有 icon 字段，
-# 走默认图标。改革图标是另一套资源，为避免引用到不存在的 dds，这里不写。
+# 【icon（2026-12-21 补）】
+# 原稿照 primas_germaniae 不写 icon 走默认图；现自有手绘插图
+# aosong_hunyi_quxia.dds（DXT5 64x90 带 mip，与原版插图字节同构），
+# 放 main_menu/gfx/interface/icons/government_reforms/illustrations/，由 icon 字段引用。
 #
 # 【为什么 potential 里判「已有此改革」】
 # 照抄 primas_germaniae 的写法：potential 为「自己已有自己」，
@@ -26,6 +27,7 @@
 
 aosong_hunyi_quxia = {
 	unique = yes
+	icon = aosong_hunyi_quxia
 
 	potential = {
 		has_reform = government_reform:aosong_hunyi_quxia

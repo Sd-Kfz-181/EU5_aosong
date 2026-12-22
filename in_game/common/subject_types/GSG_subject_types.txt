@@ -86,6 +86,7 @@ duhufu = {
 		land_morale_modifier = 0.10
 		global_levy_size_modifier = 0.30
 		monthly_towards_centralization = societal_value_tiny_monthly_move
+		can_grant_town_rights = yes
 	}
 	on_enable = {
 		set_court_language = scope:future_overlord.court_dialect
@@ -99,6 +100,22 @@ duhufu = {
 	}
 	on_disable = {
 		aosong_subject_republic_on_disable = yes
+	}
+
+	# 2026-12-20：让四司属国 AI 优先选择大宋三项特殊城市特权（均已在 GSG_right 的 potential 中放行）
+	ai_biases = {
+		town_rights_type = {
+			type = town_rights_type:songcheng
+			bias = 50
+		}
+		town_rights_type = {
+			type = town_rights_type:songgang
+			bias = 50
+		}
+		town_rights_type = {
+			type = town_rights_type:songfu
+			bias = 50
+		}
 	}
 }
 
@@ -177,6 +194,7 @@ xuanweisi = {
 		global_pop_assimilation_speed_modifier = 0.30
 		global_raw_material_output = 0.05
 		monthly_towards_centralization = societal_value_tiny_monthly_move
+		can_grant_town_rights = yes
 	}
 	on_enable = {
 		set_court_language = scope:future_overlord.court_dialect
@@ -190,6 +208,22 @@ xuanweisi = {
 	}
 	on_disable = {
 		aosong_subject_republic_on_disable = yes
+	}
+
+	# 2026-12-20：让四司属国 AI 优先选择大宋三项特殊城市特权（均已在 GSG_right 的 potential 中放行）
+	ai_biases = {
+		town_rights_type = {
+			type = town_rights_type:songcheng
+			bias = 50
+		}
+		town_rights_type = {
+			type = town_rights_type:songgang
+			bias = 50
+		}
+		town_rights_type = {
+			type = town_rights_type:songfu
+			bias = 50
+		}
 	}
 }
 
@@ -272,6 +306,7 @@ xunjiansi = {
 		merchant_maintenance_efficiency = 0.1
 
 		monthly_towards_centralization = societal_value_tiny_monthly_move
+		can_grant_town_rights = yes
 	}
 	on_enable = {
 		set_court_language = scope:future_overlord.court_dialect
@@ -285,6 +320,22 @@ xunjiansi = {
 	}
 	on_disable = {
 		aosong_subject_republic_on_disable = yes
+	}
+
+	# 2026-12-20：让四司属国 AI 优先选择大宋三项特殊城市特权（均已在 GSG_right 的 potential 中放行）
+	ai_biases = {
+		town_rights_type = {
+			type = town_rights_type:songcheng
+			bias = 50
+		}
+		town_rights_type = {
+			type = town_rights_type:songgang
+			bias = 50
+		}
+		town_rights_type = {
+			type = town_rights_type:songfu
+			bias = 50
+		}
 	}
 }
 
@@ -400,6 +451,7 @@ tuozhisi = {
 		colonial_range_modifier = 0.5
 		colonial_migration_size_modifier = 0.5
 		global_population_growth = 0.0015
+		can_grant_town_rights = yes
 	}
 	on_enable = {
 		set_court_language = scope:future_overlord.court_dialect
@@ -445,6 +497,22 @@ tuozhisi = {
 					overlord = scope:recipient.overlord
 				}
 			}
+		}
+	}
+
+	# 2026-12-20：让四司属国 AI 优先选择大宋三项特殊城市特权（均已在 GSG_right 的 potential 中放行）
+	ai_biases = {
+		town_rights_type = {
+			type = town_rights_type:songcheng
+			bias = 50
+		}
+		town_rights_type = {
+			type = town_rights_type:songgang
+			bias = 50
+		}
+		town_rights_type = {
+			type = town_rights_type:songfu
+			bias = 50
 		}
 	}
 }

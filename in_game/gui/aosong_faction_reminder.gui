@@ -1,0 +1,73 @@
+﻿# ===== 三教派系未定提醒旗（2026-12-21）=====
+#
+# 顶层挂载控件（in_game/gui/scripted_widgets/aosong_scripted_widgets.txt 注入），
+#   不改原版 ingame_topbar.gui / alertmanager.gui，也不依赖 CMF。
+# 外观：仿原版绿色警报旗（using = green_alert，位置在原版警报条右端），
+#   图标用三教（sanjiao）组织图标；条件由脚本化 GUI aosong_faction_reminder 判定；
+#   左键点击直接打开三教组织面板（派系标签默认页）。
+
+widget = {
+	name = "aosong_faction_reminder_root"
+	layer = topbar
+	size = { 100% 100% }
+	datacontext = "[GetPlayer]"
+	visible = "[Country.IsValid]"
+	alwaystransparent = yes
+
+	button = {
+		name = "aosong_faction_reminder_button"
+		datacontext = "[GetInternationalOrganization('sanjiao')]"
+		visible = "[GetScriptedGui('aosong_faction_reminder').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		parentanchor = top|right
+		position = { -540 42 }
+		size = { 45 90 }
+		using = green_alert
+		onclick = "[OpenInternationalOrganizationView(InternationalOrganization.Self)]"
+
+		tooltipwidget = {
+			ContextualTooltipType = {
+				blockoverride "title_icon" {
+					icon = {
+						using = tooltip_title_icon_size
+						texture = "gfx/interface/icons/international_organizations/sanjiao.dds"
+					}
+				}
+				blockoverride "title_text" {
+					text = "AOSONG_FACTION_REMINDER_ALERT_TITLE"
+				}
+				blockoverride "tooltip_content" {
+					TooltipTextBlock = {
+						blockoverride "text" {
+							text = "AOSONG_FACTION_REMINDER_ALERT_TOOLTIP"
+						}
+					}
+				}
+			}
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			widget = {
+				size = { 45 70 }
+				vbox = {
+					spacing = 5
+					widget = {
+						size = { 45 30 }
+						icon = {
+							parentanchor = center
+							size = { 30 30 }
+							texture = "gfx/interface/icons/international_organizations/sanjiao.dds"
+							texture_density = 2
+							glow = {
+								name = "drop_shadow"
+								glow_radius = 3
+								color = { 0.0 0.0 0.0 1.0 }
+								alpha = 0.3
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -5,6 +5,7 @@ songcheng = {
 		OR = {
 			has_or_had_tag = GSG
 			is_subject_of = c:GSG
+			overlord ?= { has_or_had_tag = GSG }
 		}
 	}
 	allow = {
@@ -32,6 +33,7 @@ songgang = {
 		OR = {
 			has_or_had_tag = GSG
 			is_subject_of = c:GSG
+			overlord ?= { has_or_had_tag = GSG }
 		}
 	}
 	location_modifier = {
@@ -56,6 +58,7 @@ songfu = {
 		OR = {
 			has_or_had_tag = GSG
 			is_subject_of = c:GSG
+			overlord ?= { has_or_had_tag = GSG }
 		}
 	}
 	location_modifier = {

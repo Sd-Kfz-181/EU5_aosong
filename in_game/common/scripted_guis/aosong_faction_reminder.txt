@@ -1,0 +1,43 @@
+﻿# ===== 三教派系未定提醒（2026-12-21）=====
+#
+# 仅用于界面：顶栏绿色旗提醒（由 in_game/gui/aosong_faction_reminder.gui 挂载，
+#   经 in_game/gui/scripted_widgets/aosong_scripted_widgets.txt 自动注入）。
+# 条件：国教为三教，且士林（立原学后为书院）、僧伽、道流三大派系中
+#   任一派系尚未择定任何增益修正时亮起；每一现存派系各有一项修正后才消失。
+# 点击提醒直接打开三教（sanjiao）组织面板，默认落在派系标签。
+
+aosong_faction_reminder = {
+	scope = country
+
+	is_shown = {
+		religion = religion:sanjiao
+		# 【2026-12-21 定】须每个现存派系各有一项修正才不提醒（任一派系空着就提醒）：
+		#   · 僧伽：广修佛事 / 清汰僧籍
+		#   · 道流：与民休息 / 清静宁国
+		#   · 士林（立原学后为书院）：兴学劝教 / 简拔能臣 / 格物致知 / 讲学传道
+		#     原学替换后书院沿用这四项（含原士林两项），故同一组判定天然覆盖两阶段。
+		OR = {
+			AND = {
+				NOT = { has_country_modifier = aosong_sangha_piety_modifier }
+				NOT = { has_country_modifier = aosong_qingtai_sengji_modifier }
+			}
+			AND = {
+				NOT = { has_country_modifier = aosong_daoists_stability_modifier }
+				NOT = { has_country_modifier = aosong_daoists_prosperity_modifier }
+			}
+			AND = {
+				NOT = { has_country_modifier = aosong_literati_education_modifier }
+				NOT = { has_country_modifier = aosong_literati_meritocracy_modifier }
+				NOT = { has_country_modifier = aosong_yuanxue_gewu_modifier }
+				NOT = { has_country_modifier = aosong_yuanxue_sichao_modifier }
+			}
+		}
+	}
+
+	is_valid = {
+		always = yes
+	}
+
+	effect = {
+	}
+}
