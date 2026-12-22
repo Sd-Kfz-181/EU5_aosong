@@ -23,7 +23,7 @@
 # ============================================================
 aosong_celestial_governor = {
 	unique = yes
-	icon = soyurghal_governor_reform
+	icon = aosong_celestial_governor
 
 	potential = {
 		OR = {

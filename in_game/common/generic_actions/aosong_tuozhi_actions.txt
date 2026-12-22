@@ -9,8 +9,15 @@
 #
 # 「每省只能用一次」的实现：
 #   标记打在**地块**上（地块变量确证可用，province 变量无确证用例）。
-#   拓殖：标记打在该省省会地块，判定看「省内有无任一地块带标记」。
+#   拓殖：标记打在该预设省份内本国所有的可居地块上，判定看省内有无任一地块带标记。
 #   立镇：标记打在被选中的地块，判定看全省有无任一地块带标记。
+#
+# 【2026-12-21 修：判定口径必须用「预设省份 province_definition」】
+#   runtime 的 province 只是「同一预设省份内由同一国家拥有的那组地点」；
+#   大宋在澳洲殖民一块地后，那个 province 里就只有这一块地，其余无主可居地
+#   根本不在 province 里，所以 any_location_in_province 看不到它们，拓殖就被放行。
+#   改成 province_definition / any_location_in_province_definition 才能看到
+#   该预设省份的全部地块（含未殖民的无主地），「全省不可再殖民」才判得准。
 #
 # 量纲：1 pop_size = 1000 人（由 mod 的 GSG06_pops.txt 校准）
 
@@ -48,10 +55,9 @@ aosong_tuozhi = {
 		}
 	}
 
-	# ---- 第二段：选一个已完全殖民的省 ----
+	# ---- 第二段：选一个已完全殖民的预设省份 ----
 	select_trigger = {
-		looking_for_a = province
-		source = actor
+		looking_for_a = province_definition
 		target_flag = target
 		name = "aosong_tuozhi_select_province"
 		none_available_msg_key = "aosong_tuozhi_no_provinces"
@@ -59,32 +65,33 @@ aosong_tuozhi = {
 		column = { data = population }
 		visible = {
 			# 仅限南洋与澳洲（脚本触发器见 scripted_triggers/aosong_tuozhi_triggers.txt）
-			any_location_in_province = { aosong_in_nanyang_geography = yes }
+			any_location_in_province_definition = { aosong_in_nanyang_geography = yes }
 			# 开国故地（1337 开局即有的 10 个省）不得再用此令
 			NOT = {
-				any_location_in_province = { aosong_is_starting_province_location = yes }
+				any_location_in_province_definition = { aosong_is_starting_province_location = yes }
 			}
 			# 省内须有可居之地
-			any_location_in_province = { is_ownable = yes }
-			# 「已完全殖民」= 无一处「可居而无主」之地（即没有还没殖民完的空地）
+			any_location_in_province_definition = { is_ownable = yes }
+			# 本国须在此预设省份拥有至少一块地（否则拓殖无对象）
+			any_location_in_province_definition = { owner = scope:actor }
+			# 「已完全殖民」= 该预设省份内无一处「可居而无主」之地
 			# is_ownable / has_owner 都取自 cabinet_actions/settle_the_frontier.txt 的 is_finished
 			NOT = {
-				any_location_in_province = {
+				any_location_in_province_definition = {
 					is_ownable = yes
 					NOT = { has_owner = yes }
 				}
 			}
 			# 每省只能行一次：省内任一地块带过标记就不行
-			# （判定用 any_location_in_province —— trigger 侧确证可用；
-			#   打标记放在 effect 侧的 province_capital 上）
 			NOT = {
-				any_location_in_province = { has_variable = aosong_tuozhi_done }
+				any_location_in_province_definition = { has_variable = aosong_tuozhi_done }
 			}
 		}
 		enabled = {
-			# 【2026-12-19 定】当地省无可殖民地点（可居而无主之地）才可使用
+			# 【2026-12-19 定 / 2026-12-21 修】预设省份内全部地块均不可再殖民
+			# （即没有任何「可居而无主」之地；用预设省份，避免 runtime 省份随殖民缩小）
 			NOT = {
-				any_location_in_province = {
+				any_location_in_province_definition = {
 					is_ownable = yes
 					NOT = { has_owner = yes }
 				}
@@ -96,7 +103,7 @@ aosong_tuozhi = {
 		if = {
 			limit = { exists = scope:target }
 			scope:target = {
-				every_location_in_province = {
+				every_location_in_province_definition = {
 					# 【2026-11-27 修：跨省白送人口】原先只有 is_ownable = yes，
 					#   省份若横跨两国，会把本国的人 pop 与发展度加给邻国地块。
 					#   现限定为本国所有（owner 过滤；原版 generic_actions 同写法
@@ -112,9 +119,10 @@ aosong_tuozhi = {
 						size = 1
 					}
 					change_development = 2
+					# 打标记：此预设省份已行拓殖，不可再行
+					# （预设省份没有 province_capital，直接打在省内本国地块上）
+					set_variable = aosong_tuozhi_done
 				}
-				# 打标记：此省已行拓殖，不可再行
-				province_capital = { set_variable = aosong_tuozhi_done }
 			}
 		}
 		custom_tooltip = aosong_tuozhi_effect_tt
@@ -180,14 +188,14 @@ aosong_zhucheng = {
 			NOT = { aosong_is_starting_province_location = yes }
 			is_ownable = yes
 			owner = scope:actor
-			# 【2026-12-19 定】所在省须已行「拓殖」方可立镇
-			province = {
-				any_location_in_province = { has_variable = aosong_tuozhi_done }
+			# 【2026-12-19 定 / 2026-12-21 改预设省份】所在预设省份须已行「拓殖」方可立镇
+			province_definition = {
+				any_location_in_province_definition = { has_variable = aosong_tuozhi_done }
 			}
-			# 所在省尚无城镇（镇 / 城 / 巨邑）
-			province = {
+			# 所在预设省份尚无城镇（镇 / 城 / 巨邑）
+			province_definition = {
 				NOT = {
-					any_location_in_province = {
+					any_location_in_province_definition = {
 						OR = {
 							location_rank = location_rank:town
 							location_rank = location_rank:city
@@ -197,16 +205,16 @@ aosong_zhucheng = {
 				}
 			}
 			# 每省只能择一处：省内若已有地块带标记，则全省都不可再选
-			province = {
+			province_definition = {
 				NOT = {
-					any_location_in_province = { has_variable = aosong_zhucheng_done }
+					any_location_in_province_definition = { has_variable = aosong_zhucheng_done }
 				}
 			}
 		}
 		enabled = {
-			# 【2026-12-19 定】所在省须已行「拓殖」
-			province = {
-				any_location_in_province = { has_variable = aosong_tuozhi_done }
+			# 【2026-12-19 定 / 2026-12-21 改预设省份】所在预设省份须已行「拓殖」
+			province_definition = {
+				any_location_in_province_definition = { has_variable = aosong_tuozhi_done }
 			}
 		}
 	}
