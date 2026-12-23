@@ -123,3 +123,116 @@ aosong_taixi_insight_effect = {
 		set_variable = { name = aosong_taixi_done value = yes }
 	}
 }
+
+# ===== 修复误落在首都地点上的施工诏令 =====
+# 2026-12-23 最初迁移版把 set_variable 写在事件 options 的 capital ?= 里，
+# 变量随作用域落在首都 location；决议却按国家变量查，导致诏令发了却不见决议。
+# 事件代码已改回在国家根 scope 赋值；本月度兜底把旧档/旧进程已经误落在首都的
+# 诏令转到国家，再清掉地点副本。只对澳宋运行（调用方在 on_action 已加国家闸门）。
+# 正常新档没有地点副本，此效果空转；等所有受影响存档过渡完可整段删除。
+aosong_recover_misplaced_construction_warrants = {
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_jiageku }
+			capital ?= { has_variable = aosong_construction_warrant_jiageku }
+		}
+		set_variable = aosong_construction_warrant_jiageku
+		capital ?= { remove_variable = aosong_construction_warrant_jiageku }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_guozijian }
+			capital ?= { has_variable = aosong_construction_warrant_guozijian }
+		}
+		set_variable = aosong_construction_warrant_guozijian
+		capital ?= { remove_variable = aosong_construction_warrant_guozijian }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_sitianjian }
+			capital ?= { has_variable = aosong_construction_warrant_sitianjian }
+		}
+		set_variable = aosong_construction_warrant_sitianjian
+		capital ?= { remove_variable = aosong_construction_warrant_sitianjian }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_boguyuan }
+			capital ?= { has_variable = aosong_construction_warrant_boguyuan }
+		}
+		set_variable = aosong_construction_warrant_boguyuan
+		capital ?= { remove_variable = aosong_construction_warrant_boguyuan }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_sifangguan }
+			capital ?= { has_variable = aosong_construction_warrant_sifangguan }
+		}
+		set_variable = aosong_construction_warrant_sifangguan
+		capital ?= { remove_variable = aosong_construction_warrant_sifangguan }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_shibosi }
+			capital ?= { has_variable = aosong_construction_warrant_shibosi }
+		}
+		set_variable = aosong_construction_warrant_shibosi
+		capital ?= { remove_variable = aosong_construction_warrant_shibosi }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_shuishifu }
+			capital ?= { has_variable = aosong_construction_warrant_shuishifu }
+		}
+		set_variable = aosong_construction_warrant_shuishifu
+		capital ?= { remove_variable = aosong_construction_warrant_shuishifu }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_shumiyuanfu }
+			capital ?= { has_variable = aosong_construction_warrant_shumiyuanfu }
+		}
+		set_variable = aosong_construction_warrant_shumiyuanfu
+		capital ?= { remove_variable = aosong_construction_warrant_shumiyuanfu }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_zhengshitang }
+			capital ?= { has_variable = aosong_construction_warrant_zhengshitang }
+		}
+		set_variable = aosong_construction_warrant_zhengshitang
+		capital ?= { remove_variable = aosong_construction_warrant_zhengshitang }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_sansiyuan }
+			capital ?= { has_variable = aosong_construction_warrant_sansiyuan }
+		}
+		set_variable = aosong_construction_warrant_sansiyuan
+		capital ?= { remove_variable = aosong_construction_warrant_sansiyuan }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_dalisi }
+			capital ?= { has_variable = aosong_construction_warrant_dalisi }
+		}
+		set_variable = aosong_construction_warrant_dalisi
+		capital ?= { remove_variable = aosong_construction_warrant_dalisi }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_liubuyamen }
+			capital ?= { has_variable = aosong_construction_warrant_liubuyamen }
+		}
+		set_variable = aosong_construction_warrant_liubuyamen
+		capital ?= { remove_variable = aosong_construction_warrant_liubuyamen }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = aosong_construction_warrant_huangcheng }
+			capital ?= { has_variable = aosong_construction_warrant_huangcheng }
+		}
+		set_variable = aosong_construction_warrant_huangcheng
+		capital ?= { remove_variable = aosong_construction_warrant_huangcheng }
+	}
+}

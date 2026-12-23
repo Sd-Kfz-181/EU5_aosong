@@ -1,0 +1,1260 @@
+﻿# 澳宋 · 第六时代「革命」1737–1836：八条国策短链（重写稿）
+namespace = aosong_age6
+
+aosong_age6.1 = { # 议院之后
+	type = country_event
+	title = aosong_age6.1.title
+	desc = aosong_age6.1.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1738.1.1
+		to = 1762.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1738.1.1
+		current_date < 1762.1.1
+		has_ruler = yes
+		has_variable = aosong_parliament_reform_done
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.1.a
+		set_variable = aosong_chain6_parl_crown
+		set_variable = aosong_chain6_parl_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:zhengshitang } } change_building_level_in_location = { building = building_type:zhengshitang value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.1.b
+		set_variable = aosong_chain6_parl_parliament
+		set_variable = aosong_chain6_parl_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.1.c
+		set_variable = aosong_chain6_parl_restore
+		set_variable = aosong_chain6_parl_open
+		capital ?= { change_development = development_weak_bonus }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.2 = { # 宪章之争
+	type = country_event
+	title = aosong_age6.2.title
+	desc = aosong_age6.2.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1745.1.1
+		to = 1769.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1745.1.1
+		current_date < 1769.1.1
+		has_ruler = yes
+		has_variable = aosong_parliament_reform_done
+		has_variable = aosong_chain6_parl_open
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.2.a
+		trigger = { has_variable = aosong_chain6_parl_crown }
+		set_variable = aosong_chain6_parl_commit_crown
+		set_variable = aosong_chain6_parl_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:zhengshitang } } change_building_level_in_location = { building = building_type:zhengshitang value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.2.b
+		trigger = { has_variable = aosong_chain6_parl_parliament }
+		set_variable = aosong_chain6_parl_commit_parliament
+		set_variable = aosong_chain6_parl_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.2.c
+		trigger = { has_variable = aosong_chain6_parl_restore }
+		set_variable = aosong_chain6_parl_commit_restore
+		set_variable = aosong_chain6_parl_committed
+		capital ?= { change_development = development_weak_bonus }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.3 = { # 宪政成否
+	type = country_event
+	title = aosong_age6.3.title
+	desc = aosong_age6.3.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1752.1.1
+		to = 1776.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1752.1.1
+		current_date < 1776.1.1
+		has_ruler = yes
+		has_variable = aosong_parliament_reform_done
+		has_variable = aosong_chain6_parl_committed
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.3.a
+		trigger = { has_variable = aosong_chain6_parl_commit_crown }
+		set_variable = aosong_sixth_parliament_crown_final
+		capital ?= { if = { limit = { NOT = { has_building = building_type:zhengshitang } } change_building_level_in_location = { building = building_type:zhengshitang value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.3.b
+		trigger = { has_variable = aosong_chain6_parl_commit_parliament }
+		set_variable = aosong_sixth_parliament_parliamentary_final
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.3.c
+		trigger = { has_variable = aosong_chain6_parl_commit_restore }
+		set_variable = aosong_sixth_parliament_restore_final
+		capital ?= { change_development = development_weak_bonus }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.4 = { # 会党与结社
+	type = country_event
+	title = aosong_age6.4.title
+	desc = aosong_age6.4.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1744.1.1
+		to = 1768.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1744.1.1
+		current_date < 1768.1.1
+		has_ruler = yes
+		has_variable = aosong_parliament_reform_done
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.4.a
+		set_variable = aosong_chain6_parties_open
+		set_variable = aosong_chain6_parties_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.4.b
+		set_variable = aosong_chain6_parties_official
+		set_variable = aosong_chain6_parties_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.4.c
+		set_variable = aosong_chain6_parties_ban
+		set_variable = aosong_chain6_parties_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.5 = { # 结社与兵变
+	type = country_event
+	title = aosong_age6.5.title
+	desc = aosong_age6.5.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1751.1.1
+		to = 1775.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1751.1.1
+		current_date < 1775.1.1
+		has_ruler = yes
+		has_variable = aosong_parliament_reform_done
+		has_variable = aosong_chain6_parties_open
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.5.a
+		trigger = { has_variable = aosong_chain6_parties_open }
+		set_variable = aosong_chain6_parties_commit_open
+		set_variable = aosong_chain6_parties_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.5.b
+		trigger = { has_variable = aosong_chain6_parties_official }
+		set_variable = aosong_chain6_parties_commit_official
+		set_variable = aosong_chain6_parties_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.5.c
+		trigger = { has_variable = aosong_chain6_parties_ban }
+		set_variable = aosong_chain6_parties_commit_ban
+		set_variable = aosong_chain6_parties_committed
+		every_subject = { add_liberty_desire = { value = liberty_desire_mild_plus } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.6 = { # 党禁与自由
+	type = country_event
+	title = aosong_age6.6.title
+	desc = aosong_age6.6.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1758.1.1
+		to = 1782.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1758.1.1
+		current_date < 1782.1.1
+		has_ruler = yes
+		has_variable = aosong_parliament_reform_done
+		has_variable = aosong_chain6_parties_committed
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.6.a
+		trigger = { has_variable = aosong_chain6_parties_commit_open }
+		set_variable = aosong_sixth_parties_open_final
+		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.6.b
+		trigger = { has_variable = aosong_chain6_parties_commit_official }
+		set_variable = aosong_sixth_parties_official_final
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.6.c
+		trigger = { has_variable = aosong_chain6_parties_commit_ban }
+		set_variable = aosong_sixth_parties_ban_final
+		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.7 = { # 公司革命
+	type = country_event
+	title = aosong_age6.7.title
+	desc = aosong_age6.7.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1750.1.1
+		to = 1774.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1750.1.1
+		current_date < 1774.1.1
+		has_ruler = yes
+		has_variable = aosong_fifth_company_coopt_final
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.7.a
+		set_variable = aosong_chain6_companyrev_compromise
+		set_variable = aosong_chain6_companyrev_open
+		set_variable = aosong_unlock_shibogang
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.7.b
+		set_variable = aosong_chain6_companyrev_nationalize
+		set_variable = aosong_chain6_companyrev_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.7.c
+		set_variable = aosong_chain6_companyrev_crush
+		set_variable = aosong_chain6_companyrev_open
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:yanhaizhizhisi } } change_building_level_in_location = { building = building_type:yanhaizhizhisi value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.8 = { # 海上第二政府
+	type = country_event
+	title = aosong_age6.8.title
+	desc = aosong_age6.8.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1757.1.1
+		to = 1781.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1757.1.1
+		current_date < 1781.1.1
+		has_ruler = yes
+		has_variable = aosong_fifth_company_coopt_final
+		has_variable = aosong_chain6_companyrev_open
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.8.a
+		trigger = { has_variable = aosong_chain6_companyrev_compromise }
+		set_variable = aosong_chain6_companyrev_commit_compromise
+		set_variable = aosong_chain6_companyrev_committed
+		set_variable = aosong_unlock_shibogang
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.8.b
+		trigger = { has_variable = aosong_chain6_companyrev_nationalize }
+		set_variable = aosong_chain6_companyrev_commit_nationalize
+		set_variable = aosong_chain6_companyrev_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.8.c
+		trigger = { has_variable = aosong_chain6_companyrev_crush }
+		set_variable = aosong_chain6_companyrev_commit_crush
+		set_variable = aosong_chain6_companyrev_committed
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:yanhaizhizhisi } } change_building_level_in_location = { building = building_type:yanhaizhizhisi value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.9 = { # 公司诸港
+	type = country_event
+	title = aosong_age6.9.title
+	desc = aosong_age6.9.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1764.1.1
+		to = 1788.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1764.1.1
+		current_date < 1788.1.1
+		has_ruler = yes
+		has_variable = aosong_fifth_company_coopt_final
+		has_variable = aosong_chain6_companyrev_committed
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.9.a
+		trigger = { has_variable = aosong_chain6_companyrev_commit_compromise }
+		set_variable = aosong_sixth_company_compromise_final
+		set_variable = aosong_unlock_shibogang
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.9.b
+		trigger = { has_variable = aosong_chain6_companyrev_commit_nationalize }
+		set_variable = aosong_sixth_company_nationalize_final
+		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.9.c
+		trigger = { has_variable = aosong_chain6_companyrev_commit_crush }
+		set_variable = aosong_sixth_company_crush_final
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:yanhaizhizhisi } } change_building_level_in_location = { building = building_type:yanhaizhizhisi value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.10 = { # 蒸汽与手工
+	type = country_event
+	title = aosong_age6.10.title
+	desc = aosong_age6.10.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1756.1.1
+		to = 1780.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1756.1.1
+		current_date < 1780.1.1
+		has_ruler = yes
+		OR = {
+			has_variable = aosong_fourth_yuan_gewu_final
+			has_variable = aosong_fourth_yuan_moral_final
+			has_variable = aosong_fourth_yuan_balance_final
+		}
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.10.a
+		set_variable = aosong_chain6_machines_machine
+		set_variable = aosong_chain6_machines_open
+		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.10.b
+		set_variable = aosong_chain6_machines_guild
+		set_variable = aosong_chain6_machines_open
+		grant_estate_privilege = estate_privilege:aosong_shibo_tongyang
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.10.c
+		set_variable = aosong_chain6_machines_mixed
+		set_variable = aosong_chain6_machines_open
+		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.11 = { # 机器与劳工
+	type = country_event
+	title = aosong_age6.11.title
+	desc = aosong_age6.11.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1763.1.1
+		to = 1787.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1763.1.1
+		current_date < 1787.1.1
+		has_ruler = yes
+		OR = {
+			has_variable = aosong_fourth_yuan_gewu_final
+			has_variable = aosong_fourth_yuan_moral_final
+			has_variable = aosong_fourth_yuan_balance_final
+		}
+		has_variable = aosong_chain6_machines_open
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.11.a
+		trigger = { has_variable = aosong_chain6_machines_machine }
+		set_variable = aosong_chain6_machines_commit_machine
+		set_variable = aosong_chain6_machines_committed
+		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.11.b
+		trigger = { has_variable = aosong_chain6_machines_guild }
+		set_variable = aosong_chain6_machines_commit_guild
+		set_variable = aosong_chain6_machines_committed
+		grant_estate_privilege = estate_privilege:aosong_shibo_tongyang
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.11.c
+		trigger = { has_variable = aosong_chain6_machines_mixed }
+		set_variable = aosong_chain6_machines_commit_mixed
+		set_variable = aosong_chain6_machines_committed
+		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.12 = { # 工业之路
+	type = country_event
+	title = aosong_age6.12.title
+	desc = aosong_age6.12.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1770.1.1
+		to = 1794.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1770.1.1
+		current_date < 1794.1.1
+		has_ruler = yes
+		OR = {
+			has_variable = aosong_fourth_yuan_gewu_final
+			has_variable = aosong_fourth_yuan_moral_final
+			has_variable = aosong_fourth_yuan_balance_final
+		}
+		has_variable = aosong_chain6_machines_committed
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.12.a
+		trigger = { has_variable = aosong_chain6_machines_commit_machine }
+		set_variable = aosong_sixth_machine_machine_final
+		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.12.b
+		trigger = { has_variable = aosong_chain6_machines_commit_guild }
+		set_variable = aosong_sixth_machine_guild_final
+		grant_estate_privilege = estate_privilege:aosong_shibo_tongyang
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.12.c
+		trigger = { has_variable = aosong_chain6_machines_commit_mixed }
+		set_variable = aosong_sixth_machine_mixed_final
+		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.13 = { # 废奴与契约劳工
+	type = country_event
+	title = aosong_age6.13.title
+	desc = aosong_age6.13.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1764.1.1
+		to = 1788.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1764.1.1
+		current_date < 1788.1.1
+		has_ruler = yes
+		any_owned_location = { is_port = yes is_in_scripted_geography = scripted_geography:aosong_new_world_geography }
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.13.a
+		set_variable = aosong_chain6_slavery_abolish
+		set_variable = aosong_chain6_slavery_open
+		add_accepted_culture = culture:kejia_culture
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.13.b
+		set_variable = aosong_chain6_slavery_indenture
+		set_variable = aosong_chain6_slavery_open
+		set_variable = aosong_unlock_shibogang
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.13.c
+		set_variable = aosong_chain6_slavery_keep
+		set_variable = aosong_chain6_slavery_open
+		capital ?= { change_development = development_weak_bonus }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.14 = { # 囚船与猪仔
+	type = country_event
+	title = aosong_age6.14.title
+	desc = aosong_age6.14.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1771.1.1
+		to = 1795.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1771.1.1
+		current_date < 1795.1.1
+		has_ruler = yes
+		any_owned_location = { is_port = yes is_in_scripted_geography = scripted_geography:aosong_new_world_geography }
+		has_variable = aosong_chain6_slavery_open
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.14.a
+		trigger = { has_variable = aosong_chain6_slavery_abolish }
+		set_variable = aosong_chain6_slavery_commit_abolish
+		set_variable = aosong_chain6_slavery_committed
+		add_accepted_culture = culture:kejia_culture
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.14.b
+		trigger = { has_variable = aosong_chain6_slavery_indenture }
+		set_variable = aosong_chain6_slavery_commit_indenture
+		set_variable = aosong_chain6_slavery_committed
+		set_variable = aosong_unlock_shibogang
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.14.c
+		trigger = { has_variable = aosong_chain6_slavery_keep }
+		set_variable = aosong_chain6_slavery_commit_keep
+		set_variable = aosong_chain6_slavery_committed
+		capital ?= { change_development = development_weak_bonus }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.15 = { # 用工之制
+	type = country_event
+	title = aosong_age6.15.title
+	desc = aosong_age6.15.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1778.1.1
+		to = 1802.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1778.1.1
+		current_date < 1802.1.1
+		has_ruler = yes
+		any_owned_location = { is_port = yes is_in_scripted_geography = scripted_geography:aosong_new_world_geography }
+		has_variable = aosong_chain6_slavery_committed
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.15.a
+		trigger = { has_variable = aosong_chain6_slavery_commit_abolish }
+		set_variable = aosong_sixth_slavery_abolish_final
+		add_accepted_culture = culture:kejia_culture
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.15.b
+		trigger = { has_variable = aosong_chain6_slavery_commit_indenture }
+		set_variable = aosong_sixth_slavery_indenture_final
+		set_variable = aosong_unlock_shibogang
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.15.c
+		trigger = { has_variable = aosong_chain6_slavery_commit_keep }
+		set_variable = aosong_sixth_slavery_keep_final
+		capital ?= { change_development = development_weak_bonus }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.16 = { # 藩服共同体
+	type = country_event
+	title = aosong_age6.16.title
+	desc = aosong_age6.16.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1772.1.1
+		to = 1796.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1772.1.1
+		current_date < 1796.1.1
+		has_ruler = yes
+		any_subject = { always = yes }
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.16.a
+		set_variable = aosong_chain6_federation_federation
+		set_variable = aosong_chain6_federation_open
+		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.16.b
+		set_variable = aosong_chain6_federation_equal
+		set_variable = aosong_chain6_federation_open
+		set_variable = aosong_unlock_shibogang
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.16.c
+		set_variable = aosong_chain6_federation_independence
+		set_variable = aosong_chain6_federation_open
+		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.17 = { # 联邦与独立
+	type = country_event
+	title = aosong_age6.17.title
+	desc = aosong_age6.17.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1779.1.1
+		to = 1803.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1779.1.1
+		current_date < 1803.1.1
+		has_ruler = yes
+		any_subject = { always = yes }
+		has_variable = aosong_chain6_federation_open
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.17.a
+		trigger = { has_variable = aosong_chain6_federation_federation }
+		set_variable = aosong_chain6_federation_commit_federation
+		set_variable = aosong_chain6_federation_committed
+		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.17.b
+		trigger = { has_variable = aosong_chain6_federation_equal }
+		set_variable = aosong_chain6_federation_commit_equal
+		set_variable = aosong_chain6_federation_committed
+		set_variable = aosong_unlock_shibogang
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.17.c
+		trigger = { has_variable = aosong_chain6_federation_independence }
+		set_variable = aosong_chain6_federation_commit_independence
+		set_variable = aosong_chain6_federation_committed
+		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.18 = { # 两洋政治
+	type = country_event
+	title = aosong_age6.18.title
+	desc = aosong_age6.18.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1786.1.1
+		to = 1810.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1786.1.1
+		current_date < 1810.1.1
+		has_ruler = yes
+		any_subject = { always = yes }
+		has_variable = aosong_chain6_federation_committed
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.18.a
+		trigger = { has_variable = aosong_chain6_federation_commit_federation }
+		set_variable = aosong_sixth_federation_federal_final
+		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.18.b
+		trigger = { has_variable = aosong_chain6_federation_commit_equal }
+		set_variable = aosong_sixth_federation_equal_final
+		set_variable = aosong_unlock_shibogang
+		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.18.c
+		trigger = { has_variable = aosong_chain6_federation_commit_independence }
+		set_variable = aosong_sixth_federation_independent_final
+		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.19 = { # 报刊与学会
+	type = country_event
+	title = aosong_age6.19.title
+	desc = aosong_age6.19.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1780.1.1
+		to = 1804.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1780.1.1
+		current_date < 1804.1.1
+		has_ruler = yes
+		OR = { has_variable = aosong_fifth_press_open_final has_variable = aosong_fifth_press_official_final has_variable = aosong_fifth_press_ban_final }
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.19.a
+		set_variable = aosong_chain6_press6_open
+		set_variable = aosong_chain6_press6_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.19.b
+		set_variable = aosong_chain6_press6_official
+		set_variable = aosong_chain6_press6_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.19.c
+		set_variable = aosong_chain6_press6_ban
+		set_variable = aosong_chain6_press6_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.20 = { # 学会与政党
+	type = country_event
+	title = aosong_age6.20.title
+	desc = aosong_age6.20.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1787.1.1
+		to = 1811.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1787.1.1
+		current_date < 1811.1.1
+		has_ruler = yes
+		OR = { has_variable = aosong_fifth_press_open_final has_variable = aosong_fifth_press_official_final has_variable = aosong_fifth_press_ban_final }
+		has_variable = aosong_chain6_press6_open
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.20.a
+		trigger = { has_variable = aosong_chain6_press6_open }
+		set_variable = aosong_chain6_press6_commit_open
+		set_variable = aosong_chain6_press6_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.20.b
+		trigger = { has_variable = aosong_chain6_press6_official }
+		set_variable = aosong_chain6_press6_commit_official
+		set_variable = aosong_chain6_press6_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.20.c
+		trigger = { has_variable = aosong_chain6_press6_ban }
+		set_variable = aosong_chain6_press6_commit_ban
+		set_variable = aosong_chain6_press6_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.21 = { # 公共之言
+	type = country_event
+	title = aosong_age6.21.title
+	desc = aosong_age6.21.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1794.1.1
+		to = 1818.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1794.1.1
+		current_date < 1818.1.1
+		has_ruler = yes
+		OR = { has_variable = aosong_fifth_press_open_final has_variable = aosong_fifth_press_official_final has_variable = aosong_fifth_press_ban_final }
+		has_variable = aosong_chain6_press6_committed
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.21.a
+		trigger = { has_variable = aosong_chain6_press6_commit_open }
+		set_variable = aosong_sixth_press_open_final
+		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.21.b
+		trigger = { has_variable = aosong_chain6_press6_commit_official }
+		set_variable = aosong_sixth_press_official_final
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.21.c
+		trigger = { has_variable = aosong_chain6_press6_commit_ban }
+		set_variable = aosong_sixth_press_ban_final
+		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.22 = { # 最后的国体
+	type = country_event
+	title = aosong_age6.22.title
+	desc = aosong_age6.22.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1800.1.1
+		to = 1824.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1800.1.1
+		current_date < 1824.1.1
+		has_ruler = yes
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.22.a
+		set_variable = aosong_chain6_polity_crown
+		set_variable = aosong_chain6_polity_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:zhengshitang } } change_building_level_in_location = { building = building_type:zhengshitang value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.22.b
+		set_variable = aosong_chain6_polity_figurehead
+		set_variable = aosong_chain6_polity_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.22.c
+		set_variable = aosong_chain6_polity_republic
+		set_variable = aosong_chain6_polity_open
+		capital ?= { if = { limit = { NOT = { has_building = building_type:liubuyamen } } change_building_level_in_location = { building = building_type:liubuyamen value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.23 = { # 国民会议
+	type = country_event
+	title = aosong_age6.23.title
+	desc = aosong_age6.23.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1807.1.1
+		to = 1831.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1807.1.1
+		current_date < 1831.1.1
+		has_ruler = yes
+		has_variable = aosong_chain6_polity_open
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.23.a
+		trigger = { has_variable = aosong_chain6_polity_crown }
+		set_variable = aosong_chain6_polity_commit_crown
+		set_variable = aosong_chain6_polity_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:zhengshitang } } change_building_level_in_location = { building = building_type:zhengshitang value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.23.b
+		trigger = { has_variable = aosong_chain6_polity_figurehead }
+		set_variable = aosong_chain6_polity_commit_figurehead
+		set_variable = aosong_chain6_polity_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.23.c
+		trigger = { has_variable = aosong_chain6_polity_republic }
+		set_variable = aosong_chain6_polity_commit_republic
+		set_variable = aosong_chain6_polity_committed
+		capital ?= { if = { limit = { NOT = { has_building = building_type:liubuyamen } } change_building_level_in_location = { building = building_type:liubuyamen value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+}
+
+aosong_age6.24 = { # 宋祚何往
+	type = country_event
+	title = aosong_age6.24.title
+	desc = aosong_age6.24.desc
+
+	fire_only_once = yes
+	dynamic_historical_event = {
+		tag = GSG
+		tag = CHI
+		from = 1814.1.1
+		to = 1836.1.1
+		monthly_chance = 8
+	}
+
+	trigger = {
+		has_or_had_tag = GSG
+		current_date >= 1814.1.1
+		current_date < 1836.1.1
+		has_ruler = yes
+		has_variable = aosong_chain6_polity_committed
+	}
+
+	illustration_tags = { 10 = regular 10 = interior }
+
+	option = {
+		name = aosong_age6.24.a
+		trigger = { has_variable = aosong_chain6_polity_commit_crown }
+		set_variable = aosong_ending_constitutional_monarchy
+		capital ?= { if = { limit = { NOT = { has_building = building_type:zhengshitang } } change_building_level_in_location = { building = building_type:zhengshitang value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.24.b
+		trigger = { has_variable = aosong_chain6_polity_commit_figurehead }
+		set_variable = aosong_ending_crowned_republic
+		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+	option = {
+		name = aosong_age6.24.c
+		trigger = { has_variable = aosong_chain6_polity_commit_republic }
+		set_variable = aosong_ending_republic
+		capital ?= { if = { limit = { NOT = { has_building = building_type:liubuyamen } } change_building_level_in_location = { building = building_type:liubuyamen value = 1 } } else = { change_development = development_weak_bonus } }
+		ai_chance = { value = 50 }
+	}
+
+}

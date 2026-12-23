@@ -52,6 +52,8 @@ aosong_ocean.1 = { # 横绝东海
 		has_ruler = yes
 		any_owned_location = {
 			is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+			is_port = yes
+			NOT = { has_building = building_type:shibogang }
 		}
 	}
 
@@ -66,12 +68,43 @@ aosong_ocean.1 = { # 横绝东海
 			background = estate_type:burghers_estate
 		}
 		ruler ?= { save_scope_as = our_ruler }
+		root.capital ?= { save_scope_as = aosong_source_capital }
+		random_owned_location = {
+			limit = {
+				is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+				is_port = yes
+				NOT = { has_building = building_type:shibogang }
+			}
+			save_scope_as = aosong_ocean_port
+		}
 	}
 
 	option = { # 置东海市舶司，徙民实之
 		name = aosong_ocean.1.a
 		historical_option = yes
 		change_gold_effect = { scale = -3 }
+		# 2026-12-24：不再只给修正——实际在海外港口设市舶港并迁民。
+		set_variable = aosong_unlock_shibogang
+		scope:aosong_ocean_port = {
+			change_building_level_in_location = {
+				building = building_type:shibogang
+				value = 1
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:aosong_source_capital
+				NOT = { scope:aosong_ocean_port = { is_capital = yes } }
+			}
+			add_migration = {
+				owner = root
+				from = scope:aosong_source_capital.province_definition
+				to_location = scope:aosong_ocean_port
+				culture = root.culture
+				amount = 0.02
+				months = 12
+			}
+		}
 		add_prestige = prestige_weak_bonus
 		add_country_modifier = {
 			modifier = aosong_transpacific_route
@@ -85,6 +118,16 @@ aosong_ocean.1 = { # 横绝东海
 
 	option = { # 但置戍堠，不必远略其人
 		name = aosong_ocean.1.b
+		# 改为真实的海防衙署：在该港设沿海制置使司，不是只有「东方前哨」修正。
+		scope:aosong_ocean_port = {
+			if = {
+				limit = { NOT = { has_building = building_type:yanhaizhizhisi } }
+				change_building_level_in_location = {
+					building = building_type:yanhaizhizhisi
+					value = 1
+				}
+			}
+		}
 		add_stability = stability_weak_bonus
 		add_country_modifier = {
 			modifier = aosong_eastern_outpost
@@ -133,6 +176,8 @@ aosong_ocean.2 = { # 两洋之间的大舶
 		has_ruler = yes
 		any_owned_location = {
 			is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+			is_port = yes
+			NOT = { has_building = building_type:shibogang }
 		}
 		any_owned_location = {
 			is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
@@ -150,11 +195,28 @@ aosong_ocean.2 = { # 两洋之间的大舶
 			background = estate_type:burghers_estate
 		}
 		ruler ?= { save_scope_as = our_ruler }
+		root.capital ?= { save_scope_as = aosong_source_capital }
+		random_owned_location = {
+			limit = {
+				is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+				is_port = yes
+				NOT = { has_building = building_type:shibogang }
+			}
+			save_scope_as = aosong_galleon_port
+		}
 	}
 
 	option = { # 官自造船，岁一再往返
 		name = aosong_ocean.2.a
 		change_gold_effect = { scale = -4 }
+		# 官营造船：实际在该港建成市舶港，且开放全国自建。
+		set_variable = aosong_unlock_shibogang
+		scope:aosong_galleon_port = {
+			change_building_level_in_location = {
+				building = building_type:shibogang
+				value = 1
+			}
+		}
 		add_country_modifier = {
 			modifier = aosong_state_galleon
 			years = 45
@@ -168,6 +230,22 @@ aosong_ocean.2 = { # 两洋之间的大舶
 	option = { # 听海商自造巨舶，官第取其税
 		name = aosong_ocean.2.b
 		historical_option = yes
+		# 听海商自造：开放市舶港营造权，商民自筹迁居形成实际船埠人口。
+		set_variable = aosong_unlock_shibogang
+		if = {
+			limit = {
+				exists = scope:aosong_source_capital
+				NOT = { scope:aosong_galleon_port = { is_capital = yes } }
+			}
+			add_migration = {
+				owner = root
+				from = scope:aosong_source_capital.province_definition
+				to_location = scope:aosong_galleon_port
+				culture = root.culture
+				amount = 0.015
+				months = 12
+			}
+		}
 		add_prestige = prestige_weak_bonus
 		change_gold_effect = { scale = 2 }
 		add_country_modifier = {
@@ -217,6 +295,8 @@ aosong_ocean.3 = { # 印度洋航路
 		has_ruler = yes
 		any_owned_location = {
 			is_in_scripted_geography = scripted_geography:aosong_indian_ocean_geography
+			is_port = yes
+			NOT = { has_building = building_type:shibogang }
 		}
 	}
 
@@ -231,12 +311,28 @@ aosong_ocean.3 = { # 印度洋航路
 			background = estate_type:burghers_estate
 		}
 		ruler ?= { save_scope_as = our_ruler }
+		random_owned_location = {
+			limit = {
+				is_in_scripted_geography = scripted_geography:aosong_indian_ocean_geography
+				is_port = yes
+				NOT = { has_building = building_type:shibogang }
+			}
+			save_scope_as = aosong_indian_port
+		}
 	}
 
 	option = { # 置市舶于诸港，与番贾争利
 		name = aosong_ocean.3.a
 		historical_option = yes
 		change_gold_effect = { scale = -2 }
+		# 置市舶于印度洋港口：实际建成市舶港，而非只拿驻港收益修正。
+		set_variable = aosong_unlock_shibogang
+		scope:aosong_indian_port = {
+			change_building_level_in_location = {
+				building = building_type:shibogang
+				value = 1
+			}
+		}
 		add_prestige = prestige_weak_bonus
 		add_country_modifier = {
 			modifier = aosong_indian_emporium
@@ -319,10 +415,10 @@ aosong_ocean.4 = { # 地跨两洋
 		historical_option = yes
 		add_prestige = prestige_mild_bonus
 		add_legitimacy = legitimacy_mild_bonus
+		# 纪功定号是长期国号与海权地位，不再50年到期；立碑纪功的声望另记。
+		set_variable = aosong_two_oceans_proclaimed
 		add_country_modifier = {
 			modifier = aosong_two_oceans
-			years = 50
-			mode = add_and_extend
 		}
 		ai_chance = {
 			base = 45
@@ -331,6 +427,8 @@ aosong_ocean.4 = { # 地跨两洋
 
 	option = { # 名不足恃，且先实其内
 		name = aosong_ocean.4.b
+		# 先实其内：不立海权虚号，把费用改投首都开发（真实发展度增长）。
+		capital ?= { change_development = development_weak_bonus }
 		add_stability = stability_weak_bonus
 		add_country_modifier = {
 			modifier = aosong_consolidate_core

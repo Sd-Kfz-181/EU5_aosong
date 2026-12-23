@@ -64,6 +64,8 @@ aosong_found_nanyang_GSA = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSA value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.1
 }
 
 aosong_found_nanyang_GSB = {
@@ -109,6 +111,8 @@ aosong_found_nanyang_GSB = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSB value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.2
 }
 
 aosong_found_nanyang_GSC = {
@@ -154,6 +158,8 @@ aosong_found_nanyang_GSC = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSC value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.3
 }
 
 aosong_found_nanyang_GSD = {
@@ -199,6 +205,8 @@ aosong_found_nanyang_GSD = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSD value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.4
 }
 
 aosong_found_nanyang_GSE = {
@@ -244,6 +252,8 @@ aosong_found_nanyang_GSE = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSE value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.5
 }
 
 aosong_found_nanyang_GSF = {
@@ -289,6 +299,8 @@ aosong_found_nanyang_GSF = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSF value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.6
 }
 
 aosong_found_nanyang_GSH = {
@@ -334,6 +346,8 @@ aosong_found_nanyang_GSH = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSH value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.7
 }
 
 aosong_found_nanyang_GSI = {
@@ -379,6 +393,8 @@ aosong_found_nanyang_GSI = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSI value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.8
 }
 
 aosong_found_nanyang_GSJ = {
@@ -424,6 +440,8 @@ aosong_found_nanyang_GSJ = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSJ value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.9
 }
 
 aosong_found_nanyang_GSK = {
@@ -469,6 +487,8 @@ aosong_found_nanyang_GSK = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSK value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.10
 }
 
 aosong_found_nanyang_GSL = {
@@ -514,6 +534,8 @@ aosong_found_nanyang_GSL = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSL value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.11
 }
 
 aosong_found_nanyang_GSM = {
@@ -559,4 +581,6 @@ aosong_found_nanyang_GSM = {
 		}
 	}
 	set_variable = { name = aosong_ny_founded_GSM value = yes }
+	# 2026-12-24：新藩建立完成后，向本国朝廷发朝议事件（root=宋）。
+	trigger_event_non_silently = aosong_founded_governorates.12
 }

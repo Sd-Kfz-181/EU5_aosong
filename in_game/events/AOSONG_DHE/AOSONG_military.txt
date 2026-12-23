@@ -69,15 +69,7 @@ aosong_military.1 = { # 海船多朽
 		set_variable = aosong_unlock_shuishifu
 		custom_tooltip = {
 			text = aosong_military.1.a_tt
-			capital ?= {
-				# 【2026-12-10 定案】给建筑的入口改为立即建好，不进建造队列。
-				# 依据：原版 generic_actions/church_power.txt:55 的
-				#   change_building_level_in_location = { building = ... value = -1 } 同族写法。
-				change_building_level_in_location = {
-					building = building_type:shuishifu
-					value = 1
-				}
-			}
+			set_variable = aosong_construction_warrant_shuishifu
 		}
 		add_navy_tradition = navy_tradition_weak_bonus
 		ai_chance = {
@@ -373,12 +365,7 @@ aosong_military.4 = { # 番部遣使入贡
 		set_variable = aosong_unlock_sifangguan
 		custom_tooltip = {
 			text = aosong_military.4.a_tt
-			capital ?= {
-				change_building_level_in_location = {
-					building = building_type:sifangguan
-					value = 1
-				}
-			}
+			set_variable = aosong_construction_warrant_sifangguan
 		}
 		add_legitimacy = legitimacy_mild_bonus
 		ai_chance = {

@@ -1,8 +1,9 @@
 ﻿l_simp_chinese:
 
  # ==========================================================
- # 澳宋「兴复绝学」· 南渡危局第二战线（面板六个行动）
- # generic_actions/aosong_renaissance_actions.txt
+ # 澳宋「兴复绝学」· 南渡危局第二战线（旧面板行动文案，保留作兼容）
+ # 2026-12-23 起按钮已迁为决议：decisions/aosong_renaissance_decisions.txt
+ # 决议实际读取 AOSONG_renaissance_decisions_l_simp_chinese.yml
  # main_menu/common/static_modifiers/AOSONG_renaissance.txt
  #
  # 文案口径（2026-11-27）：正文不出现「东方文艺复兴」；宋人自称「兴复绝学」「东文馆」。

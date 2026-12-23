@@ -1,0 +1,49 @@
+﻿# ============================================================================
+# 澳宋 · 真实国家议会类型（2026-12-24）
+# 由 aosong_crisis.3「伏阙请立章程」用 set_parliament_type 切换。
+# 原开局 council（中文风味名“枢密院”）仍沿用原版；只有选择开议后才换新制。
+# ============================================================================
+
+# 甲：议会。四民同议：宗室勋贵、士大夫、海商市民、农工军户各得列席。
+aosong_yiyuan = {
+	type = country
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_yiyuan_opened
+	}
+	allow = {
+		NOT = { has_country_modifier = supreme_authority_modifier }
+	}
+	modifier = {
+		has_a_parliamentary_system = yes
+		nobles_estate_can_participate_in_parliament = yes
+		clergy_estate_can_participate_in_parliament = yes
+		burghers_estate_can_participate_in_parliament = yes
+		peasants_estate_can_participate_in_parliament = yes
+		nobles_estate_agenda_impact = 0.05
+		clergy_estate_agenda_impact = 0.10
+		burghers_estate_agenda_impact = 0.20
+		peasants_estate_agenda_impact = 0.15
+	}
+}
+
+# 乙：谘议会。先通下情：宗室、士大夫与市民列席，农工暂不入议。
+aosong_ziyi = {
+	type = country
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_ziyi_opened
+	}
+	allow = {
+		NOT = { has_country_modifier = supreme_authority_modifier }
+	}
+	modifier = {
+		has_a_parliamentary_system = yes
+		nobles_estate_can_participate_in_parliament = yes
+		clergy_estate_can_participate_in_parliament = yes
+		burghers_estate_can_participate_in_parliament = yes
+		nobles_estate_agenda_impact = 0.10
+		clergy_estate_agenda_impact = 0.10
+		burghers_estate_agenda_impact = 0.05
+	}
+}
