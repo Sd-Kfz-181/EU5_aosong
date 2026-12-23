@@ -45,8 +45,16 @@ select_menu_left = {
 								text = "[HolySite.GetPilgrimageGoldCost]"
 							}
 
-							# 三教并无「宗教影响力」，朝圣所得为「义」，图标改用仁义
+							text_single = {
+								autoresize = yes
+								align = left|nobaseline
+								visible = "[And(Player.GetReligion.HasReligiousInfluence, Not(GetScriptedGui('aosong_pilgrimage_reward').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+								text = "[HolySite.GetPilgrimageInfluenceGain]"
+							}
+
+							# 仅三教显示朝圣所得的「义」。
 							hbox = {
+								visible = "[GetScriptedGui('aosong_pilgrimage_reward').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 								layoutpolicy_horizontal = fixed
 								layoutpolicy_vertical = fixed
 								spacing = 3

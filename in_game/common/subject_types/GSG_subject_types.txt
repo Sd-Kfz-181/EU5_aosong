@@ -94,10 +94,6 @@ duhufu = {
 		aosong_subject_republic_on_enable = yes
 	}
 
-	# 2026-12-02：执政官制度维护（共和 / 天朝总督改革 / 宋制选举三者不在位即补；不换人）
-	on_monthly = {
-		aosong_subject_republic_maintain = yes
-	}
 	on_disable = {
 		aosong_subject_republic_on_disable = yes
 	}
@@ -202,10 +198,6 @@ xuanweisi = {
 		aosong_subject_republic_on_enable = yes
 	}
 
-	# 2026-12-02：执政官制度维护（共和 / 天朝总督改革 / 宋制选举三者不在位即补；不换人）
-	on_monthly = {
-		aosong_subject_republic_maintain = yes
-	}
 	on_disable = {
 		aosong_subject_republic_on_disable = yes
 	}
@@ -314,10 +306,6 @@ xunjiansi = {
 		aosong_subject_republic_on_enable = yes
 	}
 
-	# 2026-12-02：执政官制度维护（共和 / 天朝总督改革 / 宋制选举三者不在位即补；不换人）
-	on_monthly = {
-		aosong_subject_republic_maintain = yes
-	}
 	on_disable = {
 		aosong_subject_republic_on_disable = yes
 	}
@@ -477,10 +465,6 @@ tuozhisi = {
 		aosong_subject_republic_on_enable = yes
 	}
 
-	# 2026-12-02：执政官制度维护（共和 / 天朝总督改革 / 宋制选举三者不在位即补；不换人）
-	on_monthly = {
-		aosong_subject_republic_maintain = yes
-	}
 	on_disable = {
 		aosong_subject_republic_on_disable = yes
 	}
