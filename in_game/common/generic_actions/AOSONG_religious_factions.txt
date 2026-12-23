@@ -374,6 +374,15 @@ aosong_establish_yuanxue_sect = {
 
 	price = price:aosong_establish_yuanxue_sect
 
+	# 宗教行动的接收目标是行动国的国教。
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = recipient
+		name = "choose_religion"
+		column = { data = name }
+	}
+
 	effect = {
 		scope:actor ?= {
 			# 【2026-12-19 定】立原学 = 先退出儒家宗派，再加入原学宗派

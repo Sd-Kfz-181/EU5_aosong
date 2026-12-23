@@ -72,8 +72,6 @@
 		}
 	}
 
-	# 覆写：三教并无「宗教影响力」，朝圣所得为「义」，
-	# 故此处不再显示宗教影响力，改用仁义图标 + 数值。
 	type holy_site_influence = select_cell_default {
 		size = { 110 32 }
 
@@ -82,7 +80,18 @@
 			name = "influence"
 		}
 
+		text_single = {
+			size = { 100% 100% }
+			margin = { 10 0 }
+			autoresize = no
+			align = nobaseline
+			visible = "[And(Player.GetReligion.HasReligiousInfluence, Not(GetScriptedGui('aosong_pilgrimage_reward').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			text = "[InteractionTarget.GetHolySite.GetPilgrimageInfluenceGain]"
+		}
+
+		# 仅三教显示朝圣所得的「义」。
 		hbox = {
+			visible = "[GetScriptedGui('aosong_pilgrimage_reward').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			size = { 100% 100% }
 			margin_left = 4
 			margin_top = -7

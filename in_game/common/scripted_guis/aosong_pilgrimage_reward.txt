@@ -1,0 +1,4 @@
+﻿aosong_pilgrimage_reward = {
+	scope = country
+	is_shown = { religion = religion:sanjiao }
+}

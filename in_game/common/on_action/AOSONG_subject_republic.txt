@@ -1,0 +1,19 @@
+﻿# 属国类型的 on_monthly 可能传入无效国家，由国家脉冲在属国自身维护。
+monthly_country_pulse = {
+	on_actions = { aosong_subject_republic_pulse }
+}
+
+aosong_subject_republic_pulse = {
+	trigger = {
+		is_subject = yes
+		OR = {
+			is_subject_type = duhufu
+			is_subject_type = xuanweisi
+			is_subject_type = xunjiansi
+			is_subject_type = tuozhisi
+		}
+	}
+	effect = {
+		aosong_subject_republic_maintain = yes
+	}
+}
