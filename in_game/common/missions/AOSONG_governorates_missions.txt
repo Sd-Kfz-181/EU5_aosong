@@ -1,0 +1,784 @@
+﻿# ============================================================================
+# 澳宋 · 十二总督区专属任务链（2026-12-24）
+# 每区四节点：立区→市易→增廛→定藩。仅对应总督区 tag 可接，25年冷却。
+# ============================================================================
+
+aosong_gov_java = {
+	icon = generic_trade
+	repeatable = yes
+	player_playstyle = administrative
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSA
+		NOT = { has_variable = recently_had_aosong_gov_java_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_java_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_java_mission_variable years = 10 }
+	}
+
+	aosong_gov_java_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_java_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_java_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_java_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_java_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_java_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_java_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_borneo = {
+	icon = generic_colonize_explore
+	repeatable = yes
+	player_playstyle = diplomatic
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSB
+		NOT = { has_variable = recently_had_aosong_gov_borneo_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_borneo_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_borneo_mission_variable years = 10 }
+	}
+
+	aosong_gov_borneo_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_borneo_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_borneo_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_borneo_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_borneo_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_borneo_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_borneo_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_luzon = {
+	icon = generic_trade
+	repeatable = yes
+	player_playstyle = diplomatic
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSC
+		NOT = { has_variable = recently_had_aosong_gov_luzon_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_luzon_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_luzon_mission_variable years = 10 }
+	}
+
+	aosong_gov_luzon_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_luzon_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_luzon_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_luzon_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_luzon_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_luzon_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_luzon_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_palembang = {
+	icon = generic_trade
+	repeatable = yes
+	player_playstyle = administrative
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSD
+		NOT = { has_variable = recently_had_aosong_gov_palembang_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_palembang_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_palembang_mission_variable years = 10 }
+	}
+
+	aosong_gov_palembang_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_palembang_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_palembang_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_palembang_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_palembang_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_palembang_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_palembang_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_strait = {
+	icon = generic_conquer_province
+	repeatable = yes
+	player_playstyle = military
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSE
+		NOT = { has_variable = recently_had_aosong_gov_strait_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_strait_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_strait_mission_variable years = 10 }
+	}
+
+	aosong_gov_strait_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_strait_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_strait_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_strait_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_strait_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_strait_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_strait_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_spice = {
+	icon = generic_trade
+	repeatable = yes
+	player_playstyle = administrative
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSF
+		NOT = { has_variable = recently_had_aosong_gov_spice_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_spice_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_spice_mission_variable years = 10 }
+	}
+
+	aosong_gov_spice_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_spice_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_spice_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_spice_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_spice_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_spice_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_spice_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_zealand = {
+	icon = generic_colonize_explore
+	repeatable = yes
+	player_playstyle = diplomatic
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSH
+		NOT = { has_variable = recently_had_aosong_gov_zealand_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_zealand_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_zealand_mission_variable years = 10 }
+	}
+
+	aosong_gov_zealand_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_zealand_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_zealand_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_zealand_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_zealand_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_zealand_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_zealand_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_papua = {
+	icon = generic_colonize_explore
+	repeatable = yes
+	player_playstyle = military
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSI
+		NOT = { has_variable = recently_had_aosong_gov_papua_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_papua_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_papua_mission_variable years = 10 }
+	}
+
+	aosong_gov_papua_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_papua_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_papua_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_papua_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_papua_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_papua_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_papua_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_ceylon = {
+	icon = generic_trade
+	repeatable = yes
+	player_playstyle = diplomatic
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSJ
+		NOT = { has_variable = recently_had_aosong_gov_ceylon_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_ceylon_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_ceylon_mission_variable years = 10 }
+	}
+
+	aosong_gov_ceylon_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_ceylon_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_ceylon_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_ceylon_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_ceylon_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_ceylon_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_ceylon_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_madagascar = {
+	icon = generic_colonize_explore
+	repeatable = yes
+	player_playstyle = military
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSK
+		NOT = { has_variable = recently_had_aosong_gov_madagascar_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_madagascar_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_madagascar_mission_variable years = 10 }
+	}
+
+	aosong_gov_madagascar_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_madagascar_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_madagascar_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_madagascar_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_madagascar_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_madagascar_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_madagascar_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_pacific = {
+	icon = generic_colonize_explore
+	repeatable = yes
+	player_playstyle = administrative
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSL
+		NOT = { has_variable = recently_had_aosong_gov_pacific_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_pacific_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_pacific_mission_variable years = 10 }
+	}
+
+	aosong_gov_pacific_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_pacific_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_pacific_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_pacific_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_pacific_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_pacific_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_pacific_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}
+
+aosong_gov_qiongtai = {
+	icon = generic_trade
+	repeatable = yes
+	player_playstyle = administrative
+	chance = 3600
+
+	visible = {
+		game_has_missions_enabled = yes
+		tag = GSM
+		NOT = { has_variable = recently_had_aosong_gov_qiongtai_mission_variable }
+	}
+
+	on_completion = {
+		set_variable = { name = recently_had_aosong_gov_qiongtai_mission_variable years = 25 }
+	}
+	on_abort = {
+		set_variable = { name = recently_had_aosong_gov_qiongtai_mission_variable years = 10 }
+	}
+
+	aosong_gov_qiongtai_1 = {
+		icon = administrative_leadership
+		enabled = {
+			any_owned_location = { is_port = yes }
+		}
+		on_persistent_completion = {
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+
+	aosong_gov_qiongtai_2 = {
+		icon = atlantic_trade_routes
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 1
+		}
+		requires = { aosong_gov_qiongtai_1 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_qiongtai_3 = {
+		icon = colonial_ambition
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 2
+		}
+		requires = { aosong_gov_qiongtai_2 }
+		on_persistent_completion = {
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+
+	aosong_gov_qiongtai_4 = {
+		icon = colonial_assembly
+		enabled = {
+			total_building_levels_including_construction:merchants_quarters >= 3
+		}
+		requires = { aosong_gov_qiongtai_3 }
+		final = yes
+		on_persistent_completion = {
+			capital ?= { change_development = development_severe_bonus }
+		}
+	}
+
+}

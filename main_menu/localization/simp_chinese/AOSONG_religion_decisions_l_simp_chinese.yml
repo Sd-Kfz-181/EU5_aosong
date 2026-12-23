@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+
+ # 澳宋 · 设立原学（2026-12-23 从宗教教团行动迁为决议）
+ # 决议定义：in_game/common/decisions/aosong_religion_decisions.txt
+ aosong_establish_yuanxue_decision.title: "设立原学"
+ aosong_establish_yuanxue_decision.desc: "以原学立为宗门，使士人皆有所归，与儒、道并列为三教之辅。须先由「三教之辩」议定立原学，方可颁行。代价：仁义 −25、稳定 −20。"
+ aosong_establish_yuanxue_decision.a: "诏立原学为宗门。"

@@ -1,0 +1,47 @@
+﻿l_simp_chinese:
+
+ # ==========================================================
+ # 澳宋 · 首都建筑工程诏令（2026-12-23）
+ # 决议定义：in_game/common/decisions/aosong_capital_building_decisions.txt
+ # 事件甲案只授施工诏令；决议照常排队，本次不计建造费。
+ # ==========================================================
+
+ aosong_construct_jiageku_decision.title: "营建架阁库"
+ aosong_construct_jiageku_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('jiageku')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_jiageku_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_guozijian_decision.title: "营建国子监"
+ aosong_construct_guozijian_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('guozijian')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_guozijian_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_sitianjian_decision.title: "营建司天监"
+ aosong_construct_sitianjian_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('sitianjian')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_sitianjian_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_boguyuan_decision.title: "营建博古院"
+ aosong_construct_boguyuan_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('boguyuan')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_boguyuan_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_sifangguan_decision.title: "营建四方馆"
+ aosong_construct_sifangguan_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('sifangguan')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_sifangguan_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_shibosi_decision.title: "营建市舶司"
+ aosong_construct_shibosi_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('shibosi')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_shibosi_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_shuishifu_decision.title: "营建水师府"
+ aosong_construct_shuishifu_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('shuishifu')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_shuishifu_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_shumiyuanfu_decision.title: "营建枢密院府"
+ aosong_construct_shumiyuanfu_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('shumiyuanfu')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_shumiyuanfu_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_zhengshitang_decision.title: "营建政事堂"
+ aosong_construct_zhengshitang_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('zhengshitang')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_zhengshitang_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_sansiyuan_decision.title: "营建三司院"
+ aosong_construct_sansiyuan_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('sansiyuan')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_sansiyuan_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_dalisi_decision.title: "营建大理寺"
+ aosong_construct_dalisi_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('dalisi')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_dalisi_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_liubuyamen_decision.title: "营建六部衙署"
+ aosong_construct_liubuyamen_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('liubuyamen')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_liubuyamen_decision.a: "诏下有司，即日兴工。"
+ aosong_construct_huangcheng_decision.title: "营建大梁城"
+ aosong_construct_huangcheng_decision.desc: "朝廷已颁下施工诏令。颁行本决议，将于[capital|e]起造[ShowBuildingTypeName('huangcheng')]；工程照常进入建造队列并占用工期，本次不计建造费用。"
+ aosong_construct_huangcheng_decision.a: "诏下有司，即日兴工。"

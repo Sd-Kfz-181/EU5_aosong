@@ -1,0 +1,87 @@
+﻿# ============================================================
+# 澳宋 · 设立原学（2026-12-23 由宗教面板的教团行动迁为决议）
+#
+# 解锁来源不变：仍只有「三教之辩」事件 (aosong_religion.1) 选择
+#   「立原学，以一风俗」后写入的 aosong_yuanxue_allowed 才使决议出现。
+# 不是按年份或单纯教籍自动开放；RNG 事件窗口与未选乙案的结果保持原样。
+#
+# 原宗教行动用 price 扣 25 仁义、20 稳定；决议没有 price 字段，
+# 改由 allow 检查两项资源，再在效果里明扣同样数额。
+# 效果保留 12-19 / 12-23 的现行定案：退出儒宗、自建或加入原学、
+# 设 aosong_yuanxue_established。决策根 scope 已是国家，不再使用 scope:actor。
+# ============================================================
+
+aosong_establish_yuanxue_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		religion = religion:sanjiao
+		has_variable = aosong_yuanxue_allowed
+		NOT = { has_variable = aosong_yuanxue_established }
+	}
+
+	allow = {
+		righteousness >= 25
+		stability >= 20
+		# 原学作为第四宗派新立（max_sects 3→4），不夺儒：
+		# 尚未入原学一宗，方可立之。
+		NOT = {
+			any_international_organizations_member_of = {
+				international_organization_has_policy = policy:aosong_yuanxue_policy
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 20
+	}
+
+	option = {
+		name = aosong_establish_yuanxue_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_righteousness = -25
+			add_stability = -20
+
+			# ① 退出一切持儒家政令的 sect 组织（本为儒家子弟者）
+			every_international_organization = {
+				limit = {
+					international_organization_type = international_organization_type:sect
+					international_organization_has_policy = policy:confucianism_policy
+					has_member = root
+				}
+				remove_country_from_international_organization = root
+			}
+			# ② 加入原学：全球尚无原学宗派则新立（含 sect_favor/religion 变量），有则径入
+			if = {
+				limit = {
+					NOT = {
+						any_international_organization = {
+							international_organization_type = international_organization_type:sect
+							international_organization_has_policy = policy:aosong_yuanxue_policy
+						}
+					}
+				}
+				create_international_organization = {
+					type = international_organization_type:sect
+					add_policy_to_international_organization = policy:aosong_yuanxue_policy
+					set_variable = { name = sect_favor value = 0.10 }
+					set_variable = { name = religion value = religion:sanjiao }
+					add_country_to_international_organization = root
+				}
+			}
+			else = {
+				random_international_organization = {
+					limit = {
+						international_organization_type = international_organization_type:sect
+						international_organization_has_policy = policy:aosong_yuanxue_policy
+					}
+					add_country_to_international_organization = root
+				}
+			}
+			# ③ 标记已立原学（原学派系显隐用）
+			set_variable = aosong_yuanxue_established
+		}
+	}
+}

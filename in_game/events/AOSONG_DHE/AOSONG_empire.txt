@@ -111,6 +111,11 @@ aosong_empire.1 = { # 两都之议
 
 		ai_chance = {
 			base = 25
+			# 第三时代回銮链最终定兴海为正都：海基派更有底气迁都。
+			if = {
+				limit = { has_variable = aosong_third_capital_eora_final }
+				add = 15
+			}
 		}
 	}
 
@@ -124,6 +129,11 @@ aosong_empire.1 = { # 两都之议
 		}
 		ai_chance = {
 			base = 45
+			# 第三时代两都并建路线：更倾向保留西陲行台。
+			if = {
+				limit = { has_variable = aosong_third_capital_dual_final }
+				add = 10
+			}
 		}
 	}
 
@@ -146,6 +156,11 @@ aosong_empire.1 = { # 两都之议
 		custom_tooltip = aosong_empire.1.c_tt
 		ai_chance = {
 			base = 30
+			# 第三时代最终只留北还之诏而实务海基：仍都行在的惯性更大。
+			if = {
+				limit = { has_variable = aosong_third_capital_homeward_final }
+				add = 12
+			}
 		}
 	}
 }
@@ -197,10 +212,27 @@ aosong_empire.2 = { # 海外经略使
 	immediate = {
 		event_illustration_government_estate_effect = yes
 		ruler ?= { save_scope_as = our_ruler }
+		# 审计后：选出一个真实属国作为「坐大的经略使」，后续选项作用于它。
+		random_subject = { save_scope_as = aosong_wayward_governor }
 	}
 
 	option = { # 削其兵权，别置流官
 		name = aosong_empire.2.a
+		# 削权实作：夺该经略使一处非首都辖地归朝廷直辖，并触怒其实权派。
+		scope:aosong_wayward_governor = {
+			add_liberty_desire = { value = liberty_desire_severe_plus }
+			random_owned_location = {
+				limit = { NOT = { is_capital = yes } }
+				save_scope_as = aosong_governor_location
+			}
+		}
+		if = {
+			limit = { exists = scope:aosong_governor_location }
+			scope:aosong_governor_location = {
+				change_location_owner = root
+				add_core = root
+			}
+		}
 		add_country_modifier = {
 			modifier = aosong_centralize_colonies
 			years = 45
@@ -213,6 +245,10 @@ aosong_empire.2 = { # 海外经略使
 
 	option = { # 因其旧任，宠以虚衔而縻之
 		name = aosong_empire.2.b
+		# 羁縻实作：向其本人让渡实利，降低该属国的实际离心。
+		scope:aosong_wayward_governor = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+		}
 		add_country_modifier = {
 			modifier = aosong_entrench_governors
 			years = 45
@@ -226,6 +262,10 @@ aosong_empire.2 = { # 海外经略使
 	option = { # 分其壤地，众建而少其力
 		name = aosong_empire.2.c
 		historical_option = yes
+		# 众建实作：分其权必触其怨，实际改变该属国的离心度。
+		scope:aosong_wayward_governor = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+		}
 		add_legitimacy = legitimacy_mild_bonus
 		add_country_modifier = {
 			modifier = aosong_divide_provinces
@@ -294,11 +334,9 @@ aosong_empire.3 = { # 侨籍士子求开科
 		name = aosong_empire.3.a
 		historical_option = yes
 		aosong_righteousness_weak_bonus = yes
-		add_country_modifier = {
-			modifier = aosong_overseas_exam
-			years = 50
-			mode = add_and_extend
-		}
+		# 审计实作：颁给市民长期可撤销特权「侨籍一体应试」，不再是50年国家修正。
+		set_variable = aosong_overseas_exam_opened
+		grant_estate_privilege = estate_privilege:aosong_overseas_exam_equal
 		ai_chance = {
 			base = 40
 		}
@@ -306,11 +344,9 @@ aosong_empire.3 = { # 侨籍士子求开科
 
 	option = { # 别立侨籍，定额取中
 		name = aosong_empire.3.b
-		add_country_modifier = {
-			modifier = aosong_exam_quota
-			years = 40
-			mode = add_and_extend
-		}
+		# 审计实作：颁给「侨籍定额取中」的长期阶层特权。
+		set_variable = aosong_overseas_exam_quota_opened
+		grant_estate_privilege = estate_privilege:aosong_overseas_exam_quota
 		ai_chance = {
 			base = 35
 		}
@@ -318,6 +354,8 @@ aosong_empire.3 = { # 侨籍士子求开科
 
 	option = { # 远方士子，不当与中土同科
 		name = aosong_empire.3.c
+		# 拒绝开科：留下排侨的长期政治标记，社会后果由现实修正与后续事件承担。
+		set_variable = aosong_overseas_exam_refused
 		add_country_modifier = {
 			modifier = aosong_exam_refused
 			years = 40
@@ -384,6 +422,20 @@ aosong_empire.4 = { # 或请循海禁之旧
 	option = { # 开关通商，官置市舶以领其事
 		name = aosong_empire.4.a
 		historical_option = yes
+		# 开海实作：恢复市舶司/市舶港营造权，并择一沿海地点实际兴工。
+		set_variable = aosong_unlock_shibosi
+		set_variable = aosong_unlock_shibogang
+		set_variable = aosong_maritime_open
+		random_owned_location = {
+			limit = {
+				is_port = yes
+				NOT = { has_building = building_type:shibogang }
+			}
+			change_building_level_in_location = {
+				building = building_type:shibogang
+				value = 1
+			}
+		}
 		change_gold_effect = { scale = 2 }
 		add_country_modifier = {
 			modifier = aosong_open_seas
@@ -397,6 +449,10 @@ aosong_empire.4 = { # 或请循海禁之旧
 
 	option = { # 片板不许下海
 		name = aosong_empire.4.b
+		# 海禁实作：收回市舶司、市舶港的营造权——此后官民不能再新设此类港司。
+		remove_variable = aosong_unlock_shibosi
+		remove_variable = aosong_unlock_shibogang
+		set_variable = aosong_maritime_banned
 		aosong_righteousness_weak_penalty = yes
 		add_country_modifier = {
 			modifier = aosong_maritime_ban
@@ -469,6 +525,15 @@ aosong_empire.5 = { # 西海贾舶求通市
 	option = { # 许之，划一岛以处其贾
 		name = aosong_empire.5.a
 		historical_option = yes
+		# 许西商居留：在实际港口增设商馆街区（商人会馆建筑），留下西商居留之实。
+		set_variable = aosong_western_quarter_granted
+		random_owned_location = {
+			limit = { is_port = yes }
+			change_building_level_in_location = {
+				building = building_type:merchants_quarters
+				value = 1
+			}
+		}
 		change_gold_effect = { scale = 2 }
 		add_country_modifier = {
 			modifier = aosong_foreign_factory
@@ -482,6 +547,18 @@ aosong_empire.5 = { # 西海贾舶求通市
 
 	option = { # 限一处互市，不得入内地
 		name = aosong_empire.5.b
+		# 限一处互市：只在既有市舶港增设会馆，不成片开放；留下单一通商口岸之名。
+		set_variable = aosong_western_single_port
+		random_owned_location = {
+			limit = {
+				is_port = yes
+				has_building = building_type:shibogang
+			}
+			change_building_level_in_location = {
+				building = building_type:merchants_quarters
+				value = 1
+			}
+		}
 		add_country_modifier = {
 			modifier = aosong_single_port
 			years = 40
@@ -494,6 +571,8 @@ aosong_empire.5 = { # 西海贾舶求通市
 
 	option = { # 却其使，绝互市之请
 		name = aosong_empire.5.c
+		# 绝互市：留下拒绝西商的长期国策记录；既有恩惠到此为止。
+		set_variable = aosong_western_trade_refused
 		aosong_righteousness_mild_bonus = yes
 		add_country_modifier = {
 			modifier = aosong_close_doors

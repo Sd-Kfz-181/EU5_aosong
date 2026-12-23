@@ -156,15 +156,7 @@ aosong_religion.2 = { # 于新都立孔庙
 		set_variable = aosong_unlock_guozijian
 		custom_tooltip = {
 			text = aosong_religion.2.a_tt
-			capital ?= {
-				# 【2026-12-10 定案】给建筑的入口改为立即建好，不进建造队列。
-				# 依据：原版 generic_actions/church_power.txt:55 的
-				#   change_building_level_in_location = { building = ... value = -1 } 同族写法。
-				change_building_level_in_location = {
-					building = building_type:guozijian
-					value = 1
-				}
-			}
+			set_variable = aosong_construction_warrant_guozijian
 		}
 		ai_chance = {
 			base = 70
@@ -243,12 +235,7 @@ aosong_religion.3 = { # 番僧赍经至
 		set_variable = aosong_unlock_boguyuan
 		custom_tooltip = {
 			text = aosong_religion.3.a_tt
-			capital ?= {
-				change_building_level_in_location = {
-					building = building_type:boguyuan
-					value = 1
-				}
-			}
+			set_variable = aosong_construction_warrant_boguyuan
 		}
 		ai_chance = {
 			base = 65

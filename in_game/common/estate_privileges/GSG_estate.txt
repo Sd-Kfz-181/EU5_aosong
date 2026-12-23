@@ -117,3 +117,111 @@ aosong_gewu_zhizhi = {
 		global_nobles_estate_power = 0.35
 	}
 }
+
+# =============================================================
+# 2026-12-24 · 侨籍请开科：由 aosong_empire.3 颁行的真实阶层特权
+#   只在该事件甲/乙案选择后出现；是长期制度，不再是40年国家buff。
+# =============================================================
+aosong_overseas_exam_equal = {
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_overseas_exam_opened
+	}
+	allow = {
+		has_or_had_tag = GSG
+		has_variable = aosong_overseas_exam_opened
+	}
+	can_revoke = {
+	}
+	country_modifier = {
+		global_burghers_max_literacy = 5
+		monthly_towards_innovative = 0.03
+		country_cabinet_efficiency = 0.03
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		nobles_estate_target_satisfaction = -0.03
+		global_burghers_estate_power = 0.1
+	}
+}
+
+aosong_overseas_exam_quota = {
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_overseas_exam_quota_opened
+	}
+	allow = {
+		has_or_had_tag = GSG
+		has_variable = aosong_overseas_exam_quota_opened
+	}
+	can_revoke = {
+	}
+	country_modifier = {
+		monthly_prestige = 0.03
+		country_cabinet_efficiency = 0.02
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_burghers_estate_power = 0.05
+	}
+}
+
+# =============================================================
+# 2026-12-24 · 海外会社三种处置：由 aosong_crisis.2 选定的长期制度
+# =============================================================
+aosong_company_registered = {
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_company_registered
+	}
+	allow = {
+		has_or_had_tag = GSG
+		has_variable = aosong_company_registered
+	}
+	can_revoke = {
+	}
+	country_modifier = {
+		global_monthly_control = 0.002
+		burghers_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+		global_burghers_estate_power = -0.05
+	}
+}
+
+aosong_company_chartered = {
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_company_chartered
+	}
+	allow = {
+		has_or_had_tag = GSG
+		has_variable = aosong_company_chartered
+	}
+	can_revoke = {
+	}
+	country_modifier = {
+		monthly_legitimacy = 0.05
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_burghers_estate_power = 0.1
+	}
+}
+
+aosong_company_suppressed = {
+	estate = burghers_estate
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_company_suppressed
+	}
+	allow = {
+		has_or_had_tag = GSG
+		has_variable = aosong_company_suppressed
+	}
+	can_revoke = {
+	}
+	country_modifier = {
+		monthly_prestige = 0.05
+		pop_join_rebel_threshold = -0.05
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction_penalty
+		global_burghers_estate_power = -0.1
+	}
+}

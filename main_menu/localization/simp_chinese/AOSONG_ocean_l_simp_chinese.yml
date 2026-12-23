@@ -100,9 +100,9 @@
  aosong_crisis.1.title: "白银涌至"
  aosong_crisis.1.entry: "$aosong_crisis.1.title$"
  aosong_crisis.1.desc: "东海彼岸岁出白银，舶载而来者岁增数倍。钱多而物不加多，于是米薪之属，视三十年前贵至三倍。农夫终岁勤动，而所得之值不给日用；行商坐贾反以其间牟大利。"
- aosong_crisis.1.a: "行钱法，收洋钱以归官"
+ aosong_crisis.1.a: "设官库，收兑洋钱"
  aosong_crisis.1.b: "百货畸贵亦其常，听之于市"
- aosong_crisis.1.c: "禁洋钱，毋使入境"
+ aosong_crisis.1.c: "限银入库，毋使代钱完赋"
 
  # 海外会社
  aosong_crisis.2.title: "海外会社"
@@ -115,9 +115,9 @@
  # 伏阙请立章程
  aosong_crisis.3.title: "伏阙请立章程"
  aosong_crisis.3.entry: "$aosong_crisis.3.title$"
- aosong_crisis.3.desc: "海外诸州既设谘议，归国之士习闻其说。今年春，太学生与侨籍举人联名伏阙上书，大略言：商税岁增而民不得以预其议，赋役日重而输者不得问其数。请颁定章程，许民举士人以议国事。\n\n——解锁[ShowLawName('aosong_zhangcheng_law')]：开议院 / 立谘议 / 严禁朋党，三法选一颁行，余者日后可自行改行。"
- aosong_crisis.3.a: "许开议院，颁定章程"
- aosong_crisis.3.b: "徐徐图之，先立谘议"
+ aosong_crisis.3.desc: "海外诸州既设谘议，归国之士习闻其说。今年春，太学生与侨籍举人联名伏阙上书，大略言：商税岁增而民不得以预其议，赋役日重而输者不得问其数。请颁定章程，许民举士人入议会，与闻国事。\n\n——此议若行，将改易朝廷议政之制：可开四民同议之议会，可先立有限之谘议会，亦可斥其请而仍守枢密院旧制。"
+ aosong_crisis.3.a: "许开议会，四民同议"
+ aosong_crisis.3.b: "徐徐图之，先立谘议会"
  aosong_crisis.3.c: "斥其请，严朋党之禁"
  aosong_crisis.3.a_tt: "[ShowLawName('aosong_zhangcheng_law')]改行[ShowPolicyName('aosong_yiyuan')]"
  aosong_crisis.3.b_tt: "[ShowLawName('aosong_zhangcheng_law')]改行[ShowPolicyName('aosong_ziyi')]"

@@ -1,0 +1,261 @@
+﻿# ============================================================
+# 澳宋 · 兴复绝学六事（2026-12-23 由南渡危局面板行动迁为决议）
+#
+# 只在本国南渡危局激活期间显示；整条兴复或危局结束后全部隐藏。
+# potential 只负责「此时是否该看见」；allow 沿用旧行动的 s1~s5 顺序、
+# 首都馆舍和日期门槛。allow 中的 any_active_disaster 与 potential 同源，
+# 防止面板已打开时危局恰好结束仍可点击。
+#
+# 旧档兼容：仍读写 aosong_renaissance_s1~s5 / _completed，不另设进度。
+# 原六项行动按 price:aosong_nandu_action_price 扣 5 点君权；决议没有
+# price 字段，改为 allow 的 government_power >= 5 与效果里的 -5 明扣。
+# ============================================================
+
+aosong_qiuyishu_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_renaissance_completed }
+		NOT = { has_variable = aosong_renaissance_s1 }
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+	}
+
+	allow = {
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+		government_power >= 5
+		custom_tooltip = {
+			text = aosong_renaissance_not_done_tt
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+		exists = capital
+		capital ?= { has_building = building_type:jiageku }
+		current_date < 1437.1.1
+	}
+
+	ai_will_do = {
+		add = { value = { 1 25 } desc = "buy back the lost books" }
+	}
+
+	option = {
+		name = aosong_qiuyishu_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_government_power = -5
+			add_legitimacy = legitimacy_weak_penalty
+			add_stability = stability_weak_penalty
+			set_variable = { name = aosong_renaissance_s1 value = yes }
+			aosong_renaissance_update_progress = yes
+		}
+	}
+}
+
+aosong_fujiangxue_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_renaissance_completed }
+		NOT = { has_variable = aosong_renaissance_s2 }
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+	}
+
+	allow = {
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+		government_power >= 5
+		has_variable = aosong_renaissance_s1
+		custom_tooltip = {
+			text = aosong_renaissance_not_done_tt
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+		exists = capital
+		# 国子监只能由「肇建文庙」事件 (aosong_religion.2) 授予；该事件须国都已有官学。
+		custom_tooltip = {
+			text = aosong_fujiangxue_need_guozijian_tt
+			capital ?= { has_building = building_type:guozijian }
+		}
+		current_date < 1437.1.1
+	}
+
+	ai_will_do = {
+		add = { value = { 1 20 } desc = "the jixia lecture seats reopen" }
+	}
+
+	option = {
+		name = aosong_fujiangxue_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_government_power = -5
+			add_stability = stability_weak_penalty
+			add_estate_satisfaction = {
+				type = estate_type:clergy_estate
+				value = estate_satisfaction_mild_penalty
+			}
+			set_variable = { name = aosong_renaissance_s2 value = yes }
+			aosong_renaissance_update_progress = yes
+		}
+	}
+}
+
+aosong_guanxiang_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_renaissance_completed }
+		NOT = { has_variable = aosong_renaissance_s3 }
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+	}
+
+	allow = {
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+		government_power >= 5
+		has_variable = aosong_renaissance_s2
+		custom_tooltip = {
+			text = aosong_renaissance_not_done_tt
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+		exists = capital
+		capital ?= { has_building = building_type:sitianjian }
+		current_date < 1437.1.1
+	}
+
+	ai_will_do = {
+		add = { value = { 1 20 } desc = "observe the heavens, forge the tools" }
+	}
+
+	option = {
+		name = aosong_guanxiang_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_government_power = -5
+			add_stability = stability_weak_penalty
+			add_estate_satisfaction = {
+				type = estate_type:burghers_estate
+				value = estate_satisfaction_weak_penalty
+			}
+			set_variable = { name = aosong_renaissance_s3 value = yes }
+			aosong_renaissance_update_progress = yes
+		}
+	}
+}
+
+aosong_mingzheng_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_renaissance_completed }
+		NOT = { has_variable = aosong_renaissance_s4 }
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+	}
+
+	allow = {
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+		government_power >= 5
+		has_variable = aosong_renaissance_s3
+		custom_tooltip = {
+			text = aosong_renaissance_not_done_tt
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+		exists = capital
+		capital ?= { has_building = building_type:boguyuan }
+		current_date < 1437.1.1
+	}
+
+	ai_will_do = {
+		add = { value = { 1 20 } desc = "names must match realities" }
+	}
+
+	option = {
+		name = aosong_mingzheng_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_government_power = -5
+			add_legitimacy = legitimacy_weak_penalty
+			add_estate_satisfaction = {
+				type = estate_type:clergy_estate
+				value = estate_satisfaction_mild_penalty
+			}
+			set_variable = { name = aosong_renaissance_s4 value = yes }
+			aosong_renaissance_update_progress = yes
+		}
+	}
+}
+
+aosong_jiuyi_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_renaissance_completed }
+		NOT = { has_variable = aosong_renaissance_s5 }
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+	}
+
+	allow = {
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+		government_power >= 5
+		has_variable = aosong_renaissance_s4
+		custom_tooltip = {
+			text = aosong_renaissance_not_done_tt
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+		exists = capital
+		capital ?= { has_building = building_type:sifangguan }
+		current_date < 1437.1.1
+	}
+
+	ai_will_do = {
+		add = { value = { 1 15 } desc = "translate the tongues of the far seas" }
+	}
+
+	option = {
+		name = aosong_jiuyi_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_government_power = -5
+			add_legitimacy = legitimacy_weak_penalty
+			add_stability = stability_weak_penalty
+			set_variable = { name = aosong_renaissance_s5 value = yes }
+			aosong_renaissance_update_progress = yes
+		}
+	}
+}
+
+aosong_jiuliuhuacheng_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_renaissance_completed }
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+	}
+
+	allow = {
+		any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+		government_power >= 5
+		has_variable = aosong_renaissance_s5
+		custom_tooltip = {
+			text = aosong_renaissance_not_done_tt
+			NOT = { has_variable = aosong_renaissance_completed }
+		}
+		current_date >= 1342.1.1
+		current_date < 1437.1.1
+	}
+
+	ai_will_do = {
+		add = { value = { 1 30 } desc = "the hundred schools bear fruit" }
+	}
+
+	option = {
+		name = aosong_jiuliuhuacheng_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_government_power = -5
+			add_prestige = prestige_mild_bonus
+			aosong_renaissance_finish_effect = yes
+			aosong_renaissance_update_progress = yes
+		}
+	}
+}

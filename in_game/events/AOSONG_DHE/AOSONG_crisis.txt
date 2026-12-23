@@ -63,17 +63,15 @@ aosong_crisis.1 = { # 白银涌至
 			background = estate_type:burghers_estate
 		}
 		ruler ?= { save_scope_as = our_ruler }
+		# 打开独立的「银政」法条组；不修改玩家当前的任何 coin_laws 币制。
+		set_variable = aosong_silver_debate_opened
 	}
 
-	option = { # 行钱法，收洋钱以归官
+	option = { # 设官库，收兑洋钱
 		name = aosong_crisis.1.a
 		historical_option = yes
-		add_stability = stability_weak_bonus
-		add_country_modifier = {
-			modifier = aosong_silver_reform
-			years = 45
-			mode = add_and_extend
-		}
+		# 只切换澳宋银政，不碰钱法：交子、银币、金银复本位等由玩家原有选择决定。
+		add_policy = policy:aosong_silver_exchange
 		ai_chance = {
 			base = 40
 		}
@@ -81,24 +79,17 @@ aosong_crisis.1 = { # 白银涌至
 
 	option = { # 百货畸贵亦其常，听之于市
 		name = aosong_crisis.1.b
-		change_gold_effect = { scale = 2 }
-		add_country_modifier = {
-			modifier = aosong_silver_flood
-			years = 45
-			mode = add_and_extend
-		}
+		# 只切换澳宋银政，让白银随市流通；不动币材法。
+		add_policy = policy:aosong_silver_free
 		ai_chance = {
 			base = 35
 		}
 	}
 
-	option = { # 禁洋钱，毋使入境
+	option = { # 限银入库，毋使代钱完赋
 		name = aosong_crisis.1.c
-		add_country_modifier = {
-			modifier = aosong_silver_ban
-			years = 40
-			mode = add_and_extend
-		}
+		# 只切换澳宋银政，限定白银的财政用途；不禁止民间持有，也不改币材法。
+		add_policy = policy:aosong_silver_restrain
 		ai_chance = {
 			base = 25
 		}
@@ -164,6 +155,8 @@ aosong_crisis.2 = { # 流寓之民自为会社
 
 	option = { # 编入保甲，令其输赋当差
 		name = aosong_crisis.2.a
+		set_variable = aosong_company_registered
+		grant_estate_privilege = estate_privilege:aosong_company_registered
 		historical_option = yes
 		add_country_modifier = {
 			modifier = aosong_baojia_abroad
@@ -177,6 +170,8 @@ aosong_crisis.2 = { # 流寓之民自为会社
 
 	option = { # 招其渠帅，授以官爵
 		name = aosong_crisis.2.b
+		set_variable = aosong_company_chartered
+		grant_estate_privilege = estate_privilege:aosong_company_chartered
 		change_gold_effect = { scale = -2 }
 		add_country_modifier = {
 			modifier = aosong_company_coopeted
@@ -190,6 +185,12 @@ aosong_crisis.2 = { # 流寓之民自为会社
 
 	option = { # 发兵剿之，以儆其余
 		name = aosong_crisis.2.c
+		set_variable = aosong_company_suppressed
+		grant_estate_privilege = estate_privilege:aosong_company_suppressed
+		if = {
+			limit = { has_estate_privilege = estate_privilege:aosong_shibo_tongyang }
+			revoke_estate_privilege = estate_privilege:aosong_shibo_tongyang
+		}
 		add_country_modifier = {
 			modifier = aosong_company_crushed
 			years = 40
@@ -235,7 +236,7 @@ aosong_crisis.3 = { # 士人伏阙请立章程（解锁「章程」律；三案�
 		current_date >= 1760.1.1
 		current_date < 1836.1.1
 		has_ruler = yes
-		NOT = { has_unlocked_law_trigger = { type = aosong_zhangcheng_law } }
+		NOT = { has_variable = aosong_parliament_reform_done }
 		any_owned_location = {
 			is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
 		}
@@ -249,26 +250,26 @@ aosong_crisis.3 = { # 士人伏阙请立章程（解锁「章程」律；三案�
 	immediate = {
 		event_illustration_government_estate_effect = yes
 		ruler ?= { save_scope_as = our_ruler }
-		unlock_law_effect = { type = aosong_zhangcheng_law }
 	}
 
-	option = { # 许开议院，颁定章程
+	option = { # 许开议会，四民同议
 		name = aosong_crisis.3.a
 		historical_option = yes
-		add_prestige = prestige_mild_bonus
-		aosong_harmony_weak_equilibrium = yes
-		add_policy = policy:aosong_yiyuan
-		custom_tooltip = aosong_crisis.3.a_tt
+		# 真实切换国家议会类型：四阶层组成的新「议会」，不再是解锁一份纯数值法条。
+		set_variable = aosong_yiyuan_opened
+		set_variable = aosong_parliament_reform_done
+		set_parliament_type = parliament_type:aosong_yiyuan
 		ai_chance = {
 			base = 30
 		}
 	}
 
-	option = { # 徐徐图之，先立谘议
+	option = { # 徐徐图之，先立谘议会
 		name = aosong_crisis.3.b
-		add_stability = stability_weak_bonus
-		add_policy = policy:aosong_ziyi
-		custom_tooltip = aosong_crisis.3.b_tt
+		# 真实切换为有限组成的谘议会：有市民，农工暂不列席。
+		set_variable = aosong_ziyi_opened
+		set_variable = aosong_parliament_reform_done
+		set_parliament_type = parliament_type:aosong_ziyi
 		ai_chance = {
 			base = 40
 		}
@@ -276,9 +277,11 @@ aosong_crisis.3 = { # 士人伏阙请立章程（解锁「章程」律；三案�
 
 	option = { # 斥其请，严朋党之禁
 		name = aosong_crisis.3.c
+		# 不开新议会：保留原枢密院旧制，皇权压制士人结党。
+		set_variable = aosong_partisan_ban_enacted
+		set_variable = aosong_parliament_reform_done
+		set_parliament_type = parliament_type:council
 		aosong_righteousness_weak_penalty = yes
-		add_policy = policy:aosong_jindang
-		custom_tooltip = aosong_crisis.3.c_tt
 		ai_chance = {
 			base = 30
 		}
@@ -335,15 +338,19 @@ aosong_crisis.4 = { # 经略司自置官属
 	immediate = {
 		event_illustration_government_estate_effect = yes
 		ruler ?= { save_scope_as = our_ruler }
+		# 审计后：把离心事件落到一个实际忠诚不足50的属国，而非全帝国修正。
+		random_subject = {
+			limit = { subject_loyalty < 50 }
+			save_scope_as = aosong_disaffected_subject
+		}
 	}
 
 	option = { # 收其权，尽委之朝廷
 		name = aosong_crisis.4.a
 		historical_option = yes
-		add_country_modifier = {
-			modifier = aosong_recentralize
-			years = 45
-			mode = add_and_extend
+		# 收权只落到那个离心属国：强制压低其离心，不再给全体属国45年光环。
+		scope:aosong_disaffected_subject = {
+			add_liberty_desire = { value = liberty_desire_extreme_minus }
 		}
 		ai_chance = {
 			base = 55
@@ -353,10 +360,9 @@ aosong_crisis.4 = { # 经略司自置官属
 	option = { # 因其旧俗而抚之，不必绳以文法
 		name = aosong_crisis.4.b
 		aosong_harmony_mild_equilibrium = yes
-		add_country_modifier = {
-			modifier = aosong_autonomy_accepted
-			years = 45
-			mode = add_and_extend
+		# 怀柔也只抚那个离心属国，以更大的实际让步换取安抚。
+		scope:aosong_disaffected_subject = {
+			add_liberty_desire = { value = liberty_desire_severe_minus }
 		}
 		ai_chance = {
 			base = 45

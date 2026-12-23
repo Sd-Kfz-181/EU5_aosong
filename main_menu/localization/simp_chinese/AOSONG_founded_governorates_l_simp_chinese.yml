@@ -1,0 +1,61 @@
+﻿l_simp_chinese:
+
+ aosong_founded_governorates.1.title: "置爪哇总督府谕"
+ aosong_founded_governorates.1.desc: "有司奏：爪哇诸港已附，请置总督府，以统其地。彼处米粮丰饶，旧王遗俗尚存，侨商与土民杂处。朝议其新建之藩当以何为先。"
+ aosong_founded_governorates.1.a: "宽课抚民，存其旧俗"
+ aosong_founded_governorates.1.b: "核赋均役，布我宋法"
+
+ aosong_founded_governorates.2.title: "置渤泥总督府谕"
+ aosong_founded_governorates.2.desc: "渤泥在婆罗洲，河海交错，林产充盈。诸部酋长新奉正朔，侨民希望通商。有司请定所以抚新藩者。"
+ aosong_founded_governorates.2.a: "抚辑诸部，厚往薄来"
+ aosong_founded_governorates.2.b: "清查土产，均定市税"
+
+ aosong_founded_governorates.3.title: "置吕宋总督府谕"
+ aosong_founded_governorates.3.desc: "吕宋诸港既开，银船东来，商旅辐辏。新藩北接东洋航路，南连香料诸岛，其民华洋杂处。朝廷诏问经略之宜。"
+ aosong_founded_governorates.3.a: "听其因俗为治，休养港市"
+ aosong_founded_governorates.3.b: "责成户口关榷，实边固防"
+
+ aosong_founded_governorates.4.title: "置旧港总督府谕"
+ aosong_founded_governorates.4.desc: "旧港本室利佛逝故都，亦宋人渡海南来最先聚居之地。今侨领与王裔共请立府。旧人怀旧，新附未安，朝论宜有以处之。"
+ aosong_founded_governorates.4.a: "笃念旧侨，宽其贡赋"
+ aosong_founded_governorates.4.b: "收其版籍，明定官制"
+
+ aosong_founded_governorates.5.title: "置海峡总督府谕"
+ aosong_founded_governorates.5.desc: "满剌加、柔佛当两洋要冲。新府初立，土著王公观望，商舶亦疑税则未定。朝议或先示恩信，或先申法令。"
+ aosong_founded_governorates.5.a: "申盟约以安王公，缓定税则"
+ aosong_founded_governorates.5.b: "先立关榷，明示舟师护商之法"
+
+ aosong_founded_governorates.6.title: "置林海总督府谕"
+ aosong_founded_governorates.6.desc: "苏拉威西、马鲁古之间雨林深密，香料所出，诸岛酋长新附。新府以斗室驭万岛，不可徒恃兵威。"
+ aosong_founded_governorates.6.a: "因俗宣抚，听诸岛仍其旧长"
+ aosong_founded_governorates.6.b: "设官置市，使香料尽入国课"
+
+ aosong_founded_governorates.7.title: "置东洲总督府谕"
+ aosong_founded_governorates.7.desc: "东洲即新西兰双岛，远在极南信风之外。毛利诸部奉正朔，侨民方营牧渔。土宇辽阔而朝廷鞭长莫及。"
+ aosong_founded_governorates.7.a: "远人宜宽，许其自治，不轻更张"
+ aosong_founded_governorates.7.b: "置官编户，渐行宋法以固远藩"
+
+ aosong_founded_governorates.8.title: "置东海总督府谕"
+ aosong_founded_governorates.8.desc: "新几内亚沿岸诸湾既归版图，土酋与侨商杂处，西舶亦窥其港。新府为南东前哨，所重在守港通译。"
+ aosong_founded_governorates.8.a: "联结诸部，以互市为守，不轻扰土民"
+ aosong_founded_governorates.8.b: "增戍置官，先固沿岸诸湾"
+
+ aosong_founded_governorates.9.title: "置西洋总督府谕"
+ aosong_founded_governorates.9.desc: "锡兰佛寺林立，珍珠香药为诸番之冠。新府远在西洋，僧俗王侯方观朝廷所为。朝议新附之区当先何者。"
+ aosong_founded_governorates.9.a: "护其佛寺旧俗，宽其贡献，以怀远人"
+ aosong_founded_governorates.9.b: "设立市舶关榷，定印度洋商税以实府库"
+
+ aosong_founded_governorates.10.title: "置昆仑总督府谕"
+ aosong_founded_governorates.10.desc: "昆仑即马达加斯加，远在西南海。西人于岛上筑垒，土酋犹未尽服。今赖舟师新立总督府。"
+ aosong_founded_governorates.10.a: "结土酋为盟，缓图西人，以固我港"
+ aosong_founded_governorates.10.b: "先置官员兵备，收番舶税以自强"
+
+ aosong_founded_governorates.11.title: "置大洋总督府谕"
+ aosong_founded_governorates.11.desc: "夏威夷诸岛孤悬大洋，波利尼西亚舟民以风信往来。新府既立，或宜存其旧俗，联为岛盟，不必遽设郡县。"
+ aosong_founded_governorates.11.a: "存其航海祭祖之俗，立岛盟，宽其贡"
+ aosong_founded_governorates.11.b: "置官修廪，渐编岛民为户，以固远洋补给"
+
+ aosong_founded_governorates.12.title: "置琼台琉总督府谕"
+ aosong_founded_governorates.12.desc: "琼州本宋旧疆，台湾方事垦辟，琉球世奉正朔。今合三地为一名督府，地近根本，不可与他远藩同例。"
+ aosong_founded_governorates.12.a: "养民兴学，宽其徭役，使三地乐于内附"
+ aosong_founded_governorates.12.b: "清查田籍海课，立学校，编流民，以为南洋门户"

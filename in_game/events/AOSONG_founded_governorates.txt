@@ -1,0 +1,364 @@
+﻿# 澳宋 · 十二总督区成立时本国朝议事件（2026-12-24）
+# 由 aosong_found_nanyang_GSx 建国完成后触发到宋廷 root。
+# 每个选项对新设总督区有实际效果；不是纯国家修正。
+namespace = aosong_founded_governorates
+aosong_founded_governorates.1 = { # 置爪哇总督府谕
+	type = country_event
+	title = aosong_founded_governorates.1.title
+	desc = aosong_founded_governorates.1.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSA
+		NOT = { has_variable = aosong_court_notified_GSA }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSA
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.1.a
+		c:GSA = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.1.b
+		c:GSA = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.2 = { # 置渤泥总督府谕
+	type = country_event
+	title = aosong_founded_governorates.2.title
+	desc = aosong_founded_governorates.2.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSB
+		NOT = { has_variable = aosong_court_notified_GSB }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSB
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.2.a
+		c:GSB = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.2.b
+		c:GSB = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.3 = { # 置吕宋总督府谕
+	type = country_event
+	title = aosong_founded_governorates.3.title
+	desc = aosong_founded_governorates.3.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSC
+		NOT = { has_variable = aosong_court_notified_GSC }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSC
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.3.a
+		c:GSC = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.3.b
+		c:GSC = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.4 = { # 置旧港总督府谕
+	type = country_event
+	title = aosong_founded_governorates.4.title
+	desc = aosong_founded_governorates.4.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSD
+		NOT = { has_variable = aosong_court_notified_GSD }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSD
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.4.a
+		c:GSD = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.4.b
+		c:GSD = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.5 = { # 置海峡总督府谕
+	type = country_event
+	title = aosong_founded_governorates.5.title
+	desc = aosong_founded_governorates.5.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSE
+		NOT = { has_variable = aosong_court_notified_GSE }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSE
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.5.a
+		c:GSE = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.5.b
+		c:GSE = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.6 = { # 置林海总督府谕
+	type = country_event
+	title = aosong_founded_governorates.6.title
+	desc = aosong_founded_governorates.6.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSF
+		NOT = { has_variable = aosong_court_notified_GSF }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSF
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.6.a
+		c:GSF = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.6.b
+		c:GSF = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.7 = { # 置东洲总督府谕
+	type = country_event
+	title = aosong_founded_governorates.7.title
+	desc = aosong_founded_governorates.7.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSH
+		NOT = { has_variable = aosong_court_notified_GSH }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSH
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.7.a
+		c:GSH = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.7.b
+		c:GSH = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.8 = { # 置东海总督府谕
+	type = country_event
+	title = aosong_founded_governorates.8.title
+	desc = aosong_founded_governorates.8.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSI
+		NOT = { has_variable = aosong_court_notified_GSI }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSI
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.8.a
+		c:GSI = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.8.b
+		c:GSI = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.9 = { # 置西洋总督府谕
+	type = country_event
+	title = aosong_founded_governorates.9.title
+	desc = aosong_founded_governorates.9.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSJ
+		NOT = { has_variable = aosong_court_notified_GSJ }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSJ
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.9.a
+		c:GSJ = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.9.b
+		c:GSJ = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.10 = { # 置昆仑总督府谕
+	type = country_event
+	title = aosong_founded_governorates.10.title
+	desc = aosong_founded_governorates.10.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSK
+		NOT = { has_variable = aosong_court_notified_GSK }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSK
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.10.a
+		c:GSK = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.10.b
+		c:GSK = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.11 = { # 置大洋总督府谕
+	type = country_event
+	title = aosong_founded_governorates.11.title
+	desc = aosong_founded_governorates.11.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSL
+		NOT = { has_variable = aosong_court_notified_GSL }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSL
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.11.a
+		c:GSL = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.11.b
+		c:GSL = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}
+aosong_founded_governorates.12 = { # 置琼台琉总督府谕
+	type = country_event
+	title = aosong_founded_governorates.12.title
+	desc = aosong_founded_governorates.12.desc
+	outcome = neutral
+	fire_only_once = yes
+	trigger = {
+		has_or_had_tag = GSG
+		country_exists = c:GSM
+		NOT = { has_variable = aosong_court_notified_GSM }
+	}
+	immediate = {
+		set_variable = aosong_court_notified_GSM
+	}
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_founded_governorates.12.a
+		c:GSM = {
+			add_liberty_desire = { value = liberty_desire_mild_minus }
+			capital ?= { change_prosperity = prosperity_weak_bonus }
+		}
+	}
+	option = {
+		name = aosong_founded_governorates.12.b
+		c:GSM = {
+			add_liberty_desire = { value = liberty_desire_mild_plus }
+			capital ?= { change_development = development_weak_bonus }
+		}
+	}
+}

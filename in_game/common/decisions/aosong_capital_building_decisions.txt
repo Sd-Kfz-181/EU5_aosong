@@ -1,0 +1,483 @@
+﻿# ============================================================
+# 澳宋 · 首都建筑工程诏令（2026-12-23）
+#
+# 十三个 DHE 甲案原先把首都建筑直接写成已建成。现在甲案只发施工诏令
+#   aosong_construction_warrant_<建筑>，由下列决议在决议面板兴工：
+#   - 甲乙两案原有的 aosong_unlock_<建筑> 都保留（普通建筑界面照常解锁）；
+#   - 施工诏令只由甲案设置，乙案不发，甲乙两案的差别不会消失；
+#   - 决议用 construct_building 排队，cost_multiplier=0 保留甲案原先免工程费
+#     的奖励，但仍占建造队列和工期，并受建筑上限、交付规则约束；
+#   - 旧档已即时建成者没有施工诏令变量，不补发决议；在建/已有建筑的决议隐藏。
+#
+# 原版先例：事件选项设变量解锁决议（格拉纳达丝绸）；决议用
+# construct_building 施工（eng_royal_society_decision、mos_build_kremlin_decision）；
+# nav_camara_comptos_decision 亦在决议中以免建造费排队。
+# ============================================================
+
+aosong_construct_jiageku_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_jiageku
+		total_building_levels_including_construction:jiageku < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_jiageku_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:jiageku
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_jiageku
+		}
+	}
+}
+
+aosong_construct_guozijian_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_guozijian
+		total_building_levels_including_construction:guozijian < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_guozijian_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:guozijian
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_guozijian
+		}
+	}
+}
+
+aosong_construct_sitianjian_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_sitianjian
+		total_building_levels_including_construction:sitianjian < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_sitianjian_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:sitianjian
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_sitianjian
+		}
+	}
+}
+
+aosong_construct_boguyuan_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_boguyuan
+		total_building_levels_including_construction:boguyuan < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_boguyuan_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:boguyuan
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_boguyuan
+		}
+	}
+}
+
+aosong_construct_sifangguan_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_sifangguan
+		total_building_levels_including_construction:sifangguan < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_sifangguan_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:sifangguan
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_sifangguan
+		}
+	}
+}
+
+aosong_construct_shibosi_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_shibosi
+		total_building_levels_including_construction:shibosi < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_shibosi_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:shibosi
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_shibosi
+		}
+	}
+}
+
+aosong_construct_shuishifu_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_shuishifu
+		total_building_levels_including_construction:shuishifu < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_shuishifu_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:shuishifu
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_shuishifu
+		}
+	}
+}
+
+aosong_construct_shumiyuanfu_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_shumiyuanfu
+		total_building_levels_including_construction:shumiyuanfu < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_shumiyuanfu_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:shumiyuanfu
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_shumiyuanfu
+		}
+	}
+}
+
+aosong_construct_zhengshitang_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_zhengshitang
+		total_building_levels_including_construction:zhengshitang < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_zhengshitang_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:zhengshitang
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_zhengshitang
+		}
+	}
+}
+
+aosong_construct_sansiyuan_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_sansiyuan
+		total_building_levels_including_construction:sansiyuan < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_sansiyuan_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:sansiyuan
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_sansiyuan
+		}
+	}
+}
+
+aosong_construct_dalisi_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_dalisi
+		total_building_levels_including_construction:dalisi < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_dalisi_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:dalisi
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_dalisi
+		}
+	}
+}
+
+aosong_construct_liubuyamen_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_liubuyamen
+		total_building_levels_including_construction:liubuyamen < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_liubuyamen_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:liubuyamen
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_liubuyamen
+		}
+	}
+}
+
+aosong_construct_huangcheng_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_construction_warrant_huangcheng
+		total_building_levels_including_construction:huangcheng < 1
+	}
+
+	allow = {
+		always = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = aosong_construct_huangcheng_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			capital ?= {
+				construct_building = {
+					building_type = building_type:huangcheng
+					# 保留甲案原有的「此次不计建造费用」，但走正常建造队列与工期，
+					# 不再用 change_building_level_in_location 瞬间落成。
+					cost_multiplier = 0
+					cost_multiplier_reason = "game_concept_event"
+				}
+			}
+			remove_variable = aosong_construction_warrant_huangcheng
+		}
+	}
+}

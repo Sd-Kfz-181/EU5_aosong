@@ -80,7 +80,7 @@
  aosong_restoration.6.yamen_tt: "[ShowBuildingTypeName('yamen')]今后可于州县自建（须先通【地方治理】科技）"
  aosong_restoration.6.effect_tt: "[ShowLawName('administrative_system')]改行[ShowPolicyName('zhoufuzhi')]"
  aosong_restoration.8.effect_tt: "[ShowLawName('mining_law')]改行[ShowPolicyName('guanshanhai')]"
- aosong_restoration.10.building_tt: "于[capital|e]起造[ShowBuildingTypeName('huangcheng')]，此次不计建造费用"
+ aosong_restoration.10.building_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('huangcheng')]；工程照常进入建造队列并占用工期，此次不计建造费用"
  aosong_restoration.10.effect_tt: "[ShowLawName('royal_court_customs_law')]改行[ShowPolicyName('aozhouxingzai')]"
 
  # 新旧之议 / 澳宋之命：两案各择一法（整条律已解锁，另一法日后仍可自行改行）
@@ -90,11 +90,11 @@
  aosong_restoration.11.b_tt: "[ShowLawName('aosongzhiming')]改行[ShowPolicyName('kuozhang')]"
 
  # 甲案附带的京畿衙署（仅首都可建，迁都后旧京的会自动拆除）
- aosong_restoration.1.building_tt: "于[capital|e]建造[ShowBuildingTypeName('shumiyuanfu')]"
- aosong_restoration.2.building_tt: "于[capital|e]建造[ShowBuildingTypeName('zhengshitang')]"
- aosong_restoration.3.building_tt: "于[capital|e]建造[ShowBuildingTypeName('dalisi')]"
- aosong_restoration.4.building_tt: "于[capital|e]建造[ShowBuildingTypeName('liubuyamen')]"
- aosong_restoration.7.building_tt: "于[capital|e]建造[ShowBuildingTypeName('sansiyuan')]"
+ aosong_restoration.1.building_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('shumiyuanfu')]；工程照常进入建造队列并占用工期，此次不计建造费用"
+ aosong_restoration.2.building_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('zhengshitang')]；工程照常进入建造队列并占用工期，此次不计建造费用"
+ aosong_restoration.3.building_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('dalisi')]；工程照常进入建造队列并占用工期，此次不计建造费用"
+ aosong_restoration.4.building_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('liubuyamen')]；工程照常进入建造队列并占用工期，此次不计建造费用"
+ aosong_restoration.7.building_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('sansiyuan')]；工程照常进入建造队列并占用工期，此次不计建造费用"
 
 # 甲案：撤权宜之制、改正制衙署（政府改革，现代文 · 写实数值）
  aosong_restoration.1.reform_tt: "撤[ShowGovernmentReformName('xing_shumiyuan')]，改设[ShowGovernmentReformName('shumiyuan')]"

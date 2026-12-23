@@ -1,0 +1,68 @@
+﻿# ============================================================================
+# 澳宋 · 银政（2026-12-24）
+# 独立于原版 coin_laws：只决定流入白银的官府管理方式，不指定币材、不替换
+# 金银复本/银币/铜钱/交子中的任何一条。由 aosong_crisis.1「白银涌至」开启。
+# ============================================================================
+aosong_silver_administration = {
+	law_category = socioeconomic
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_silver_debate_opened
+	}
+
+	# 设官库以官价收兑洋银，给执银者兑付官票：国家掌握白银流量，商人要让利。
+	aosong_silver_exchange = {
+		unique = yes
+		years = 2
+		country_modifier = {
+			minting_income_factor = 0.05
+			minting_inflation_threshold = -0.01
+			global_monthly_control = 0.002
+			burghers_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		}
+		estate_preferences = {
+			crown_estate
+			burghers_estate
+		}
+		ai_will_do = {
+			value = 60
+		}
+	}
+
+	# 不设官价、不设专库，让白银随市流通：商民最便，朝廷少握一根杠杆。
+	aosong_silver_free = {
+		unique = yes
+		years = 2
+		country_modifier = {
+			trade_income = 0.05
+			global_merchant_power = 0.03
+			global_monthly_prosperity = 0.001
+			burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		ai_will_do = {
+			value = 80
+		}
+	}
+
+	# 限银入库：白银不得作为完粮纳税与官库结算之用，只许民间持有；银的财政影响被封住。
+	aosong_silver_restrain = {
+		unique = yes
+		years = 2
+		country_modifier = {
+			trade_income = -0.03
+			minting_income_factor = -0.05
+			burghers_estate_target_satisfaction = medium_privilege_target_satisfaction_penalty
+			peasants_estate_target_satisfaction = small_privilege_target_satisfaction
+		}
+		estate_preferences = {
+			peasants_estate
+			crown_estate
+		}
+		ai_will_do = {
+			value = 30
+		}
+	}
+}

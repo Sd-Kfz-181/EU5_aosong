@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+
+ aosong_silver_administration: "澳宋银政"
+ aosong_silver_administration_desc: "海外白银涌入，朝廷可择一策管理其流：官库收兑、听民自用，或限其入库完赋。此制与币材钱法并行，不夺交子与金银铜钱之法。"
+ aosong_silver_exchange: "官库收兑洋银"
+ aosong_silver_exchange_desc: "官设银库，以官价收兑流入洋银，给执银者官票兑付。朝廷掌握白银流量，铸币与行政受益；商民受官价约束、须让出一部分银利。"
+ aosong_silver_free: "听民行用洋银"
+ aosong_silver_free_desc: "不设官价，不设专库，听商民以洋银交易流通。海贸最便，市民与海商受益；朝廷少一重控制白银的杠杆。"
+ aosong_silver_restrain: "限银入库，毋使代钱完赋"
+ aosong_silver_restrain_desc: "白银不得作为完粮纳税和官库结算之用，只许民间持有。官库与铸币免于银潮直冲，农民完赋仍以钱谷；海商与市民受损，贸易亦受牵制。"

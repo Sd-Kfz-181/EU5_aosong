@@ -91,15 +91,7 @@ aosong_restoration.1 = { # 枢密院之复（改革）
 		set_variable = aosong_unlock_shumiyuanfu
 		custom_tooltip = {
 			text = aosong_restoration.1.building_tt
-			capital ?= {
-				# 【2026-12-10 定案】给建筑的入口改为立即建好，不进建造队列。
-				# 依据：原版 generic_actions/church_power.txt:55 的
-				#   change_building_level_in_location = { building = ... value = -1 } 同族写法。
-				change_building_level_in_location = {
-					building = building_type:shumiyuanfu
-					value = 1
-				}
-			}
+			set_variable = aosong_construction_warrant_shumiyuanfu
 		}
 
 		ai_chance = {
@@ -193,12 +185,7 @@ aosong_restoration.2 = { # 中书门下之复（改革 + 二府三司法条）
 		set_variable = aosong_unlock_zhengshitang
 		custom_tooltip = {
 			text = aosong_restoration.2.building_tt
-			capital ?= {
-				change_building_level_in_location = {
-					building = building_type:zhengshitang
-					value = 1
-				}
-			}
+			set_variable = aosong_construction_warrant_zhengshitang
 		}
 
 		ai_chance = {
@@ -297,12 +284,7 @@ aosong_restoration.7 = { # 三司之立（改革）
 		set_variable = aosong_unlock_sansiyuan
 		custom_tooltip = {
 			text = aosong_restoration.7.building_tt
-			capital ?= {
-				change_building_level_in_location = {
-					building = building_type:sansiyuan
-					value = 1
-				}
-			}
+			set_variable = aosong_construction_warrant_sansiyuan
 		}
 
 		ai_chance = {
@@ -394,12 +376,7 @@ aosong_restoration.3 = { # 大宋律之定（法条）
 		set_variable = aosong_unlock_dalisi
 		custom_tooltip = {
 			text = aosong_restoration.3.building_tt
-			capital ?= {
-				change_building_level_in_location = {
-					building = building_type:dalisi
-					value = 1
-				}
-			}
+			set_variable = aosong_construction_warrant_dalisi
 		}
 
 		ai_chance = {
@@ -489,12 +466,7 @@ aosong_restoration.4 = { # 六部之序（法条）
 		set_variable = aosong_unlock_liubuyamen
 		custom_tooltip = {
 			text = aosong_restoration.4.building_tt
-			capital ?= {
-				change_building_level_in_location = {
-					building = building_type:liubuyamen
-					value = 1
-				}
-			}
+			set_variable = aosong_construction_warrant_liubuyamen
 		}
 
 		ai_chance = {
@@ -915,12 +887,7 @@ aosong_restoration.10 = { # 澳州行在（法条）
 		custom_tooltip = aosong_restoration.10.effect_tt
 		custom_tooltip = {
 			text = aosong_restoration.10.building_tt
-			capital ?= {
-				change_building_level_in_location = {
-					building = building_type:huangcheng
-					value = 1
-				}
-			}
+			set_variable = aosong_construction_warrant_huangcheng
 		}
 
 		add_prestige = prestige_weak_bonus
