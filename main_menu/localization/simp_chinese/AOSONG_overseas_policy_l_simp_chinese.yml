@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ aosong_reopen_seas_decision.title: "弛海禁，复市舶"
+ aosong_reopen_seas_decision.desc: "待海禁修正期满，准官民复建市舶司与市舶港，重议护航。旧港旧约仍照册办理，不再发给初次开海的赏赐。"
+ aosong_reopen_seas_decision.a: "弛禁开关，照旧通商。"
+ aosong_empire.3.desc.equal: "侨籍士子向与中土同榜。今有司以各地取中多寡悬殊，请议仍用旧章，抑或分榜、停试。"
+ aosong_empire.3.desc.quota: "侨籍士子向有专额。今侨生以额少请归正榜，内地士子又请罢其别试，礼部请定去留。"
+ aosong_empire.3.desc.refused: "海外宋人子弟久不得与试，今复联名上书，请朝廷重议侨籍入仕之法。"
+ aosong_empire.5.desc.charter: "西馆旧章准西贾租地立馆。今商舶日繁，有司请议仍许居留，抑限于一口，或罢其市。"
+ aosong_empire.5.desc.limited: "旧章严限西贾居留，交易由官行经办。今西商请立番坊，朝廷当议宽其禁、限一口，或尽绝之。"
+ aosong_empire.5.desc.expel: "昔年已逐西贾，封其商馆。今其使复请通市，朝廷可守旧禁，亦可限一口试行，或准其复置番坊。"

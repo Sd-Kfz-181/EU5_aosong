@@ -40,7 +40,7 @@ aosong_age3.1 = { # 回銮之议
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -48,7 +48,7 @@ aosong_age3.1 = { # 回銮之议
 		set_variable = aosong_chain_a_eora
 		set_variable = aosong_chain_a_open
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -59,7 +59,7 @@ aosong_age3.1 = { # 回銮之议
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -101,7 +101,7 @@ aosong_age3.2 = { # 北都与行在之费
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -114,7 +114,7 @@ aosong_age3.2 = { # 北都与行在之费
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -123,7 +123,7 @@ aosong_age3.2 = { # 北都与行在之费
 		set_variable = aosong_chain_a_commit_dual
 		set_variable = aosong_chain_a_committed
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -161,7 +161,7 @@ aosong_age3.3 = { # 两都定论
 		trigger = { has_variable = aosong_chain_a_commit_home }
 		set_variable = aosong_third_capital_eora_final
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -172,7 +172,7 @@ aosong_age3.3 = { # 两都定论
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -183,7 +183,7 @@ aosong_age3.3 = { # 两都定论
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -225,7 +225,7 @@ aosong_age3.4 = { # 正朔问鼎
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -236,7 +236,7 @@ aosong_age3.4 = { # 正朔问鼎
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -247,7 +247,7 @@ aosong_age3.4 = { # 正朔问鼎
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -287,7 +287,7 @@ aosong_age3.5 = { # 元裔来使
 		set_variable = aosong_chain_b_commit_suz
 		set_variable = aosong_chain_b_committed
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -299,7 +299,7 @@ aosong_age3.5 = { # 元裔来使
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -311,7 +311,7 @@ aosong_age3.5 = { # 元裔来使
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -354,7 +354,7 @@ aosong_age3.6 = { # 万国来聘
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -365,7 +365,7 @@ aosong_age3.6 = { # 万国来聘
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -376,7 +376,7 @@ aosong_age3.6 = { # 万国来聘
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -421,7 +421,7 @@ aosong_age3.7 = { # 宝船之后
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -432,7 +432,7 @@ aosong_age3.7 = { # 宝船之后
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -443,7 +443,7 @@ aosong_age3.7 = { # 宝船之后
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -490,7 +490,7 @@ aosong_age3.8 = { # 船厂官商之争
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -502,7 +502,7 @@ aosong_age3.8 = { # 船厂官商之争
 			limit = { is_port = yes NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -514,7 +514,7 @@ aosong_age3.8 = { # 船厂官商之争
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -560,7 +560,7 @@ aosong_age3.9 = { # 海路定局
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -571,7 +571,7 @@ aosong_age3.9 = { # 海路定局
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -582,7 +582,7 @@ aosong_age3.9 = { # 海路定局
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -626,7 +626,7 @@ aosong_age3.10 = { # 满剌加门户
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -640,7 +640,7 @@ aosong_age3.10 = { # 满剌加门户
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -648,7 +648,7 @@ aosong_age3.10 = { # 满剌加门户
 		set_variable = aosong_chain_d_ally
 		set_variable = aosong_chain_d_open
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -694,7 +694,7 @@ aosong_age3.11 = { # 海峡风波
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -709,7 +709,7 @@ aosong_age3.11 = { # 海峡风波
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -718,7 +718,7 @@ aosong_age3.11 = { # 海峡风波
 		set_variable = aosong_chain_d_commit_ally
 		set_variable = aosong_chain_d_committed
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -763,7 +763,7 @@ aosong_age3.12 = { # 门户定策
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -775,7 +775,7 @@ aosong_age3.12 = { # 门户定策
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -783,7 +783,7 @@ aosong_age3.12 = { # 门户定策
 		trigger = { has_variable = aosong_chain_d_commit_ally }
 		set_variable = aosong_third_malacca_allied_final
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -841,7 +841,7 @@ aosong_age3.13 = { # 东番与琉球
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -849,7 +849,7 @@ aosong_age3.13 = { # 东番与琉球
 		set_variable = aosong_chain_e_vassal
 		set_variable = aosong_chain_e_open
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -860,7 +860,7 @@ aosong_age3.13 = { # 东番与琉球
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -920,7 +920,7 @@ aosong_age3.14 = { # 海疆定治
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -929,7 +929,7 @@ aosong_age3.14 = { # 海疆定治
 		set_variable = aosong_chain_e_commit_vassal
 		set_variable = aosong_chain_e_committed
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -941,7 +941,7 @@ aosong_age3.14 = { # 海疆定治
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -997,7 +997,7 @@ aosong_age3.15 = { # 华夷之辨
 		trigger = { has_variable = aosong_chain_e_commit_admin }
 		set_variable = aosong_third_east_inclusive_final
 		add_accepted_culture = culture:kejia_culture
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1008,7 +1008,7 @@ aosong_age3.15 = { # 华夷之辨
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1020,7 +1020,7 @@ aosong_age3.15 = { # 华夷之辨
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1065,7 +1065,7 @@ aosong_age3.16 = { # 西洋诸港
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1076,7 +1076,7 @@ aosong_age3.16 = { # 西洋诸港
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1084,7 +1084,7 @@ aosong_age3.16 = { # 西洋诸港
 		set_variable = aosong_chain_f_tribute
 		set_variable = aosong_chain_f_open
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1131,7 +1131,7 @@ aosong_age3.17 = { # 商站风波
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1143,7 +1143,7 @@ aosong_age3.17 = { # 商站风波
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1152,7 +1152,7 @@ aosong_age3.17 = { # 商站风波
 		set_variable = aosong_chain_f_commit_tribute
 		set_variable = aosong_chain_f_committed
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1198,7 +1198,7 @@ aosong_age3.18 = { # 远洋之利
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1209,7 +1209,7 @@ aosong_age3.18 = { # 远洋之利
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1217,7 +1217,7 @@ aosong_age3.18 = { # 远洋之利
 		trigger = { has_variable = aosong_chain_f_commit_tribute }
 		set_variable = aosong_third_indian_tribute_final
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1260,7 +1260,7 @@ aosong_age3.19 = { # 历法之修
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1274,7 +1274,7 @@ aosong_age3.19 = { # 历法之修
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1288,7 +1288,7 @@ aosong_age3.19 = { # 历法之修
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1333,7 +1333,7 @@ aosong_age3.20 = { # 新旧之争
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1348,7 +1348,7 @@ aosong_age3.20 = { # 新旧之争
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1363,7 +1363,7 @@ aosong_age3.20 = { # 新旧之争
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1401,7 +1401,7 @@ aosong_age3.21 = { # 真学之辨
 		trigger = { has_variable = aosong_chain_g_commit_calendar }
 		set_variable = aosong_third_learning_science_final
 		grant_estate_privilege = estate_privilege:aosong_gewu_zhizhi
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1415,7 +1415,7 @@ aosong_age3.21 = { # 真学之辨
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1429,7 +1429,7 @@ aosong_age3.21 = { # 真学之辨
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1469,18 +1469,16 @@ aosong_age3.22 = { # 海外生员
 		name = aosong_age3.22.a
 		set_variable = aosong_chain_h_mainstream
 		set_variable = aosong_chain_h_open
-		set_variable = aosong_overseas_exam_opened
-		grant_estate_privilege = estate_privilege:aosong_overseas_exam_equal
-		ai_chance = { value = 50 }
+		aosong_equal_exam = yes
+		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = aosong_age3.22.b
 		set_variable = aosong_chain_h_quota
 		set_variable = aosong_chain_h_open
-		set_variable = aosong_overseas_exam_quota_opened
-		grant_estate_privilege = estate_privilege:aosong_overseas_exam_quota
-		ai_chance = { value = 50 }
+		aosong_quota_exam = yes
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1491,7 +1489,7 @@ aosong_age3.22 = { # 海外生员
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1540,7 +1538,7 @@ aosong_age3.23 = { # 侨籍之议
 			}
 			else = { change_development = development_weak_bonus }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1552,7 +1550,7 @@ aosong_age3.23 = { # 侨籍之议
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1564,7 +1562,7 @@ aosong_age3.23 = { # 侨籍之议
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1605,29 +1603,28 @@ aosong_age3.24 = { # 文教之归
 		name = aosong_age3.24.a
 		trigger = { has_variable = aosong_chain_h_commit_mainstream }
 		set_variable = aosong_third_exam_equal_final
-		set_variable = aosong_overseas_exam_opened
-		grant_estate_privilege = estate_privilege:aosong_overseas_exam_equal
-		ai_chance = { value = 50 }
+		aosong_equal_exam = yes
+		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = aosong_age3.24.b
 		trigger = { has_variable = aosong_chain_h_commit_quota }
 		set_variable = aosong_third_exam_quota_final
-		set_variable = aosong_overseas_exam_quota_opened
-		grant_estate_privilege = estate_privilege:aosong_overseas_exam_quota
-		ai_chance = { value = 50 }
+		aosong_quota_exam = yes
+		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = aosong_age3.24.c
 		trigger = { has_variable = aosong_chain_h_commit_reject }
 		set_variable = aosong_third_exam_reject_final
+		aosong_refuse_exam = yes
 		random_owned_location = {
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1671,7 +1668,7 @@ aosong_age3.25 = { # 钱荒与海舶税
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1679,7 +1676,7 @@ aosong_age3.25 = { # 钱荒与海舶税
 		set_variable = aosong_chain_i_silver
 		set_variable = aosong_chain_i_open
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1691,7 +1688,7 @@ aosong_age3.25 = { # 钱荒与海舶税
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1737,7 +1734,7 @@ aosong_age3.26 = { # 银钱并行
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1749,7 +1746,7 @@ aosong_age3.26 = { # 银钱并行
 			limit = { NOT = { is_capital = yes } }
 			change_development = development_weak_bonus
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1762,7 +1759,7 @@ aosong_age3.26 = { # 银钱并行
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1807,7 +1804,7 @@ aosong_age3.27 = { # 财政之路
 			limit = { NOT = { has_building = building_type:merchants_quarters } }
 			change_building_level_in_location = { building = building_type:merchants_quarters value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1819,7 +1816,7 @@ aosong_age3.27 = { # 财政之路
 			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
 			change_building_level_in_location = { building = building_type:shibogang value = 1 }
 		}
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1827,7 +1824,7 @@ aosong_age3.27 = { # 财政之路
 		trigger = { has_variable = aosong_chain_i_commit_tax }
 		set_variable = aosong_third_money_copper_final
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }

@@ -21,8 +21,7 @@ aosong_parliament_overseas_exam = {
 	chance = 10
 
 	on_debate_passed = {
-		set_variable = aosong_overseas_exam_opened
-		grant_estate_privilege = estate_privilege:aosong_overseas_exam_equal
+		aosong_equal_exam = yes
 	}
 
 	on_debate_failed = {
@@ -50,19 +49,22 @@ aosong_parliament_maritime_escort = {
 	chance = 10
 
 	on_debate_passed = {
-		# 通过护航案：实际恢复营造权，并由国会拨助半价兴造一座市舶港。
-		set_variable = aosong_unlock_shibogang
-		ordered_owned_location = {
-			order_by = { value = population }
-			limit = {
-				is_port = yes
-				NOT = { has_building = building_type:shibogang }
-			}
-			max = 1
-			construct_building = {
-				building_type = building_type:shibogang
-				cost_multiplier = 0.5
-				cost_multiplier_reason = "game_concept_parliament_issue"
+		if = {
+			limit = { NOT = { has_variable = aosong_maritime_banned } }
+			# 通过护航案：实际恢复营造权，并由国会拨助半价兴造一座市舶港。
+			set_variable = aosong_unlock_shibogang
+			ordered_owned_location = {
+				order_by = { value = population }
+				limit = {
+					is_port = yes
+					NOT = { has_building = building_type:shibogang }
+				}
+				max = 1
+				construct_building = {
+					building_type = building_type:shibogang
+					cost_multiplier = 0.5
+					cost_multiplier_reason = "game_concept_parliament_issue"
+				}
 			}
 		}
 	}

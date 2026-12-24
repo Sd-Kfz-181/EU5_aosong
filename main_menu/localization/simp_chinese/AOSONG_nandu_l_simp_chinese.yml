@@ -4,26 +4,26 @@
  # 大宋专属灾难：南渡危局（aosong_nandu）
  # ==========================================================
  aosong_nandu: "南渡危局"
- aosong_nandu_desc: "崖山之后，宋军浮海南渡，朝廷辗转来到澳洲。这里尚未建起城镇、开辟农田，随行旧臣各有打算，周边番部也尚未归附。故土已经沦陷，这个新政权仍十分脆弱。若不能在泰西诸邦东来之前控制南洋、开发澳洲，赵氏一脉便只能继续漂泊海上。"
- aosong_nandu_monthly: "$BULLET$进入[ShowAgeName('age_3_discovery')]后：我国与藩属控制南洋、澳洲可居住地块的 50%，且完成「兴复绝学」六项议题（求书·讲学·观象·名辩·通译·告成）\n$BULLET$未进入该时代时：若已控制 100% 且完成「兴复绝学」，亦告功成\n$BULLET$进入该时代后：若未完成「兴复绝学」或控制不足 50%，即告失败"
- aosong_nandu_end_trigger_tt: "进入[ShowAgeName('age_3_discovery')]后：控制南洋、澳洲可居住地块的 50% 且完成「兴复绝学」则功成，未成事或控制不足 50% 则失败；未进该时代即控制 100% 且完成「兴复绝学」，亦告功成"
- aosong_nandu_target_reached_tt: "我国与藩属已控制南洋、澳洲可居住地块的 50%"
+ aosong_nandu_desc: "崖山一战，宋室浮海南渡。近一甲子以来，大梁城郭日盛，稻田渐及郊野。然海上风涛难测，朝中新旧相争，府库所藏，未足以支四方。倘有一日泰西舟师东来，吾辈何以守此江山？"
+ aosong_nandu_monthly: "$BULLET$进入[ShowAgeName('age_3_discovery')]时，我国与藩属须控制南洋、澳洲至少 50% 的可拥有地点，并完成「兴复绝学」六项决议。\n$BULLET$此前若已控制 100% 且六事俱成，可提前中兴。\n$BULLET$届时若有一项未成，危局将以「纲纪不振」收场。"
+ aosong_nandu_end_trigger_tt: "进入[ShowAgeName('age_3_discovery')]时，须完成「兴复绝学」，且我国与藩属在南洋、澳洲的控制比例达到 50%，否则失败。若提前达到 100% 且六事俱成，可提前中兴。"
+ aosong_nandu_target_reached_tt: "我国与藩属已控制南洋、澳洲至少 50% 的可拥有地点"
 
  # ---- 事件 ----
  aosong_nandu.1.title: "南渡危局"
  aosong_nandu.1.entry: "$aosong_nandu.1.title$"
- aosong_nandu.1.desc: "宋室浮海南渡，行在刚刚迁至大梁，朝廷机构与各项制度仍未健全，府库空虚。崖山之后，故土已经沦陷；周边番部尚未归附，随驾南来的勋臣也各自结党。若只顾眼前苟安，这个新朝廷恐怕维持不了几年。\n\n须在[ShowAgeName('age_3_discovery')]到来前完成两件事：第一，我国与藩属控制南洋、澳洲可居住地块的 50%；第二，完成「兴复绝学」的六项议题（求书、讲学、观象、名辩、通译、告成）。\n\n若未及完成便已踏入[ShowAgeName('age_3_discovery')]：唯当时已占 50% 且「兴复绝学」告成，方算功成；否则（未满 50%，或「兴复绝学」未成）即告失败。若能抢在该时代之前夺尽 100% 并完成六项议题，则不必等待时代更易，当下便告中兴。"
- aosong_nandu.1.a: "先站稳脚跟"
+ aosong_nandu.1.desc: "大梁城外，舟樯如林。每逢朔望，尚有白发遗臣，临海北拜。今户部上计，海防岁费有增无已，太学所藏，十不及故京之一。朝堂之上，或请先拓海疆，或请先兴文教。宰执进言：「无土，何以养民？无学，何以守土？」\n\n进入[ShowAgeName('age_3_discovery')]时，我国与藩属须控制南洋、澳洲至少 50% 的可拥有地点，并完成「兴复绝学」六项决议。两者缺一，便是「纲纪不振」。\n\n若在[ShowAgeName('age_3_discovery')]到来前控制全部地点，且六事俱成，即可提前中兴。"
+ aosong_nandu.1.a: "先固邦本，再图中兴"
 
  aosong_nandu.2.title: "南疆底定"
  aosong_nandu.2.entry: "$aosong_nandu.2.title$"
- aosong_nandu.2.desc: "数十年间，州县已遍布南洋，卫所也在澳洲陆续建立，东文馆校订的书籍与试制的器物陆续取得成果。周边番部前来纳贡，各国商船往来不断，人口持续增长，粮仓也日渐充实。士人开始重视兵农与财用，不再崇尚空谈。\n\n当年浮海南渡的流亡朝廷，如今已重新成为举足轻重的强国。[DisasterView.GetDisaster.GetName]至此结束。"
+ aosong_nandu.2.desc: "昔日渡海，舱中藏书与种谷各占一隅。如今海舶所至，州县有仓，学宫有书。东文馆新校的历书颁到乡里，老农展卷，便知来岁何时下种。\n\n朝廷命将南渡旧籍与今日舆图并陈殿上，以示子孙创业之艰。[DisasterView.GetDisaster.GetName]至此告终。"
  aosong_nandu.2.a: "正号称制，四方来贺"
 
  aosong_nandu.3.title: "纲纪不振"
  aosong_nandu.3.entry: "$aosong_nandu.3.title$"
- aosong_nandu.3.desc: "泰西诸邦的帆船已遍布南洋，我国的号令却仍传不出澳洲。东文馆的改革一再停摆，搜集的书籍尚未校订，器物也没有完成试制。开拓没有成果，藩属体系未能建立，府库日益空虚，勋臣却愈发骄纵。\n\n[DisasterView.GetDisaster.GetName]就此收场，后世恐怕不会把这段历史称作中兴。"
- aosong_nandu.3.a: "只能收拾残局"
+ aosong_nandu.3.desc: "岁终，群臣进呈海疆舆图与东文馆簿录。御前展视良久，终将拟好的中兴诏书搁在一旁。自南渡以来，朝廷所期者，外有足守之土，内有可传之学。到得今日，两事终未能两全。\n\n[DisasterView.GetDisaster.GetName]至此告终。来日整饬纲纪，犹有可为。"
+ aosong_nandu.3.a: "收拾旧局，以待来日"
 
  # ==========================================================
  # 南渡危局面板里的两个行动：拓殖 / 立镇
@@ -83,9 +83,9 @@
  aosong_zhaofu_zhongyuan_tt: "中原各地（无论归属）人口增长 −0.2%，持续 1 年。"
  aosong_renaissance_not_done_tt: "文教改革尚未告成"
  aosong_qingli_junchen: "整饬旧臣"
- aosong_qingli_junchen_desc: "南渡的旧臣与勋贵各自结党，人心尚未统一。朝廷需要加以安抚，平衡他们的权责，减少贵戚的不满，督促百官尽职，逐步建立稳定的朝廷秩序。"
+ aosong_qingli_junchen_desc: "勋臣恃从驾之功，旧吏援故京之例，一事常有数令。宜明定职掌，核功行赏，使百司各守其分。"
  aosong_anshan_zhoubian: "安抚番部"
- aosong_anshan_zhoubian_desc: "周边番部环伺，尚未真正归附。可以派遣使者赐予礼物，表明朝廷的善意，并通过恩惠与承诺建立信任，使其不再成为边患。"
+ aosong_anshan_zhoubian_desc: "海隅诸部与州县杂处，言语不通，常因小故生隙。宜遣通事赍礼往谕，听其所诉，再与父老共议息争之法。"
 
  # 价目（prices/aosong_nandu.txt）
  aosong_nandu_action_price: "南渡危局 · 行动花费"
@@ -94,15 +94,15 @@
  # ==========================================================
  # 灾难面板：结束条件的两行可读文案（custom_tooltip 用）
  # ==========================================================
- aosong_nandu_success_tt: "达成条件：进入[ShowAgeName('age_3_discovery')]后，控制南洋、澳洲可居住地块的 50% 且完成「兴复绝学」；或未进该时代即控制 100% 并完成「兴复绝学」"
- aosong_nandu_fail_tt: "失败条件：已进入[ShowAgeName('age_3_discovery')]，且「兴复绝学」未成或控制不足 50%"
+ aosong_nandu_success_tt: "中兴条件　完成「兴复绝学」，并在进入[ShowAgeName('age_3_discovery')]时控制至少 50% 的可拥有地点，或在此前控制 100%。"
+ aosong_nandu_fail_tt: "失败条件　进入[ShowAgeName('age_3_discovery')]时，「兴复绝学」未成或控制比例不足 50%。"
 
  # ==========================================================
  # 灾难面板 gui（in_game/gui/panels/disaster/aosong_nandu.gui）
  # ==========================================================
  AOSONG_NANDU_PROGRESS_TITLE: "南洋与澳洲"
- AOSONG_NANDU_PROGRESS_HINT: "目标是进入[ShowAgeName('age_3_discovery')]后控制 50%；或在该时代之前即控制 100%"
- AOSONG_NANDU_PROGRESS_TT: "南洋（南洋诸岛、美拉尼西亚、马来半岛）与澳洲境内，凡是能居住、并且归我国或藩属控制的地块，都计入这个比例。\n\n进度条颜色代表当前进度：\n$BULLET$红色：已控制不足 20%\n$BULLET$橙色：已控制 20% 以上\n$BULLET$金色：已控制 30% 以上\n$BULLET$绿色：已控制 40% 以上\n$BULLET$满格即 50%，已达标，灾难即可收场"
+ AOSONG_NANDU_PROGRESS_HINT: "进入[ShowAgeName('age_3_discovery')]时须达 50%，提前中兴须达 100%。两者均须完成「兴复绝学」。"
+ AOSONG_NANDU_PROGRESS_TT: "疆域进度按我国与藩属在南洋（南洋诸岛、美拉尼西亚、马来半岛）和澳洲控制的地点占当地可拥有地点总数的比例计算。\n\n$BULLET$进度条仅显示前 30%。\n$BULLET$满格后请以实际控制比例为准。\n$BULLET$进入地理大发现时代时须达 50%。\n$BULLET$提前中兴须达 100%。\n$BULLET$两种情形均须完成「兴复绝学」。"
 
  # ==========================================================
  # 专用地理
@@ -116,4 +116,4 @@
 
  # ---- 南渡危局 · 文教改革卡（第二战线，GUI 用） ----
  AOSONG_WENJIAO_TITLE: "文教改革"
- AOSONG_WENJIAO_HINT: "兴复绝学：求书 · 讲学 · 观象 · 名辩 · 通译，五项议题全部完成后即可告成"
+ AOSONG_WENJIAO_HINT: "依次完成「求遗书」「复讲学」「观象制器」「名实有征」「九译通辞」。危局期间，须在 1342 至 1436 年间颁行第六项决议「九流化成」。"

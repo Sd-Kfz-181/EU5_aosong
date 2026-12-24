@@ -46,6 +46,7 @@ aosong_nandu_wenjiao_pulse = {
 			aosong_renaissance_update_progress = yes
 			# 2026-12-23：若甲案的施工诏令被旧版错误写到了首都地点上，搬到国家 scope。
 			aosong_recover_misplaced_construction_warrants = yes
+			aosong_reconcile_overseas_policy = yes
 			# 灾难已收场（1437 年失败）而文教未成 → 本局作废，清掉进度
 			if = {
 				limit = {

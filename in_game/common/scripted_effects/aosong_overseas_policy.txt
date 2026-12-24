@@ -1,0 +1,178 @@
+﻿# 侨籍制度只有一个有效名额。先撤旧制再换解锁，手动撤销特权后不自动重授。
+aosong_end_exam_refusal = {
+	remove_variable = aosong_overseas_exam_refused
+	if = {
+		limit = { has_country_modifier = aosong_exam_refused }
+		remove_country_modifier = aosong_exam_refused
+	}
+}
+
+aosong_end_equal_exam = {
+	if = {
+		limit = { has_estate_privilege = estate_privilege:aosong_overseas_exam_equal }
+		revoke_estate_privilege = estate_privilege:aosong_overseas_exam_equal
+	}
+	remove_variable = aosong_overseas_exam_opened
+}
+
+aosong_end_quota_exam = {
+	if = {
+		limit = { has_estate_privilege = estate_privilege:aosong_overseas_exam_quota }
+		revoke_estate_privilege = estate_privilege:aosong_overseas_exam_quota
+	}
+	remove_variable = aosong_overseas_exam_quota_opened
+}
+
+aosong_equal_exam = {
+	aosong_end_exam_refusal = yes
+	aosong_end_quota_exam = yes
+	set_variable = aosong_overseas_exam_opened
+	if = {
+		limit = { NOT = { has_estate_privilege = estate_privilege:aosong_overseas_exam_equal } }
+		grant_estate_privilege = estate_privilege:aosong_overseas_exam_equal
+	}
+}
+
+aosong_quota_exam = {
+	aosong_end_exam_refusal = yes
+	aosong_end_equal_exam = yes
+	set_variable = aosong_overseas_exam_quota_opened
+	if = {
+		limit = { NOT = { has_estate_privilege = estate_privilege:aosong_overseas_exam_quota } }
+		grant_estate_privilege = estate_privilege:aosong_overseas_exam_quota
+	}
+}
+
+aosong_refuse_exam = {
+	aosong_end_equal_exam = yes
+	aosong_end_quota_exam = yes
+	set_variable = aosong_overseas_exam_refused
+}
+
+# 开海只恢复资格。首次开海的建港、钱粮与限时奖励留在事件本身。
+aosong_open_maritime_policy = {
+	remove_variable = aosong_maritime_banned
+	set_variable = aosong_maritime_open
+	set_variable = aosong_unlock_shibosi
+	set_variable = aosong_unlock_shibogang
+}
+
+aosong_enforce_maritime_ban = {
+	remove_variable = aosong_maritime_open
+	remove_variable = aosong_unlock_shibosi
+	remove_variable = aosong_unlock_shibogang
+	set_variable = aosong_maritime_banned
+	# 封关终止既有通市优惠，保留港址和旧约，不拆建筑。
+	if = {
+		limit = { has_country_modifier = aosong_open_seas }
+		remove_country_modifier = aosong_open_seas
+	}
+	if = {
+		limit = { has_country_modifier = aosong_foreign_factory }
+		remove_country_modifier = aosong_foreign_factory
+	}
+	if = {
+		limit = { has_country_modifier = aosong_single_port }
+		remove_country_modifier = aosong_single_port
+	}
+}
+
+# 晚期国策在海禁时仍可推进，只跳过营造部分。
+aosong_policy_build_customs_port = {
+	if = {
+		limit = { NOT = { has_variable = aosong_maritime_banned } }
+		set_variable = aosong_unlock_shibogang
+		random_owned_location = {
+			limit = { is_port = yes NOT = { has_building = building_type:shibogang } }
+			change_building_level_in_location = { building = building_type:shibogang value = 1 }
+		}
+	}
+}
+
+# 一口互市只认一个市舶港。旧档无港址或失港时重选，绝不补发会馆、钱粮或修正。
+aosong_refresh_western_port = {
+	if = {
+		limit = {
+			has_variable = aosong_western_single_port
+			NOT = {
+				AND = {
+					exists = var:aosong_western_port
+					var:aosong_western_port = { owner = root aosong_western_customs_port = yes }
+				}
+			}
+		}
+		remove_variable = aosong_western_port
+		random_owned_location = {
+			limit = { aosong_western_customs_port = yes }
+			root = { set_variable = { name = aosong_western_port value = prev } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = aosong_western_quarter_granted
+			NOT = {
+				AND = {
+					exists = var:aosong_western_port
+					var:aosong_western_port = { owner = root aosong_western_trade_port = yes }
+				}
+			}
+		}
+		remove_variable = aosong_western_port
+		random_owned_location = {
+			limit = { aosong_western_trade_port = yes }
+			root = { set_variable = { name = aosong_western_port value = prev } }
+		}
+	}
+}
+
+# 旧档仅归并一次。拒考惩罚未满时以拒考为准；过期后保留仍在实施的特权。
+aosong_reconcile_overseas_policy = {
+	if = {
+		limit = { NOT = { has_variable = aosong_overseas_policy_reconciled } }
+		if = {
+			limit = { has_variable = aosong_overseas_exam_refused has_country_modifier = aosong_exam_refused }
+			aosong_refuse_exam = yes
+		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:aosong_overseas_exam_equal }
+			aosong_equal_exam = yes
+		}
+		else_if = {
+			limit = { has_estate_privilege = estate_privilege:aosong_overseas_exam_quota }
+			aosong_quota_exam = yes
+		}
+		else_if = {
+			limit = { has_variable = aosong_overseas_exam_refused }
+			aosong_refuse_exam = yes
+		}
+		if = {
+			limit = { has_variable = aosong_maritime_banned }
+			aosong_enforce_maritime_ban = yes
+		}
+		else_if = {
+			limit = { has_variable = aosong_maritime_open }
+			aosong_open_maritime_policy = yes
+		}
+		set_variable = aosong_overseas_policy_reconciled
+	}
+	aosong_refresh_western_port = yes
+}
+
+aosong_clear_western_terms = {
+	remove_variable = aosong_western_quarter_granted
+	remove_variable = aosong_western_single_port
+	remove_variable = aosong_western_trade_refused
+	remove_variable = aosong_western_port
+	if = {
+		limit = { has_country_modifier = aosong_foreign_factory }
+		remove_country_modifier = aosong_foreign_factory
+	}
+	if = {
+		limit = { has_country_modifier = aosong_single_port }
+		remove_country_modifier = aosong_single_port
+	}
+	if = {
+		limit = { has_country_modifier = aosong_close_doors }
+		remove_country_modifier = aosong_close_doors
+	}
+}

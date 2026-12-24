@@ -1,7 +1,7 @@
 # 2026-11-27 自用版：9 座城原均为集镇。2026-12-19 定：
 #   城级港：maung（megalopolis）、koko_bera、nimanburu → aosong_city_port
 #           （chinese_coastal_city + provincial_garrison 戍营；无朝鲜训局）
-#   港镇：larrakia、yolngu → aosong_town_port（chinese_coastal_town + wharf）
+#   港镇：larrakia、yolngu → aosong_town_port（chinese_coastal_town 自带一级船埠）
 #   内陆镇：warwa、kadjerong、mangarayi、mara、anguthimri → chinese_town
 locations={
 

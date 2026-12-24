@@ -120,7 +120,7 @@ aosong_gewu_zhizhi = {
 
 # =============================================================
 # 2026-12-24 · 侨籍请开科：由 aosong_empire.3 颁行的真实阶层特权
-#   只在该事件甲/乙案选择后出现；是长期制度，不再是40年国家buff。
+#   第三时代、朝廷复议与议会共用互斥的应试制度。
 # =============================================================
 aosong_overseas_exam_equal = {
 	estate = burghers_estate
@@ -129,6 +129,8 @@ aosong_overseas_exam_equal = {
 		has_variable = aosong_overseas_exam_opened
 	}
 	allow = {
+		NOT = { has_variable = aosong_overseas_exam_refused }
+		NOT = { has_estate_privilege = estate_privilege:aosong_overseas_exam_quota }
 		has_or_had_tag = GSG
 		has_variable = aosong_overseas_exam_opened
 	}
@@ -151,6 +153,8 @@ aosong_overseas_exam_quota = {
 		has_variable = aosong_overseas_exam_quota_opened
 	}
 	allow = {
+		NOT = { has_variable = aosong_overseas_exam_refused }
+		NOT = { has_estate_privilege = estate_privilege:aosong_overseas_exam_equal }
 		has_or_had_tag = GSG
 		has_variable = aosong_overseas_exam_quota_opened
 	}
