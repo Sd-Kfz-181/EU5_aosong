@@ -101,8 +101,8 @@
  # 灾难面板 gui（in_game/gui/panels/disaster/aosong_nandu.gui）
  # ==========================================================
  AOSONG_NANDU_PROGRESS_TITLE: "南洋与澳洲"
- AOSONG_NANDU_PROGRESS_HINT: "进入[ShowAgeName('age_3_discovery')]时须达 50%，提前中兴须达 100%。两者均须完成「兴复绝学」。"
- AOSONG_NANDU_PROGRESS_TT: "疆域进度按我国与藩属在南洋（南洋诸岛、美拉尼西亚、马来半岛）和澳洲控制的地点占当地可拥有地点总数的比例计算。\n\n$BULLET$进度条仅显示前 30%。\n$BULLET$满格后请以实际控制比例为准。\n$BULLET$进入地理大发现时代时须达 50%。\n$BULLET$提前中兴须达 100%。\n$BULLET$两种情形均须完成「兴复绝学」。"
+ AOSONG_NANDU_PROGRESS_HINT: "进入[ShowAgeName('age_3_discovery')]时须达50%。\n提前中兴须达100%。\n两者均须完成「兴复绝学」。"
+ AOSONG_NANDU_PROGRESS_TT: "控制比例按我国与藩属控制的可拥有地点计算。\n范围包括南洋诸岛、美拉尼西亚、马来半岛和澳洲。\n\n$BULLET$达到50%时进度条转绿。\n$BULLET$控制全部地点方可提前中兴。\n$BULLET$两种情形均须完成「兴复绝学」。"
 
  # ==========================================================
  # 专用地理
@@ -116,4 +116,5 @@
 
  # ---- 南渡危局 · 文教改革卡（第二战线，GUI 用） ----
  AOSONG_WENJIAO_TITLE: "文教改革"
- AOSONG_WENJIAO_HINT: "依次完成「求遗书」「复讲学」「观象制器」「名实有征」「九译通辞」。危局期间，须在 1342 至 1436 年间颁行第六项决议「九流化成」。"
+ AOSONG_WENJIAO_COUNT: "已完成决议"
+ AOSONG_WENJIAO_HINT: "依次颁行以下六项决议\n「求遗书」「复讲学」\n「观象制器」「名实有征」\n「九译通辞」「九流化成」\n末项须在危局期间颁行\n限1342年至1436年"
