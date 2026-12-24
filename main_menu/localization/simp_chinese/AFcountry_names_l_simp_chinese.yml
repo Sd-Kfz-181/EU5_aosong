@@ -91,6 +91,7 @@
  gongsuo: "厢军"
  gongsuo_desc: "厢军者，募兵之常役也。执达署之升级，掌营兵值守、屯田养兵、疆界巡防，镇遏乱萌，保障境内民生安靖。"
  aosong_weisuo: "卫所"
+ aosong_weisuo_input: "卫所维护"
  aosong_weisuo_desc: "卫所之制，兵农合一，屯田自给。分隶都司，扼要设防；较厢军更专于戍守。"
  local_gongsuo_tt: "[SCOPE.sCountry('actor').GetNameWithNoTooltip]的[ShowBuildingTypeName('gongsuo')]数少于[SCOPE.sCountry('actor').GetModifierValue('num_bailiffs')]（现为[SCOPE.sCountry('actor').GetTotalBuildingLevelsIncudingUnderConstruction('gongsuo')|V]）"
  local_weisuo_tt: "[SCOPE.sCountry('actor').GetNameWithNoTooltip]的[ShowBuildingTypeName('aosong_weisuo')]数少于[SCOPE.sCountry('actor').GetModifierValue('num_bailiffs')]（现为[SCOPE.sCountry('actor').GetTotalBuildingLevelsIncudingUnderConstruction('aosong_weisuo')|V]）"
