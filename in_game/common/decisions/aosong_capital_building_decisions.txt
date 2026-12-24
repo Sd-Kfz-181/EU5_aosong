@@ -201,6 +201,7 @@ aosong_construct_shibosi_decision = {
 	potential = {
 		has_or_had_tag = GSG
 		has_variable = aosong_construction_warrant_shibosi
+		NOT = { has_variable = aosong_maritime_banned }
 		total_building_levels_including_construction:shibosi < 1
 	}
 

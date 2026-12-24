@@ -57,7 +57,7 @@ aosong_found_nanyang_GSA = {
 		scripted_geography:aosong_ny_GSA_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSA
 				}
 			}
@@ -104,7 +104,7 @@ aosong_found_nanyang_GSB = {
 		scripted_geography:aosong_ny_GSB_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSB
 				}
 			}
@@ -151,7 +151,7 @@ aosong_found_nanyang_GSC = {
 		scripted_geography:aosong_ny_GSC_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSC
 				}
 			}
@@ -198,7 +198,7 @@ aosong_found_nanyang_GSD = {
 		scripted_geography:aosong_ny_GSD_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSD
 				}
 			}
@@ -245,7 +245,7 @@ aosong_found_nanyang_GSE = {
 		scripted_geography:aosong_ny_GSE_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSE
 				}
 			}
@@ -292,7 +292,7 @@ aosong_found_nanyang_GSF = {
 		scripted_geography:aosong_ny_GSF_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSF
 				}
 			}
@@ -339,7 +339,7 @@ aosong_found_nanyang_GSH = {
 		scripted_geography:aosong_ny_GSH_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSH
 				}
 			}
@@ -386,7 +386,7 @@ aosong_found_nanyang_GSI = {
 		scripted_geography:aosong_ny_GSI_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSI
 				}
 			}
@@ -433,7 +433,7 @@ aosong_found_nanyang_GSJ = {
 		scripted_geography:aosong_ny_GSJ_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSJ
 				}
 			}
@@ -480,7 +480,7 @@ aosong_found_nanyang_GSK = {
 		scripted_geography:aosong_ny_GSK_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSK
 				}
 			}
@@ -527,7 +527,7 @@ aosong_found_nanyang_GSL = {
 		scripted_geography:aosong_ny_GSL_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSL
 				}
 			}
@@ -574,7 +574,7 @@ aosong_found_nanyang_GSM = {
 		scripted_geography:aosong_ny_GSM_geography = {
 			every_location_in_scripted_geography = {
 				if = {
-					limit = { owner = root }
+					limit = { exists = owner owner = root }
 					change_location_owner = c:GSM
 				}
 			}

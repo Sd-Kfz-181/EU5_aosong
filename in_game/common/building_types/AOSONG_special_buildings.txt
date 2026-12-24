@@ -52,6 +52,7 @@ shibogang = { # 市舶港 —— 大宋专属港口
 			}
 		}
 		has_variable = aosong_unlock_shibogang
+		NOT = { has_variable = aosong_maritime_banned }
 	}
 
 	# 【2026-12-10 定案】它是「船埠 wharf」的替代品，不是特殊建筑：

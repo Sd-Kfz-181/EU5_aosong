@@ -70,27 +70,27 @@
  aosong_empire.2.c: "分其壤地，众建而少其力"
 
  # 侨籍请开科
- aosong_empire.3.title: "侨籍请开科"
+ aosong_empire.3.title: "侨籍科举再议"
  aosong_empire.3.entry: "$aosong_empire.3.title$"
  aosong_empire.3.desc: "流寓海外者历年滋久，其子孙生长异域，亦诵《诗》《书》、习帖括，间有俊髦。今年春榜既放，彼中人士无一与者，群诣有司陈诉：同为编户，何以独外朝廷？礼部议持两端。"
- aosong_empire.3.a: "许流寓之民一体应试"
- aosong_empire.3.b: "别立侨籍，定额取中"
- aosong_empire.3.c: "远方士子，不当与中土同科"
+ aosong_empire.3.a: "定为一体应试，罢侨籍别额"
+ aosong_empire.3.b: "别立侨籍，分榜取中"
+ aosong_empire.3.c: "停侨试，撤去旧有应试特权"
 
  # 海禁之议
  aosong_empire.4.title: "海禁之议"
  aosong_empire.4.entry: "$aosong_empire.4.title$"
  aosong_empire.4.desc: "海贾之利日厚，而沿海奸民借市舶之名私通番舶者亦日众。台谏以为不如申明祖宗之令，片板不许下海；大农以为岁入之半出于市舶，禁之则国用不足，且失业之民必为盗。"
  aosong_empire.4.a: "开关通商，官置市舶以领其事"
- aosong_empire.4.b: "片板不许下海"
+ aosong_empire.4.b: "片板不许下海，停市舶营造，禁期满后再议开海"
 
  # 西贾求通市
- aosong_empire.5.title: "西贾求通市"
+ aosong_empire.5.title: "西贾通市复议"
  aosong_empire.5.entry: "$aosong_empire.5.title$"
- aosong_empire.5.desc: "有西海之贾破浪东来，其舟制精利，铳炮亦锐。其使者伏谒行在，请立番坊、通互市，愿岁输其税。其人言语不通，状貌诡异，或言宜羁縻之而收其利，或言恐其为患于久远。"
- aosong_empire.5.a: "许之，划一岛以处其贾"
- aosong_empire.5.b: "限一处互市，不得入内地"
- aosong_empire.5.c: "却其使，绝互市之请"
+ aosong_empire.5.desc: "西海贾舶又至，愿岁输其税，求立番坊。旧事未有定章，沿海诸司请朝廷明定居留、互市之法。"
+ aosong_empire.5.a: "许立番坊，择一海港安置西贾"
+ aosong_empire.5.b: "限在一处已有市舶港的口岸互市"
+ aosong_empire.5.c: "却其使，绝西贾互市之请"
 
  ############################################################
  # 三、近代危机（AOSONG_crisis）

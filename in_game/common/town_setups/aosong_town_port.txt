@@ -3,5 +3,4 @@
 #   原版中式沿海镇自带 zhixian（县衙）+ wharf，且无朝鲜训局。
 aosong_town_port = {
 	copy_from = chinese_coastal_town
-	wharf = 1
 }

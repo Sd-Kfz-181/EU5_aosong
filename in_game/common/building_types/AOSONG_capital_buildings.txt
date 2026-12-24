@@ -783,6 +783,7 @@ shibosi = { # 市舶司
 			}
 		}
 		has_variable = aosong_unlock_shibosi
+		NOT = { has_variable = aosong_maritime_banned }
 	}
 
 	remove_if = {

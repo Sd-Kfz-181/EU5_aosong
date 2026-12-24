@@ -1,0 +1,16 @@
+﻿aosong_reopen_seas_decision = {
+	decision_category = country_specific_decisions
+	potential = {
+		has_or_had_tag = GSG
+		has_variable = aosong_maritime_banned
+	}
+	allow = {
+		NOT = { has_country_modifier = aosong_maritime_ban }
+	}
+	ai_will_do = { value = 20 }
+	option = {
+		name = aosong_reopen_seas_decision.a
+		ai_chance = { value = 100 }
+		effect = { aosong_open_maritime_policy = yes }
+	}
+}

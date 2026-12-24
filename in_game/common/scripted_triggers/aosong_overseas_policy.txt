@@ -1,0 +1,31 @@
+﻿# 地点作用域。新世界沿用第四时代西馆的地理范围，南洋沿用旧通市事件。
+aosong_western_trade_port = {
+	is_port = yes
+	OR = {
+		is_in_scripted_geography = scripted_geography:aosong_indian_ocean_geography
+		is_in_scripted_geography = scripted_geography:aosong_new_world_geography
+		is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
+	}
+}
+
+aosong_western_customs_port = {
+	aosong_western_trade_port = yes
+	has_building = building_type:shibogang
+}
+
+aosong_has_western_settlement = {
+	OR = {
+		has_variable = aosong_western_quarter_granted
+		has_variable = aosong_western_single_port
+		has_variable = aosong_western_trade_refused
+	}
+}
+
+aosong_can_negotiate_western_trade = {
+	NOT = { has_variable = aosong_maritime_banned }
+	NOT = { has_variable = aosong_western_trade_refused }
+	OR = {
+		aosong_has_western_settlement = yes
+		NOT = { has_variable = aosong_fourth_westmarket_expel_final }
+	}
+}

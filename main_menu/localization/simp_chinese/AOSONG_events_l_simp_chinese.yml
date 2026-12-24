@@ -27,7 +27,7 @@
  aosong_flavor.3.entry: "$aosong_flavor.3.title$"
  aosong_flavor.3.desc: "先是，中原士人浮海而来者率皆布衣，无由自进。礼部奏：宜于行在开科取士，虽海外新邦，不可一日无士人之选。榜出，得一人焉，对策甚善。"
  aosong_flavor.3.a: "擢之，置之左右"
- aosong_flavor.3.a_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('sitianjian')]；工程照常进入建造队列并占用工期，此次不计建造费用"
+ aosong_flavor.3.a_tt: "解锁施工决议，可在[capital|e]免费兴建[ShowBuildingTypeName('sitianjian')]。工程照常排队，工期不变。"
  aosong_flavor.3.b: "罢之，仍循门荫之旧"
 
  # 行在之议
@@ -56,7 +56,7 @@
  aosong_society.2.entry: "$aosong_society.2.title$"
  aosong_society.2.desc: "渡海之际仓皇登舟，户籍散亡。今田畴日辟，而生口之数不可得而详：赋役无所据，听讼亦失其平。有司请遣使分道括户。"
  aosong_society.2.a: "遣官分道括户，一一登籍"
- aosong_society.2.a_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('jiageku')]；工程照常进入建造队列并占用工期，此次不计建造费用"
+ aosong_society.2.a_tt: "解锁施工决议，可在[capital|e]免费兴建[ShowBuildingTypeName('jiageku')]。工程照常排队，工期不变。"
  aosong_society.2.b: "草创未定，且待来年"
 
  # 勋旧占田
@@ -85,7 +85,7 @@
  aosong_economy.1.entry: "$aosong_economy.1.title$"
  aosong_economy.1.desc: "南洋诸屿去我不远，其地出丁香、豆蔻、檀香、象牙，皆为中土所贵。番舶岁至，愿与我市。或言海路多险，恐因之以生事。"
  aosong_economy.1.a: "设市舶之司，听番舶往来"
- aosong_economy.1.a_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('shibosi')]；工程照常进入建造队列并占用工期，此次不计建造费用；此司限都城可造，迁都则旧京一座自动拆除"
+ aosong_economy.1.a_tt: "解锁施工决议，可在[capital|e]免费兴建[ShowBuildingTypeName('shibosi')]。工程照常排队，工期不变。仅限国都建造，迁都后自动拆除旧都的市舶司。"
  aosong_economy.1.b: "海路未靖，禁民下番"
 
  # 军屯
@@ -141,7 +141,7 @@
  aosong_religion.2.entry: "$aosong_religion.2.title$"
  aosong_religion.2.desc: "行在未有孔庙，春秋释奠无所。礼官请于国都立庙，塑十哲之像，使海外之人知有先圣之教。"
  aosong_religion.2.a: "即国都立庙，春秋释奠"
- aosong_religion.2.a_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('guozijian')]；工程照常进入建造队列并占用工期，此次不计建造费用"
+ aosong_religion.2.a_tt: "解锁施工决议，可在[capital|e]免费兴建[ShowBuildingTypeName('guozijian')]。工程照常排队，工期不变。"
  aosong_religion.2.b: "草次之中，且从简略"
 
  # 译经
@@ -149,7 +149,7 @@
  aosong_religion.3.entry: "$aosong_religion.3.title$"
  aosong_religion.3.desc: "有番僧自天竺、狮子国来，赍贝叶之经数十夹，请置译场。或谓其书荒诞，无益于治。"
  aosong_religion.3.a: "置译场，使翻其语"
- aosong_religion.3.a_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('boguyuan')]；工程照常进入建造队列并占用工期，此次不计建造费用"
+ aosong_religion.3.a_tt: "解锁施工决议，可在[capital|e]免费兴建[ShowBuildingTypeName('boguyuan')]。工程照常排队，工期不变。"
  aosong_religion.3.b: "异端之书，却而不受"
 
  # 祠祀
@@ -169,7 +169,7 @@
  aosong_military.1.entry: "$aosong_military.1.title$"
  aosong_military.1.desc: "楼船之自中土浮海而来者，历年既久，板朽钉钉。风涛一起，辄有覆没之虞。将佐请悉更新之。"
  aosong_military.1.a: "悉力重修，务使坚利"
- aosong_military.1.a_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('shuishifu')]；工程照常进入建造队列并占用工期，此次不计建造费用"
+ aosong_military.1.a_tt: "解锁施工决议，可在[capital|e]免费兴建[ShowBuildingTypeName('shuishifu')]。工程照常排队，工期不变。"
  aosong_military.1.b: "帑藏方虚，且缓其事"
 
  # 北望中原
@@ -195,7 +195,7 @@
  aosong_military.4.entry: "$aosong_military.4.title$"
  aosong_military.4.desc: "远近番部闻中国之礼，遣使赍方物来朝，愿列为藩属。礼部请定赏赐之数：厚则伤财，薄则失远人之心。"
  aosong_military.4.a: "厚赐而遣还之"
- aosong_military.4.a_tt: "获颁施工决议：可在决议面板颁行，于[capital|e]起造[ShowBuildingTypeName('sifangguan')]；工程照常进入建造队列并占用工期，此次不计建造费用"
+ aosong_military.4.a_tt: "解锁施工决议，可在[capital|e]免费兴建[ShowBuildingTypeName('sifangguan')]。工程照常排队，工期不变。"
  aosong_military.4.b: "薄其赏赐，以示不贪"
 
  # 中原之问

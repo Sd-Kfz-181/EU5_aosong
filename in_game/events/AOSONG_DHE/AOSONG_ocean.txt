@@ -48,6 +48,7 @@ aosong_ocean.1 = { # 横绝东海
 		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
 		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1470.1.1
+		NOT = { has_variable = aosong_maritime_banned }
 		current_date < 1780.1.1
 		has_ruler = yes
 		any_owned_location = {
@@ -172,6 +173,7 @@ aosong_ocean.2 = { # 两洋之间的大舶
 		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
 		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1520.1.1
+		NOT = { has_variable = aosong_maritime_banned }
 		current_date < 1800.1.1
 		has_ruler = yes
 		any_owned_location = {
@@ -291,6 +293,7 @@ aosong_ocean.3 = { # 印度洋航路
 		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
 		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1480.1.1
+		NOT = { has_variable = aosong_maritime_banned }
 		current_date < 1800.1.1
 		has_ruler = yes
 		any_owned_location = {

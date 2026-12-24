@@ -5,6 +5,7 @@ aosong_age5.1 = { # 银潮再至
 	type = country_event
 	title = aosong_age5.1.title
 	desc = aosong_age5.1.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -30,7 +31,7 @@ aosong_age5.1 = { # 银潮再至
 		set_variable = aosong_chain5_silver_mint
 		set_variable = aosong_chain5_silver_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -38,7 +39,7 @@ aosong_age5.1 = { # 银潮再至
 		set_variable = aosong_chain5_silver_market
 		set_variable = aosong_chain5_silver_open
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -46,7 +47,7 @@ aosong_age5.1 = { # 银潮再至
 		set_variable = aosong_chain5_silver_copper
 		set_variable = aosong_chain5_silver_open
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -55,6 +56,7 @@ aosong_age5.2 = { # 银潮之害
 	type = country_event
 	title = aosong_age5.2.title
 	desc = aosong_age5.2.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -82,7 +84,7 @@ aosong_age5.2 = { # 银潮之害
 		set_variable = aosong_chain5_silver_commit_mint
 		set_variable = aosong_chain5_silver_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -91,7 +93,7 @@ aosong_age5.2 = { # 银潮之害
 		set_variable = aosong_chain5_silver_commit_market
 		set_variable = aosong_chain5_silver_committed
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -100,7 +102,7 @@ aosong_age5.2 = { # 银潮之害
 		set_variable = aosong_chain5_silver_commit_copper
 		set_variable = aosong_chain5_silver_committed
 		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -109,6 +111,7 @@ aosong_age5.3 = { # 银政终局
 	type = country_event
 	title = aosong_age5.3.title
 	desc = aosong_age5.3.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -135,7 +138,7 @@ aosong_age5.3 = { # 银政终局
 		trigger = { has_variable = aosong_chain5_silver_commit_mint }
 		set_variable = aosong_fifth_silver_mint_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -143,7 +146,7 @@ aosong_age5.3 = { # 银政终局
 		trigger = { has_variable = aosong_chain5_silver_commit_market }
 		set_variable = aosong_fifth_silver_market_final
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -151,7 +154,7 @@ aosong_age5.3 = { # 银政终局
 		trigger = { has_variable = aosong_chain5_silver_commit_copper }
 		set_variable = aosong_fifth_silver_copper_final
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -160,6 +163,7 @@ aosong_age5.4 = { # 票号风潮
 	type = country_event
 	title = aosong_age5.4.title
 	desc = aosong_age5.4.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -185,7 +189,7 @@ aosong_age5.4 = { # 票号风潮
 		set_variable = aosong_chain5_bank_rescue
 		set_variable = aosong_chain5_bank_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -193,7 +197,7 @@ aosong_age5.4 = { # 票号风潮
 		set_variable = aosong_chain5_bank_crash
 		set_variable = aosong_chain5_bank_open
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -201,7 +205,7 @@ aosong_age5.4 = { # 票号风潮
 		set_variable = aosong_chain5_bank_merge
 		set_variable = aosong_chain5_bank_open
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -210,6 +214,7 @@ aosong_age5.5 = { # 银根复紧
 	type = country_event
 	title = aosong_age5.5.title
 	desc = aosong_age5.5.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -237,7 +242,7 @@ aosong_age5.5 = { # 银根复紧
 		set_variable = aosong_chain5_bank_commit_rescue
 		set_variable = aosong_chain5_bank_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -246,7 +251,7 @@ aosong_age5.5 = { # 银根复紧
 		set_variable = aosong_chain5_bank_commit_crash
 		set_variable = aosong_chain5_bank_committed
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -255,7 +260,7 @@ aosong_age5.5 = { # 银根复紧
 		set_variable = aosong_chain5_bank_commit_merge
 		set_variable = aosong_chain5_bank_committed
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -264,6 +269,7 @@ aosong_age5.6 = { # 金融之权
 	type = country_event
 	title = aosong_age5.6.title
 	desc = aosong_age5.6.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -290,7 +296,7 @@ aosong_age5.6 = { # 金融之权
 		trigger = { has_variable = aosong_chain5_bank_commit_rescue }
 		set_variable = aosong_fifth_bank_rescue_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -298,7 +304,7 @@ aosong_age5.6 = { # 金融之权
 		trigger = { has_variable = aosong_chain5_bank_commit_crash }
 		set_variable = aosong_fifth_bank_crash_final
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -306,7 +312,7 @@ aosong_age5.6 = { # 金融之权
 		trigger = { has_variable = aosong_chain5_bank_commit_merge }
 		set_variable = aosong_fifth_bank_merge_final
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -315,6 +321,7 @@ aosong_age5.7 = { # 公司坐大
 	type = country_event
 	title = aosong_age5.7.title
 	desc = aosong_age5.7.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -340,16 +347,15 @@ aosong_age5.7 = { # 公司坐大
 		set_variable = aosong_chain5_company_coopt
 		set_variable = aosong_chain5_company_open
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = aosong_age5.7.b
 		set_variable = aosong_chain5_company_invest
 		set_variable = aosong_chain5_company_open
-		set_variable = aosong_unlock_shibogang
-		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
-		ai_chance = { value = 50 }
+		aosong_policy_build_customs_port = yes
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -357,7 +363,7 @@ aosong_age5.7 = { # 公司坐大
 		set_variable = aosong_chain5_company_restrict
 		set_variable = aosong_chain5_company_open
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -366,6 +372,7 @@ aosong_age5.8 = { # 公司与国权
 	type = country_event
 	title = aosong_age5.8.title
 	desc = aosong_age5.8.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -393,7 +400,7 @@ aosong_age5.8 = { # 公司与国权
 		set_variable = aosong_chain5_company_commit_coopt
 		set_variable = aosong_chain5_company_committed
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -401,9 +408,8 @@ aosong_age5.8 = { # 公司与国权
 		trigger = { has_variable = aosong_chain5_company_invest }
 		set_variable = aosong_chain5_company_commit_invest
 		set_variable = aosong_chain5_company_committed
-		set_variable = aosong_unlock_shibogang
-		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
-		ai_chance = { value = 50 }
+		aosong_policy_build_customs_port = yes
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -412,7 +418,7 @@ aosong_age5.8 = { # 公司与国权
 		set_variable = aosong_chain5_company_commit_restrict
 		set_variable = aosong_chain5_company_committed
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -421,6 +427,7 @@ aosong_age5.9 = { # 海上巨室
 	type = country_event
 	title = aosong_age5.9.title
 	desc = aosong_age5.9.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -447,16 +454,15 @@ aosong_age5.9 = { # 海上巨室
 		trigger = { has_variable = aosong_chain5_company_commit_coopt }
 		set_variable = aosong_fifth_company_coopt_final
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = aosong_age5.9.b
 		trigger = { has_variable = aosong_chain5_company_commit_invest }
 		set_variable = aosong_fifth_company_invest_final
-		set_variable = aosong_unlock_shibogang
-		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
-		ai_chance = { value = 50 }
+		aosong_policy_build_customs_port = yes
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -464,7 +470,7 @@ aosong_age5.9 = { # 海上巨室
 		trigger = { has_variable = aosong_chain5_company_commit_restrict }
 		set_variable = aosong_fifth_company_restrict_final
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -473,6 +479,7 @@ aosong_age5.10 = { # 太平洋泡沫
 	type = country_event
 	title = aosong_age5.10.title
 	desc = aosong_age5.10.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -498,7 +505,7 @@ aosong_age5.10 = { # 太平洋泡沫
 		set_variable = aosong_chain5_bubble_bail
 		set_variable = aosong_chain5_bubble_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -506,7 +513,7 @@ aosong_age5.10 = { # 太平洋泡沫
 		set_variable = aosong_chain5_bubble_burn
 		set_variable = aosong_chain5_bubble_open
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -514,7 +521,7 @@ aosong_age5.10 = { # 太平洋泡沫
 		set_variable = aosong_chain5_bubble_audit
 		set_variable = aosong_chain5_bubble_open
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -523,6 +530,7 @@ aosong_age5.11 = { # 商债之链
 	type = country_event
 	title = aosong_age5.11.title
 	desc = aosong_age5.11.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -550,7 +558,7 @@ aosong_age5.11 = { # 商债之链
 		set_variable = aosong_chain5_bubble_commit_bail
 		set_variable = aosong_chain5_bubble_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -559,7 +567,7 @@ aosong_age5.11 = { # 商债之链
 		set_variable = aosong_chain5_bubble_commit_burn
 		set_variable = aosong_chain5_bubble_committed
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -568,7 +576,7 @@ aosong_age5.11 = { # 商债之链
 		set_variable = aosong_chain5_bubble_commit_audit
 		set_variable = aosong_chain5_bubble_committed
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -577,6 +585,7 @@ aosong_age5.12 = { # 泡沫之后
 	type = country_event
 	title = aosong_age5.12.title
 	desc = aosong_age5.12.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -603,7 +612,7 @@ aosong_age5.12 = { # 泡沫之后
 		trigger = { has_variable = aosong_chain5_bubble_commit_bail }
 		set_variable = aosong_fifth_bubble_bail_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -611,7 +620,7 @@ aosong_age5.12 = { # 泡沫之后
 		trigger = { has_variable = aosong_chain5_bubble_commit_burn }
 		set_variable = aosong_fifth_bubble_burn_final
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -619,7 +628,7 @@ aosong_age5.12 = { # 泡沫之后
 		trigger = { has_variable = aosong_chain5_bubble_commit_audit }
 		set_variable = aosong_fifth_bubble_audit_final
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -628,6 +637,7 @@ aosong_age5.13 = { # 财政国家
 	type = country_event
 	title = aosong_age5.13.title
 	desc = aosong_age5.13.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -653,7 +663,7 @@ aosong_age5.13 = { # 财政国家
 		set_variable = aosong_chain5_fiscal_land
 		set_variable = aosong_chain5_fiscal_open
 		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -661,7 +671,7 @@ aosong_age5.13 = { # 财政国家
 		set_variable = aosong_chain5_fiscal_customs
 		set_variable = aosong_chain5_fiscal_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -669,7 +679,7 @@ aosong_age5.13 = { # 财政国家
 		set_variable = aosong_chain5_fiscal_farmtax
 		set_variable = aosong_chain5_fiscal_open
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -678,6 +688,7 @@ aosong_age5.14 = { # 加赋与减赋
 	type = country_event
 	title = aosong_age5.14.title
 	desc = aosong_age5.14.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -705,7 +716,7 @@ aosong_age5.14 = { # 加赋与减赋
 		set_variable = aosong_chain5_fiscal_commit_land
 		set_variable = aosong_chain5_fiscal_committed
 		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -714,7 +725,7 @@ aosong_age5.14 = { # 加赋与减赋
 		set_variable = aosong_chain5_fiscal_commit_customs
 		set_variable = aosong_chain5_fiscal_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -723,7 +734,7 @@ aosong_age5.14 = { # 加赋与减赋
 		set_variable = aosong_chain5_fiscal_commit_farmtax
 		set_variable = aosong_chain5_fiscal_committed
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -732,6 +743,7 @@ aosong_age5.15 = { # 国用常制
 	type = country_event
 	title = aosong_age5.15.title
 	desc = aosong_age5.15.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -758,7 +770,7 @@ aosong_age5.15 = { # 国用常制
 		trigger = { has_variable = aosong_chain5_fiscal_commit_land }
 		set_variable = aosong_fifth_fiscal_land_final
 		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -766,7 +778,7 @@ aosong_age5.15 = { # 国用常制
 		trigger = { has_variable = aosong_chain5_fiscal_commit_customs }
 		set_variable = aosong_fifth_fiscal_customs_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:jiageku } } change_building_level_in_location = { building = building_type:jiageku value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -774,7 +786,7 @@ aosong_age5.15 = { # 国用常制
 		trigger = { has_variable = aosong_chain5_fiscal_commit_farmtax }
 		set_variable = aosong_fifth_fiscal_farmtax_final
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -783,6 +795,7 @@ aosong_age5.16 = { # 藩镇离心
 	type = country_event
 	title = aosong_age5.16.title
 	desc = aosong_age5.16.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -808,7 +821,7 @@ aosong_age5.16 = { # 藩镇离心
 		set_variable = aosong_chain5_governor_cut
 		set_variable = aosong_chain5_governor_open
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -816,7 +829,7 @@ aosong_age5.16 = { # 藩镇离心
 		set_variable = aosong_chain5_governor_province
 		set_variable = aosong_chain5_governor_open
 		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -824,7 +837,7 @@ aosong_age5.16 = { # 藩镇离心
 		set_variable = aosong_chain5_governor_autonomy
 		set_variable = aosong_chain5_governor_open
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -833,6 +846,7 @@ aosong_age5.17 = { # 藩镇之忧
 	type = country_event
 	title = aosong_age5.17.title
 	desc = aosong_age5.17.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -860,7 +874,7 @@ aosong_age5.17 = { # 藩镇之忧
 		set_variable = aosong_chain5_governor_commit_cut
 		set_variable = aosong_chain5_governor_committed
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_plus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -869,7 +883,7 @@ aosong_age5.17 = { # 藩镇之忧
 		set_variable = aosong_chain5_governor_commit_province
 		set_variable = aosong_chain5_governor_committed
 		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -878,7 +892,7 @@ aosong_age5.17 = { # 藩镇之忧
 		set_variable = aosong_chain5_governor_commit_autonomy
 		set_variable = aosong_chain5_governor_committed
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -887,6 +901,7 @@ aosong_age5.18 = { # 经略终制
 	type = country_event
 	title = aosong_age5.18.title
 	desc = aosong_age5.18.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -913,7 +928,7 @@ aosong_age5.18 = { # 经略终制
 		trigger = { has_variable = aosong_chain5_governor_commit_cut }
 		set_variable = aosong_fifth_governor_cut_final
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -921,7 +936,7 @@ aosong_age5.18 = { # 经略终制
 		trigger = { has_variable = aosong_chain5_governor_commit_province }
 		set_variable = aosong_fifth_governor_province_final
 		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -929,7 +944,7 @@ aosong_age5.18 = { # 经略终制
 		trigger = { has_variable = aosong_chain5_governor_commit_autonomy }
 		set_variable = aosong_fifth_governor_autonomy_final
 		every_subject = { add_liberty_desire = { value = liberty_desire_mild_minus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -938,6 +953,7 @@ aosong_age5.19 = { # 继承与国本
 	type = country_event
 	title = aosong_age5.19.title
 	desc = aosong_age5.19.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -962,7 +978,7 @@ aosong_age5.19 = { # 继承与国本
 		set_variable = aosong_chain5_succession_heir
 		set_variable = aosong_chain5_succession_open
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -970,7 +986,7 @@ aosong_age5.19 = { # 继承与国本
 		set_variable = aosong_chain5_succession_merit
 		set_variable = aosong_chain5_succession_open
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -978,7 +994,7 @@ aosong_age5.19 = { # 继承与国本
 		set_variable = aosong_chain5_succession_regent
 		set_variable = aosong_chain5_succession_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -987,6 +1003,7 @@ aosong_age5.20 = { # 宫门之争
 	type = country_event
 	title = aosong_age5.20.title
 	desc = aosong_age5.20.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1013,7 +1030,7 @@ aosong_age5.20 = { # 宫门之争
 		set_variable = aosong_chain5_succession_commit_heir
 		set_variable = aosong_chain5_succession_committed
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1022,7 +1039,7 @@ aosong_age5.20 = { # 宫门之争
 		set_variable = aosong_chain5_succession_commit_merit
 		set_variable = aosong_chain5_succession_committed
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1031,7 +1048,7 @@ aosong_age5.20 = { # 宫门之争
 		set_variable = aosong_chain5_succession_commit_regent
 		set_variable = aosong_chain5_succession_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1040,6 +1057,7 @@ aosong_age5.21 = { # 国本既定
 	type = country_event
 	title = aosong_age5.21.title
 	desc = aosong_age5.21.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1065,7 +1083,7 @@ aosong_age5.21 = { # 国本既定
 		trigger = { has_variable = aosong_chain5_succession_commit_heir }
 		set_variable = aosong_fifth_succession_heir_final
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1073,7 +1091,7 @@ aosong_age5.21 = { # 国本既定
 		trigger = { has_variable = aosong_chain5_succession_commit_merit }
 		set_variable = aosong_fifth_succession_merit_final
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1081,7 +1099,7 @@ aosong_age5.21 = { # 国本既定
 		trigger = { has_variable = aosong_chain5_succession_commit_regent }
 		set_variable = aosong_fifth_succession_regent_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1090,6 +1108,7 @@ aosong_age5.22 = { # 常备海军
 	type = country_event
 	title = aosong_age5.22.title
 	desc = aosong_age5.22.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1114,16 +1133,15 @@ aosong_age5.22 = { # 常备海军
 		set_variable = aosong_chain5_navy_state
 		set_variable = aosong_chain5_navy_open
 		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:yanhaizhizhisi } } change_building_level_in_location = { building = building_type:yanhaizhizhisi value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = aosong_age5.22.b
 		set_variable = aosong_chain5_navy_company
 		set_variable = aosong_chain5_navy_open
-		set_variable = aosong_unlock_shibogang
-		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
-		ai_chance = { value = 50 }
+		aosong_policy_build_customs_port = yes
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1131,7 +1149,7 @@ aosong_age5.22 = { # 常备海军
 		set_variable = aosong_chain5_navy_local
 		set_variable = aosong_chain5_navy_open
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1140,6 +1158,7 @@ aosong_age5.23 = { # 海军之费
 	type = country_event
 	title = aosong_age5.23.title
 	desc = aosong_age5.23.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1166,7 +1185,7 @@ aosong_age5.23 = { # 海军之费
 		set_variable = aosong_chain5_navy_commit_state
 		set_variable = aosong_chain5_navy_committed
 		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:yanhaizhizhisi } } change_building_level_in_location = { building = building_type:yanhaizhizhisi value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1174,9 +1193,8 @@ aosong_age5.23 = { # 海军之费
 		trigger = { has_variable = aosong_chain5_navy_company }
 		set_variable = aosong_chain5_navy_commit_company
 		set_variable = aosong_chain5_navy_committed
-		set_variable = aosong_unlock_shibogang
-		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
-		ai_chance = { value = 50 }
+		aosong_policy_build_customs_port = yes
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1185,7 +1203,7 @@ aosong_age5.23 = { # 海军之费
 		set_variable = aosong_chain5_navy_commit_local
 		set_variable = aosong_chain5_navy_committed
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1194,6 +1212,7 @@ aosong_age5.24 = { # 海权所在
 	type = country_event
 	title = aosong_age5.24.title
 	desc = aosong_age5.24.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1219,16 +1238,15 @@ aosong_age5.24 = { # 海权所在
 		trigger = { has_variable = aosong_chain5_navy_commit_state }
 		set_variable = aosong_fifth_navy_state_final
 		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:yanhaizhizhisi } } change_building_level_in_location = { building = building_type:yanhaizhizhisi value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = aosong_age5.24.b
 		trigger = { has_variable = aosong_chain5_navy_commit_company }
 		set_variable = aosong_fifth_navy_company_final
-		set_variable = aosong_unlock_shibogang
-		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
-		ai_chance = { value = 50 }
+		aosong_policy_build_customs_port = yes
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1236,7 +1254,7 @@ aosong_age5.24 = { # 海权所在
 		trigger = { has_variable = aosong_chain5_navy_commit_local }
 		set_variable = aosong_fifth_navy_local_final
 		capital ?= { change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1245,6 +1263,7 @@ aosong_age5.25 = { # 万国法与使节
 	type = country_event
 	title = aosong_age5.25.title
 	desc = aosong_age5.25.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1266,27 +1285,44 @@ aosong_age5.25 = { # 万国法与使节
 
 	option = {
 		name = aosong_age5.25.a
+		trigger = {
+			aosong_can_negotiate_western_trade = yes
+			NOT = { has_variable = aosong_western_single_port }
+			OR = {
+				aosong_has_western_settlement = yes
+				NOT = { has_variable = aosong_fourth_westmarket_limited_final }
+			}
+		}
 		set_variable = aosong_chain5_law_treaty
 		set_variable = aosong_chain5_law_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = aosong_age5.25.b
+		trigger = {
+			aosong_can_negotiate_western_trade = yes
+			OR = {
+				NOT = { has_variable = aosong_western_single_port }
+				AND = {
+					exists = var:aosong_western_port
+					var:aosong_western_port = { owner = root aosong_western_customs_port = yes }
+				}
+			}
+		}
 		set_variable = aosong_chain5_law_consul
 		set_variable = aosong_chain5_law_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = aosong_age5.25.c
 		set_variable = aosong_chain5_law_tribute
 		set_variable = aosong_chain5_law_open
-		set_variable = aosong_unlock_shibogang
-		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
-		ai_chance = { value = 50 }
+		aosong_policy_build_customs_port = yes
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1295,6 +1331,7 @@ aosong_age5.26 = { # 领事与审讯
 	type = country_event
 	title = aosong_age5.26.title
 	desc = aosong_age5.26.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1321,7 +1358,7 @@ aosong_age5.26 = { # 领事与审讯
 		set_variable = aosong_chain5_law_commit_treaty
 		set_variable = aosong_chain5_law_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1330,7 +1367,7 @@ aosong_age5.26 = { # 领事与审讯
 		set_variable = aosong_chain5_law_commit_consul
 		set_variable = aosong_chain5_law_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1338,9 +1375,8 @@ aosong_age5.26 = { # 领事与审讯
 		trigger = { has_variable = aosong_chain5_law_tribute }
 		set_variable = aosong_chain5_law_commit_tribute
 		set_variable = aosong_chain5_law_committed
-		set_variable = aosong_unlock_shibogang
-		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
-		ai_chance = { value = 50 }
+		aosong_policy_build_customs_port = yes
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1349,6 +1385,7 @@ aosong_age5.27 = { # 条约体系
 	type = country_event
 	title = aosong_age5.27.title
 	desc = aosong_age5.27.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1374,7 +1411,7 @@ aosong_age5.27 = { # 条约体系
 		trigger = { has_variable = aosong_chain5_law_commit_treaty }
 		set_variable = aosong_fifth_law_treaty_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1382,16 +1419,15 @@ aosong_age5.27 = { # 条约体系
 		trigger = { has_variable = aosong_chain5_law_commit_consul }
 		set_variable = aosong_fifth_law_consul_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = aosong_age5.27.c
 		trigger = { has_variable = aosong_chain5_law_commit_tribute }
 		set_variable = aosong_fifth_law_tribute_final
-		set_variable = aosong_unlock_shibogang
-		random_owned_location = { limit = { is_port = yes NOT = { has_building = building_type:shibogang } } change_building_level_in_location = { building = building_type:shibogang value = 1 } }
-		ai_chance = { value = 50 }
+		aosong_policy_build_customs_port = yes
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1400,6 +1436,7 @@ aosong_age5.28 = { # 国学与取士
 	type = country_event
 	title = aosong_age5.28.title
 	desc = aosong_age5.28.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1424,7 +1461,7 @@ aosong_age5.28 = { # 国学与取士
 		set_variable = aosong_chain5_learning_academy
 		set_variable = aosong_chain5_learning_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1432,7 +1469,7 @@ aosong_age5.28 = { # 国学与取士
 		set_variable = aosong_chain5_learning_exam
 		set_variable = aosong_chain5_learning_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:sitianjian } } change_building_level_in_location = { building = building_type:sitianjian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1440,7 +1477,7 @@ aosong_age5.28 = { # 国学与取士
 		set_variable = aosong_chain5_learning_school
 		set_variable = aosong_chain5_learning_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:boguyuan } } change_building_level_in_location = { building = building_type:boguyuan value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1449,6 +1486,7 @@ aosong_age5.29 = { # 学风与士心
 	type = country_event
 	title = aosong_age5.29.title
 	desc = aosong_age5.29.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1475,7 +1513,7 @@ aosong_age5.29 = { # 学风与士心
 		set_variable = aosong_chain5_learning_commit_academy
 		set_variable = aosong_chain5_learning_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1484,7 +1522,7 @@ aosong_age5.29 = { # 学风与士心
 		set_variable = aosong_chain5_learning_commit_exam
 		set_variable = aosong_chain5_learning_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:sitianjian } } change_building_level_in_location = { building = building_type:sitianjian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1493,7 +1531,7 @@ aosong_age5.29 = { # 学风与士心
 		set_variable = aosong_chain5_learning_commit_school
 		set_variable = aosong_chain5_learning_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:boguyuan } } change_building_level_in_location = { building = building_type:boguyuan value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1502,6 +1540,7 @@ aosong_age5.30 = { # 学术之统
 	type = country_event
 	title = aosong_age5.30.title
 	desc = aosong_age5.30.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1527,7 +1566,7 @@ aosong_age5.30 = { # 学术之统
 		trigger = { has_variable = aosong_chain5_learning_commit_academy }
 		set_variable = aosong_fifth_learning_academy_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1535,7 +1574,7 @@ aosong_age5.30 = { # 学术之统
 		trigger = { has_variable = aosong_chain5_learning_commit_exam }
 		set_variable = aosong_fifth_learning_exam_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:sitianjian } } change_building_level_in_location = { building = building_type:sitianjian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1543,7 +1582,7 @@ aosong_age5.30 = { # 学术之统
 		trigger = { has_variable = aosong_chain5_learning_commit_school }
 		set_variable = aosong_fifth_learning_school_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:boguyuan } } change_building_level_in_location = { building = building_type:boguyuan value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1552,6 +1591,7 @@ aosong_age5.31 = { # 书院、报房与清议
 	type = country_event
 	title = aosong_age5.31.title
 	desc = aosong_age5.31.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1576,7 +1616,7 @@ aosong_age5.31 = { # 书院、报房与清议
 		set_variable = aosong_chain5_press_open
 		set_variable = aosong_chain5_press_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1584,7 +1624,7 @@ aosong_age5.31 = { # 书院、报房与清议
 		set_variable = aosong_chain5_press_official
 		set_variable = aosong_chain5_press_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1592,7 +1632,7 @@ aosong_age5.31 = { # 书院、报房与清议
 		set_variable = aosong_chain5_press_ban
 		set_variable = aosong_chain5_press_open
 		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1601,6 +1641,7 @@ aosong_age5.32 = { # 清议与党争
 	type = country_event
 	title = aosong_age5.32.title
 	desc = aosong_age5.32.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1627,7 +1668,7 @@ aosong_age5.32 = { # 清议与党争
 		set_variable = aosong_chain5_press_commit_open
 		set_variable = aosong_chain5_press_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1636,7 +1677,7 @@ aosong_age5.32 = { # 清议与党争
 		set_variable = aosong_chain5_press_commit_official
 		set_variable = aosong_chain5_press_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1645,7 +1686,7 @@ aosong_age5.32 = { # 清议与党争
 		set_variable = aosong_chain5_press_commit_ban
 		set_variable = aosong_chain5_press_committed
 		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1654,6 +1695,7 @@ aosong_age5.33 = { # 言论之禁
 	type = country_event
 	title = aosong_age5.33.title
 	desc = aosong_age5.33.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1679,7 +1721,7 @@ aosong_age5.33 = { # 言论之禁
 		trigger = { has_variable = aosong_chain5_press_commit_open }
 		set_variable = aosong_fifth_press_open_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:sifangguan } } change_building_level_in_location = { building = building_type:sifangguan value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1687,7 +1729,7 @@ aosong_age5.33 = { # 言论之禁
 		trigger = { has_variable = aosong_chain5_press_commit_official }
 		set_variable = aosong_fifth_press_official_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1695,7 +1737,7 @@ aosong_age5.33 = { # 言论之禁
 		trigger = { has_variable = aosong_chain5_press_commit_ban }
 		set_variable = aosong_fifth_press_ban_final
 		capital ?= { if = { limit = { NOT = { has_building = building_type:dalisi } } change_building_level_in_location = { building = building_type:dalisi value = 1 } } else = { change_development = development_weak_bonus } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1704,6 +1746,7 @@ aosong_age5.34 = { # 土民与侨民
 	type = country_event
 	title = aosong_age5.34.title
 	desc = aosong_age5.34.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1729,7 +1772,7 @@ aosong_age5.34 = { # 土民与侨民
 		set_variable = aosong_chain5_rights_assim
 		set_variable = aosong_chain5_rights_open
 		add_accepted_culture = culture:kejia_culture
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1737,7 +1780,7 @@ aosong_age5.34 = { # 土民与侨民
 		set_variable = aosong_chain5_rights_quota
 		set_variable = aosong_chain5_rights_open
 		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1745,7 +1788,7 @@ aosong_age5.34 = { # 土民与侨民
 		set_variable = aosong_chain5_rights_separate
 		set_variable = aosong_chain5_rights_open
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1754,6 +1797,7 @@ aosong_age5.35 = { # 土生士绅
 	type = country_event
 	title = aosong_age5.35.title
 	desc = aosong_age5.35.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1781,7 +1825,7 @@ aosong_age5.35 = { # 土生士绅
 		set_variable = aosong_chain5_rights_commit_assim
 		set_variable = aosong_chain5_rights_committed
 		add_accepted_culture = culture:minnan_culture
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1790,7 +1834,7 @@ aosong_age5.35 = { # 土生士绅
 		set_variable = aosong_chain5_rights_commit_quota
 		set_variable = aosong_chain5_rights_committed
 		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1799,7 +1843,7 @@ aosong_age5.35 = { # 土生士绅
 		set_variable = aosong_chain5_rights_commit_separate
 		set_variable = aosong_chain5_rights_committed
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
@@ -1808,6 +1852,7 @@ aosong_age5.36 = { # 谁为宋人
 	type = country_event
 	title = aosong_age5.36.title
 	desc = aosong_age5.36.desc
+	outcome = neutral
 
 	fire_only_once = yes
 	dynamic_historical_event = {
@@ -1834,7 +1879,7 @@ aosong_age5.36 = { # 谁为宋人
 		trigger = { has_variable = aosong_chain5_rights_commit_assim }
 		set_variable = aosong_fifth_rights_assim_final
 		add_accepted_culture = culture:kejia_culture
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1842,7 +1887,7 @@ aosong_age5.36 = { # 谁为宋人
 		trigger = { has_variable = aosong_chain5_rights_commit_quota }
 		set_variable = aosong_fifth_rights_quota_final
 		random_owned_location = { limit = { NOT = { is_capital = yes } } change_development = development_weak_bonus }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 	option = {
@@ -1850,7 +1895,7 @@ aosong_age5.36 = { # 谁为宋人
 		trigger = { has_variable = aosong_chain5_rights_commit_separate }
 		set_variable = aosong_fifth_rights_separate_final
 		random_owned_location = { limit = { NOT = { has_building = building_type:merchants_quarters } } change_building_level_in_location = { building = building_type:merchants_quarters value = 1 } }
-		ai_chance = { value = 50 }
+		ai_chance = { base = 50 }
 	}
 
 }
