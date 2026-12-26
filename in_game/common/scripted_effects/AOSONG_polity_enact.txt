@@ -1,0 +1,220 @@
+﻿# 改制后逐项复查，失败允许补缺或留议。只有成功才发一次性奖励。
+# 结局编号与会议九格一致，留议为 0。能力和教育只由遗产刷新入口更新。
+
+asp_enact_constitution = {
+	if = {
+		limit = { NOT = { has_reform = government_reform:constitutional_state } }
+		hidden_effect = { unlock_government_reform_effect = { type = constitutional_state } }
+		add_reform = government_reform:constitutional_state
+	}
+	if = {
+		limit = {
+			NOT = { parliament_type = parliament_type:constitutional_parliament }
+			NOT = { has_country_modifier = supreme_authority_modifier }
+		}
+		set_parliament_type = parliament_type:constitutional_parliament
+	}
+}
+
+asp_enact = {
+	if = {
+		limit = {
+			has_variable = asp_active
+			has_variable = asp_choice
+			NOT = { has_variable = asp_done }
+			OR = {
+				var:asp_choice = 1
+				var:asp_choice = 2
+				var:asp_choice = 3
+				var:asp_choice = 4
+				var:asp_choice = 5
+				var:asp_choice = 6
+				var:asp_choice = 7
+				var:asp_choice = 8
+				var:asp_choice = 9
+			}
+		}
+
+		set_variable = { name = asp_fail_code value = 0 }
+
+		if = {
+			limit = {
+				OR = {
+					var:asp_choice = 1
+					var:asp_choice = 2
+					var:asp_choice = 4
+					var:asp_choice = 7
+				}
+			}
+			if = {
+				limit = { NOT = { government_type = government_type:republic } }
+				change_government_type = government_type:republic
+			}
+			if = {
+				limit = { NOT = { succession_law = heir_selection:republic_4_year_terms } }
+				change_heir_selection = heir_selection:republic_4_year_terms
+			}
+			if = {
+				limit = { var:asp_choice = 1 }
+				if = { limit = { NOT = { has_policy = republicanism_policy } } add_policy = policy:republicanism_policy }
+				if = { limit = { NOT = { has_policy = citizenry } } add_policy = policy:citizenry }
+			}
+			if = {
+				limit = { OR = { var:asp_choice = 4 var:asp_choice = 7 } }
+				if = { limit = { NOT = { has_policy = landholders } } add_policy = policy:landholders }
+			}
+			if = {
+				limit = { OR = { var:asp_choice = 1 var:asp_choice = 2 } }
+				asp_enact_constitution = yes
+			}
+		}
+
+		if = {
+			limit = {
+				OR = {
+					var:asp_choice = 3
+					var:asp_choice = 5
+					var:asp_choice = 6
+					var:asp_choice = 8
+					var:asp_choice = 9
+				}
+			}
+			if = {
+				limit = {
+					government_type = government_type:monarchy
+					var:asp_choice = 3
+				}
+				asp_enact_constitution = yes
+			}
+		}
+
+		if = {
+			limit = {
+				var:asp_choice = 1
+				OR = {
+					NOT = { has_policy = republicanism_policy }
+					NOT = { has_policy = citizenry }
+				}
+			}
+			set_variable = { name = asp_fail_code value = 6 }
+		}
+		if = {
+			limit = {
+				OR = { var:asp_choice = 4 var:asp_choice = 7 }
+				NOT = { has_policy = landholders }
+			}
+			set_variable = { name = asp_fail_code value = 6 }
+		}
+		if = {
+			limit = {
+				OR = { var:asp_choice = 1 var:asp_choice = 2 var:asp_choice = 3 }
+				NOT = { parliament_type = parliament_type:constitutional_parliament }
+			}
+			set_variable = { name = asp_fail_code value = 5 }
+		}
+		if = {
+			limit = {
+				OR = { var:asp_choice = 1 var:asp_choice = 2 var:asp_choice = 3 }
+				NOT = { has_reform = government_reform:constitutional_state }
+			}
+			set_variable = { name = asp_fail_code value = 4 }
+		}
+		if = {
+			limit = {
+				OR = { var:asp_choice = 1 var:asp_choice = 2 var:asp_choice = 4 var:asp_choice = 7 }
+				NOT = { succession_law = heir_selection:republic_4_year_terms }
+			}
+			set_variable = { name = asp_fail_code value = 3 }
+		}
+		if = {
+			limit = {
+				OR = { var:asp_choice = 1 var:asp_choice = 2 var:asp_choice = 4 var:asp_choice = 7 }
+				NOT = { government_type = government_type:republic }
+			}
+			set_variable = { name = asp_fail_code value = 2 }
+		}
+		if = {
+			limit = {
+				OR = { var:asp_choice = 3 var:asp_choice = 5 var:asp_choice = 6 var:asp_choice = 8 var:asp_choice = 9 }
+				NOT = { government_type = government_type:monarchy }
+			}
+			set_variable = { name = asp_fail_code value = 1 }
+		}
+
+		if = {
+			limit = { var:asp_fail_code = 0 }
+			set_variable = { name = asp_legacy value = var:asp_choice }
+
+			if = {
+				limit = { var:asp_legacy = 1 }
+				capital ?= { if = { limit = { NOT = { has_building = building_type:liubuyamen } } change_building_level_in_location = { building = building_type:liubuyamen value = 1 } } else = { change_development = development_weak_bonus } }
+			}
+			if = {
+				limit = { var:asp_legacy = 2 }
+				capital ?= { if = { limit = { NOT = { has_building = building_type:guozijian } } change_building_level_in_location = { building = building_type:guozijian value = 1 } } else = { change_development = development_weak_bonus } }
+			}
+			if = {
+				limit = { var:asp_legacy = 3 }
+				capital ?= { if = { limit = { NOT = { has_building = building_type:zhengshitang } } change_building_level_in_location = { building = building_type:zhengshitang value = 1 } } else = { change_development = development_weak_bonus } }
+			}
+
+			asp_finish_polity = yes
+		}
+		else = {
+			if = { limit = { var:asp_fail_code = 1 } trigger_event_non_silently = { id = asp_enact.1 } }
+			else_if = { limit = { OR = { var:asp_fail_code = 2 var:asp_fail_code = 3 } } trigger_event_non_silently = { id = asp_enact.2 } }
+			else_if = { limit = { OR = { var:asp_fail_code = 4 var:asp_fail_code = 5 } } trigger_event_non_silently = { id = asp_enact.3 } }
+			else_if = { limit = { var:asp_fail_code = 6 } trigger_event_non_silently = { id = asp_enact.4 } }
+		}
+	}
+}
+
+# 留议清空制度遗产。已发生的政体和政策变动不回滚。
+asp_archive = {
+	if = {
+		limit = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_done }
+		}
+		set_variable = { name = asp_legacy value = 0 }
+		asp_finish_polity = yes
+	}
+}
+
+# 3、5、8 保留有限辅政与基础东宫。6、9 保留亲裁与高级东宫。其余清零。
+asp_apply_legacy = {
+	set_variable = { name = asp_tier value = 0 }
+	set_variable = { name = asp_edu_tier value = 0 }
+	if = {
+		limit = {
+			OR = {
+				var:asp_legacy = 3
+				var:asp_legacy = 5
+				var:asp_legacy = 8
+			}
+		}
+		set_variable = { name = asp_tier value = -1 }
+		set_variable = { name = asp_edu_tier value = 1 }
+	}
+	if = {
+		limit = { var:asp_legacy = 6 }
+		set_variable = { name = asp_tier value = 3 }
+		set_variable = { name = asp_edu_tier value = 3 }
+	}
+	if = {
+		limit = { var:asp_legacy = 9 }
+		set_variable = { name = asp_tier value = 4 }
+		set_variable = { name = asp_edu_tier value = 4 }
+	}
+
+	asp_refresh_ability = yes
+	asp_refresh_school = yes
+}
+
+asp_finish_polity = {
+	asp_apply_legacy = yes
+	set_variable = { name = asp_done value = yes }
+	remove_variable = asp_active
+	remove_variable = asp_frozen
+	asp_clear_policies = yes
+}

@@ -1,0 +1,23 @@
+﻿# 东宫沿用精英教育的基础成长和价格。额外成长由月结按储君资格与档位更新。
+
+asp_palace_education = {
+	# 只给澳宋的继承人开
+	potential = {
+		owner ?= { has_or_had_tag = GSG }
+	}
+	# 只给当朝未成年的继承人开，且国家已开启东宫（asp_edu_tier 0 为停用）
+	allow = {
+		is_heir = yes
+		is_adult = no
+		owner ?= { var:asp_edu_tier >= 1 }
+	}
+	price_to_select = select_expensive_child_education
+	price_to_deselect = deselect_expensive_child_education
+
+	modifier = {
+		character_child_education_modifier = 1
+	}
+	country_modifier = {
+		court_spending_efficiency = -0.05
+	}
+}

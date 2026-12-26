@@ -39,8 +39,8 @@ zhongshumenxia_bureaucracy = {
 			}
 		}
 		
-		global_crown_estate_power = 0.1	# 【2026-11-28 定值】0.10 → 0.1
-		country_cabinet_efficiency = 0.1	# 【2026-11-28 定值】0.1 → 0.1
+		global_crown_estate_power = 0.05	# 【2026-11-28 定值】0.10 → 0.1
+		country_cabinet_efficiency = 0.05	# 【2026-11-28 定值】0.1 → 0.1
 		# 天朝威仪：官署得人、政令通畅，则朝廷威仪日隆。
 		# （写在 positive_modifier 内，故随维护度 scope:maintenance 缩放：
 		#   经费不足则这份威仪也随之缩水）
@@ -97,7 +97,7 @@ shumiyuan_bureaucracy = {
 			}
 		}
 		global_integration_speed_modifier =0.1
-		antagonism_received_modifier =-0.1
+		antagonism_received_modifier =-0.05
 
 		# 天朝威仪：官署得人、政令通畅，则朝廷威仪日隆。
 		# （写在 positive_modifier 内，故随维护度 scope:maintenance 缩放：
@@ -212,8 +212,8 @@ duzhihuishisi_bureaucracy = {
 				multiply = 1.5
 			}
 		}
-		global_estate_power = -0.5
-		stability_cost_efficiency =0.2
+		global_estate_power = -0.2
+		stability_cost_efficiency =0.1
 
 		# 天朝威仪：官署得人、政令通畅，则朝廷威仪日隆。
 		# （写在 positive_modifier 内，故随维护度 scope:maintenance 缩放：

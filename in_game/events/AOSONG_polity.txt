@@ -1,0 +1,414 @@
+﻿# 首诏只选一项。议政总览转入四权分支，每个分支只允许相邻一格并复查本权冷却。
+
+namespace = asp
+
+# .1 中兴第一诏：四权默认居中，可各向君或相移一格
+asp.1 = {
+	type = country_event
+	title = asp.1.title
+	desc = asp.1.desc
+	outcome = neutral
+
+	# 诏下之时四权必然居中（asp_start 刚置 0），故八案都以 var = 0 为凭；
+	# 万一变量已被别处改动，不相邻的案子自然不出现，不会跳格。
+	# 人事
+	option = {
+		name = asp.1.hr_up
+		trigger = { var:asp_hr = 0 }
+		asp_set_hr_3 = yes
+	}
+
+	option = {
+		name = asp.1.hr_down
+		trigger = { var:asp_hr = 0 }
+		asp_set_hr_1 = yes
+	}
+
+	# 财政
+	option = {
+		name = asp.1.tax_up
+		trigger = { var:asp_tax = 0 }
+		asp_set_tax_3 = yes
+	}
+
+	option = {
+		name = asp.1.tax_down
+		trigger = { var:asp_tax = 0 }
+		asp_set_tax_1 = yes
+	}
+
+	# 军事
+	option = {
+		name = asp.1.army_up
+		trigger = { var:asp_army = 0 }
+		asp_set_army_3 = yes
+	}
+
+	option = {
+		name = asp.1.army_down
+		trigger = { var:asp_army = 0 }
+		asp_set_army_1 = yes
+	}
+
+	# 诏令
+	option = {
+		name = asp.1.edict_up
+		trigger = { var:asp_edict = 0 }
+		asp_set_edict_3 = yes
+	}
+
+	option = {
+		name = asp.1.edict_down
+		trigger = { var:asp_edict = 0 }
+		asp_set_edict_1 = yes
+	}
+
+	# 照旧：四项皆不动，天平照原样逐月移动
+	option = {
+		name = asp.1.keep
+		custom_tooltip = asp.1.keep_tt
+	}
+}
+
+# .2 议政总览：读数 + 转四轴
+asp.2 = {
+	type = country_event
+	title = asp.2.title
+	desc = asp.2.desc
+	outcome = neutral
+
+	option = {
+		name = asp.2.cancel
+	}
+
+	# 人事：锁着的轴不开空谈
+	option = {
+		name = asp.2.hr
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_hr }
+		}
+		trigger_event_non_silently = asp.3
+	}
+
+	# 财政：锁着的轴不开空谈
+	option = {
+		name = asp.2.tax
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_tax }
+		}
+		trigger_event_non_silently = asp.4
+	}
+
+	# 军事：锁着的轴不开空谈
+	option = {
+		name = asp.2.army
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_army }
+		}
+		trigger_event_non_silently = asp.5
+	}
+
+	# 诏令：锁着的轴不开空谈
+	option = {
+		name = asp.2.edict
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_edict }
+		}
+		trigger_event_non_silently = asp.6
+	}
+}
+# asp.3 之轴：人事（只相邻一格可见）
+asp.3 = {
+	type = country_event
+	title = asp.3.title
+	desc = asp.3.desc
+	outcome = neutral
+
+	# 目标 −2：宰执专除（相邻现职 =-1）
+	option = {
+		name = asp.3.m2
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_hr }
+			OR = { var:asp_hr = -1 }
+		}
+		asp_set_hr_0 = yes
+	}
+
+	# 目标 −1：中书拟任（相邻现职 =-2 或 =0）
+	option = {
+		name = asp.3.m1
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_hr }
+			OR = { var:asp_hr = -2 var:asp_hr = 0 }
+		}
+		asp_set_hr_1 = yes
+	}
+
+	# 目标 0：君相共议（相邻现职 =-1 或 =1）
+	option = {
+		name = asp.3.z
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_hr }
+			OR = { var:asp_hr = -1 var:asp_hr = 1 }
+		}
+		asp_set_hr_2 = yes
+	}
+
+	# 目标 +1：御前选任（相邻现职 =0 或 =2）
+	option = {
+		name = asp.3.p1
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_hr }
+			OR = { var:asp_hr = 0 var:asp_hr = 2 }
+		}
+		asp_set_hr_3 = yes
+	}
+
+	# 目标 +2：圣裁独断（相邻现职 =1）
+	option = {
+		name = asp.3.p2
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_hr }
+			OR = { var:asp_hr = 1 }
+		}
+		asp_set_hr_4 = yes
+	}
+
+	option = {
+		name = asp.3.cancel
+	}
+}
+
+# asp.4 之轴：财政（只相邻一格可见）
+asp.4 = {
+	type = country_event
+	title = asp.4.title
+	desc = asp.4.desc
+	outcome = neutral
+
+	# 目标 −2：三司专计（相邻现职 =-1）
+	option = {
+		name = asp.4.m2
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_tax }
+			OR = { var:asp_tax = -1 }
+		}
+		asp_set_tax_0 = yes
+	}
+
+	# 目标 −1：中书会计（相邻现职 =-2 或 =0）
+	option = {
+		name = asp.4.m1
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_tax }
+			OR = { var:asp_tax = -2 var:asp_tax = 0 }
+		}
+		asp_set_tax_1 = yes
+	}
+
+	# 目标 0：内外分财（相邻现职 =-1 或 =1）
+	option = {
+		name = asp.4.z
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_tax }
+			OR = { var:asp_tax = -1 var:asp_tax = 1 }
+		}
+		asp_set_tax_2 = yes
+	}
+
+	# 目标 +1：御前勾检（相邻现职 =0 或 =2）
+	option = {
+		name = asp.4.p1
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_tax }
+			OR = { var:asp_tax = 0 var:asp_tax = 2 }
+		}
+		asp_set_tax_3 = yes
+	}
+
+	# 目标 +2：内帑总制（相邻现职 =1）
+	option = {
+		name = asp.4.p2
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_tax }
+			OR = { var:asp_tax = 1 }
+		}
+		asp_set_tax_4 = yes
+	}
+
+	option = {
+		name = asp.4.cancel
+	}
+}
+
+# asp.5 之轴：军事（只相邻一格可见）
+asp.5 = {
+	type = country_event
+	title = asp.5.title
+	desc = asp.5.desc
+	outcome = neutral
+
+	# 目标 −2：枢密专兵（相邻现职 =-1）
+	option = {
+		name = asp.5.m2
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_army }
+			OR = { var:asp_army = -1 }
+		}
+		asp_set_army_0 = yes
+	}
+
+	# 目标 −1：二府议兵（相邻现职 =-2 或 =0）
+	option = {
+		name = asp.5.m1
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_army }
+			OR = { var:asp_army = -2 var:asp_army = 0 }
+		}
+		asp_set_army_1 = yes
+	}
+
+	# 目标 0：文武分职（相邻现职 =-1 或 =1）
+	option = {
+		name = asp.5.z
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_army }
+			OR = { var:asp_army = -1 var:asp_army = 1 }
+		}
+		asp_set_army_2 = yes
+	}
+
+	# 目标 +1：御前节制（相邻现职 =0 或 =2）
+	option = {
+		name = asp.5.p1
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_army }
+			OR = { var:asp_army = 0 var:asp_army = 2 }
+		}
+		asp_set_army_3 = yes
+	}
+
+	# 目标 +2：天子统军（相邻现职 =1）
+	option = {
+		name = asp.5.p2
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_army }
+			OR = { var:asp_army = 1 }
+		}
+		asp_set_army_4 = yes
+	}
+
+	option = {
+		name = asp.5.cancel
+	}
+}
+
+# asp.6 之轴：诏令（只相邻一格可见）
+asp.6 = {
+	type = country_event
+	title = asp.6.title
+	desc = asp.6.desc
+	outcome = neutral
+
+	# 目标 −2：宰执署诏（相邻现职 =-1）
+	option = {
+		name = asp.6.m2
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_edict }
+			OR = { var:asp_edict = -1 }
+		}
+		asp_set_edict_0 = yes
+	}
+
+	# 目标 −1：台谏封驳（相邻现职 =-2 或 =0）
+	option = {
+		name = asp.6.m1
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_edict }
+			OR = { var:asp_edict = -2 var:asp_edict = 0 }
+		}
+		asp_set_edict_1 = yes
+	}
+
+	# 目标 0：中书覆奏（相邻现职 =-1 或 =1）
+	option = {
+		name = asp.6.z
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_edict }
+			OR = { var:asp_edict = -1 var:asp_edict = 1 }
+		}
+		asp_set_edict_2 = yes
+	}
+
+	# 目标 +1：御前直降（相邻现职 =0 或 =2）
+	option = {
+		name = asp.6.p1
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_edict }
+			OR = { var:asp_edict = 0 var:asp_edict = 2 }
+		}
+		asp_set_edict_3 = yes
+	}
+
+	# 目标 +2：中旨径行（相邻现职 =1）
+	option = {
+		name = asp.6.p2
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_lock_edict }
+			OR = { var:asp_edict = 1 }
+		}
+		asp_set_edict_4 = yes
+	}
+
+	option = {
+		name = asp.6.cancel
+	}
+}

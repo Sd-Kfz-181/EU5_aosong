@@ -1,1776 +1,432 @@
 <!doctype html>
-<html lang="zh-CN" data-visualize-standalone>
+<html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>君相之衡 · 制度试算</title>
-<style>:root {
-  color-scheme: light dark;
-  background-color: var(
-    --background,
-    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
-  ) !important;
-
-  /* Agent-facing contract; keep in sync with SKILL.md. */
-  --background: var(
-    --color-background-primary,
-    light-dark(rgb(255 255 255), rgb(24 24 24))
-  );
-  --foreground: var(
-    --color-text-primary,
-    light-dark(rgb(26 28 31), rgb(255 255 255))
-  );
-  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
-  --card-foreground: var(
-    --color-text-primary,
-    light-dark(rgb(26 28 31), rgb(255 255 255))
-  );
-  --popover: var(
-    --color-background-secondary,
-    light-dark(rgb(255 255 255), rgb(45 45 45))
-  );
-  --popover-foreground: var(
-    --color-text-primary,
-    light-dark(rgb(26 28 31), rgb(255 255 255))
-  );
-  --primary: var(
-    --color-text-info,
-    light-dark(rgb(51 156 255), rgb(131 195 255))
-  );
-  --primary-foreground: var(
-    --color-text-inverse,
-    light-dark(rgb(255 255 255), rgb(13 13 13))
-  );
-  --secondary: var(
-    --color-background-secondary,
-    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
-  );
-  --secondary-foreground: var(
-    --color-text-primary,
-    light-dark(rgb(26 28 31), rgb(255 255 255))
-  );
-  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
-  --muted-foreground: var(
-    --color-text-secondary,
-    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
-  );
-  --accent: var(
-    --color-background-info,
-    light-dark(rgb(229 242 255), rgb(13 39 63))
-  );
-  --accent-foreground: var(
-    --color-text-info,
-    light-dark(rgb(51 156 255), rgb(131 195 255))
-  );
-  --destructive: var(
-    --color-text-warning,
-    light-dark(rgb(226 85 7), rgb(255 133 73))
-  );
-  --border: var(
-    --color-border-secondary,
-    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
-  );
-  --input: var(
-    --color-border-primary,
-    light-dark(
-      rgb(26 28 31 / 11.8%),
-      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
-    )
-  );
-  --ring: var(
-    --color-ring-primary,
-    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
-  );
-  --font-size-base: var(--font-text-md-size, 16px);
-  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
-  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
-  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
-  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
-  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
-  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
-  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
-  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
-  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
-  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
-  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
-  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
-
-  /* Internal implementation variables; not part of the agent contract. */
-  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
-  --viz-page-series-1: var(--viz-series-1);
-  --viz-page-series-2: var(--viz-series-2);
-  --viz-page-series-3: var(--viz-series-3);
-  --viz-page-series-4: var(--viz-series-4);
-  --viz-page-series-5: var(--viz-series-5);
-  --viz-page-series-6: var(--viz-series-6);
-  --font-sans:
-    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
-    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
-    "Segoe UI Symbol";
-  --font-mono:
-    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
-    monospace;
-  --font-size-normal: max(11px, var(--font-size-base));
-  --font-size-tooltip: calc(var(--font-size-base) - 1px);
-  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
-  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
-  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
-  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
-  --font-weight-normal: 400;
-  --font-weight-medium: 500;
-  --icon-size: 16px;
-  --line-height-normal: calc(var(--font-size-normal) * 1.5);
-  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
-  --line-height-small: calc(var(--font-size-small) + 4px);
-  --corner-shape: round;
-  --radius: var(--border-radius-lg, 8px);
-  --radius-sm: calc(var(--radius) * 0.5);
-  --radius-md: calc(var(--radius) * 0.75);
-  --radius-lg: var(--radius);
-  --radius-2xl: calc(var(--radius) * 2);
-  --radius-full: 9999px;
-  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
-  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
-
-  /* Legacy aliases; not part of the current agent contract. */
-  --viz-bg: transparent;
-  --viz-panel: var(--card);
-  --viz-border: var(--border);
-  --viz-text: var(--foreground);
-  --viz-muted: var(--muted-foreground);
-  --viz-accent: var(--primary);
-  --viz-accent-text: var(--primary-foreground);
-  --viz-accent-bg: var(--accent);
-  --viz-font-size: var(--font-size-base);
-  --viz-warning: var(--destructive);
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-/* Keep the floating Page header's clearance inside the scrolling document. */
-html[data-visualize-page-header] {
-  padding-block-start: var(--page-header-clearance);
-  scroll-padding-block-start: var(--page-header-clearance);
-}
-
-html[data-visualize-page-inline-inset] > body {
-  padding-inline: var(--page-content-inline-inset);
-}
-
-html > body {
-  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
-  --color-background-primary: var(
-    --background,
-    light-dark(rgb(255 255 255), rgb(24 24 24))
-  );
-  --color-text-primary: var(
-    --foreground,
-    light-dark(rgb(26 28 31), rgb(255 255 255))
-  );
-  --color-border-secondary: var(
-    --border,
-    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
-  );
-
-  margin: 0;
-  padding: var(--visualize-paint-gutter, 0px);
-  color: var(--foreground);
-  background: transparent !important;
-  font-family: var(--font-sans) !important;
-  -webkit-font-smoothing: antialiased;
-  font-size: var(--font-size-base);
-  line-height: calc(var(--font-size-base) * 1.625);
-  font-weight: var(--font-weight-normal);
-}
-
-.cursor-interaction {
-  cursor: var(--cursor-interaction, pointer);
-}
-
-a {
-  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
-  cursor: var(--cursor-interaction, pointer);
-  text-decoration: none;
-  text-underline-offset: 2px;
-  font-weight: inherit;
-}
-
-a:is(:hover, :focus-visible) {
-  text-decoration-line: underline;
-  text-decoration-style: dashed;
-  text-decoration-thickness: 0.5px;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p {
-  margin-block: 0;
-}
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-li,
-.table {
-  font-family: var(--font-sans);
-}
-
-h1 {
-  font-size: calc(var(--font-size-base) * 1.5);
-  line-height: 1.3333333333;
-}
-
-h2 {
-  font-size: calc(var(--font-size-base) * 1.25);
-  line-height: 1.4;
-}
-h3 {
-  font-size: calc(var(--font-size-base) * 1.125);
-  line-height: 1.5555555556;
-}
-h4 {
-  font-size: var(--font-size-base);
-  line-height: 1.5;
-}
-h5,
-h6 {
-  font-size: var(--font-size-base);
-  line-height: calc(var(--font-size-base) * 1.625);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-b,
-strong,
-th {
-  font-weight: 600;
-}
-
-code:not(pre code) {
-  display: inline;
-  padding: 1px 6px;
-  border-radius: var(--radius-sm);
-  corner-shape: var(--corner-shape);
-  background: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.92em;
-  overflow-wrap: anywhere;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  word-break: break-word;
-}
-pre,
-pre code {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 20px;
-}
-
-.table-responsive {
-  width: 100%;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.table {
-  width: 100%;
-  color: var(--foreground);
-  font: inherit;
-  text-align: start;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: calc(var(--font-size-base) * 0.875);
-  line-height: calc(var(--font-size-base) * 1.625);
-  font-family: var(--font-sans);
-}
-
-.table :is(th, td) {
-  padding-block: 10px;
-  padding-inline: 0 24px;
-  overflow-wrap: anywhere;
-  border-bottom: 1px solid var(--border);
-  text-align: start;
-  vertical-align: top;
-  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
-}
-.table :is(th, td):not(:last-child) {
-  padding-inline-end: calc(var(--font-size-base) * 1.5);
-}
-
-.table-responsive > .table :is(th, td) {
-  overflow-wrap: break-word;
-}
-
-.table :is(th, td):last-child {
-  padding-inline-end: 0;
-}
-
-.table :is(caption, thead th) {
-  font-weight: 600;
-}
-
-.table thead :is(th, td) {
-  border-bottom-color: var(--border-strong, var(--input));
-  padding-block: calc(var(--font-size-base) / 2);
-  line-height: var(--font-size-base);
-}
-
-.table tbody tr:last-child :is(th, td) {
-  border-bottom: 0;
-}
-.table tbody :is(th, td) {
-  padding-block: calc(var(--font-size-base) * 0.625);
-}
-
-.table.table-sm :is(th, td) {
-  padding-block: 8px;
-}
-
-.table.table-sm :is(th, td):not(:last-child) {
-  padding-inline-end: 16px;
-}
-
-.table :is(.text-end, [align="right"]) {
-  text-align: end;
-  font-variant-numeric: tabular-nums;
-}
-
-.table :is(.text-center, [align="center"]) {
-  text-align: center;
-}
-
-.table .text-nowrap {
-  white-space: nowrap;
-}
-
-#widget {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  padding: 0;
-  background: transparent !important;
-}
-
-.card {
-  min-width: 0;
-  padding: 12px;
-  overflow: hidden;
-  overflow-wrap: break-word;
-  border-radius: var(--radius-2xl);
-  corner-shape: var(--corner-shape);
-  color: var(--card-foreground);
-  background: var(--card);
-}
-
-.widget {
-  min-width: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--radius-lg);
-  corner-shape: var(--corner-shape);
-  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
-  color: var(--foreground);
-  background: var(--background);
-}
-
-#widget > :not(.card, .widget, .progress) {
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-[data-codex-dashboard-review-surface]:popover-open {
-  all: initial;
-  position: fixed;
-  inset: 0;
-  cursor: var(--codex-dashboard-review-cursor, crosshair);
-}
-
-/* Also hide previews opened by focus, or still closing as review starts. */
-[data-codex-dashboard-commenting]
-  :is([role="tooltip"], [data-visualize-tooltip-root]) {
-  display: none !important;
-}
-
-@supports not (top: anchor(top)) {
-  [data-codex-dashboard-annotation-hover] {
-    outline: 2px dashed var(--blue) !important;
-    outline-offset: -2px;
-  }
-}
-
-[data-codex-dashboard-review-overlay]:popover-open,
-[data-codex-dashboard-note-marker] {
-  all: initial;
-}
-
-[data-dashboard-inspection="available"]:not(:focus-visible) {
-  outline: none;
-}
-
-[data-dashboard-inspection="current"],
-[data-codex-dashboard-review-overlay]:popover-open {
-  outline: 2px solid var(--blue);
-  outline-offset: min(
-    3px,
-    calc(var(--dashboard-gap, 16px) / 4),
-    calc(var(--visualize-paint-gutter, 5px) - 2px)
-  );
-}
-
-[data-codex-dashboard-review-overlay]:popover-open {
-  position: fixed;
-  position-anchor: auto;
-  left: anchor(left);
-  top: anchor(top);
-  width: anchor-size(width);
-  height: anchor-size(height);
-  position-visibility: anchors-visible;
-  pointer-events: none;
-  /* Annotation targets range from individual table cells to whole blocks. */
-  border-radius: min(var(--radius-2xl), 20%);
-  outline-style: dashed;
-}
-
-[data-codex-dashboard-note-marker] {
-  position: absolute;
-  cursor: var(--codex-dashboard-review-cursor, crosshair);
-  left: 100%;
-  top: 0;
-  transform: translate(-50%, -50%);
-  width: 26px;
-  height: 26px;
-  border-radius: 50% 50% 50% 3px;
-  background: var(--color-background-info-solid, var(--blue));
-  box-shadow:
-    0 0 0 1px white,
-    0 4px 8px -2px rgb(0 0 0 / 16%);
-}
-
-[data-codex-dashboard-note-marker]:enabled {
-  pointer-events: auto;
-}
-
-[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
-  scale: 1.08;
-  transform-origin: bottom left;
-}
-
-[data-dashboard-direct-editing]
-  > :is(experimental-dash-block, dash-block)::part(header) {
-  touch-action: auto;
-  user-select: auto;
-}
-
-/* Outside the dot, contrast against the canvas and mask passing gridlines. */
-.viz-point-label {
-  fill: currentColor;
-  stroke: var(--color-background-primary, var(--background));
-  stroke-width: 3px;
-  stroke-linejoin: round;
-  paint-order: stroke;
-}
-
-/* Plot can use the dot's outline color as the hover fill, hiding the dot. */
-.viz-scatter-trend > g > [data-plot-highlight="guide"] + circle[data-plot-highlight="point"]:last-child,
-.viz-scatter-trend:not(:focus-visible) > g > circle[data-plot-highlight="point"]:only-child {
-  display: none;
-}
-
-.viz-scatter-trend:focus-visible > g > circle[data-plot-highlight="point"]:only-child {
-  fill: none;
-  stroke: currentColor;
-}
-
-.tooltip {
-  position: fixed;
-  z-index: 50;
-  top: 0;
-  left: 0;
-  width: max-content;
-  max-width: min(
-    20rem,
-    var(--tooltip-available-width, calc(100vw - 10px)),
-    calc(100vw - 10px)
-  );
-  max-height: min(
-    var(--tooltip-available-height, calc(100vh - 10px)),
-    calc(100vh - 10px)
-  );
-  overflow-wrap: break-word;
-  white-space: normal;
-  pointer-events: none;
-  user-select: none;
-  --tooltip-ink: var(--foreground);
-}
-
-/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
-.tooltip.viz-readout {
-  --tooltip-ink: var(--color-text-primary);
-}
-
-/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
-.tooltip,
-body .tooltip.viz-readout {
-  border: 1px solid var(--border);
-  corner-shape: var(--corner-shape);
-  font-family: var(--font-sans);
-  padding: 5px 12px;
-  border-color: color-mix(
-    in oklab,
-    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
-    transparent
-  );
-  border-radius: var(--radius-2xl);
-  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
-  background: light-dark(var(--tooltip-ink), var(--popover));
-  box-shadow: none;
-  letter-spacing: -0.15px;
-  font-size: calc(var(--font-size-base) * 14 / 16);
-  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
-  font-weight: 600;
-  line-height: 18px;
-  text-align: center;
-}
-
-body .tooltip.viz-readout > strong:only-child {
-  font-weight: inherit;
-}
-
-/* Keep values legible on the inverted surface without dimming series swatches. */
-:root .tooltip.viz-readout > span:has(> b),
-:root .tooltip.viz-readout > span:has(> b) > b,
-:root .tooltip.viz-readout .viz-tooltip-detail {
-  color: inherit;
-}
-
-body .tooltip.viz-readout[data-reading="single"] > span > .viz-tooltip-label + b,
-body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
-  opacity: 0.75;
-  font-weight: var(--font-weight-normal);
-}
-
-body .tooltip.viz-readout > span > i {
-  top: 0.5lh;
-  translate: 0 -50%;
-}
-
-.viz-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
-  gap: 10px;
-}
-
-.viz-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.viz-stat-value {
-  font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.25;
-}
-
-.viz-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-hr {
-  width: 100%;
-  height: 1px;
-  margin-block: 6px;
-  border: 0;
-  background: var(--border);
-}
-
-.nav {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 4px;
-}
-
-.progress {
-  display: flex;
-  height: 8px;
-  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: var(--muted);
-}
-
-.progress-bar:only-child {
-  border-radius: var(--radius-full);
-}
-
-.progress-bar {
-  height: 100%;
-  flex-shrink: 0;
-  border: 0;
-  background: var(--viz-series-1);
-}
-
-.viz-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 8px;
-  border-radius: var(--radius-sm);
-  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
-  background: color-mix(in srgb, var(--foreground) 5%, transparent);
-  font-family: var(--font-sans);
-  font-size: calc(var(--font-size-base) * 14 / 16);
-  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
-  font-weight: var(--font-weight-normal);
-  line-height: 1;
-}
-
-small,
-.text-small {
-  font-size: var(--font-size-small);
-  line-height: var(--line-height-small);
-}
-
-.text-muted {
-  color: var(--muted-foreground);
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.viz-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.viz-controls > .form-label {
-  display: grid;
-  min-width: min(100%, 260px);
-  flex: 1 1 280px;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 2px 12px;
-  margin-bottom: 0;
-}
-
-.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
-  grid-column: 1 / -1;
-}
-
-.btn,
-.nav-link,
-.form-check-input,
-.form-control,
-.form-range,
-.form-select {
-  font: inherit;
-}
-
-/* Match inline alignment without overriding a containing flex or grid layout. */
-.btn,
-.nav-link,
-.form-control,
-.form-select,
-.form-range,
-.form-check {
-  vertical-align: middle;
-}
-
-.btn,
-.nav-link {
-  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
-  appearance: button;
-  display: inline-flex;
-  inline-size: fit-content;
-  max-inline-size: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  margin: 0;
-  padding: 0 8px;
-  -webkit-app-region: no-drag;
-  border: 1px solid var(--input);
-  corner-shape: var(--corner-shape);
-  cursor: var(--cursor-interaction, pointer);
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-  user-select: none;
-  -webkit-font-smoothing: inherit;
-  font-family: var(--font-sans);
-  height: fit-content;
-  min-height: var(--btn-size);
-  padding-inline: var(--control-spacing, 12px);
-  border-color: transparent;
-  border-radius: var(--radius-full);
-  color: var(--foreground);
-  background: color-mix(in srgb, var(--foreground) 5%, transparent);
-  font-size: calc(var(--font-size-base) * 14 / 16);
-  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
-  font-weight: var(--font-weight-normal);
-  line-height: 18px;
-}
-
-.btn {
-  border-color: var(--border);
-  color: var(--secondary-foreground);
-  background: var(--secondary);
-}
-
-/* Codex Button size="compact"; appearance stays with the button variant. */
-.btn-sm {
-  --btn-size: 24px;
-  padding-inline: 8px;
-  font-size: calc(var(--font-size-base) * 12 / 16);
-  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
-  line-height: 16px;
-}
-
-.btn:is(.btn-block, .viz-tile) {
-  inline-size: 100%;
-}
-
-.btn.viz-tile {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-
-a.btn {
-  cursor: var(--cursor-interaction, pointer);
-  text-decoration: none;
-}
-
-.btn:not(:disabled):hover {
-  background: light-dark(
-    color-mix(in srgb, var(--foreground) 5.5%, transparent),
-    color-mix(in srgb, var(--foreground) 8%, transparent)
-  );
-}
-
-.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
-  background: color-mix(in srgb, var(--foreground) 10%, transparent);
-}
-
-.btn-primary {
-  border-color: var(--border);
-  color: var(--primary-foreground);
-  background: var(--foreground);
-  background-clip: border-box;
-}
-
-.btn-primary .text-muted {
-  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
-}
-
-.btn-primary:not(:disabled):hover {
-  background: color-mix(in srgb, var(--foreground) 80%, transparent);
-  background-clip: border-box;
-}
-
-.btn-ghost {
-  border-color: transparent;
-  color: var(--muted-foreground);
-  background: transparent;
-}
-
-.btn-ghost:not(:disabled):hover {
-  color: var(--muted-foreground);
-  background: light-dark(
-    color-mix(in srgb, var(--foreground) 5.5%, transparent),
-    color-mix(in srgb, var(--foreground) 8%, transparent)
-  );
-}
-
-.nav-pills .nav-link {
-  min-width: 0;
-  border-color: transparent;
-  color: var(--muted-foreground);
-  background: transparent;
-}
-
-.nav-justified .nav-link {
-  flex: 1 1 0;
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-
-.nav-pills .nav-link.active {
-  color: var(--foreground);
-  background: var(--muted);
-}
-
-/* Shared preview chrome; product styles stay inside each variant. */
-.viz-dotted-background {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
-    transparent 0.8px
-  );
-  background-position: center;
-  background-size: 16px 16px;
-}
-
-.viz-carousel {
-  position: relative;
-  min-width: 0;
-}
-
-.viz-carousel:has(> .viz-carousel-controls) {
-  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
-  padding-bottom: 60px;
-}
-
-.viz-carousel > [data-variant][hidden] {
-  display: none !important;
-}
-
-.viz-carousel > [data-variant] {
-  isolation: isolate;
-}
-
-.viz-carousel-controls {
-  --viz-carousel-hover: light-dark(
-    color-mix(in srgb, var(--foreground) 5.4%, transparent),
-    color-mix(in srgb, var(--foreground) 7.8%, transparent)
-  );
-  position: absolute;
-  z-index: 2;
-  bottom: 8px;
-  left: 50%;
-  display: flex;
-  width: max-content;
-  /* Leave room for the host's design-controls launcher at the trailing edge. */
-  max-width: calc(100% - 96px);
-  align-items: center;
-  gap: 0;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-sans);
-  /* Match the settings dropdown chrome independently of the content font size. */
-  font-size: 13px;
-  font-weight: var(--font-weight-normal);
-  line-height: 18px;
-  transform: translateX(-50%);
-  user-select: none;
-}
-
-/* Keep authored mockup button styles out of the shared carousel chrome. */
-.viz-carousel-controls button,
-.viz-carousel-picker > summary {
-  display: flex !important;
-  height: auto !important;
-  min-height: 30px;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 4px;
-  padding: 0 6px !important;
-  -webkit-app-region: no-drag;
-  border: 0 !important;
-  border-radius: 14px !important;
-  color: inherit !important;
-  background: transparent !important;
-  font: inherit !important;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.viz-carousel-controls > button,
-.viz-carousel-picker > summary {
-  position: relative;
-  isolation: isolate;
-}
-
-.viz-carousel-controls > button {
-  --icon-size: 16px;
-  width: 30px !important;
-  padding: 0 !important;
-}
-
-.viz-carousel-picker > summary {
-  padding-inline: 12px !important;
-}
-
-.viz-carousel-controls .viz-carousel-caret {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  margin: 0;
-  color: inherit;
-  transform: rotate(180deg);
-}
-
-.viz-carousel-controls > button > svg,
-.viz-carousel-controls .viz-carousel-caret,
-.viz-carousel-count {
-  opacity: 0.5;
-}
-
-.viz-carousel-controls > button::before,
-.viz-carousel-picker > summary::before {
-  position: absolute;
-  z-index: -1;
-  inset: 3px;
-  border-radius: 12px;
-  content: "";
-  pointer-events: none;
-}
-
-.viz-carousel-controls > button:hover::before,
-.viz-carousel-picker > summary:hover::before {
-  background: var(--viz-carousel-hover);
-}
-
-.viz-carousel-controls > button,
-.viz-carousel-controls [data-lucide],
-.viz-carousel-controls .lucide {
-  flex-shrink: 0;
-}
-
-.viz-carousel-picker {
-  min-width: 0;
-}
-
-.viz-carousel-picker > summary {
-  min-width: 0;
-  list-style: none;
-}
-
-.viz-carousel-picker > summary::-webkit-details-marker {
-  display: none;
-}
-
-.viz-carousel-count {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.viz-carousel-name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.viz-carousel-options {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 4px);
-  left: 0;
-  display: flex;
-  max-height: 240px;
-  flex-direction: column;
-  gap: 2px;
-  overflow: auto;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--background);
-  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
-}
-
-.viz-carousel-options > button {
-  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
-  width: 100% !important;
-  min-height: 28px;
-  justify-content: flex-start !important;
-  padding: 4px 8px !important;
-  font-size: var(--font-size-small) !important;
-  text-align: start;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.viz-carousel-options > [aria-current="true"],
-.viz-carousel-options > button:hover {
-  background: var(--viz-carousel-hover) !important;
-}
-
-.btn:disabled,
-.nav-link:disabled,
-.nav-link[aria-disabled="true"] {
-  cursor: not-allowed;
-  opacity: 0.4;
-}
-
-[data-lucide] {
-  stroke-width: 1.6;
-}
-
-.form-label {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--foreground);
-}
-
-.form-control {
-  display: block;
-  width: 100%;
-  padding: 0 8px;
-  outline: none;
-  border: 1px solid var(--input);
-  corner-shape: var(--corner-shape);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  height: calc(12px + 2 * var(--control-spacing, 12px));
-  min-height: calc(12px + 2 * var(--control-spacing, 12px));
-  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
-  border-color: var(--input);
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--popover) 96%, transparent);
-  font-size: calc(var(--font-size-base) * 14 / 16);
-  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
-  font-weight: var(--font-weight-normal);
-  line-height: 1.4285714286;
-}
-.form-control:is(
-  [type="file"],
-  [type="date"],
-  [type="datetime-local"],
-  [type="month"],
-  [type="week"],
-  [type="color"]
-) {
-  height: calc(12px + 2 * var(--control-spacing, 12px));
-  min-height: calc(12px + 2 * var(--control-spacing, 12px));
-  line-height: 18px;
-}
-.form-control:is(
-  [type="date"],
-  [type="datetime-local"],
-  [type="month"],
-  [type="week"]
-) {
-  padding-inline: var(--control-spacing, 12px);
-}
-
-.form-control::placeholder {
-  color: var(--muted-foreground);
-}
-
-.form-control[type="file"] {
-  overflow: hidden;
-  cursor: var(--cursor-interaction, pointer);
-  padding: 0;
-}
-
-.form-control[type="file"]::file-selector-button {
-  padding: 0 8px;
-  border: 0;
-  border-right: 1px solid var(--input);
-  color: var(--secondary-foreground);
-  background: var(--secondary);
-  cursor: inherit;
-  font: inherit;
-  min-height: calc(10px + 2 * var(--control-spacing, 12px));
-  padding-inline: var(--control-spacing, 12px);
-  margin-inline-end: var(--control-spacing, 12px);
-}
-
-.form-control[type="file"]:not(:disabled):hover::file-selector-button {
-  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
-}
-
-.form-control-color[type="color"] {
-  width: 40px;
-  height: calc(12px + 2 * var(--control-spacing, 12px));
-  padding: 3px;
-  cursor: var(--cursor-interaction, pointer);
-}
-
-.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-
-.form-control-color[type="color"]::-webkit-color-swatch {
-  border: 0;
-  border-radius: calc(var(--radius-lg) - 4px);
-  corner-shape: var(--corner-shape);
-}
-
-textarea.form-control {
-  height: auto;
-  resize: vertical;
-  min-height: 96px;
-  padding: 8px 10px;
-}
-
-.form-control:focus-visible {
-  border-color: var(--ring);
-  box-shadow: none;
-}
-.form-control:disabled {
-  color: var(--muted-foreground);
-  background: color-mix(in srgb, var(--foreground) 5%, transparent);
-  opacity: 1;
-}
-.form-control[aria-invalid="true"] {
-  border-color: var(--red);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
-}
-
-.form-control:disabled,
-.form-select:disabled {
-  cursor: not-allowed;
-}
-
-.form-select {
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: fit-content;
-  min-height: calc(12px + 2 * var(--control-spacing, 12px));
-  margin: 0;
-  /* The secondary icon role is 14px at compact density and 16px at web density. */
-  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
-  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
-  padding: 0 calc(16px + var(--icon-size)) 0 12px;
-  outline: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
-  corner-shape: var(--corner-shape);
-  color: var(--foreground);
-  background-color: var(--secondary);
-  background-image:
-    linear-gradient(
-      45deg,
-      transparent calc(50% - 0.6px),
-      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
-      transparent calc(50% + 0.6px)
-    ),
-    linear-gradient(
-      135deg,
-      transparent calc(50% - 0.6px),
-      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
-      transparent calc(50% + 0.6px)
-    );
-  background-position:
-    calc(100% - 12px - var(--icon-size) / 2) 50%,
-    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
-  background-repeat: no-repeat;
-  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
-  cursor: var(--cursor-interaction, default);
-  font-size: calc(var(--font-size-base) * 14 / 16);
-  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
-  font-weight: var(--font-weight-normal);
-  line-height: 18px;
-}
-
-.form-select :is(option, optgroup) {
-  color: var(--popover-foreground);
-  background-color: var(--popover);
-}
-
-.form-select :is(option, optgroup):disabled {
-  color: var(--muted-foreground);
-}
-
-.form-select:not(:disabled):hover {
-  background-color: light-dark(
-    color-mix(in srgb, var(--foreground) 5.5%, transparent),
-    color-mix(in srgb, var(--foreground) 8%, transparent)
-  );
-}
-
-.form-select:focus-visible {
-  box-shadow: 0 0 0 2px var(--ring);
-}
-.form-select:disabled {
-  opacity: 0.4;
-}
-
-.form-check {
-  display: flex;
-  min-height: calc(12px + 2 * var(--control-spacing, 12px));
-  align-items: center;
-  gap: 6px;
-}
-
-.form-check-input {
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  flex: 0 0 auto;
-  margin: 0;
-  border: 1px solid var(--input);
-  color: var(--primary-foreground);
-  background-color: transparent;
-  cursor: var(--cursor-interaction, default);
-  transition:
-    background-color 150ms,
-    border-color 150ms,
-    box-shadow 150ms;
-}
-
-.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
-  corner-shape: round;
-  box-shadow: var(--shadow-sm);
-  position: relative;
-  width: calc(10px + var(--control-spacing, 12px) / 2);
-  height: calc(10px + var(--control-spacing, 12px) / 2);
-  border-color: var(--border-strong, var(--input));
-  border-radius: calc(var(--radius-sm) / 2);
-  background-color: transparent;
-  color: var(--foreground);
-}
-
-.form-check:not(.form-switch)
-  .form-check-input:not(:disabled):not(:checked):hover {
-  background-color: var(--card);
-}
-
-.form-check:not(.form-switch)
-  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
-  border-color: var(--border-strong, var(--input));
-  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
-}
-
-.form-check:not(.form-switch)
-  .form-check-input[type="checkbox"]:checked::before {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--primary-foreground);
-  content: "";
-  mask: var(--checkmark-image) center / 12px 12px no-repeat;
-  background-color: var(--foreground);
-}
-.form-check:not(.form-switch)
-  .form-check-input[type="checkbox"]:indeterminate::before {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 65%;
-  height: 6.65%;
-  margin: auto;
-  border-radius: var(--radius-full);
-  background: var(--foreground);
-  mask: none;
-  content: "";
-}
-
-.form-check-input[type="radio"] {
-  border-radius: var(--radius-full);
-  width: 16px;
-  height: 16px;
-  border: 0;
-  box-shadow: inset 0 0 0 1px var(--input);
-}
-
-.form-check-input[type="radio"]:checked {
-  border: 0;
-  background: radial-gradient(
-    circle,
-    var(--primary-foreground) 0 3px,
-    var(--foreground) 3px
-  );
-  box-shadow: none;
-}
-
-.form-check:not(.form-switch) .form-check-input:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
-  border-color: var(--ring);
-  outline: none;
-  box-shadow: 0 0 0 2px var(--ring);
-}
-
-.form-check:not(.form-switch) .form-check-input:disabled {
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
-  cursor: not-allowed;
-}
-.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
-.form-check:not(.form-switch)
-  .form-check-input[type="radio"]:disabled
-  + .form-check-label {
-  opacity: 0.5;
-}
-
-.form-switch .form-check-input:disabled,
-.form-switch .form-check-input:disabled + .form-check-label {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.form-check-label {
-  color: var(--foreground);
-  cursor: var(--cursor-interaction, default);
-}
-
-.form-switch .form-check-input {
-  position: relative;
-  width: 32px;
-  height: 20px;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: var(--muted);
-  box-shadow: none;
-  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
-}
-
-.form-switch .form-check-input::before {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 16px;
-  height: 16px;
-  box-sizing: border-box;
-  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
-  border-radius: var(--radius-full);
-  box-shadow: var(--shadow-sm);
-  content: "";
-  transform: translate(2px, -50%);
-  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
-  border-color: #fff;
-  background: #fff;
-}
-
-.form-switch .form-check-input:checked {
-  background: var(--blue);
-}
-
-.form-switch .form-check-input:checked::before {
-  transform: translate(14px, -50%);
-}
-
-.form-switch .form-check-input:focus-visible {
-  box-shadow: 0 0 0 2px var(--ring);
-  outline: none;
-}
-
-.form-range {
-  appearance: none;
-  display: block;
-  width: 100%;
-  flex: 1;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  accent-color: var(--primary);
-  height: calc(12px + 2 * var(--control-spacing, 12px));
-  min-height: calc(12px + 2 * var(--control-spacing, 12px));
-  outline: none;
-  border-radius: var(--radius-full);
-  color: var(--foreground);
-  background: transparent;
-}
-
-.form-range::-webkit-slider-runnable-track {
-  background: var(--form-range-track, var(--border));
-  height: 2px;
-  border-radius: var(--radius-full);
-}
-
-.form-range::-webkit-slider-thumb {
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
-  margin-top: -9px;
-  border-color: transparent;
-  background: currentColor;
-  box-shadow: var(--shadow-sm);
-}
-
-/* Outline the native track and thumb, preserving the larger input hit area. */
-.form-range:focus-visible::-webkit-slider-runnable-track {
-  outline: 2px auto Highlight;
-  outline-color: -webkit-focus-ring-color;
-}
-
-.form-range::-moz-range-track {
-  background: var(--form-range-track, var(--border));
-  height: 2px;
-  border-radius: var(--radius-full);
-}
-
-.form-range::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
-  border-color: transparent;
-  background: currentColor;
-  box-shadow: var(--shadow-sm);
-}
-
-.form-range:focus-visible::-moz-range-thumb {
-  outline: 2px solid Highlight;
-  outline-offset: 2px;
-}
-
-.form-range:disabled {
-  opacity: 1;
-  cursor: default;
-}
-
-.btn:not(.btn-primary, .viz-tile):is(
-  [aria-pressed="true"],
-  [aria-selected="true"],
-  .is-selected
-) {
-  border-color: transparent;
-  color: var(--primary-foreground);
-  background: var(--blue);
-}
-
-.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
-  border-color: var(--primary);
-  box-shadow: inset 0 0 0 1px var(--primary);
-}
-
-.btn:focus-visible,
-.nav-link:focus-visible {
-  outline-offset: 2px;
-  outline: none;
-  box-shadow: 0 0 0 2px var(--ring);
-}
-
-.viz-carousel-controls :is(button, summary):focus-visible {
-  outline: 2px solid var(--ring) !important;
-  outline-offset: 2px !important;
-}
-
-/* Web recipes are the default, including on renderers without inline style queries. */
-@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
-  /* Match the host's proportional text-sm scale at every text preference. */
-  .tooltip,
-  body .tooltip.viz-readout,
-  .viz-badge,
-  .btn,
-  .nav-link,
-  .form-control,
-  .form-select {
-    font-size: if(
-      style(--corner-shape: round): round(
-          nearest,
-          calc(var(--font-size-base) * 14 / 16),
-          1px
-        );
-        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
-    );
-  }
-
-  .btn-sm {
-    font-size: if(
-      style(--corner-shape: round): round(
-          nearest,
-          calc(var(--font-size-base) * 12 / 16),
-          1px
-        );
-        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
-    );
-  }
-
-  .btn,
-  .nav-link,
-  .form-select {
-    border-radius: if(
-      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
-    );
-  }
-
-  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
-    border-radius: if(
-      style(--corner-shape: round): calc(var(--radius-sm) / 2);
-        else: calc(var(--radius-lg) * 0.4)
-    );
-  }
-
-  .tooltip,
-  body .tooltip.viz-readout {
-    font-weight: if(
-      style(--corner-shape: round): 600; else: var(--font-weight-normal)
-    );
-  }
-}
-
-@media (pointer: coarse) {
-  .viz-carousel:has(> .viz-carousel-controls) {
-    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
-    padding-bottom: 76px;
-  }
-
-  .btn,
-  .nav-link,
-  .viz-carousel-controls button,
-  .viz-carousel-picker > summary,
-  .form-control,
-  .form-select {
-    --btn-size: 44px;
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  /* Keep small-screen WebKit from zooming when a text field receives focus. */
-  .form-control,
-  .form-select {
-    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
-    font-size: max(
-      16px,
-      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
-    );
-  }
-  .form-control:is(
-    [type="file"],
-    [type="date"],
-    [type="datetime-local"],
-    [type="month"],
-    [type="week"],
-    [type="time"],
-    [type="color"]
-  ) {
-    height: 44px;
-    min-height: 44px;
-    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
-    font-size: max(
-      16px,
-      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
-    );
-  }
-
-  .form-control[type="file"]::file-selector-button {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  .form-control-color[type="color"] {
-    width: 44px;
-    height: 44px;
-  }
-
-  .form-control:is(
-    [type="date"],
-    [type="datetime-local"],
-    [type="month"],
-    [type="time"],
-    [type="week"]
-  ) {
-    min-width: 0;
-    max-width: 100%;
-    padding-block: 8px;
-  }
-
-  .form-check {
-    min-height: 44px;
-    padding-inline: 15px;
-  }
-
-  .form-check-input {
-    position: relative;
-  }
-
-  .form-check-input::after {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 44px;
-    height: 44px;
-    content: "";
-    transform: translate(-50%, -50%);
-  }
-
-  .form-check-label {
-    display: inline-flex;
-    min-width: 44px;
-    min-height: 44px;
-    align-items: center;
-  }
-
-  .form-range {
-    height: 44px;
-    touch-action: pan-y;
-  }
-}
-
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-svg:where([viewBox], :not([height$="%"])) {
-  height: auto;
-}
-
-#widget > svg {
-  width: 100%;
-}
-
-/* Model-authored chart rules can otherwise stretch icons after these styles load. */
-svg.lucide {
-  display: block;
-  width: var(--icon-size) !important;
-  height: var(--icon-size) !important;
-  flex: none;
-  margin: 0 !important;
-  stroke-width: 1.6;
-}
-
-.text-warning,
-.text-destructive {
-  color: var(--destructive);
-}
-
-html:where([data-visualize-live]) > body {
-  line-height: var(--font-line-height-base);
-}
-
-:where(html[data-visualize-live]) table,
-:where(html[data-visualize-live]) .table {
-  font: inherit;
-}
-
-:where(html[data-visualize-live]) small,
-:where(html[data-visualize-live]) .text-small {
-  font-size: inherit;
-  line-height: inherit;
-}
-
-:where(html[data-visualize-live]) .table thead :is(th, td) {
-  line-height: inherit;
-}
-
-html>body{padding:0}
-html > body {max-width:940px;margin:auto;padding:24px 16px}
-footer {margin-top:24px;font-size:14px;line-height:1.8}
-</style><body><div id="song-balance" class="tabular-nums">
+<title>君相之衡 · 大宋国体试算</title>
 <style>
-#song-balance{display:grid;gap:14px}
-#song-balance .ends{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
-#song-balance .scale{position:relative;height:10px;margin:8px 9px;background:var(--muted);border-radius:3px}
-#song-balance .scale span{position:absolute;height:100%;border-radius:3px}
-#song-balance .ticks{display:flex;justify-content:space-between;font-size:12px}
-#song-balance .ticks span{width:30px;text-align:center}
-#song-balance .left{color:var(--viz-series-1)}
-#song-balance .right{color:var(--viz-series-2)}
-#song-balance .scale b{position:absolute;top:-6px;transform:translateX(-50%);height:22px;width:3px;background:var(--foreground)}
-#song-balance .reading{display:grid;gap:6px}
+*{box-sizing:border-box}
+:root{--ink:#202f38;--faint:#62685f;--jade:#126963;--red:#a13926;--gold:#946322;--rule:#dcd3c0;--song:"Songti SC","STSong","SimSun",serif}
+body{margin:0;background:#eee9dd;color:var(--ink);font:14px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1440px;margin:auto;padding:20px 28px}
+header{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(108deg,#112c37,#234849);color:#fff6df;padding:21px 28px;border-radius:11px 11px 0 0;border-bottom:3px solid #b99755}
+header svg{position:absolute;right:0;bottom:0;height:100%;width:57%;z-index:-1}
+.brand,h2,.flex,nav,.row,.label{display:flex;align-items:center;gap:10px}
+.brand{gap:17px}h1,h2,p{margin:0}
+h1{font:bold 38px var(--song);letter-spacing:6px}
+.seal{font: bold 17px/1.05 var(--song);padding:4px;background:#a7402b;color:#ffedc6;outline:1px solid #efbb8d;outline-offset:-3px;text-align:center}
+header p{color:#e1cea2;letter-spacing:3px;font-size:13px}
+nav{flex-wrap:wrap;padding:10px 18px;background:#fffcf3;border:1px solid var(--rule);border-top:none;border-radius:0 0 9px 9px}
+button,input,select{font:inherit;color:inherit;accent-color:var(--jade)}
+button,select,input[type=number]{background:#fffdf8;border:1px solid #cec6b5;border-radius:5px;padding:5px 10px;min-width:0}
+button,select,input[type=range],label,input[type=checkbox]{cursor:pointer}
+button:hover,select:hover{border-color:var(--jade);background:#e3eee9}
+button:disabled{opacity:.52;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb932f;outline-offset:2px}
+button.active,.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.primary:hover{background:var(--jade)}
+.push{margin-left:auto}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:14px}
+section{background:#fffcf5;border:1px solid #daceb7;border-radius:9px;padding:17px 20px;min-width:0}
+h2{font:bold 21px var(--song);margin-bottom:12px;letter-spacing:1px}
+i{font:normal 16px Georgia;color:var(--gold);border-right:1px solid #c7ad7b;padding-right:10px}
+h2 small{font:normal 13px "Microsoft YaHei",sans-serif;letter-spacing:0}
+small,.hint,footer{color:var(--faint);font-size:13px}
+b{font-weight:600}.jade{color:var(--jade)}.red{color:var(--red)}.gold{color:var(--gold)}
+strong{font:bold 23px Georgia,var(--song);letter-spacing:.3px}
+.row,.label{justify-content:space-between}.buttons{display:flex;flex-wrap:wrap;gap:6px}
+.powers{display:grid;grid-template-columns:55px repeat(5,1fr);gap:6px;text-align:center;align-items:center}
+.powers button{padding:7px 0;line-height:1.4;font-size:14px}
+.powers button span{display:block;font:15px Georgia;margin-top:3px}
+.powers button[aria-pressed=true]{color:white;background:var(--ink);border-color:transparent}
+.powers .jade[aria-pressed=true]{background:var(--jade)}.powers .red[aria-pressed=true]{background:var(--red)}
+.summary{margin-top:13px;border-top:1px solid var(--rule);padding-top:11px}
+.stats{display:grid;grid-template-columns:1.08fr repeat(3,1fr);gap:5px 10px;text-align:center;align-items:center}
+.stats>*:nth-child(4n+1){text-align:left}
+.stats input[type=number]{width:100%;text-align:center;padding:6px}
+.stats label small{white-space:nowrap}
+.stats label input{vertical-align:middle}
+#skills{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:12px 0 2px;margin-top:10px;border-top:1px solid var(--rule)}
+#skills b{font-size:14px;color:var(--jade)}
+.stats strong{font-size:22px;background:#e4eee8;color:var(--jade);padding:3px}
+.stats small{font-size:13px}
+.educ{background:#f5ecda;padding:9px 12px;border-radius:6px;margin-top:10px}
+.educ select{padding:2px;font-size:13px;max-width:47%}
+.educ .hint{margin-top:4px}
+input[type=range]{margin:0;width:100%;height:22px}
+input[type=number]{padding:3px 4px;text-align:center;width:85px}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--faint)}
+#x,#v{appearance:none;height:8px;background:linear-gradient(90deg,#196961,#b4d2c6 43%,#dcd2bd 50%,#eac2ab 57%,#ae432e);border-radius:6px;margin:10px 0}
+#v{background:linear-gradient(90deg,#84533c,#ded2b8,#376589)}
+#x::-webkit-slider-thumb,#v::-webkit-slider-thumb{appearance:none;border-radius:50%;width:18px;height:18px;background:#fff;box-shadow:0 0 0 4px var(--ink) inset,0 1px 4px #0004}
+#chart{width:100%;display:block;margin:5px 0}
+#at{color:var(--jade)}.time{background:#f4f0e5;padding:10px 13px;border-radius:6px}
+#months{display:block;margin:5px 0}
+.time button{font-size:13px;padding:3px 9px}
+#forecast,#handover{line-height:1.65;margin-top:8px}
+.map{display:grid;grid-template-columns:70px repeat(3,1fr);text-align:center;align-items:center;gap:5px;margin:10px 0}
+.map button{padding:7px 1px;line-height:1.5;background:#f4efe4;border:1px solid transparent}
+.map button:hover{border-color:#997538}
+.map button small{display:block;font-size:12px}
+.map .chosen{background:#1b4148;color:#fff}
+.map .chosen small{color:#d7e8dc}
+.map .alt{background:#fff1d1;border:1px dashed #a06d27;color:#805113}
+#verdict{border-top:1px solid var(--rule);padding-top:9px}
+#verdict button{padding:4px 8px}
+#outcome{padding:8px 11px;background:#edf1ea;border-radius:5px;margin-top:6px}
+footer{padding:12px 2px 0}
+details{margin-top:10px;padding:10px 16px;background:#fffcf5;border-radius:6px}summary{cursor:pointer;font-weight:bold}
+details p{margin:8px 0}
+@media(max-width:1080px){main{padding:12px}.grid{gap:9px}section{padding:13px 11px}.powers{grid-template-columns:45px repeat(5,1fr);gap:4px}.powers button{font-size:13px}.map{grid-template-columns:60px repeat(3,1fr)}.map button{font-size:13px}}
+@media(max-width:930px){.grid{grid-template-columns:1fr}nav{gap:6px}header svg{opacity:.55}main{max-width:750px}}
+@media(max-width:540px){main{padding:6px}section{padding:12px 9px}nav{padding:7px}nav button{padding:5px;font-size:13px}header{padding:14px}header p{font-size:11px;letter-spacing:1px}h1{font-size:28px}.powers{grid-template-columns:34px repeat(5,1fr);gap:3px}.powers button{font-size:12px}.powers button span{font-size:13px}.powers b,.powers small{font-size:11px}.map{grid-template-columns:48px repeat(3,1fr);gap:3px}.map small{font-size:11px}.map button{font-size:12px}.stats{gap:5px}.row,.label,h2{flex-wrap:wrap;gap:5px}h2{font-size:19px}.time button{padding:4px 6px}strong{font-size:19px}#chart{min-height:100px}#verdict button{font-size:12px}.hint{font-size:12px}}
+.buff{margin-top:14px}
+.buff h2 select{font:14px "Microsoft YaHei",sans-serif}
+#effects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;margin-bottom:10px}
+#effects table{border-collapse:collapse;width:100%;text-align:right;font-size:13px}
+#effects td,#effects th{padding:5px;border-bottom:1px solid var(--rule)}
+#effects th{background:#f3eedf}
+#effects :is(td,th):first-child{text-align:left}
+#effects :is(td,th):nth-child(2){color:var(--jade);font-weight:bold;background:#e9f2eb}
+#effects :is(td,th):last-child{color:#765224}
+#tuition{font-size:12px;color:#665234;margin-top:4px}
+@media(max-width:1150px){#effects{grid-template-columns:1fr;gap:10px}#effects table{table-layout:fixed}#effects :is(th,td):first-child{width:43%}}
+@media(max-width:430px){#effects table{font-size:12px}#effects td,#effects th{padding:4px 1px}}
+#policies{margin-top:9px;font-size:13px}
+#policies div{display:flex;gap:14px;padding:4px 0;border-top:1px solid var(--rule)}
+#policies b{flex:none}
+#talent{margin:7px 0;background:#f3ead6;border-radius:5px;padding:6px 9px;font-size:13px}
+#talent button{padding:3px 6px}
+#limit{margin-top:10px;font-size:13px}
+#net{margin:9px 0;display:flex;gap:6px;flex-wrap:wrap}
+#net span{padding:3px 7px;background:#f5efdf;border-radius:4px;font-size:13px}
+#net:empty{display:none}
+#stats strong.over{background:#f7e2cc;color:#9c361e}
+.studyLine{display:grid;grid-template-columns:85px 1fr 50px;gap:8px;align-items:center;margin:8px 0}
+.studyLine div{height:12px;background:#f2ecdf;position:relative}
+.studyLine span,.studyLine em{position:absolute;height:100%;background:currentColor;opacity:.33}
+.studyLine em{height:18px;top:-3px;width:3px;opacity:1}
+#readout{font-weight:bold;margin:12px 0 4px;color:var(--ink)}
 </style>
-<h3>君相之衡 · 制度试算</h3>
-<div class="reading">
-<div class="ends"><strong class="left">开明君主制</strong><strong id="s-current"></strong><strong class="right">专制君主制</strong></div>
-<div class="scale"><span id="s-fill"></span><b id="s-needle"></b></div>
-<div class="ticks"><span>−100</span><span>−75</span><span>−50</span><span>−25</span><span>0</span><span>+25</span><span>+50</span><span>+75</span><span>+100</span></div>
-<input class="form-range" type="range" min="-100" max="100" value="-50" id="s-x" aria-label="当前天平刻度">
-<div aria-live="polite" class="reading"><div class="ends"><strong id="s-tier"></strong><span id="s-law"></span></div><div id="s-perk" class="text-small"></div></div>
+<main>
+<header>
+<svg viewBox="0 0 750 112" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><g id="hall"><path d="M-78 0H78L70 -5H-70ZM-62 -7H62V-13H-62ZM-56 -12V-42H56V-12Z" fill="#142e33"/><path d="M-48 -14V-38H48V-14Z" fill="#c4a26a"/><path d="M-40 -13V-39M-24 -13V-39M-8 -13V-39M8 -13V-39M24 -13V-39M40 -13V-39" stroke="#213738" stroke-width="12"/><path d="M-88 -51Q-56 -43 -29 -72H29Q56 -43 88 -51L65 -40H-65ZM-37 -79L-27 -74H27L37 -79L32 -71H-32Z" fill="#152e33" stroke="#d5b578" stroke-width="1.5"/></g></defs>
+<circle cx="515" cy="67" r="48" fill="#e4bf79"/>
+<path d="M40 111L176 61 212 75 295 38 397 75 446 64 519 93 666 37 721 57 750 44V112Z" fill="#51716a"/>
+<path d="M90 112L273 68 321 89 421 67 541 101 680 70 750 81V112Z" fill="#325655"/>
+<path d="M280 30H471M303 34H396M557 41H704M205 72H339M172 76H255" stroke="#ebd5a3" opacity=".52"/>
+<use href="#hall" transform="translate(385 113) scale(.66)"/><use href="#hall" transform="translate(660 113) scale(.76)"/><use href="#hall" transform="translate(525 110) scale(1.12)"/><path d="M240 112L340 102H750V112Z" fill="#122c32"/>
+</svg>
+<div class="brand"><div class="seal">澳<br>宋</div><div><h1>君相之衡</h1><p>崖山之后 · 大宋国体离线试算</p></div></div>
+</header>
+<nav><b>试算情境</b><div class="buttons" id="presets"></div><button class="push" id="reset">恢复初始</button></nav>
+<div class="grid">
+<section>
+<h2><i>01</i>四权分工 <small class="push">每行选一项 · 悬停看效果</small></h2>
+<div class="powers" id="powers"></div>
+<div id="policies" aria-live="polite"></div>
+<div class="summary row"><span>制度倾向 <strong id="target"></strong></span><span id="sum" class="hint"></span></div>
+</section>
+<section>
+<h2><i>02</i>君相能力 <small class="push" id="aid"></small></h2>
+<div class="stats" id="stats"><small>在任人物</small><small>行政能力</small><small>外交能力</small><small>军事能力</small></div>
+<div id="limit"></div>
+<div class="row" id="talent"><b>帝王之才</b><small id="born"></small><button id="lock">锁定成年三维</button></div>
+<div class="row" style="margin-top:9px"><small>换君对比</small><div class="buttons" id="rulers"></div></div>
+<div id="skills" class="hint"></div>
+<div class="educ"><div class="row"><b id="course"></b><select id="student" aria-label="东宫受教状态"><option>储君已选课</option><option>未选专课</option><option>无适龄储君</option></select></div><div class="hint" id="growth"></div><p id="tuition"></p></div>
+</section>
+<section>
+<h2><i>03</i>天平推演 <small class="push">固定四权 · 逐月趋近</small></h2>
+<div class="row"><label for="x">起始天平</label><input id="xn" type="number" min="-100" max="100" step="any" aria-label="起始天平数值"><span class="push">下月变化 <b id="delta"></b></span></div>
+<input id="x" type="range" min="-100" max="100" aria-label="起始天平">
+<div class="scale"><b class="jade">−100 相权</b><span>−50</span><span>君相相维</span><span>+50</span><b class="red">君权 +100</b></div>
+<svg id="chart" viewBox="0 0 570 157" role="img" aria-label="固定制度下五十年的天平走势"></svg>
+<div class="time">
+<div class="row"><b id="date"></b><strong id="at"></strong><b id="tier"></b></div>
+<input id="months" type="range" min="0" max="600" value="0" aria-label="预览月份">
+<div class="buttons" id="jumps"></div></div>
+<p id="forecast"></p>
+</section>
+<section>
+<h2><i>04</i>国民会议 <small class="push" id="stable"></small></h2>
+<div class="row"><label for="v">社会价值观</label><input id="vn" type="number" min="-100" max="100" step="any" aria-label="社会价值观数值"><b class="push" id="society"></b></div>
+<input id="v" type="range" min="-100" max="100" aria-label="社会价值观">
+<div class="scale"><span>−100 专制主义</span><span>0</span><span>自由主义 +100</span></div>
+<div class="map" id="map"></div>
+<div id="verdict" class="buttons"></div>
+<p id="handover" class="hint"></p><div id="outcome" aria-live="polite"></div>
+</section>
 </div>
-<hr>
-<div class="viz-controls">
-<label class="form-label">权力再分配<select id="s-p" class="form-select"><option value="-20">二府三司 −20</option><option value="-10">偏袒平民 −10</option><option value="0">其他 0</option><option value="20">偏袒统治者 +20</option></select></label>
-<label class="form-label">新闻法<select id="s-n" class="form-select"><option value="-15">自由新闻 −15</option><option value="0">未解锁 0</option><option value="5">新闻审查 +5</option><option value="15">仅官方新闻 +15</option></select></label>
-<label class="form-label">长期行动<select id="s-a" class="form-select"><option value="-25">定议事规 −25</option><option value="0">无 0</option><option value="25">定亲裁例 +25</option></select></label>
-<label class="form-label">阶层特权合计<select id="s-e" class="form-select"><option value="-20">−20</option><option value="-15">−15</option><option value="-10">−10</option><option value="-5">−5</option><option value="0">0</option><option value="5">+5</option><option value="10">+10</option><option value="15">+15</option><option value="20">+20</option></select></label>
-</div>
-<label class="form-label">社会价值观合计　<output id="s-vout"></output><input type="range" class="form-range" min="-30" max="30" id="s-v" value="-15"></label>
-<div class="reading" aria-live="polite">
-<div class="ends"><strong id="s-t"></strong><span id="s-m"></span></div>
-<div class="text-small text-muted">制度不变 · 行动到期续用 · 无新增事件</div>
-<div class="viz-grid" id="s-future"></div>
-</div>
+<section class="buff">
+<h2><i>05</i>治国能力与政策收益<select class="push" id="comparison" aria-label="国家修正对照"><option value="sum">计入四权直接效果</option><option value="old">对照上版能力</option><option value="legacy">对照所选议案颁行后</option><option value="ten">对照原版每 10 点能力</option></select></h2>
+<div id="effects"></div><div id="net"></div><p class="hint" id="compareNote"></p>
+</section>
+<section class="buff">
+<h2><i>06</i>四百年平均收益<select class="push" id="scenario" aria-label="长期模拟情境"></select></h2>
+<div id="study"></div>
+<p class="hint" id="readout"></p>
+<p class="hint">每组一万对模拟。色带为各期三维平均的第 10 至 90 百分位，竖线为均值。主情境按首相在任 90%、继承人完整受教 75% 估算。此处展示预先计算的情境，不随上方单局设置变化。教育响应未经实机验证，四权政策另计。</p>
+</section>
+<footer>离线试算 · 深青为主案，金色虚线为妥协案。点击九宫格可切换典型开局。调节月份后，人物收益和国体随预览时点一同更新。</footer>
+<details><summary>试算规则与范围</summary>
+<p>四权相加得到制度倾向，天平每月走完剩余距离的 0.5%，限于 ±100。每满 25 点换档。制度配置可自由比较，跳过十年调整间隔。下月变化以起点为准。曲线中虚线为 ±50 的国体分界。</p>
+<p>默认用皇帝输入值模拟成年那一刻。锁定成年三维后可修改在位能力，人物修正仍按成年记录计算。换君按钮重设记录。人物原始能力按 0 至 100 输入。治国三维为本页折算，君权上限 105／110／115／120，未验证原版人物面板能突破 100。辅政加成逐项向下取整，受档位上限和能力 100 限制。主办能力依次按行政、行政、军事、外交计算。由左到右宰相占 100%、75%、50%、25%、0%，皇帝补足余下部分。东宫教育显示课程总修正，不预测成年能力。已选课表示储君此前已取得资格，退档按精英教育成长。</p>
+<p>假定起点为首议，社会价值观与君相人选不变。换格当月归零，同格满 36 个完整月才具备议决资格。取距当前格 20 点以内最近的一条边界，等距优先君相轴。主办能力达到 70 可当场交接，否则需一年。假定交接时间充足、政体合法。空缺时由皇帝代办。</p>
+<p>这是未锁案的条件预览。点击议案仅比较颁行后果，不执行会议、不模拟日期窗口、改制合法性、突发事件或结局奖励。每次改动输入均按新条件从起点重算。</p></details>
+</main>
 <script>
-(()=>{
- const root=document.getElementById('song-balance')
- const el=k=>root.querySelector('#s-'+k)
- const defs={x:-50,p:-20,n:-15,a:-25,e:-15,v:-15}
- const names=['天下公议','宰执秉政','台谏封驳','二府合议','君相相维','御前裁可','六部直奏','乾纲独断','大权独揽']
- const effects=['诸埠大会 · 十年内亲裁将引发负约','议会基础支持度 +10% · 王室力量 −10%','立法效率 +5% · 可封还争议任命','议会基础支持度 +5% · 可查两府账册','十年一次御前廷议 · 折中解决急案','内阁效率 +5% · 可先发半饷','王室力量 +10% · 议会基础支持度 −5%','内阁效率 +10% · 议会基础支持度 −10%','御笔处分 · 换君后须重审旧诏']
- const law=x=>x<=-75?'民主共和':x<25?'虚君共和':x<75?'君主立宪':'君主亲政'
- const fmt=(v,d=0)=>(v>0?'+':'')+v.toFixed(d)
- function render(save){
-  const state=Object.fromEntries(Object.keys(defs).map(k=>[k,Number(el(k).value)]))
-  const {x,p,n,a,e,v}=state,t=p+n+a+e+v,i=4+Math.trunc(x/25)
-  el('current').textContent=fmt(x)
-  el('vout').textContent=fmt(v)
-  el('tier').textContent=names[i]
-  el('law').textContent='议案倾向 · '+law(x)
-  el('perk').textContent=effects[i]
-  el('needle').style.left=(50+x/2)+'%'
-  Object.assign(el('fill').style,{left:(50+Math.min(x,0)/2)+'%',width:Math.abs(x/2)+'%',background:x<0?'var(--viz-series-1)':'var(--viz-series-2)'})
-  el('t').textContent='制度合计 '+fmt(t)
-  const step=z=>Math.max(-100,Math.min(100,z+.005*(t-z)))
-  el('m').textContent='下月变化 '+fmt(step(x)-x,3)
-  el('future').replaceChildren()
-  let y=x
-  for(let j=1;j<=360;j++){
-   y=step(y)
-   if(j%120===0){
-    const item=document.createElement('div')
-    item.className='reading'
-    const value=document.createElement('strong')
-    value.textContent=fmt(y,3)+' · '+law(y)
-    item.append(j/12+' 年后',value)
-    el('future').append(item)
-   }
-  }
-  if(save)window.openai?.setWidgetState?.({modelContent:{当前刻度:x,制度合计:t,草案:law(x)},privateContent:state}).catch(()=>{})
+'use strict';
+const $=id=>document.getElementById(id);
+const powers=['人事权','财权','军权','诏令权'];
+const options=['宰执专除 中书拟任 君相共议 御前选任 圣裁独断','三司专计 中书会计 内外分财 御前勾检 内帑总制','枢密专兵 二府议兵 文武分职 御前节制 天子统军','宰执署诏 台谏封驳 中书覆奏 御前直降 中旨径行'].map(s=>s.split(' '));
+const names='相权独大 宰执秉政 台谏封驳 二府合议 君相相维 御前裁可 六部直奏 乾纲独断 大权独揽'.split(' ');
+const regimes='民主共和 虚君共和 君主立宪 士绅共和 君相共治 开明君主制 寡头共和 官僚君主制 专制君主制'.split(' ');
+const mottos='天下为公 统而不治 钦定宪章 衣冠议政 祖宗之法 圣主维新 世家执政 百官承制 乾纲独断'.split(' ');
+const legacy=['共和国 · 四年任期，公民普选，赵氏退出世袭执政。','共和国 · 选举执政，赵氏奉祀，不另设世袭元首。','君主国 · 宪政代议，保留合法继承。','共和国 · 有限选举，士绅和地方代表参与推举。','君主国 · 二府三司与皇帝共治。','君主国 · 皇帝主持维新。','共和国 · 世家政治，少数家族执政。','君主国 · 百官承制，维持官僚体系。','君主国 · 皇帝亲裁，四权归一。'];
+const presets=[
+ ['收回军权',-55,73,[1,1,2,1],36],
+ ['贤相辅政',-100,80,[0,0,0,0],0],
+ ['君相共治',0,0,[2,2,2,2],0],
+ ['帝王之学',100,-80,[4,4,4,4],0],
+ ['明君立宪',65,75,[4,3,4,3],0],
+ ['世家执政',-80,-82,[0,1,0,1],0]];
+let choice;
+const tone=x=>x<0?'jade':x>0?'red':'';
+const signed=(x,d=3)=>(x>0?'+':x<0?'−':'')+Number(Math.abs(x).toFixed(d));
+const bounded=(n,min,max)=>Math.max(min,Math.min(max,n));
+const val=id=>bounded(+$(id).value,+$(id).min,+$(id).max);
+const weight=(i,k)=>(k-2)*[15,12.5,12.5,15][i];
+const band=x=>x<=-50?0:x>=50?2:1;
+const level=x=>4+Math.trunc(x/25);
+const num=x=>Math.abs(x/25-Math.round(x/25))<0.00002&&x%25!==0?signed(x,9):signed(x);
+const lengthText=m=>m===0?'起点':(m>=12?Math.floor(m/12)+' 年 ':'')+(m%12?m%12+' 个月':'');
+function btn(parent,text,fn,cls=''){
+ const b=document.createElement('button');b.innerHTML=text;b.className=cls;b.onclick=fn;$(parent).append(b);return b;
+}
+function setAxis(id,x){$(id).value=x;$(id+'n').value=x}
+const policies=[
+ [["内阁效率",4,"王室力量",-3],["雇佣顾问花费",-6],["内阁效率",2],["替换内阁成员花费",-8],["王室力量",5,"内阁效率",-2]],
+ [["税收效率",3,"宫廷支出效率",-3],["建筑维护效率",3],["税收效率",1.5],["建筑建造效率",3],["宫廷支出效率",6,"税收效率",-2]],
+ [["补给上限",8,"陆军士气",-1],["要塞维护效率",4],["陆军士气",1,"海军士气",1],["训练陆军将领花费",-6,"训练海军将领花费",-6],["陆军士气",3,"海军士气",3,"补给上限",-5]],
+ [["议会基础支持度",6,"政治影响力获取",-3],["立法效率",3],["维稳效率",2],["政治影响力获取",3],["政治影响力获取",6,"议会基础支持度",-5]]
+];
+function policyText(i,k){
+ const row=policies[i][k],parts=[];
+ for(let j=0;j<row.length;j+=2)parts.push(row[j]+' '+signed(row[j+1])+'%');
+ return parts.join('，');
+}
+function selectedEffects(){
+ const sums=new Map();
+ choice.forEach((k,i)=>{
+  const row=policies[i][k];
+  for(let j=0;j<row.length;j+=2)sums.set(row[j],(sums.get(row[j])||0)+row[j+1]);
+ });
+ return sums;
+}
+let adult=null;
+$('lock').onclick=()=>{
+ adult=adult?null:[0,1,2].map(j=>Math.floor(val('a'+j)));
+ render(selectedAlt);
+};
+function personal(ability,stage,record=adult){
+ return (record||ability.slice(0,3)).map(n=>Math.floor(Math.max(0,n-60)*stage/8));
+}
+function powerSummary(){
+ $('policies').innerHTML=choice.map((k,i)=>'<div><b class="'+tone(k-2)+'">'+options[i][k]+'</b><span>'+policyText(i,k)+'</span></div>').join('');
+}
+function heading(stage,degree){
+ $('lock').textContent=adult?'重新试算':'锁定成年三维';
+ $('born').textContent=(adult?'成年记录 '+adult.join('／'):'成年三维随输入变化')+(stage?' · 生效':' · 未启用');
+ $('stats').children[12].textContent=stage?'亲裁增量':degree?'辅政加成':'能力增量';
+ $('stats').children[16].textContent='治国三维';
+ $('limit').textContent=stage?'每项上限 '+(100+stage*5)+'。成年时超过 60 的部分按 '+(stage*12.5)+'% 折算，向下取整。':'每项上限 100。'+(degree?'相位空缺时失去全部辅政加成。':'当前按皇帝本人的能力治理。');
+ $('limit').className=stage?'red':'jade';
+}
+function setRuler(a){
+ adult=null;
+ a.forEach((n,j)=>$('a'+j).value=n);
+}
+[['庸主',[35,42,28]],['明君',[90,84,76]],['极值',[100,100,100]]].forEach(([label,a])=>btn('rulers',label,()=>{setRuler(a);render()}));
+function preset(i){
+ const [,x,v,p,m]=presets[i];choice=p.slice();setAxis('x',x);setAxis('v',v);
+ $('months').value=m;$('vacant').checked=false;$('student').selectedIndex=0;
+ setRuler([35,42,28,92,80,76]);
+ if(i===3)setRuler([100,90,60]);
+ if(i===4)setRuler([90,84,76]);
+ render();
+}
+presets.forEach(([name],i)=>btn('presets',name,()=>preset(i)));
+$('reset').onclick=()=>{$('comparison').value='sum';preset(0)};
+$('powers').innerHTML='<small>制度</small><small>相方主办</small><small>偏相</small><small>共议</small><small>偏君</small><small>君方主办</small>';
+const powerBtns=options.map((row,i)=>{
+ $('powers').insertAdjacentHTML('beforeend','<b>'+powers[i]+'</b>');
+ return row.map((name,k)=>btn('powers',name+'<span>'+signed(weight(i,k))+'</span>',()=>{choice[i]=k;render()},tone(k-2)));
+});
+powerBtns.forEach((row,i)=>row.forEach((b,k)=>b.title=policyText(i,k)));
+['皇帝','宰相','辅政加成','治国三维'].forEach((name,i)=>{
+ $('stats').insertAdjacentHTML('beforeend',i===1?'<label>宰相 <small><input type="checkbox" id="vacant">空缺</small></label>':'<b>'+name+'</b>');
+ for(let j=0;j<3;j++)$('stats').insertAdjacentHTML('beforeend',i<2?'<input type="number" min="0" max="100" id="a'+(i*3+j)+'" aria-label="'+name+['行政','外交','军事'][j]+'能力">':i===2?'<b class="jade" id="plus'+j+'"></b>':'<strong id="eff'+j+'"></strong>');
+});
+$('map').innerHTML='<small>点选</small><b>相权主导</b><b>君相共治</b><b>君权主导</b>';
+const cells=regimes.map((name,i)=>{
+ const c=i%3,r=Math.floor(i/3);
+ if(!c)$('map').insertAdjacentHTML('beforeend','<small>'+['自由主义','中间倾向','专制主义'][r]+'</small>');
+ return btn('map',name+'<small>'+mottos[i]+'</small>',()=>{
+  setAxis('x',(c-1)*75);setAxis('v',(1-r)*75);$('months').value=0;render();
+ });
+});
+const jumps=[0,36,102,120,240,360,600].map(m=>btn('jumps',m===102?'102 个月':m===36?'36 个月':lengthText(m),()=>{$('months').value=m;render()}));
+for(const id of ['x','v']){
+ $(id).oninput=()=>{$(id+'n').value=$(id).value;render()};
+ $(id+'n').oninput=()=>{$(id).value=val(id+'n');render()};
+ $(id+'n').onchange=()=>{$(id+'n').value=val(id+'n');render()};
+}
+for(let j=0;j<6;j++){
+ const a=$('a'+j);a.oninput=()=>render();a.onchange=()=>{a.value=Math.floor(val(a.id));render()};
+}
+for(const id of ['student','months','vacant'])$(id).oninput=()=>render();
+function curve(xs,m){
+ const zoom=Math.abs(xs[0]-xs[600])<35 && xs[0]!==xs[600];
+ const low=zoom?Math.max(-100,Math.floor((Math.min(xs[0],xs[600])-4)/10)*10):-100;
+ const high=zoom?Math.min(100,Math.ceil((Math.max(xs[0],xs[600])+4)/10)*10):100;
+ const X=n=>36+n*0.865,Y=x=>10+118*(high-x)/(high-low);
+ const ticks=Array.from({length:1+(high-low)/(zoom?10:50)},(_,j)=>low+j*(zoom?10:50));
+ let svg='<rect x="36" y="10" width="519" height="118" fill="#f5f0e6"/>';
+ const top=bounded(Y(50),10,128),bottom=bounded(Y(-50),10,128);
+ svg+='<rect x="36" y="10" width="519" height="'+(top-10)+'" fill="#f4ded4"/><rect x="36" y="'+bottom+'" width="519" height="'+(128-bottom)+'" fill="#dcece6"/>';
+ for(const n of ticks)svg+='<text x="31" y="'+(Y(n)+4)+'" text-anchor="end">'+signed(n)+'</text><path stroke="#bdaf95" stroke-dasharray="'+(Math.abs(n)===50?'5 3':'1 0')+'" d="M36 '+Y(n)+'h519"/>';
+ for(let n=0;n<=600;n+=120)svg+='<text x="'+X(n)+'" y="148" text-anchor="middle">'+n/12+'年</text>';
+ svg+='<polyline stroke="#19645f" stroke-width="2.6" fill="none" points="'+xs.map((x,n)=>X(n)+','+Y(x)).join(' ')+'"/><path stroke="#ae502c" d="M'+X(m)+' 10v118"/><circle cx="'+X(m)+'" cy="'+Y(xs[m])+'" r="5" stroke="white" stroke-width="2" fill="#ae502c"/>';
+ const cross=xs.findIndex(n=>band(n)!==band(xs[0]));
+ if(cross>0&&zoom){
+  const y=Y(xs[cross]),x=X(cross);
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#85521b"/><text fill="#774911" x="'+(x+(cross>465?-8:8))+'" text-anchor="'+(cross>465?'end':'start')+'" y="'+(y+(xs[600]>xs[0]?20:-14))+'">第 '+cross+' 个月换格</text>';
  }
- function load(s){
-  for(const [k,v] of Object.entries(defs)){
-   const field=el(k),n=s?.privateContent?.[k]
-   field.value=Number.isInteger(n)&& (field.type==='range'?n>=+field.min&&n<=+field.max:Array.from(field.options).some(o=>+o.value===n))?n:v
-  }
-  render(false)
+ $('chart').innerHTML='<g fill="#62685f" font-size="12">'+svg+'</g>';
+}
+function calc(x,v,t,m){
+ const xs=[x];let stay=0,first=-1,turn=-1;
+ for(let n=1;n<=600;n++){
+  const y=xs[n-1],z=bounded(y+(t-y)*.005,-100,100);xs.push(z);
+  if(first<0&&level(z)!==level(y))first=n;
+  if(turn<0&&band(z)!==band(y))turn=n;
+  if(n<=m)stay=band(z)===band(y)?stay+1:0;
  }
- root.addEventListener('input',()=>render(true))
- window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)load(e.detail.globals.widgetState)})
- load(window.openai?.widgetState)
-})()
-</script>
-</div>
+ const now=xs[m],c=band(now),r=2-band(v),index=r*3+c;
+ const edges=[[-50,now,0,c===0?1:-1],[50,now,3,c===2?-1:1],[50,v,1,r===0?3:-3],[-50,v,2,r===2?-3:3]];
+ const nearest=edges.map(([limit,a,p,step])=>({gap:Math.abs(limit-a),p,alt:index+step})).sort((a,b)=>a.gap-b.gap)[0];
+ return {xs,stay,first,turn,now,index,nearest};
+}
+// 原版统治者每点能力的玩家可见效果。百分比以百分点表示，绝对数值单列。
+const effects=[
+ [['雇佣顾问花费',-.5],['王室力量',.25],['建筑建造效率',.2],['邻近度效率',.1]],
+ [['雇佣艺术家花费',-.5],['阶层满意度均衡点',.1,'百分点'],['外交声誉',.05,''],['外交容量',1],['附属国的忠诚度',.1,'']],
+ [['训练陆军将领花费',-.5],['训练海军将领花费',-.5],['陆军士气',.1],['海军士气',.1]]
+];
+function aidFor(degree,old=false){
+ if(!degree)return [0,0];
+ return old?[5*(degree+1),4*(degree+1)]:[[0,8,13,19,24][degree],[0,6,10,15,19][degree]];
+}
+function extra(ability,vacant,degree,old=false){
+ const [rate,cap]=aidFor(degree,old);
+ return ability.slice(0,3).map((base,j)=>vacant?0:Math.min(cap,100-base,Math.floor(ability[j+3]*rate/100)));
+}
+function showEffects(ability,vacant,degree,k,student,stage){
+ const limited=[2,4,7].includes(k);
+ const royal=limited?1:k===5?3:k===8?4:0;
+ const added=stage?personal(ability,stage):extra(ability,vacant,degree);
+ const prior=stage?added:extra(ability,vacant,degree,true);
+ const after=limited?extra(ability,vacant,1):personal(ability,royal);
+ const direct=selectedEffects();
+ const mode=$('comparison').value;
+ const other=mode==='old'?prior:mode==='legacy'?after:[10,10,10];
+ $('effects').innerHTML=effects.map((rows,j)=>{
+  const value=(a,unit='%')=>a===0?'0':signed(a)+unit;
+  const label=mode==='sum'?'合计':mode==='old'?'上版':mode==='legacy'?'颁行后':'每 10 点';
+  return '<table><thead><tr><th>'+['行政','外交','军事'][j]+'能力</th><th>能力 '+signed(added[j])+'</th><th>'+label+(mode==='ten'||mode==='sum'?'':' '+signed(other[j]))+'</th></tr></thead><tbody>'+
+   rows.map(([name,f,unit])=>'<tr><td>'+name+'</td><td>'+value(added[j]*f,unit)+'</td><td>'+value(mode==='sum'?added[j]*f+(direct.get(name)||0):other[j]*f,unit)+'</td></tr>').join('')+'</tbody></table>';
+ }).join('');
+ const note=mode==='sum'?'合计为能力增量与四权效果之和。表外政策修正单列显示。':mode==='old'?'上版辅政 10% 至 25%，单项上限 8 至 20。亲裁公式未变，此表不预估未来教育成长。':mode==='legacy'?'「'+regimes[k]+'」'+(limited?'有限辅政 8%，单项上限 6。':royal?'亲裁上限 '+(100+royal*5)+'。':'取消君相增量。')+'只比较同一组人物，四权临时效果终止。':'每 10 点列为原版的换算参照。';
+ const known=new Set(effects.flat().map(row=>row[0]));
+ $('net').innerHTML=mode==='sum'?[...direct].filter(([n])=>!known.has(n)).map(([n,x])=>'<span>'+n+' <b>'+signed(x)+'%</b></span>').join(''):'';
+ $('compareNote').textContent=note+' 不含皇帝基础值、教育开支或其他法律。';
+ $('tuition').textContent=!student?'宫廷支出效率 −5%。选课 250 杜卡特、正统性 +5，主动退课 −5，升降档不重复收费。':student===1?'未选专课，其他教育费用依原版课程而定。':'没有适龄储君，不计专课开支。';
+}
+const studyData=[["主情境 · 完整受教 75%",[72.7256,13.1881,53.5314,86.7397],[71.6688,19.4358,45.6,92.1632],[71.9439,13.1828,52.8647,85.95],[71.7296,19.4292,45.6,92.2878]],["固定 ±25",[64.1286,12.4358,47.8667,77.1981],[60.4365,13.5555,43.3527,74.261],[62.6935,12.4136,46.5147,75.6397],[61.3894,13.8708,44,75.5342]],["固定 ±50",[67.2767,12.5122,50.6,80.6167],[64.3818,15.3817,44.925,80.3971],[65.8209,12.4655,49.3647,79.0239],[65.3967,15.767,45.2786,81.7619]],["固定 ±75",[70.3544,12.6089,52.9314,83.7564],[68.7695,17.5647,45.625,87.1915],[69.6472,12.5842,52.3647,83.0135],[68.7695,17.5647,45.625,87.1915]],["固定 ±100",[73.3382,12.7315,55.575,86.9835],[72.4767,19.5844,45.8583,93.1462],[72.5684,12.7069,54.8731,86.2147],[72.4767,19.5844,45.8583,93.1462]],["完整受教 0%",[64.1283,12.3277,46.2167,76.55],[50.0169,12.4975,32.05,61.5667],[63.2898,12.2551,45.735,75.6523],[50.0169,12.4975,32.05,61.5667]],["完整受教 25%",[66.9991,13.2189,47.9167,83.3833],[57.2402,18.0457,40.995,84.8712],[66.1795,13.1799,47.4231,82.5564],[57.2607,18.0596,40.995,84.8712]],["完整受教 50%",[69.8474,13.5049,50.0231,85.3897],[64.4296,20.082,43.4628,88.8916],[69.0468,13.4876,49.525,84.5523],[64.4702,20.0924,43.4917,88.9128]],["完整受教 65%",[71.5719,13.3968,51.7572,86.1981],[68.7686,20.0157,44.6667,91.0295],[70.7826,13.3876,51.3,85.3802],[68.8213,20.0178,44.6795,91.0295]],["完整受教 85%",[73.8745,12.8976,55.1814,87.2647],[74.561,18.4484,47.2083,93.6688],[73.1003,12.8946,54.3314,86.4774],[74.6299,18.4298,47.25,93.7545]],["完整受教 100%",[75.5647,12.3017,56.9397,87.9123],[78.821,16.098,51.9295,95.302],[74.8018,12.3,56.2083,87.2147],[78.9021,16.0526,51.9295,95.302]],["教育增益减半",[68.529,12.5534,50.4074,81.549],[60.4447,14.8813,41.9397,75.9481],[67.7124,12.5108,49.9157,80.749],[60.4734,14.8804,41.9397,75.9481]],["教育增益 × 0.75",[70.6593,12.8284,52.1736,84.1685],[65.9703,16.9742,44.7971,84.1221],[69.8584,12.8033,51.5754,83.3333],[66.015,16.9713,44.7971,84.1221]],["教育增益 × 1.25",[74.7166,13.6085,54.5072,89.2239],[77.3109,22.0479,47.175,100.5061],[73.9587,13.627,53.7289,88.5059],[77.3882,22.0375,47.175,100.5202]],["首相全程在任",[74.3614,12.2332,56.9397,87.2897],[71.6688,19.4358,45.6,92.1632],[73.4931,12.3364,55.9339,86.5052],[71.7296,19.4292,45.6,92.2878]],["首相在任 75%",[70.2459,14.181,49.65,85.8481],[71.6688,19.4358,45.6,92.1632],[69.5955,14.067,49.2981,85.0502],[71.7296,19.4292,45.6,92.2878]],["每国内阁择优",[70.3221,13.0528,52,84.4481],[71.6688,19.4358,45.6,92.1632],[69.7513,13.0444,51.525,83.8134],[71.7296,19.4292,45.6,92.2878]],["普通内阁成员",[68.6727,12.9653,50.8731,82.7647],[71.6688,19.4358,45.6,92.1632],[68.1739,12.9559,50.4,82.2231],[71.7296,19.4292,45.6,92.2878]],["1349 年君主",[73.6171,12.4834,56.0647,89.5783],[73.3255,19.0666,45.6667,98.2],[72.8578,12.4902,55.3981,88.7314],[73.3863,19.0606,45.6667,98.2128]],["原版固定君主",[73.7208,14.905,52.9111,93.3802],[73.9807,22.1246,42.6667,104.1271],[72.994,14.9815,52.3333,93.0012],[74.038,22.1171,42.6667,104.1271]],["早期首相",[72.3006,13.1619,53.2647,86.3802],[71.6688,19.4358,45.6,92.1632],[71.5496,13.1584,52.5981,85.5731],[71.7296,19.4292,45.6,92.2878]],["中后期首相",[73.2258,13.1898,54,87.2147],[71.6688,19.4358,45.6,92.1632],[72.408,13.1846,53.1897,86.3524],[71.7296,19.4292,45.6,92.2878]],["内阁择优 · 受教 50%",[67.3918,13.3619,49,83.0203],[64.4296,20.082,43.4628,88.8916],[66.8094,13.3436,48.6314,82.3731],[64.4702,20.0924,43.4917,88.9128]]];
+studyData.forEach(([name],i)=>$('scenario').add(new Option(name,i)));
+function showStudy(){
+ const [,a,b,c,d]=studyData[+$('scenario').value];
+ $('study').innerHTML=[a,b,c,d].map(([mean,sd,lo,hi],i)=>{
+  const color=i%2?'var(--red)':'var(--jade)';
+  return '<div class="studyLine" style="color:'+color+'"><b>'+['上版 · 相权','上版 · 君权','调整 · 相权','调整 · 君权'][i]+'</b><div><span style="left:'+lo/1.2+'%;width:'+(hi-lo)/1.2+'%"></span><em style="left:'+mean/1.2+'%"></em></div><b>'+mean.toFixed(2)+'</b></div>';
+ }).join('');
+ const gap=(s,t)=>(s[0]>=t[0]?'相权':'君权')+'领先 '+Math.abs(s[0]-t[0]).toFixed(2)+' 点';
+ $('readout').textContent='上版'+gap(a,b)+'，调整后'+gap(c,d)+'。调整后局内标准差为相权 '+c[1].toFixed(2)+'、君权 '+d[1].toFixed(2)+'。';
+}
+$('scenario').onchange=showStudy;
+showStudy();
+let selectedAlt=false;
+$('comparison').onchange=()=>render(selectedAlt);
+function render(alt=false){
+ selectedAlt=alt;
 
-<footer>本页仅试算制度变化。草案需连续稳定 36 个月，并经国民会议议决。预测假定尚未锁定草案，期间没有新增事件。刷新页面可恢复示例。</footer></body></html>
+ const x=val('xn'),v=val('vn'),m=+$('months').value;
+ presets.forEach(([,start,value,p,month],i)=>{
+  const match=x===start&&v===value&&p.every((n,j)=>choice[j]===n)&&month===m;
+  $('presets').children[i].classList.toggle('active',match);
+ });
+ const weights=choice.map((k,i)=>weight(i,k)),t=weights.reduce((a,b)=>a+b);
+ powerBtns.forEach((row,i)=>row.forEach((b,k)=>b.setAttribute('aria-pressed',choice[i]===k)));
+ $('target').textContent=signed(t);$('target').className=tone(t);
+ $('sum').textContent=weights.map((n,i)=>powers[i].slice(0,2)+' '+signed(n)).join('　');
+ const {xs,stay,first,turn,now,index,nearest}=calc(x,v,t,m);
+ const tier=level(now),degree=Math.max(0,4-tier),[rate,cap]=aidFor(degree);
+ const vacant=$('vacant').checked,ability=Array.from({length:6},(_,j)=>Math.floor(val('a'+j)));
+ $('aid').textContent=!rate?'当朝仅取皇帝三维':vacant?'相位空缺 · 暂停辅政':'宰相贡献 '+rate+'% · 每项上限 +'+cap;
+ const stage=Math.max(0,tier-4);
+ const bonus=stage?personal(ability,stage):extra(ability,vacant,degree);
+ powerSummary();heading(stage,degree);
+ if(stage)$('aid').textContent='帝王之才 · 角色修正折算';
+ for(let j=0;j<3;j++){
+  $('a'+(j+3)).disabled=vacant;
+  const add=bonus[j];
+  $('eff'+j).classList.toggle('over',ability[j]+add>100);
+  $('plus'+j).textContent='+'+add;$('eff'+j).textContent=ability[j]+add;
+ }
+ const scores=choice.map((k,i)=>{
+  const j=[0,0,2,1][i],part=vacant?0:(4-k)/4;
+  return ability[j]*(1-part)+ability[j+3]*part;
+ });
+ $('skills').innerHTML='<span>主办能力</span>'+scores.map((s,i)=>'<span>'+powers[i].slice(0,2)+' <b>'+s+'</b></span>').join('');
+ const student=$('student').selectedIndex;
+ const course=['精英教育','东宫讲学','太子出阁','东宫监国','帝王之学'][stage],growth=[100,115,130,140,150][stage];
+ $('course').textContent='东宫 · '+(student?['','未选课','暂无储君'][student]:course);
+ $('growth').textContent=student?(stage?'可选 '+course+'，须有适龄继承人。':'君权达到 +25 后开放专课。'):'教育期间能力提升率 +'+growth+'%'+(stage?'，比精英教育高 '+(growth-100)+' 个百分点。':'，君权达到 +25 后升为东宫讲学。');
+ $('delta').textContent=signed(xs[1]-x,6);
+ $('date').textContent=m?lengthText(m)+'后':'首议当月';
+ $('at').textContent=num(now);$('at').style.color=now>0?'var(--red)':'var(--jade)';
+ $('tier').textContent=names[tier];curve(xs,m);
+ jumps.forEach((b,i)=>b.classList.toggle('active',[0,36,102,120,240,360,600][i]===m));
+ let note=first>0?'第 '+first+' 个月进入「'+names[level(xs[first])]+'」。':'五十年内治法不变。';
+ if(turn===first&&turn>0)note=note.slice(0,-1)+'，主案转为「'+regimes[index-index%3+band(xs[turn])]+'」。';
+ else if(turn>0)note+='第 '+turn+' 个月主案转为「'+regimes[index-index%3+band(xs[turn])]+'」。';
+ if(t&&Math.abs(t)%25===0&&Math.abs(t)<=100&&x*Math.sign(t)<Math.abs(t))note+='仅靠趋近不能达到 '+signed(t)+'，需继续改制或由事件推动。';
+ $('forecast').textContent=note;
+ $('society').textContent=['专制主义','中间倾向','自由主义'][band(v)]+' '+signed(v);
+ $('stable').textContent=stay>=36?'同格 '+stay+' 个月 · 可议决':'同格 '+stay+' / 36 个月';
+ const {gap,p,alt:other}=nearest,available=gap<=20;
+ cells.forEach((b,i)=>{b.className=i===index?'chosen':available&&i===other?'alt':'';b.setAttribute('aria-pressed',i===index)});
+ $('verdict').replaceChildren();
+ btn('verdict','主案 · '+regimes[index],()=>render(),!alt?'active':'');
+ if(available)btn('verdict','妥协 · '+regimes[other],()=>render(true),alt?'active':'');
+
+ const score=scores[p];
+ $('handover').textContent=available?powers[p]+'让步 · '+['首批人选按旧制提名','首份预算沿用原审核','原统军方主持交接','保留一次覆议'][p]+'。主办能力 '+score+'，'+(score>=70?'可当场交接。':'需一年交接。'):'距最近分界 '+signed(gap,6).replace('+','')+' 点，超过 20 点，无妥协案。';
+ const k=alt&&available?other:index;
+ showEffects(ability,vacant,degree,k,student,stage);
+ $('outcome').textContent=legacy[k]+([0,1,3,6].includes(k)?'结束辅政与东宫教育。':[2,4,7].includes(k)?'辅政 8%（上限 6），东宫 +115%。':'亲裁上限 '+(k===8?120:115)+'，东宫 +'+(k===8?150:140)+'%。');
+}
+preset(0);
+</script>
+</html>

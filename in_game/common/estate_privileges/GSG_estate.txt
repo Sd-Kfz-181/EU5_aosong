@@ -1,9 +1,7 @@
 ﻿
 peasants_GSG = {
 	estate = peasants_estate
-	# ⚠️ 原版 estate_privileges 的门控一律用 has_or_had_tag（全库 0 个 `tag =` 用例），
-	#    此处亦从之：大宋入主中原变身 CHI 后仍可颁行此特权。
-	#    另：曾误写为 `tag = GSG = GSG`（脚本裸子串替换所致），已修正。
+	# 入主中原后仍可颁行，因此检查历史标签。
 	potential = {
 		has_or_had_tag = GSG
 	}
@@ -14,9 +12,6 @@ peasants_GSG = {
 	}
 
 	country_modifier = {
-		# 【2026-12-21 用户定稿】回滚 11-26 定值（粮产 +20%、征召 -50%），再按用户指令：
-		#   删粮产容量 +25%、乡村人口增长 0.002、新增繁荣度增长 +0.1%/月
-		#   （global_monthly_prosperity = 0.001，原版 advances 同档）
 		rural_migration_attraction = 0.1
 		global_monthly_food_modifier = 0.2
 		peasants_estate_levy_size = -0.50
@@ -35,7 +30,7 @@ peasants_GSG = {
 }
 
 # =============================================================
-# 澳宋专属阶层特权（2026-12-21 用户定稿 · 三项）
+# 教士、市民和贵族专属特权
 #   · 教士 · 宋学经世 —— 宋代儒家哲学 + 人文主义
 #   · 市民 · 市舶通洋 —— 海外贸易能力 + 海权主义 + 资本经济
 #   · 贵族 · 格物致知 —— 宋代发明创造能力 + 创新
@@ -56,12 +51,10 @@ aosong_songxue_jingshi = {
 	}
 
 	country_modifier = {
-		# 【2026-12-21 用户定稿】保留内阁效率 5%；删传教速度；新增文化传统 +20%
-		#   （cultural_tradition_modifier，原版 advances 同档）；教士权回 +0.30
 		monthly_towards_humanist = societal_value_minor_monthly_move
 		global_clergy_max_literacy = 5
 		country_cabinet_efficiency = 0.05
-		cultural_tradition_modifier = 0.2
+		cultural_tradition_modifier = 0.1
 		clergy_estate_target_satisfaction = medium_privilege_target_satisfaction
 		global_clergy_estate_power = 0.3
 	}
@@ -80,14 +73,12 @@ aosong_shibo_tongyang = {
 	}
 
 	country_modifier = {
-		# 【2026-12-21 用户定稿】回滚重平衡前数值，再按用户指令删海上存在与海军范围两项；
-		#   贸易范围/商人容量/海事商力保留（本轮用户未令删）
 		monthly_towards_naval = societal_value_monthly_move
 		monthly_towards_capital_economy = societal_value_monthly_move
-		trade_income = 0.05
-		trade_range_modifier = 0.15
-		global_merchant_capacity_modifier = 0.15
-		merchant_power_from_maritime_modifier = 0.15
+		trade_income = 0.03
+		trade_range_modifier = 0.1
+		global_merchant_capacity_modifier = 0.1
+		merchant_power_from_maritime_modifier = 0.1
 		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
 		global_burghers_estate_power = 0.45
 	}
@@ -106,8 +97,6 @@ aosong_gewu_zhizhi = {
 	}
 
 	country_modifier = {
-		# 【2026-12-21 用户定稿】格物造器改名格物致知；回滚重平衡前数值（科研 10%、思潮 10%）；
-		#   删每月发展度；新增贵族识字 +5、政治影响获取 -5%
 		monthly_towards_innovative = societal_value_monthly_move
 		research_speed_modifier = 0.10
 		global_institution_growth_modifier = 0.10

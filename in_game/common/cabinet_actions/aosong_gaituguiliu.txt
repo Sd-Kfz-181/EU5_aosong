@@ -14,7 +14,7 @@
 #   原先 country_interactions/aosong_nan_tianchao.txt 的
 #   aosong_annex_nan_tributary 是一键吞并属国，太粗暴：
 #   玩家点一下就少一个藩属，既没有过程、也没有代价、更没有反悔的余地。
-#   用户要求「换个别的思路」，故改为**针对指定羁縻属国的长周期三段式**：
+#   对指定羁縻属国分三段执行：
 #
 #   一 · 派流官  aosong_gtgl_appoint_officials      730 天
 #   二 · 编户齐民 aosong_gtgl_register_households    730 天

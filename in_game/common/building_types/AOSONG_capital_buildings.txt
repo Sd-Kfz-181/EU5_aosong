@@ -24,21 +24,7 @@
 #   其余各署 → pop_type = nobles                                  （贵族建筑）
 #   市舶港   → pop_type = burghers                                 （市民建筑）
 #
-# 取值刻意压低（0.05~0.15 档）：原版首都衙署也就这个量级（admiralty 只给
-# naval_morale_modifier = 0.05），一座建筑不该顶半个国家。
-#
-# 【2026-11-27 二次压测】逐栋对原版同级首都建筑核过：单栋多数正好 1.0x，
-#   超模来自「13 栋同开 + 10 个原版首都建筑从不给的全国键 + 同键叠乘」。本轮按
-#   原版同级的 1.0~1.2x 封顶：
-#     · 四方馆 diplomatic_capacity 1 → 0.5、monthly_diplomats 0.2 → 0.1
-#       （原版建筑唯 embassy 0.1；+1 等于白送一条完整理念）
-#     · 博古院 cultural_tradition 0.15 → 0.08、国子监 0.10 → 0.05
-#       （两栋合计 0.25 → 0.13，理念另有 0.20）
-#     · 政事堂 / 六部衙署 cabinet 0.05 → 0.03（三栋叠加 0.125 → 0.085）
-#     · 水师府 monthly_navy_tradition 0.10 → 0.05（原版 sukharev_tower 0.05）
-#     · 枢密院府 global_manpower_modifier 0.05 → 0.03（原版建筑无此键）
-#     · 市舶司 global_merchant_power 0.10 → 0.05，并删 trade_range 0.10
-#       （与理念 aosong_shibosi_advance 的 0.10 重复计入，等于白拿一份）
+# 京畿衙署可同时存在。调整全国修正时须核算多座建筑与科技的合计值。
 # ============================================================================
 
 
@@ -85,9 +71,9 @@ shumiyuanfu = { # 枢密院府 —— restoration.1
 	}
 
 	capital_country_modifier = {
-		land_morale_modifier = 0.05
+		land_morale_modifier = 0.025
 		monthly_army_tradition = 0.05
-		global_manpower_modifier = 0.05
+		global_manpower_modifier = 0.03
 	}
 
 	unique_production_methods = {
@@ -143,8 +129,8 @@ zhengshitang = { # 政事堂 —— restoration.2
 	}
 
 	capital_country_modifier = {
-		country_cabinet_efficiency = 0.05
-		global_crown_estate_power = 0.06
+		country_cabinet_efficiency = 0.03
+		global_crown_estate_power = 0.04
 	}
 
 	unique_production_methods = {
@@ -200,7 +186,7 @@ dalisi = { # 大理寺 —— restoration.3
 	}
 
 	capital_country_modifier = {
-		global_distance_from_capital_speed_propagation = 0.10
+		global_distance_from_capital_speed_propagation = 0.05
 		global_crown_estate_power = 0.03
 	}
 
@@ -256,7 +242,7 @@ liubuyamen = { # 六部衙署 —— restoration.4
 	}
 
 	capital_country_modifier = {
-		country_cabinet_efficiency = 0.05
+		country_cabinet_efficiency = 0.03
 		monthly_prestige = 0.025
 	}
 
@@ -313,7 +299,7 @@ sansiyuan = { # 三司院 —— restoration.7
 	}
 
 	capital_country_modifier = {
-		global_estate_max_tax = 0.10
+		global_estate_max_tax = 0.05
 		global_crown_estate_power = 0.03
 	}
 
@@ -375,9 +361,9 @@ shuishifu = { # 水师府 —— capital.1（归「军事建筑」）
 	}
 
 	capital_country_modifier = {
-		naval_morale_modifier = 0.05
+		naval_morale_modifier = 0.025
 		monthly_navy_tradition = 0.1
-		global_sailors_modifier = 0.10
+		global_sailors_modifier = 0.05
 	}
 
 	unique_production_methods = {
@@ -791,8 +777,8 @@ shibosi = { # 市舶司
 	}
 
 	capital_country_modifier = {
-		global_merchant_power = 0.1
-		global_merchant_capacity_modifier = 0.10
+		global_merchant_power = 0.05
+		global_merchant_capacity_modifier = 0.05
 		# trade_range_modifier 0.10 已删：理念 aosong_shibosi_advance 已给 0.10
 		monthly_prestige = 0.01
 	}

@@ -2248,8 +2248,9 @@ mining_law = {
 			has_unlocked_policy_trigger = { type = guanshanhai }
 		}
 		country_modifier = {
-			global_raw_material_output= 0.05
-			global_production_efficiency= 0.05
+			global_raw_material_output= 0.04
+			global_production_efficiency= 0.04
+			burghers_estate_target_satisfaction= -0.025	# 官山海代价：官营挤压私商
 			clergy_estate_target_satisfaction= 0.025
 			monthly_towards_capital_economy = societal_value_minor_monthly_move
 		}

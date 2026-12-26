@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# 澳宋 · 环球远征事件 .61~.70（批次 3 · 2026-12-13）
+# 澳宋 · 环球远征事件 .61~.70
 #
 # 与 AOSONG_taixi.txt / AOSONG_taixi_late.txt / AOSONG_voyages.txt 共用命名空间
 # aosong_voyage（本仓库既有做法：同一 namespace 由多个文件各自声明一次）。
@@ -26,7 +26,7 @@
 #           clamp_variable = { name = morale min = 0 max = 100 }
 #       }
 #     上限取自原版 circumnavigation_expedition 的 variables 块：士气 / 补给 0~100、船数 0~5。
-#     （若 E4 的环球类型改了上限，这里两处 clamp 的 max 要同步。）
+#     （若 环球类型改了上限，这里两处 clamp 的 max 要同步。）
 #   · tooltip 复用原版已带官方简中译文的键（circumnavigation_expedition_events.*_tt），
 #     数值与本文件实际加减逐条对齐；只有「补给 +20」无对应原版键，自建
 #     aosong_voyage.tt_provisions_up 一个（简中已写进 AOSONG_global_l_simp_chinese.yml）。
@@ -321,9 +321,7 @@ aosong_voyage.68 = {
 # ---------------------------------------------------------------------------
 # 归航告成（on_end）：绕地一周而复泊泉州
 # 首次结算：只在没有 aosong_global_voyage_done 时给威望 / 正统性并落变量；
-# 「首次环球」衰减修正由 E4 的 on_end 按设计 §18.1 施加，本事件不重复给修正。
-# 【重复点】若 E4 的 on_end 自己也写了 add_prestige，则归朝合计会超出「大幅」口径，
-#   届时删掉 on_end 那条，保留事件侧这一条即可。
+# 远征结束时授予首次环球修正。此处负责威望、正统性和完成标记，不能提前写入标记。
 # ---------------------------------------------------------------------------
 aosong_voyage.69 = {
 	type = country_event

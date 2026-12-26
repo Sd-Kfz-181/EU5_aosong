@@ -1923,7 +1923,7 @@ aosong_nan_tianxia = {
 			potential_trigger = {
 				is_leader_of_international_organization = international_organization:southern_middle_kingdom 
 			}
-			country_cabinet_efficiency = 0.15	# 【2026-11-28 定值】0.2 → 0.15
+			country_cabinet_efficiency = 0.10
 		}
 		country_modifier = {
 			#Celestial Governor benefits

@@ -1,0 +1,16 @@
+﻿# 两港一饷的即时补给收益。持续时间由事件选项决定。
+
+aosong_polity_case_advance = {
+	game_data = {
+		category = country
+	}
+	naval_morale_modifier = 0.025
+}
+
+# 御前廷议：当日先拨口粮，余款待查
+aosong_polity_case_council = {
+	game_data = {
+		category = country
+	}
+	naval_morale_modifier = 0.015
+}

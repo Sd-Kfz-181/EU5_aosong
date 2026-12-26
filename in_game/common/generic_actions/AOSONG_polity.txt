@@ -1,0 +1,44 @@
+﻿# 议定四权只供玩家使用。行动以局势为目标，实际决策在发起国作用域执行。各权冷却独立。
+
+aosong_polity_deliberate = {
+	type = situation
+
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	# AI 不用：本行动只为人设政，权重给 0
+	ai_will_do = {
+		add = 0
+	}
+
+	potential = {
+		scope:actor = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	# 局势对开局国唯一，选单自动锁定
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:asp_polity = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			trigger_event_non_silently = asp.2
+		}
+	}
+}

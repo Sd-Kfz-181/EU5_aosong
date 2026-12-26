@@ -1,0 +1,718 @@
+﻿# 三场事件按首议、会议、颁行推进。会议选项使用开会快照，快慢选项对应是否需要交接。
+
+namespace = asp_congress
+
+asp_congress.1 = {
+	type = country_event
+	title = asp_congress.1.title
+	desc = asp_congress.1.desc
+	outcome = neutral
+
+	option = {
+		name = asp_congress.1.left
+		custom_tooltip = asp_congress.1.left_tt
+		change_variable = { name = asp_x add = -5 }
+		clamp_variable = { name = asp_x min = -100 max = 100 }
+		asp_update_tier = yes
+		asp_congress_deliberate = yes
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = asp_congress.1.keep
+		custom_tooltip = asp_congress.1.keep_tt
+		asp_congress_deliberate = yes
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = asp_congress.1.right
+		custom_tooltip = asp_congress.1.right_tt
+		change_variable = { name = asp_x add = 5 }
+		clamp_variable = { name = asp_x min = -100 max = 100 }
+		asp_update_tier = yes
+		asp_congress_deliberate = yes
+		ai_chance = { base = 50 }
+	}
+}
+
+asp_congress.2 = {
+	type = country_event
+	title = asp_congress.2.title
+	desc = asp_congress.2.desc
+	outcome = neutral
+
+	immediate = {
+		asp_congress_convene = yes
+	}
+
+	option = {
+		name = asp_congress.2.main.1
+		custom_tooltip = asp_congress.2.main.1_tt
+		trigger = { var:asp_meet_cell = 1 }
+		asp_vote_main = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.main.2
+		custom_tooltip = asp_congress.2.main.2_tt
+		trigger = { var:asp_meet_cell = 2 }
+		asp_vote_main = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.main.3
+		custom_tooltip = asp_congress.2.main.3_tt
+		trigger = { var:asp_meet_cell = 3 }
+		asp_vote_main = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.main.4
+		custom_tooltip = asp_congress.2.main.4_tt
+		trigger = { var:asp_meet_cell = 4 }
+		asp_vote_main = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.main.5
+		custom_tooltip = asp_congress.2.main.5_tt
+		trigger = { var:asp_meet_cell = 5 }
+		asp_vote_main = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.main.6
+		custom_tooltip = asp_congress.2.main.6_tt
+		trigger = { var:asp_meet_cell = 6 }
+		asp_vote_main = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.main.7
+		custom_tooltip = asp_congress.2.main.7_tt
+		trigger = { var:asp_meet_cell = 7 }
+		asp_vote_main = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.main.8
+		custom_tooltip = asp_congress.2.main.8_tt
+		trigger = { var:asp_meet_cell = 8 }
+		asp_vote_main = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.main.9
+		custom_tooltip = asp_congress.2.main.9_tt
+		trigger = { var:asp_meet_cell = 9 }
+		asp_vote_main = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.1_2_fast
+		custom_tooltip = asp_congress.2.alt.1_2_fast_tt
+		trigger = {
+			var:asp_meet_cell = 1
+			var:asp_alt = 2
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.1_2_slow
+		custom_tooltip = asp_congress.2.alt.1_2_slow_tt
+		trigger = {
+			var:asp_meet_cell = 1
+			var:asp_alt = 2
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.1_4_fast
+		custom_tooltip = asp_congress.2.alt.1_4_fast_tt
+		trigger = {
+			var:asp_meet_cell = 1
+			var:asp_alt = 4
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.1_4_slow
+		custom_tooltip = asp_congress.2.alt.1_4_slow_tt
+		trigger = {
+			var:asp_meet_cell = 1
+			var:asp_alt = 4
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.2_1_fast
+		custom_tooltip = asp_congress.2.alt.2_1_fast_tt
+		trigger = {
+			var:asp_meet_cell = 2
+			var:asp_alt = 1
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.2_1_slow
+		custom_tooltip = asp_congress.2.alt.2_1_slow_tt
+		trigger = {
+			var:asp_meet_cell = 2
+			var:asp_alt = 1
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.2_3_fast
+		custom_tooltip = asp_congress.2.alt.2_3_fast_tt
+		trigger = {
+			var:asp_meet_cell = 2
+			var:asp_alt = 3
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.2_3_slow
+		custom_tooltip = asp_congress.2.alt.2_3_slow_tt
+		trigger = {
+			var:asp_meet_cell = 2
+			var:asp_alt = 3
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.2_5_fast
+		custom_tooltip = asp_congress.2.alt.2_5_fast_tt
+		trigger = {
+			var:asp_meet_cell = 2
+			var:asp_alt = 5
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.2_5_slow
+		custom_tooltip = asp_congress.2.alt.2_5_slow_tt
+		trigger = {
+			var:asp_meet_cell = 2
+			var:asp_alt = 5
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.3_2_fast
+		custom_tooltip = asp_congress.2.alt.3_2_fast_tt
+		trigger = {
+			var:asp_meet_cell = 3
+			var:asp_alt = 2
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.3_2_slow
+		custom_tooltip = asp_congress.2.alt.3_2_slow_tt
+		trigger = {
+			var:asp_meet_cell = 3
+			var:asp_alt = 2
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.3_6_fast
+		custom_tooltip = asp_congress.2.alt.3_6_fast_tt
+		trigger = {
+			var:asp_meet_cell = 3
+			var:asp_alt = 6
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.3_6_slow
+		custom_tooltip = asp_congress.2.alt.3_6_slow_tt
+		trigger = {
+			var:asp_meet_cell = 3
+			var:asp_alt = 6
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.4_1_fast
+		custom_tooltip = asp_congress.2.alt.4_1_fast_tt
+		trigger = {
+			var:asp_meet_cell = 4
+			var:asp_alt = 1
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.4_1_slow
+		custom_tooltip = asp_congress.2.alt.4_1_slow_tt
+		trigger = {
+			var:asp_meet_cell = 4
+			var:asp_alt = 1
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.4_5_fast
+		custom_tooltip = asp_congress.2.alt.4_5_fast_tt
+		trigger = {
+			var:asp_meet_cell = 4
+			var:asp_alt = 5
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.4_5_slow
+		custom_tooltip = asp_congress.2.alt.4_5_slow_tt
+		trigger = {
+			var:asp_meet_cell = 4
+			var:asp_alt = 5
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.4_7_fast
+		custom_tooltip = asp_congress.2.alt.4_7_fast_tt
+		trigger = {
+			var:asp_meet_cell = 4
+			var:asp_alt = 7
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.4_7_slow
+		custom_tooltip = asp_congress.2.alt.4_7_slow_tt
+		trigger = {
+			var:asp_meet_cell = 4
+			var:asp_alt = 7
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.5_2_fast
+		custom_tooltip = asp_congress.2.alt.5_2_fast_tt
+		trigger = {
+			var:asp_meet_cell = 5
+			var:asp_alt = 2
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.5_2_slow
+		custom_tooltip = asp_congress.2.alt.5_2_slow_tt
+		trigger = {
+			var:asp_meet_cell = 5
+			var:asp_alt = 2
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.5_4_fast
+		custom_tooltip = asp_congress.2.alt.5_4_fast_tt
+		trigger = {
+			var:asp_meet_cell = 5
+			var:asp_alt = 4
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.5_4_slow
+		custom_tooltip = asp_congress.2.alt.5_4_slow_tt
+		trigger = {
+			var:asp_meet_cell = 5
+			var:asp_alt = 4
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.5_6_fast
+		custom_tooltip = asp_congress.2.alt.5_6_fast_tt
+		trigger = {
+			var:asp_meet_cell = 5
+			var:asp_alt = 6
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.5_6_slow
+		custom_tooltip = asp_congress.2.alt.5_6_slow_tt
+		trigger = {
+			var:asp_meet_cell = 5
+			var:asp_alt = 6
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.5_8_fast
+		custom_tooltip = asp_congress.2.alt.5_8_fast_tt
+		trigger = {
+			var:asp_meet_cell = 5
+			var:asp_alt = 8
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.5_8_slow
+		custom_tooltip = asp_congress.2.alt.5_8_slow_tt
+		trigger = {
+			var:asp_meet_cell = 5
+			var:asp_alt = 8
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.6_3_fast
+		custom_tooltip = asp_congress.2.alt.6_3_fast_tt
+		trigger = {
+			var:asp_meet_cell = 6
+			var:asp_alt = 3
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.6_3_slow
+		custom_tooltip = asp_congress.2.alt.6_3_slow_tt
+		trigger = {
+			var:asp_meet_cell = 6
+			var:asp_alt = 3
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.6_5_fast
+		custom_tooltip = asp_congress.2.alt.6_5_fast_tt
+		trigger = {
+			var:asp_meet_cell = 6
+			var:asp_alt = 5
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.6_5_slow
+		custom_tooltip = asp_congress.2.alt.6_5_slow_tt
+		trigger = {
+			var:asp_meet_cell = 6
+			var:asp_alt = 5
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.6_9_fast
+		custom_tooltip = asp_congress.2.alt.6_9_fast_tt
+		trigger = {
+			var:asp_meet_cell = 6
+			var:asp_alt = 9
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.6_9_slow
+		custom_tooltip = asp_congress.2.alt.6_9_slow_tt
+		trigger = {
+			var:asp_meet_cell = 6
+			var:asp_alt = 9
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.7_4_fast
+		custom_tooltip = asp_congress.2.alt.7_4_fast_tt
+		trigger = {
+			var:asp_meet_cell = 7
+			var:asp_alt = 4
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.7_4_slow
+		custom_tooltip = asp_congress.2.alt.7_4_slow_tt
+		trigger = {
+			var:asp_meet_cell = 7
+			var:asp_alt = 4
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.7_8_fast
+		custom_tooltip = asp_congress.2.alt.7_8_fast_tt
+		trigger = {
+			var:asp_meet_cell = 7
+			var:asp_alt = 8
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.7_8_slow
+		custom_tooltip = asp_congress.2.alt.7_8_slow_tt
+		trigger = {
+			var:asp_meet_cell = 7
+			var:asp_alt = 8
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.8_5_fast
+		custom_tooltip = asp_congress.2.alt.8_5_fast_tt
+		trigger = {
+			var:asp_meet_cell = 8
+			var:asp_alt = 5
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.8_5_slow
+		custom_tooltip = asp_congress.2.alt.8_5_slow_tt
+		trigger = {
+			var:asp_meet_cell = 8
+			var:asp_alt = 5
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.8_7_fast
+		custom_tooltip = asp_congress.2.alt.8_7_fast_tt
+		trigger = {
+			var:asp_meet_cell = 8
+			var:asp_alt = 7
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.8_7_slow
+		custom_tooltip = asp_congress.2.alt.8_7_slow_tt
+		trigger = {
+			var:asp_meet_cell = 8
+			var:asp_alt = 7
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.8_9_fast
+		custom_tooltip = asp_congress.2.alt.8_9_fast_tt
+		trigger = {
+			var:asp_meet_cell = 8
+			var:asp_alt = 9
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.8_9_slow
+		custom_tooltip = asp_congress.2.alt.8_9_slow_tt
+		trigger = {
+			var:asp_meet_cell = 8
+			var:asp_alt = 9
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.9_6_fast
+		custom_tooltip = asp_congress.2.alt.9_6_fast_tt
+		trigger = {
+			var:asp_meet_cell = 9
+			var:asp_alt = 6
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.9_6_slow
+		custom_tooltip = asp_congress.2.alt.9_6_slow_tt
+		trigger = {
+			var:asp_meet_cell = 9
+			var:asp_alt = 6
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.9_8_fast
+		custom_tooltip = asp_congress.2.alt.9_8_fast_tt
+		trigger = {
+			var:asp_meet_cell = 9
+			var:asp_alt = 8
+			var:asp_slow = 0
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.2.alt.9_8_slow
+		custom_tooltip = asp_congress.2.alt.9_8_slow_tt
+		trigger = {
+			var:asp_meet_cell = 9
+			var:asp_alt = 8
+			var:asp_slow = 1
+		}
+		asp_vote_alt = yes
+		ai_chance = { base = 50 }
+	}
+}
+
+asp_congress.3 = {
+	type = country_event
+	title = asp_congress.3.title
+	desc = asp_congress.3.desc
+	outcome = neutral
+
+	option = {
+		name = asp_congress.3.enact.1
+		custom_tooltip = asp_congress.3.enact.1_tt
+		trigger = { var:asp_choice = 1 }
+		asp_enact = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.3.enact.2
+		custom_tooltip = asp_congress.3.enact.2_tt
+		trigger = { var:asp_choice = 2 }
+		asp_enact = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.3.enact.3
+		custom_tooltip = asp_congress.3.enact.3_tt
+		trigger = { var:asp_choice = 3 }
+		asp_enact = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.3.enact.4
+		custom_tooltip = asp_congress.3.enact.4_tt
+		trigger = { var:asp_choice = 4 }
+		asp_enact = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.3.enact.5
+		custom_tooltip = asp_congress.3.enact.5_tt
+		trigger = { var:asp_choice = 5 }
+		asp_enact = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.3.enact.6
+		custom_tooltip = asp_congress.3.enact.6_tt
+		trigger = { var:asp_choice = 6 }
+		asp_enact = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.3.enact.7
+		custom_tooltip = asp_congress.3.enact.7_tt
+		trigger = { var:asp_choice = 7 }
+		asp_enact = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.3.enact.8
+		custom_tooltip = asp_congress.3.enact.8_tt
+		trigger = { var:asp_choice = 8 }
+		asp_enact = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.3.enact.9
+		custom_tooltip = asp_congress.3.enact.9_tt
+		trigger = { var:asp_choice = 9 }
+		asp_enact = yes
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = asp_congress.3.archive
+		custom_tooltip = asp_congress.3.archive_tt
+		asp_archive = yes
+		ai_chance = { base = 5 }
+	}
+}

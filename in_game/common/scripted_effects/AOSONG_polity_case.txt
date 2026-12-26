@@ -1,0 +1,263 @@
+﻿# 两港一饷。立案时存港口、真相、财权与诏令分工和财权主办能力。换君、关局不影响回访。
+# 主办评分也供国民会议使用。人事与财权看行政，军权看军事，诏令看外交。
+
+# 每向君权移动一格，君主承担的权重增加四分之一。
+asp_score_axis = {
+	set_variable = { name = asp_score_$axis$ value = 0 }
+	if = {
+		limit = { var:asp_$axis$ = -2 }
+		set_variable = { name = asp_score_$axis$ value = var:asp_sc_pm_$dim$ }
+	}
+	if = {
+		limit = { var:asp_$axis$ = -1 }
+		set_variable = { name = asp_score_$axis$ value = var:asp_sc_pm_$dim$ }
+		change_variable = { name = asp_score_$axis$ multiply = 0.75 }
+		set_variable = { name = asp_sc_rest value = var:asp_sc_ruler_$dim$ }
+		change_variable = { name = asp_sc_rest multiply = 0.25 }
+		change_variable = { name = asp_score_$axis$ add = var:asp_sc_rest }
+	}
+	if = {
+		limit = { var:asp_$axis$ = 0 }
+		set_variable = { name = asp_score_$axis$ value = var:asp_sc_pm_$dim$ }
+		change_variable = { name = asp_score_$axis$ multiply = 0.5 }
+		set_variable = { name = asp_sc_rest value = var:asp_sc_ruler_$dim$ }
+		change_variable = { name = asp_sc_rest multiply = 0.5 }
+		change_variable = { name = asp_score_$axis$ add = var:asp_sc_rest }
+	}
+	if = {
+		limit = { var:asp_$axis$ = 1 }
+		set_variable = { name = asp_score_$axis$ value = var:asp_sc_pm_$dim$ }
+		change_variable = { name = asp_score_$axis$ multiply = 0.25 }
+		set_variable = { name = asp_sc_rest value = var:asp_sc_ruler_$dim$ }
+		change_variable = { name = asp_sc_rest multiply = 0.75 }
+		change_variable = { name = asp_score_$axis$ add = var:asp_sc_rest }
+	}
+	if = {
+		limit = { var:asp_$axis$ = 2 }
+		set_variable = { name = asp_score_$axis$ value = var:asp_sc_ruler_$dim$ }
+	}
+}
+
+# 两人取本人属性，排除本系统增量。首相空缺时由君主代办。
+asp_sponsor_scores = {
+	save_scope_as = asp_sc_self
+
+	set_variable = { name = asp_sc_ruler_adm value = 0 }
+	set_variable = { name = asp_sc_ruler_dip value = 0 }
+	set_variable = { name = asp_sc_ruler_mil value = 0 }
+	ruler ?= {
+		save_scope_as = asp_sc_ruler
+	}
+	if = {
+		limit = { exists = scope:asp_sc_ruler }
+		set_variable = { name = asp_sc_ruler_adm value = scope:asp_sc_ruler.adm }
+		set_variable = { name = asp_sc_ruler_dip value = scope:asp_sc_ruler.dip }
+		set_variable = { name = asp_sc_ruler_mil value = scope:asp_sc_ruler.mil }
+	}
+
+	set_variable = { name = asp_sc_vacant value = 1 }
+	every_cabinet_character = {
+		limit = {
+			has_character_modifier = head_of_the_cabinet_modifier
+			NOT = { is_ruler = yes }
+		}
+		save_scope_as = asp_sc_pm
+	}
+	if = {
+		limit = {
+			exists = scope:asp_sc_pm
+			scope:asp_sc_pm = {
+				has_character_modifier = head_of_the_cabinet_modifier
+			}
+		}
+		set_variable = { name = asp_sc_vacant value = 0 }
+		set_variable = { name = asp_sc_pm_adm value = scope:asp_sc_pm.adm }
+		set_variable = { name = asp_sc_pm_dip value = scope:asp_sc_pm.dip }
+		set_variable = { name = asp_sc_pm_mil value = scope:asp_sc_pm.mil }
+	}
+	if = { limit = { NOT = { has_variable = asp_sc_pm_adm } } set_variable = { name = asp_sc_pm_adm value = 0 } }
+	if = { limit = { NOT = { has_variable = asp_sc_pm_dip } } set_variable = { name = asp_sc_pm_dip value = 0 } }
+	if = { limit = { NOT = { has_variable = asp_sc_pm_mil } } set_variable = { name = asp_sc_pm_mil value = 0 } }
+
+	asp_score_axis = { axis = hr dim = adm }
+	asp_score_axis = { axis = tax dim = adm }
+	asp_score_axis = { axis = army dim = mil }
+	asp_score_axis = { axis = edict dim = dip }
+
+	if = {
+		limit = { var:asp_sc_vacant = 1 }
+		set_variable = { name = asp_score_hr value = var:asp_sc_ruler_adm }
+		set_variable = { name = asp_score_tax value = var:asp_sc_ruler_adm }
+		set_variable = { name = asp_score_army value = var:asp_sc_ruler_mil }
+		set_variable = { name = asp_score_edict value = var:asp_sc_ruler_dip }
+	}
+
+	remove_variable = asp_sc_rest
+	remove_variable = asp_sc_vacant
+}
+
+asp_case_begin = {
+	save_scope_as = asp_case_self
+
+	set_variable = { name = asp_case_port_count value = 0 }
+	every_port_in_country = {
+		if = {
+			limit = {
+				scope:asp_case_self = {
+					NOT = {
+						var:asp_case_port_count >= 2
+					}
+				}
+			}
+			scope:asp_case_self = {
+				add_to_variable_list = {
+					name = asp_case_ports
+					target = PREV
+				}
+				change_variable = { name = asp_case_port_count add = 1 }
+			}
+		}
+	}
+
+	set_variable = { name = asp_case_fraud value = 0 }
+	random = {
+		chance = 50
+		set_variable = { name = asp_case_fraud value = 1 }
+	}
+
+	asp_sponsor_scores = yes
+	set_variable = { name = asp_case_score_tax value = var:asp_score_tax }
+	set_variable = { name = asp_case_seal value = var:asp_edict }
+	set_variable = { name = asp_case_duty value = 0 }
+	if = { limit = { var:asp_tax < 0 } set_variable = { name = asp_case_duty value = -1 } }
+	if = { limit = { var:asp_tax > 0 } set_variable = { name = asp_case_duty value = 1 } }
+
+	set_variable = { name = asp_case_open value = 1 }
+	set_variable = { name = asp_case_months value = 0 }
+	scope:asp_case_self = {
+		trigger_event_non_silently = { id = asp_case.1 }
+	}
+}
+
+# 失港核销和正常回访共用清理逻辑，保留办结标记。
+asp_case_clear = {
+	clear_variable_list = asp_case_ports
+	remove_variable = asp_case_fraud
+	remove_variable = asp_case_choice
+	remove_variable = asp_case_duty
+	remove_variable = asp_case_score_tax
+	remove_variable = asp_case_seal
+	remove_variable = asp_case_months
+	remove_variable = asp_case_port_count
+	remove_variable = asp_case_kept_count
+	remove_variable = asp_case_open
+}
+
+# 未能保有两港时直接结案，不再追补。
+asp_case_writeoff = {
+	asp_case_clear = yes
+	set_variable = { name = asp_case_done value = 1 }
+}
+
+# 按国家追踪回访。即使失去在位者或已完成国体议决也要继续计时。
+asp_case_tick = {
+	save_scope_as = asp_case_self
+
+	if = {
+		limit = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_case_open }
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_case_done }
+			has_ruler = yes
+			num_of_ports >= 2
+		}
+		asp_case_begin = yes
+	}
+
+	if = {
+		limit = {
+			has_variable = asp_case_open
+			has_variable = asp_case_choice
+			NOT = { has_variable = asp_case_done }
+		}
+		change_variable = { name = asp_case_months add = 1 }
+
+		if = {
+			limit = { var:asp_case_months >= 12 }
+			set_variable = { name = asp_case_kept_count value = 0 }
+			every_port_in_country = {
+				if = {
+					limit = {
+						scope:asp_case_self = {
+							is_target_in_variable_list = {
+								name = asp_case_ports
+								target = PREV
+							}
+						}
+					}
+					scope:asp_case_self = {
+						change_variable = { name = asp_case_kept_count add = 1 }
+					}
+				}
+			}
+			if = {
+				limit = { var:asp_case_kept_count >= 2 }
+				set_variable = { name = asp_case_done value = 1 }
+				scope:asp_case_self = {
+					trigger_event_non_silently = { id = asp_case.2 }
+				}
+			}
+			if = {
+				limit = { var:asp_case_kept_count < 2 }
+				asp_case_writeoff = yes
+			}
+			remove_variable = asp_case_kept_count
+		}
+	}
+}
+
+# 真相与分工均以立案时为准。先发和廷议的即时支出在事件选项结算。
+asp_case_resolve = {
+	if = {
+		limit = { var:asp_case_choice = 1 }
+		if = {
+			limit = { var:asp_case_fraud = 1 }
+			add_gold = 50
+			if = {
+				limit = { var:asp_case_duty = -1 }
+				add_gold = 25
+			}
+		}
+		if = {
+			limit = { var:asp_case_fraud = 0 }
+			add_gold = -100
+			if = {
+				limit = { var:asp_case_score_tax >= 70 }
+				add_gold = 50
+			}
+			if = {
+				limit = { var:asp_case_seal < 0 }
+				add_gold = 25
+			}
+		}
+	}
+
+	if = {
+		limit = { var:asp_case_choice = 3 }
+		if = {
+			limit = { var:asp_case_fraud = 1 }
+			add_gold = -50
+			if = {
+				limit = { var:asp_case_score_tax >= 70 }
+				add_gold = 25
+			}
+		}
+		if = {
+			limit = { var:asp_case_seal > 0 }
+			add_gold = 10
+		}
+	}
+
+	asp_case_clear = yes
+}

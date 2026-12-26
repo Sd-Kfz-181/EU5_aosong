@@ -1,6 +1,4 @@
-﻿# aosong_144：原 mod 有 17 个 generic_action 未登记 ai list，
-# 引擎逐个报 generic_action_ai_list.cpp:90（有性能开销）。统一挂到一张通用表。
-# 2026-12-23：兴复绝学六事与设立原学迁为决议，从本 AI 行动表移除。
+﻿# 通用行动在此登记。仅供玩家使用的行动还须在自身定义中禁用 AI 权重。
 
 aosong_general_actions_list = {
 	potential = {
@@ -28,5 +26,7 @@ aosong_general_actions_list = {
 		aosong_zhucheng
 		# 2026-11-28：「人定胜天」局势的改天换地行动
 		aosong_tianren_reclaim
+
+		aosong_polity_deliberate
 	}
 }

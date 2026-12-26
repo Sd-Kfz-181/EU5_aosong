@@ -1,0 +1,32 @@
+﻿# 东宫只补高于精英教育的部分。经筵问策不叠加成长。
+
+aosong_polity_school_1 = {
+	game_data = {
+		category = character
+	}
+	character_child_education_modifier = 0.15
+}
+
+# 太子出阁（第 2 档）
+aosong_polity_school_2 = {
+	game_data = {
+		category = character
+	}
+	character_child_education_modifier = 0.30
+}
+
+# 东宫监国（第 3 档）
+aosong_polity_school_3 = {
+	game_data = {
+		category = character
+	}
+	character_child_education_modifier = 0.40
+}
+
+# 帝王之学（第 4 档）
+aosong_polity_school_4 = {
+	game_data = {
+		category = character
+	}
+	character_child_education_modifier = 0.50
+}

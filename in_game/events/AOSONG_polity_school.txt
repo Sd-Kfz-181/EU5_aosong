@@ -1,0 +1,27 @@
+﻿# 经筵问策只记录学生的侧重，不额外增加三维。
+
+namespace = asp_school
+
+asp_school.1 = {
+	type = country_event
+	title = asp_school.1.title
+	desc = asp_school.1.desc
+	outcome = neutral
+
+	option = {
+		name = asp_school.1.finance
+		var:asp_pupil ?= { set_variable = { name = asp_edu_focus value = 1 } }
+	}
+	option = {
+		name = asp_school.1.diplomacy
+		var:asp_pupil ?= { set_variable = { name = asp_edu_focus value = 2 } }
+	}
+	option = {
+		name = asp_school.1.military
+		var:asp_pupil ?= { set_variable = { name = asp_edu_focus value = 3 } }
+	}
+	option = {
+		name = asp_school.1.balanced
+		var:asp_pupil ?= { set_variable = { name = asp_edu_focus value = 4 } }
+	}
+}

@@ -43,6 +43,29 @@ aosong_tuozhi = {
 
 	price = price:aosong_tuozhi_price
 
+	# 按地块数计价：50 金 × max(3, 本国可居地块数) = max(150, 50 × N)。
+	#   price_modifier 为乘数（generic_actions/readme.txt:13），从 0 起算故不加 BASE_VALUE；
+	#   min 下限见原版 culture.txt:578，迭代器写在 value 内见 subjugate_natives.txt:46。
+	price_modifier = {
+		if = {
+			limit = { exists = scope:target }
+			add = {
+				value = {
+					scope:target = {
+						every_location_in_province_definition = {
+							limit = {
+								is_ownable = yes
+								owner ?= scope:actor
+							}
+							add = 1
+						}
+					}
+				}
+			}
+		}
+		min = 3
+	}
+
 	# ---- 第一段：钉在灾难面板上 ----
 	select_trigger = {
 		looking_for_a = disaster
@@ -70,13 +93,14 @@ aosong_tuozhi = {
 			NOT = {
 				any_location_in_province_definition = { aosong_is_starting_province_location = yes }
 			}
-			# 省内须有可居之地
-			any_location_in_province_definition = { is_ownable = yes }
-			# 本国须在此预设省份拥有至少一块地（否则拓殖无对象）
+			# 省内须有本国所有的可居之地（否则拓殖无对象，price_modifier 也数不清）
 			# 【2026-12-22 修复】无主地的 owner 是无效对象，直接 = 比较会报
 			#   Event target link 'owner' returned an invalid object 并刷屏；
 			#   用 ?= 安全比较（原版任何地点遍历里同样都写 owner ?= scope:actor）。
-			any_location_in_province_definition = { owner ?= scope:actor }
+			any_location_in_province_definition = {
+				is_ownable = yes
+				owner ?= scope:actor
+			}
 			# 「已完全殖民」= 该预设省份内无一处「可居而无主」之地
 			# is_ownable / has_owner 都取自 cabinet_actions/settle_the_frontier.txt 的 is_finished
 			NOT = {
@@ -93,6 +117,11 @@ aosong_tuozhi = {
 		enabled = {
 			# 【2026-12-19 定 / 2026-12-21 修】预设省份内全部地块均不可再殖民
 			# （即没有任何「可居而无主」之地；用预设省份，避免 runtime 省份随殖民缩小）
+			# 与 visible 同口径：省内须有本国所有的可居之地
+			any_location_in_province_definition = {
+				is_ownable = yes
+				owner ?= scope:actor
+			}
 			NOT = {
 				any_location_in_province_definition = {
 					is_ownable = yes
@@ -239,7 +268,7 @@ aosong_zhucheng = {
 					size = 5
 				}
 				change_development = 2
-				# 【2026-12-10 定案】立镇直接成镇，不进建造队列。
+				# 立镇直接成镇，不进建造队列。
 				# 依据：原版 colonial_charter_goals/expand_subject.txt:81 与
 				#   form_colonial_nation.txt:55 均用 change_location_rank = location_rank:town 即时生效。
 				change_location_rank = location_rank:town

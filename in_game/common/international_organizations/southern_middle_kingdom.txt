@@ -106,12 +106,12 @@ southern_middle_kingdom = {
 	leader_modifier = {
 		monthly_prestige = 0.1
 		cultures_capacity = 50	# 【2026-11-28 定值】50 → 50
-		diplomatic_capacity_modifier = 0.5
+		diplomatic_capacity_modifier = 0.3
 		allow_tributary_subject = yes
 		government_size = 1
 		# 殖民特化：南天朝天子另得殖民之便（殖民国界、移民规模）
 		colonial_range_modifier = 0.15
-		colonial_migration_size_modifier = 0.25
+		colonial_migration_size_modifier = 0.15
 		# —— 朝贡之利 ——
 		# 诸藩纳贡，天子天命权威日隆。
 		# （原版「天子付钱换天命」是靠 maintenance_modifier 给 monthly_celestial_authority；

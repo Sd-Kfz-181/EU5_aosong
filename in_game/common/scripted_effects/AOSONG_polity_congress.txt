@@ -1,0 +1,119 @@
+﻿# 首议开启连续同格计时。会议保存开会时的格局，颁行只读议决结果。
+# 晚档可补首议，1835 年豁免稳定期，年底解除剩余交接期。
+
+asp_congress_deliberate = {
+	set_variable = { name = asp_open value = yes }
+	asp_read_cell = yes
+	set_variable = { name = asp_last_cell value = var:asp_cell }
+	set_variable = { name = asp_stable value = 0 }
+	set_variable = { name = asp_wait value = yes years = 3 }
+}
+
+# 保存会议当刻的两轴，避免弹窗跨月后改案。
+asp_congress_convene = {
+	asp_options = yes
+	set_variable = { name = asp_meet_cell value = var:asp_cell }
+	set_variable = { name = asp_meet_x value = var:asp_x }
+	set_variable = { name = asp_meet_v value = var:asp_v }
+}
+
+asp_council_tick = {
+	if = {
+		limit = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_s1_issued }
+			current_date >= 1800.1.1
+			current_date < 1835.1.1
+		}
+		set_variable = { name = asp_s1_issued value = yes }
+		trigger_event_non_silently = { id = asp_congress.1 }
+	}
+
+	if = {
+		limit = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_open }
+			NOT = { has_variable = asp_s1_late }
+			current_date >= 1835.1.1
+		}
+		set_variable = { name = asp_s1_late value = yes }
+		trigger_event_non_silently = { id = asp_congress.1 }
+	}
+
+	if = {
+		limit = {
+			has_variable = asp_open
+			NOT = { has_variable = asp_frozen }
+		}
+		if = {
+			limit = { NOT = { has_variable = asp_stable } }
+			set_variable = { name = asp_stable value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = asp_last_cell } }
+			asp_read_cell = yes
+			set_variable = { name = asp_last_cell value = var:asp_cell }
+		}
+		set_variable = { name = asp_prev_cell value = var:asp_last_cell }
+		asp_read_cell = yes
+		if = {
+			limit = { NOT = { var:asp_cell = var:asp_prev_cell } }
+			asp_watch_cell = yes
+		}
+		if = {
+			limit = { var:asp_cell = var:asp_prev_cell }
+			change_variable = { name = asp_stable add = 1 }
+		}
+		remove_variable = asp_prev_cell
+	}
+
+	if = {
+		limit = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_s2_issued }
+			NOT = { has_variable = asp_frozen }
+			has_variable = asp_open
+			var:asp_stable >= 36
+			NOT = { has_variable = asp_wait }
+			current_date >= 1807.1.1
+			current_date < 1831.1.1
+		}
+		set_variable = { name = asp_s2_issued value = yes }
+		trigger_event_non_silently = { id = asp_congress.2 }
+	}
+
+	if = {
+		limit = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_s2_issued }
+			NOT = { has_variable = asp_frozen }
+			has_variable = asp_open
+			current_date >= 1835.1.1
+		}
+		set_variable = { name = asp_s2_issued value = yes }
+		trigger_event_non_silently = { id = asp_congress.2 }
+	}
+
+	if = {
+		limit = {
+			has_variable = asp_active
+			has_variable = asp_choice
+			NOT = { has_variable = asp_done }
+			has_variable = asp_transfer
+			current_date >= 1835.12.1
+		}
+		remove_variable = asp_transfer
+	}
+
+	if = {
+		limit = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_s3_issued }
+			has_variable = asp_frozen
+			NOT = { has_variable = asp_transfer }
+			current_date >= 1814.1.1
+		}
+		set_variable = { name = asp_s3_issued value = yes }
+		trigger_event_non_silently = { id = asp_congress.3 }
+	}
+}

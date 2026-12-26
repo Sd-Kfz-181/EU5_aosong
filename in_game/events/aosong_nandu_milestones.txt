@@ -10,7 +10,7 @@
 #  延迟 ≤ 1 个月，实感上等于即时。
 #
 # 【里程碑的判定口径 · 一律「只认开局之后新取得的」】
-#   2026-10-05 用户反馈「开局就触发完了」，遂改为开局快照排除法：
+#   2026-10-05 用开局快照排除初始地点：
 #   开局第一个月由 aosong_nandu_snapshot_start 打标记：
 #     aosong_start_held_location   开局拥有的**全部**地点 → .24 拓地千里用
 #     aosong_start_urban_location  开局就已是**城镇级**的  → .20/.21 用
@@ -314,7 +314,7 @@ aosong_nandu.24 = {
 		has_variable = aosong_start_snapshot_done
 		any_owned_location = {
 			is_in_scripted_geography = scripted_geography:aosong_nanyang_geography
-			# aosong_start_gate —— 只数开局之后新取得的（用户 2026-10-05 拍板：门槛保持 100，只数新地）
+			# aosong_start_gate —— 只数开局之后新取得的
 			NOT = { has_variable = aosong_start_held_location }
 			count >= 100
 		}
