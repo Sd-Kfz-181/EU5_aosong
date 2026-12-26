@@ -79,7 +79,7 @@
  # ==========================================================
  aosong_zhaofu_liuwang: "招抚流亡"
  aosong_zhaofu_liuwang_desc: "招纳浮海南渡后流散各地的宋人，增加人口、稳固根基。执行后一年内，本国人口增长加快，中原各地人口增长随之放缓。每次耗费 5 稳定度与 5 正统。"
- aosong_zhaofu_liuwang_times_tt: "本行动无次数限制；施行后冷却 5 年。"
+ aosong_zhaofu_liuwang_times_tt: "可重复施行，每次须间隔 5 年。"
  aosong_zhaofu_zhongyuan_tt: "中原各地（无论归属）人口增长 −0.2%，持续 1 年。"
  aosong_renaissance_not_done_tt: "文教改革尚未告成"
  aosong_qingli_junchen: "整饬旧臣"
@@ -102,7 +102,7 @@
  # ==========================================================
  AOSONG_NANDU_PROGRESS_TITLE: "南洋与澳洲"
  AOSONG_NANDU_PROGRESS_HINT: "进入[ShowAgeName('age_3_discovery')]时须达50%。\n提前中兴须达100%。\n两者均须完成「兴复绝学」。"
- AOSONG_NANDU_PROGRESS_TT: "控制比例按我国与藩属控制的可拥有地点计算。\n范围包括南洋诸岛、美拉尼西亚、马来半岛和澳洲。\n\n$BULLET$达到50%时进度条转绿。\n$BULLET$控制全部地点方可提前中兴。\n$BULLET$两种情形均须完成「兴复绝学」。"
+ AOSONG_NANDU_PROGRESS_TT: "控制比例按我国与藩属在南洋诸岛、美拉尼西亚、马来半岛和澳洲控制的可拥有地点计算。\n\n$BULLET$控制比例达到 50% 时，进度条转为绿色。\n$BULLET$要提前中兴，须控制全部地点。\n$BULLET$无论是否提前中兴，都须完成「兴复绝学」。"
 
  # ==========================================================
  # 专用地理
