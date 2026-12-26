@@ -1,4 +1,5 @@
-﻿namespace = aosong_restoration
+﻿# 双标签覆盖宋与入主中原后的中华。历史标签排除其他中华政权，事件内的日期条件也约束直接调用。
+namespace = aosong_restoration
 
 # ============================================================================
 # 澳宋·中兴系列（ Restoration ）
@@ -37,7 +38,6 @@ aosong_restoration.1 = { # 枢密院之复（改革）
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1338.1.1
 		to = 1450.1.1
@@ -45,15 +45,7 @@ aosong_restoration.1 = { # 枢密院之复（改革）
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1338.1.1
 		current_date < 1450.1.1
 		has_ruler = yes
@@ -127,7 +119,6 @@ aosong_restoration.2 = { # 中书门下之复（改革 + 二府三司法条）
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1342.1.1
 		to = 1460.1.1
@@ -135,15 +126,7 @@ aosong_restoration.2 = { # 中书门下之复（改革 + 二府三司法条）
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1342.1.1
 		current_date < 1460.1.1
 		has_ruler = yes
@@ -228,7 +211,6 @@ aosong_restoration.7 = { # 三司之立（改革）
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1346.1.1
 		to = 1470.1.1
@@ -236,15 +218,7 @@ aosong_restoration.7 = { # 三司之立（改革）
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1346.1.1
 		current_date < 1470.1.1
 		has_ruler = yes
@@ -320,7 +294,6 @@ aosong_restoration.3 = { # 大宋律之定（法条）
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1344.1.1
 		to = 1460.1.1
@@ -328,15 +301,7 @@ aosong_restoration.3 = { # 大宋律之定（法条）
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1344.1.1
 		current_date < 1460.1.1
 		has_ruler = yes
@@ -412,7 +377,6 @@ aosong_restoration.4 = { # 六部之序（法条）
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1346.1.1
 		to = 1470.1.1
@@ -420,15 +384,7 @@ aosong_restoration.4 = { # 六部之序（法条）
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1346.1.1
 		current_date < 1470.1.1
 		has_ruler = yes
@@ -506,7 +462,6 @@ aosong_restoration.5 = { # 三舍取士（法条）
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1348.1.1
 		to = 1470.1.1
@@ -514,15 +469,7 @@ aosong_restoration.5 = { # 三舍取士（法条）
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1348.1.1
 		current_date < 1470.1.1
 		has_ruler = yes
@@ -589,7 +536,6 @@ aosong_restoration.6 = { # 州府之制（法条）
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1352.1.1
 		to = 1480.1.1
@@ -597,15 +543,7 @@ aosong_restoration.6 = { # 州府之制（法条）
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1352.1.1
 		current_date < 1480.1.1
 		has_ruler = yes
@@ -668,7 +606,6 @@ aosong_restoration.8 = { # 官山海（法条）
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1358.1.1
 		to = 1480.1.1
@@ -676,15 +613,7 @@ aosong_restoration.8 = { # 官山海（法条）
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1358.1.1
 		current_date < 1480.1.1
 		has_ruler = yes
@@ -752,7 +681,6 @@ aosong_restoration.9 = { # 新旧之议（整条律，只能解锁；甲案即�
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1362.1.1
 		to = 1500.1.1
@@ -760,15 +688,7 @@ aosong_restoration.9 = { # 新旧之议（整条律，只能解锁；甲案即�
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1362.1.1
 		current_date < 1500.1.1
 		has_ruler = yes
@@ -836,7 +756,6 @@ aosong_restoration.10 = { # 澳州行在（法条）
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1366.1.1
 		to = 1500.1.1
@@ -844,15 +763,7 @@ aosong_restoration.10 = { # 澳州行在（法条）
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1366.1.1
 		current_date < 1500.1.1
 		has_ruler = yes
@@ -926,7 +837,6 @@ aosong_restoration.11 = { # 澳宋之命（整条律，只能解锁；甲案即�
 
 	dynamic_historical_event = {
 		tag = GSG
-		# 大宋入主中原后 tag 变 CHI；DHE 块只认并列的多个 tag，故并列加一行
 		tag = CHI
 		from = 1337.1.1
 		to = 1520.1.1
@@ -934,15 +844,7 @@ aosong_restoration.11 = { # 澳宋之命（整条律，只能解锁；甲案即�
 	}
 
 	trigger = {
-		# 防原版大明（CHI）误触发澳宋事件：变身后 has_or_had_tag 仍为真，原版大明不满足
 		has_or_had_tag = GSG
-		# aosong_dhe_date_gate —— 防御性日期闸，与 DHE 块的 from/to 重复，但保留无妨。
-		# 由来：早年另有一条兜底脉冲（on_action/AOSONG_dhe_pulse.txt）用 random_events
-		#   直接抽事件，那会**绕过** DHE 的 from/to，故在每个事件自身 trigger 里补闸。
-		#   2026-10-05 已证 `dynamic_historical_event` 块本身就是引擎原生自触发
-		#   （原版 flavor_rus 73 块 / flavor_BOH 39 / flavor_ARA 32 / flavor_bav 29
-		#    被引擎 pulse 引用数均为 0），那条兜底脉冲纯属多余，遂删除。
-		#   此闸保留，以防日后有人复刻 random_events 直通的写法。
 		current_date >= 1337.1.1
 		current_date < 1520.1.1
 		has_ruler = yes

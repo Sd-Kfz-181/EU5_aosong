@@ -4,9 +4,7 @@
 # 【挂法】照 on_action\AOSONG_nandu.txt：monthly_country_pulse 本体不加 trigger，
 #   闸门一律下沉到专用子 on_action。
 #
-# 2026-12-23 起六步迁为决议（common/decisions/aosong_renaissance_decisions.txt），
-# 原 generic_action 文件只留空壳。这里只剩一个脉冲（2026-12-13：
-# 「永久种子」按用户要求整段删除）：
+# 六项决议见 common/decisions/aosong_renaissance_decisions.txt。这里只更新进度。
 #   aosong_nandu_wenjiao_pulse     刷新文教进度用的 x/6；灾难收场而文教未成时作废
 #   泰西线之后的后续九门思潮改由 on_action\AOSONG_taixi_institutions.txt 按月结算。
 ###############################################################

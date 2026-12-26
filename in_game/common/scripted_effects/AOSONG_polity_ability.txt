@@ -1,0 +1,262 @@
+﻿# 君相能力。刷新分三步，读取本人和首相能力、逐维计算、按增量变化替换国家修正。
+# 相权按现值限制到 100，君权按成年快照计算。只补国家收益，人物属性不变。
+
+# 只在增量变化时替换原有修正，零档不发。
+asp_apply_dimension = {
+	if = { limit = { NOT = { has_variable = asp_$dim$_mod } } set_variable = { name = asp_$dim$_mod value = 0 } }
+	set_variable = { name = asp_$dim$_diff value = var:asp_$dim$_target }
+	change_variable = { name = asp_$dim$_diff subtract = var:asp_$dim$_mod }
+	if = {
+		limit = { NOT = { var:asp_$dim$_diff = 0 } }
+		if = { limit = { var:asp_$dim$_mod = 20 } remove_country_modifier = aosong_polity_$dim$_20 }
+		if = { limit = { var:asp_$dim$_mod = 19 } remove_country_modifier = aosong_polity_$dim$_19 }
+		if = { limit = { var:asp_$dim$_mod = 18 } remove_country_modifier = aosong_polity_$dim$_18 }
+		if = { limit = { var:asp_$dim$_mod = 17 } remove_country_modifier = aosong_polity_$dim$_17 }
+		if = { limit = { var:asp_$dim$_mod = 16 } remove_country_modifier = aosong_polity_$dim$_16 }
+		if = { limit = { var:asp_$dim$_mod = 15 } remove_country_modifier = aosong_polity_$dim$_15 }
+		if = { limit = { var:asp_$dim$_mod = 14 } remove_country_modifier = aosong_polity_$dim$_14 }
+		if = { limit = { var:asp_$dim$_mod = 13 } remove_country_modifier = aosong_polity_$dim$_13 }
+		if = { limit = { var:asp_$dim$_mod = 12 } remove_country_modifier = aosong_polity_$dim$_12 }
+		if = { limit = { var:asp_$dim$_mod = 11 } remove_country_modifier = aosong_polity_$dim$_11 }
+		if = { limit = { var:asp_$dim$_mod = 10 } remove_country_modifier = aosong_polity_$dim$_10 }
+		if = { limit = { var:asp_$dim$_mod = 9 } remove_country_modifier = aosong_polity_$dim$_9 }
+		if = { limit = { var:asp_$dim$_mod = 8 } remove_country_modifier = aosong_polity_$dim$_8 }
+		if = { limit = { var:asp_$dim$_mod = 7 } remove_country_modifier = aosong_polity_$dim$_7 }
+		if = { limit = { var:asp_$dim$_mod = 6 } remove_country_modifier = aosong_polity_$dim$_6 }
+		if = { limit = { var:asp_$dim$_mod = 5 } remove_country_modifier = aosong_polity_$dim$_5 }
+		if = { limit = { var:asp_$dim$_mod = 4 } remove_country_modifier = aosong_polity_$dim$_4 }
+		if = { limit = { var:asp_$dim$_mod = 3 } remove_country_modifier = aosong_polity_$dim$_3 }
+		if = { limit = { var:asp_$dim$_mod = 2 } remove_country_modifier = aosong_polity_$dim$_2 }
+		if = { limit = { var:asp_$dim$_mod = 1 } remove_country_modifier = aosong_polity_$dim$_1 }
+		if = { limit = { var:asp_$dim$_target = 20 } add_country_modifier = { modifier = aosong_polity_$dim$_20 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 19 } add_country_modifier = { modifier = aosong_polity_$dim$_19 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 18 } add_country_modifier = { modifier = aosong_polity_$dim$_18 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 17 } add_country_modifier = { modifier = aosong_polity_$dim$_17 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 16 } add_country_modifier = { modifier = aosong_polity_$dim$_16 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 15 } add_country_modifier = { modifier = aosong_polity_$dim$_15 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 14 } add_country_modifier = { modifier = aosong_polity_$dim$_14 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 13 } add_country_modifier = { modifier = aosong_polity_$dim$_13 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 12 } add_country_modifier = { modifier = aosong_polity_$dim$_12 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 11 } add_country_modifier = { modifier = aosong_polity_$dim$_11 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 10 } add_country_modifier = { modifier = aosong_polity_$dim$_10 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 9 } add_country_modifier = { modifier = aosong_polity_$dim$_9 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 8 } add_country_modifier = { modifier = aosong_polity_$dim$_8 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 7 } add_country_modifier = { modifier = aosong_polity_$dim$_7 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 6 } add_country_modifier = { modifier = aosong_polity_$dim$_6 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 5 } add_country_modifier = { modifier = aosong_polity_$dim$_5 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 4 } add_country_modifier = { modifier = aosong_polity_$dim$_4 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 3 } add_country_modifier = { modifier = aosong_polity_$dim$_3 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 2 } add_country_modifier = { modifier = aosong_polity_$dim$_2 months = -1 mode = replace } }
+		if = { limit = { var:asp_$dim$_target = 1 } add_country_modifier = { modifier = aosong_polity_$dim$_1 months = -1 mode = replace } }
+	}
+	remove_variable = asp_$dim$_diff
+	set_variable = { name = asp_$dim$_mod value = var:asp_$dim$_target }
+}
+
+# 用升序阈值向下取整。能力上限在取整之前计算。
+asp_calc_dimension = {
+	set_variable = { name = asp_$dim$_calc value = 0 }
+	if = {
+		limit = { var:asp_tier < 0 }
+		if = {
+			limit = { var:asp_tier = -1 }
+			set_variable = { name = asp_$dim$_calc value = var:asp_pm_$dim$ }
+			change_variable = { name = asp_$dim$_calc multiply = 0.08 }
+			clamp_variable = { name = asp_$dim$_calc min = 0 max = 6 }
+		}
+		if = {
+			limit = { var:asp_tier = -2 }
+			set_variable = { name = asp_$dim$_calc value = var:asp_pm_$dim$ }
+			change_variable = { name = asp_$dim$_calc multiply = 0.13 }
+			clamp_variable = { name = asp_$dim$_calc min = 0 max = 10 }
+		}
+		if = {
+			limit = { var:asp_tier = -3 }
+			set_variable = { name = asp_$dim$_calc value = var:asp_pm_$dim$ }
+			change_variable = { name = asp_$dim$_calc multiply = 0.19 }
+			clamp_variable = { name = asp_$dim$_calc min = 0 max = 15 }
+		}
+		if = {
+			limit = { var:asp_tier = -4 }
+			set_variable = { name = asp_$dim$_calc value = var:asp_pm_$dim$ }
+			change_variable = { name = asp_$dim$_calc multiply = 0.24 }
+			clamp_variable = { name = asp_$dim$_calc min = 0 max = 19 }
+		}
+		set_variable = { name = asp_$dim$_cap2 value = 100 }
+		change_variable = { name = asp_$dim$_cap2 subtract = var:asp_now_$dim$ }
+		set_variable = { name = asp_$dim$_gap value = var:asp_$dim$_calc }
+		change_variable = { name = asp_$dim$_gap subtract = var:asp_$dim$_cap2 }
+		if = { limit = { var:asp_$dim$_gap > 0 } set_variable = { name = asp_$dim$_calc value = var:asp_$dim$_cap2 } }
+		remove_variable = asp_$dim$_gap
+		remove_variable = asp_$dim$_cap2
+	}
+	if = {
+		limit = { var:asp_tier > 0 }
+		if = {
+			limit = { var:asp_tier = 1 }
+			set_variable = { name = asp_$dim$_calc value = var:asp_base_$dim$ }
+			change_variable = { name = asp_$dim$_calc subtract = 60 }
+			clamp_variable = { name = asp_$dim$_calc min = 0 max = 100 }
+			change_variable = { name = asp_$dim$_calc multiply = 0.125 }
+		}
+		if = {
+			limit = { var:asp_tier = 2 }
+			set_variable = { name = asp_$dim$_calc value = var:asp_base_$dim$ }
+			change_variable = { name = asp_$dim$_calc subtract = 60 }
+			clamp_variable = { name = asp_$dim$_calc min = 0 max = 100 }
+			change_variable = { name = asp_$dim$_calc multiply = 0.25 }
+		}
+		if = {
+			limit = { var:asp_tier = 3 }
+			set_variable = { name = asp_$dim$_calc value = var:asp_base_$dim$ }
+			change_variable = { name = asp_$dim$_calc subtract = 60 }
+			clamp_variable = { name = asp_$dim$_calc min = 0 max = 100 }
+			change_variable = { name = asp_$dim$_calc multiply = 0.375 }
+		}
+		if = {
+			limit = { var:asp_tier = 4 }
+			set_variable = { name = asp_$dim$_calc value = var:asp_base_$dim$ }
+			change_variable = { name = asp_$dim$_calc subtract = 60 }
+			clamp_variable = { name = asp_$dim$_calc min = 0 max = 100 }
+			change_variable = { name = asp_$dim$_calc multiply = 0.5 }
+		}
+	}
+	set_variable = { name = asp_$dim$_target value = 0 }
+	if = { limit = { var:asp_$dim$_calc >= 1 } set_variable = { name = asp_$dim$_target value = 1 } }
+	if = { limit = { var:asp_$dim$_calc >= 2 } set_variable = { name = asp_$dim$_target value = 2 } }
+	if = { limit = { var:asp_$dim$_calc >= 3 } set_variable = { name = asp_$dim$_target value = 3 } }
+	if = { limit = { var:asp_$dim$_calc >= 4 } set_variable = { name = asp_$dim$_target value = 4 } }
+	if = { limit = { var:asp_$dim$_calc >= 5 } set_variable = { name = asp_$dim$_target value = 5 } }
+	if = { limit = { var:asp_$dim$_calc >= 6 } set_variable = { name = asp_$dim$_target value = 6 } }
+	if = { limit = { var:asp_$dim$_calc >= 7 } set_variable = { name = asp_$dim$_target value = 7 } }
+	if = { limit = { var:asp_$dim$_calc >= 8 } set_variable = { name = asp_$dim$_target value = 8 } }
+	if = { limit = { var:asp_$dim$_calc >= 9 } set_variable = { name = asp_$dim$_target value = 9 } }
+	if = { limit = { var:asp_$dim$_calc >= 10 } set_variable = { name = asp_$dim$_target value = 10 } }
+	if = { limit = { var:asp_$dim$_calc >= 11 } set_variable = { name = asp_$dim$_target value = 11 } }
+	if = { limit = { var:asp_$dim$_calc >= 12 } set_variable = { name = asp_$dim$_target value = 12 } }
+	if = { limit = { var:asp_$dim$_calc >= 13 } set_variable = { name = asp_$dim$_target value = 13 } }
+	if = { limit = { var:asp_$dim$_calc >= 14 } set_variable = { name = asp_$dim$_target value = 14 } }
+	if = { limit = { var:asp_$dim$_calc >= 15 } set_variable = { name = asp_$dim$_target value = 15 } }
+	if = { limit = { var:asp_$dim$_calc >= 16 } set_variable = { name = asp_$dim$_target value = 16 } }
+	if = { limit = { var:asp_$dim$_calc >= 17 } set_variable = { name = asp_$dim$_target value = 17 } }
+	if = { limit = { var:asp_$dim$_calc >= 18 } set_variable = { name = asp_$dim$_target value = 18 } }
+	if = { limit = { var:asp_$dim$_calc >= 19 } set_variable = { name = asp_$dim$_target value = 19 } }
+	if = { limit = { var:asp_$dim$_calc >= 20 } set_variable = { name = asp_$dim$_target value = 20 } }
+	clamp_variable = { name = asp_$dim$_target min = 0 max = 20 }
+	set_variable = { name = asp_$dim$ value = var:asp_$dim$_target }
+	remove_variable = asp_$dim$_calc
+}
+
+# 局势中即使处于零档也要记成年能力。结局后只为保留能力机制的路线记档。
+asp_refresh_ability = {
+	set_variable = { name = asp_adm value = 0 }
+	set_variable = { name = asp_dip value = 0 }
+	set_variable = { name = asp_mil value = 0 }
+	set_variable = { name = asp_base_adm value = 0 }
+	set_variable = { name = asp_base_dip value = 0 }
+	set_variable = { name = asp_base_mil value = 0 }
+	set_variable = { name = asp_now_adm value = 0 }
+	set_variable = { name = asp_now_dip value = 0 }
+	set_variable = { name = asp_now_mil value = 0 }
+	set_variable = { name = asp_ruler_adult value = 0 }
+
+	ruler ?= {
+		save_scope_as = asp_ruler
+	}
+	if = {
+		limit = {
+			exists = scope:asp_ruler
+			scope:asp_ruler = { is_adult = yes }
+		}
+		set_variable = { name = asp_ruler_adult value = 1 }
+	}
+
+	if = {
+		limit = {
+			OR = {
+				has_variable = asp_active
+				AND = {
+					has_variable = asp_legacy
+					NOT = { var:asp_tier = 0 }
+				}
+			}
+		}
+		ruler ?= {
+			if = {
+				limit = {
+					is_adult = yes
+					NOT = { has_variable = asp_birth_adm }
+				}
+				set_variable = { name = asp_birth_adm value = adm }
+				set_variable = { name = asp_birth_dip value = dip }
+				set_variable = { name = asp_birth_mil value = mil }
+				add_character_modifier = { modifier = aosong_polity_emperor_talent days = -1 mode = add_and_extend }
+			}
+		}
+		heir ?= {
+			if = {
+				limit = {
+					is_adult = yes
+					NOT = { has_variable = asp_birth_adm }
+				}
+				set_variable = { name = asp_birth_adm value = adm }
+				set_variable = { name = asp_birth_dip value = dip }
+				set_variable = { name = asp_birth_mil value = mil }
+				add_character_modifier = { modifier = aosong_polity_emperor_talent days = -1 mode = add_and_extend }
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:asp_ruler
+			scope:asp_ruler = { is_adult = yes has_variable = asp_birth_adm }
+		}
+		set_variable = { name = asp_base_adm value = scope:asp_ruler.var:asp_birth_adm }
+		set_variable = { name = asp_base_dip value = scope:asp_ruler.var:asp_birth_dip }
+		set_variable = { name = asp_base_mil value = scope:asp_ruler.var:asp_birth_mil }
+		set_variable = { name = asp_now_adm value = scope:asp_ruler.adm }
+		set_variable = { name = asp_now_dip value = scope:asp_ruler.dip }
+		set_variable = { name = asp_now_mil value = scope:asp_ruler.mil }
+	}
+
+	set_variable = { name = asp_pm_adm value = 0 }
+	set_variable = { name = asp_pm_dip value = 0 }
+	set_variable = { name = asp_pm_mil value = 0 }
+	every_cabinet_character = {
+		limit = {
+			has_character_modifier = head_of_the_cabinet_modifier
+			NOT = { is_ruler = yes }
+		}
+		save_scope_as = asp_pm
+	}
+	if = {
+		limit = { exists = scope:asp_pm scope:asp_pm = { has_character_modifier = head_of_the_cabinet_modifier } }
+		set_variable = { name = asp_pm_adm value = scope:asp_pm.adm }
+		set_variable = { name = asp_pm_dip value = scope:asp_pm.dip }
+		set_variable = { name = asp_pm_mil value = scope:asp_pm.mil }
+	}
+
+	asp_calc_dimension = { dim = adm }
+	asp_calc_dimension = { dim = dip }
+	asp_calc_dimension = { dim = mil }
+
+	if = {
+		limit = {
+			OR = {
+				has_regent = yes
+				NOT = { var:asp_ruler_adult = 1 }
+			}
+		}
+		set_variable = { name = asp_adm_target value = 0 }
+		set_variable = { name = asp_adm value = 0 }
+		set_variable = { name = asp_dip_target value = 0 }
+		set_variable = { name = asp_dip value = 0 }
+		set_variable = { name = asp_mil_target value = 0 }
+		set_variable = { name = asp_mil value = 0 }
+	}
+
+	asp_apply_dimension = { dim = adm }
+	asp_apply_dimension = { dim = dip }
+	asp_apply_dimension = { dim = mil }
+}

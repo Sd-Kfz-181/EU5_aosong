@@ -1,10 +1,7 @@
 ﻿# ============================================================================
 # 澳宋 · 泰西远航（和平访问线）事件 —— 第一至三幕：aosong_voyage.32 ~ .45
 #
-# 设计真相：.agents/docs/design-taixi.md §5（事件链 / 六抉择 / 文案与键名）、§18（数值）
-# 接口契约：.agents/docs/plan-batch2-contract.md（文件归属 / 效果名 / 事件表）
-#
-# 触发接线由 E3 在 in_game/common/expedition_types/AOSONG_voyages.txt 完成：
+# 远征入口见 common/expedition_types/AOSONG_voyages.txt。
 #   on_start                                  → .32 海图尽处
 #   抵站（摩加迪沙 / 蒙巴萨）                  → .33 层期引水
 #   抵站（桑给巴尔 / 桌湾）                    → .34 风暴之角 ──(90 天)──→ .35 越令之议（抉择一）
@@ -14,14 +11,9 @@
 #   抵站（伦敦）                               → .41 诸国争宋（抉择四）──(30 天)──→ .42 商贾之约
 #   抵站（罗马）                               → .43 使入罗马 ──(30 天)──→ .44 教廷接见（抉择三）
 #                                              ──(30 天)──→ .45 西儒东来（抉择六）
-#   .45 末尾排第四幕延迟链：.46 东方热起（60 天，由 E2 实现）
+#   .45 末尾排第四幕延迟链：.46 东方热起（60 天）
 #
-# 外部依赖（契约内已约定，不在本文件定义）：
-#   aosong_taixi_visit_effect    E3 scripted_effects：到站施加东方热 + 任人唯贤，
-#                                按 scope:location 取被访问国（.36 / .39 / .41 的 immediate 调用）
-#   aosong_yueling_zhuoli        E3 static_modifiers：越令著例（开始探险花费 −10%，永久）
-#   aosong_xixue_guan            E3 static_modifiers：西学馆（25 年）
-#   aosong_voyage.46             E2 事件：第四幕延迟链起点
+# 抵站共用效果见 scripted_effects/AOSONG_taixi_effects.txt，后续事件见 AOSONG_taixi_late.txt。
 #
 # 写法要点：
 #   · 一次性数值一律走即时效果（add_legitimacy / add_prestige / add_harmony /
@@ -169,7 +161,7 @@ aosong_voyage.36 = {
 	fire_only_once = yes
 
 	immediate = {
-		# 到站机制：scope:location 由远征钩子继承（E3 的 visit 效果按它取被访问国）；
+		# 到站机制：scope:location 由远征钩子继承（ visit 效果按它取被访问国）；
 		# 仅在缺失时从远征当前位置补齐，不覆盖钩子已给的作用域
 		if = {
 			limit = { NOT = { exists = scope:location } }
@@ -529,7 +521,7 @@ aosong_voyage.45 = {
 	fire_only_once = yes
 
 	immediate = {
-		# 第四幕延迟链起点（.46 东方热起，由 E2 实现）
+		# 第四幕延迟链起点（.46 东方热起）
 		trigger_event_non_silently = { id = aosong_voyage.46 days = 60 }
 	}
 

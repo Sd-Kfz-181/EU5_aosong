@@ -1,0 +1,177 @@
+﻿# 每权五项，后缀 0 至 4 依次对应相方主办、偏相、共议、偏君、君方主办。
+
+aosong_polity_hr_0 = {
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = 0.04
+	global_crown_estate_power = -0.03
+}
+
+# step -1：中书拟任（T 贡献 -15）
+aosong_polity_hr_1 = {
+	game_data = {
+		category = country
+	}
+	hire_advisor_cost_modifier = -0.06
+}
+
+# step 0：君相共议（T 贡献 0）
+aosong_polity_hr_2 = {
+	game_data = {
+		category = country
+	}
+	country_cabinet_efficiency = 0.02
+}
+
+# step 1：御前选任（T 贡献 15）
+aosong_polity_hr_3 = {
+	game_data = {
+		category = country
+	}
+	replace_cabinet_member_cost_modifier = -0.08
+}
+
+# step 2：圣裁独断（T 贡献 30）
+aosong_polity_hr_4 = {
+	game_data = {
+		category = country
+	}
+	global_crown_estate_power = 0.05
+	country_cabinet_efficiency = -0.02
+}
+
+# 财政
+
+# step -2：三司专计（T 贡献 -25）
+aosong_polity_tax_0 = {
+	game_data = {
+		category = country
+	}
+	tax_income_efficiency = 0.03
+	court_spending_efficiency = -0.03
+}
+
+# step -1：中书会计（T 贡献 -12.5）
+aosong_polity_tax_1 = {
+	game_data = {
+		category = country
+	}
+	building_upkeep_efficiency = 0.03
+}
+
+# step 0：内外分财（T 贡献 0）
+aosong_polity_tax_2 = {
+	game_data = {
+		category = country
+	}
+	tax_income_efficiency = 0.015
+}
+
+# step 1：御前勾检（T 贡献 12.5）
+aosong_polity_tax_3 = {
+	game_data = {
+		category = country
+	}
+	global_build_buildings_efficiency = 0.03
+}
+
+# step 2：内帑总制（T 贡献 25）
+aosong_polity_tax_4 = {
+	game_data = {
+		category = country
+	}
+	court_spending_efficiency = 0.06
+	tax_income_efficiency = -0.02
+}
+
+# 军事
+
+# step -2：枢密专兵（T 贡献 -25）
+aosong_polity_army_0 = {
+	game_data = {
+		category = country
+	}
+	global_supply_limit_modifier = 0.08
+	land_morale_modifier = -0.01
+}
+
+# step -1：二府议兵（T 贡献 -12.5）
+aosong_polity_army_1 = {
+	game_data = {
+		category = country
+	}
+	fort_maintenance_efficiency = 0.04
+}
+
+# step 0：文武分职（T 贡献 0）
+aosong_polity_army_2 = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.01
+	naval_morale_modifier = 0.01
+}
+
+# step 1：御前节制（T 贡献 12.5）
+aosong_polity_army_3 = {
+	game_data = {
+		category = country
+	}
+	train_general_cost_modifier = -0.06
+	train_admiral_cost_modifier = -0.06
+}
+
+# step 2：天子统军（T 贡献 25）
+aosong_polity_army_4 = {
+	game_data = {
+		category = country
+	}
+	land_morale_modifier = 0.03
+	naval_morale_modifier = 0.03
+	global_supply_limit_modifier = -0.05
+}
+
+# 诏令
+
+# step -2：宰执署诏（T 贡献 -30）
+aosong_polity_edict_0 = {
+	game_data = {
+		category = country
+	}
+	parliament_base_support = 0.06
+	monthly_political_influence_gain_modifier = -0.03
+}
+
+# step -1：台谏封驳（T 贡献 -15）
+aosong_polity_edict_1 = {
+	game_data = {
+		category = country
+	}
+	legislative_efficiency = 0.03
+}
+
+# step 0：中书覆奏（T 贡献 0）
+aosong_polity_edict_2 = {
+	game_data = {
+		category = country
+	}
+	stability_cost_efficiency = 0.02
+}
+
+# step 1：御前直降（T 贡献 15）
+aosong_polity_edict_3 = {
+	game_data = {
+		category = country
+	}
+	monthly_political_influence_gain_modifier = 0.03
+}
+
+# step 2：中旨径行（T 贡献 30）
+aosong_polity_edict_4 = {
+	game_data = {
+		category = country
+	}
+	monthly_political_influence_gain_modifier = 0.06
+	parliament_base_support = -0.05
+}

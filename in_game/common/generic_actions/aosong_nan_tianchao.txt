@@ -997,7 +997,7 @@ aosong_strengthen_nan_ministry = {
 			if = {
 				limit = { scope:target_policy = policy:nan_ministry_of_personnel }
 				scope:actor = {
-					add_country_modifier = { modifier = strengthened_ministry_of_personnel years = 20 }
+					add_country_modifier = { modifier = aosong_strengthened_personnel years = 20 }
 					if = {
 						limit = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
 						custom_tooltip = nan_better_exams_results_tt
@@ -1057,7 +1057,7 @@ aosong_strengthen_nan_ministry = {
 			}
 			if = {
 				limit = { scope:target_policy = policy:nan_ministry_of_personnel }
-				add = "scope:actor.add_static_modifier_utility(strengthened_ministry_of_personnel)"
+				add = "scope:actor.add_static_modifier_utility(aosong_strengthened_personnel)"
 			}
 			if = {
 				limit = { scope:target_policy = policy:nan_ministry_of_revenue }

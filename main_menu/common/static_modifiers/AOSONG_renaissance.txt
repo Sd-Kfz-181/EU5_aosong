@@ -1,19 +1,4 @@
-﻿###############################################################
-# 大宋「兴复绝学」· 事件链专用修正
-#
-# 只被 in_game/common/generic_actions/aosong_renaissance_actions.txt（六步进度）
-# 与 in_game/common/scripted_effects/aosong_renaissance_effects.txt（告成结算）引用。
-#
-# 【2026-11-27 六合一（定案）】
-#   原先六个阶段各挂一条永久修正（遗经复出 / 稷下复起 / 格物制器 / 名实有征 /
-#   九译通辞 / 九流化成），国家修正面板里同时躺 6 条，识字上限还分散在 2 条里，
-#   既难核也难看。现合并为一条「兴复绝学」，只在九流化成告成时一次性授予，
-#   数值取六条之和：文化传统 +0.10、文化影响力 +0.15、科研 +0.10、同化 +0.10、
-#   识字 +0.01/月、识字上限 +2（原来 1 + 1）。
-#   代价与门槛一概不变（见 generic_actions 各行动的 desc）。
-#
-# 参数名均取自原版 main_menu/common/static_modifiers/country.txt 已确证的写法。
-###############################################################
+﻿# 兴复绝学六项决议的进度由月结更新，告成效果见 scripted_effects/aosong_renaissance_effects.txt。
 
 # 兴复绝学：六议告成后的唯一永久勋章
 aosong_renaissance_legacy = {
@@ -21,21 +6,17 @@ aosong_renaissance_legacy = {
 		category = country
 	}
 	cultural_tradition_modifier = 0.10
-	# 【2026-11-27 定案】兴复绝学只给上限，不再给全国识字增速
-	research_speed_modifier = 0.10
+	research_speed_modifier = 0.05
 	cultural_influence_modifier = 0.15
 	global_pop_assimilation_speed_modifier = 0.10
-	# 【2026-11-27 定案】兴复绝学：全员 +5（含农民）—— 本 mod 第二条也是最后一条全员来源。
-	#   绝学既复，遗经颁于学宫、新说传布四方，识字之利不止于士林。
 	global_max_literacy = 5
 }
 
 # 文运既开：二十年追赶窗口（让「首都 100%」真能变成全国接纳）
-#   +0.50 思潮增长对冲本 mod 亚洲档 −0.50 的余波；接纳费用 −50% 让玩家付得起。
 aosong_renaissance_wenyun = {
 	game_data = {
 		category = country
 	}
-	global_institution_growth_modifier = 0.5
-	embrace_institution_cost_modifier = -0.5
+	global_institution_growth_modifier = 0.25
+	embrace_institution_cost_modifier = -0.25
 }

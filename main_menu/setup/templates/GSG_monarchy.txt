@@ -2,7 +2,7 @@
 # 其余改革与「澳宋专属法度」全部改为由历史事件逐步解锁
 # （见 in_game/events/AOSONG_DHE/AOSONG_restoration.txt）。
 # 这里的每一项都与那份事件文件一一对应，改动时两边要同步。
-# 注：科技等级维持 3（用户要求，不改）；削弱只体现为「改革 + 专属法度」两项。
+# 注：科技等级维持 3；削弱只体现为「改革 + 专属法度」两项。
 starting_technology_level = 3
 include = "expl_china"
 

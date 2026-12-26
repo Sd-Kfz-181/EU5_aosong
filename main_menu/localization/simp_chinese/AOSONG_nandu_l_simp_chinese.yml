@@ -17,12 +17,12 @@
 
  aosong_nandu.2.title: "南疆底定"
  aosong_nandu.2.entry: "$aosong_nandu.2.title$"
- aosong_nandu.2.desc: "昔日渡海，舱中藏书与种谷各占一隅。如今海舶所至，州县有仓，学宫有书。东文馆新校的历书颁到乡里，老农展卷，便知来岁何时下种。\n\n朝廷命将南渡旧籍与今日舆图并陈殿上，以示子孙创业之艰。[DisasterView.GetDisaster.GetName]至此告终。"
+ aosong_nandu.2.desc: "昔日渡海，舱中藏书与种谷各占一隅。如今海舶所至，州县有仓，学宫有书。东文馆新校的历书颁到乡里，老农展卷，便知来岁何时下种。\n\n朝廷命将南渡旧籍与今日舆图并陈殿上，以示子孙创业之艰。南渡危局至此告终。"
  aosong_nandu.2.a: "正号称制，四方来贺"
 
  aosong_nandu.3.title: "纲纪不振"
  aosong_nandu.3.entry: "$aosong_nandu.3.title$"
- aosong_nandu.3.desc: "岁终，群臣进呈海疆舆图与东文馆簿录。御前展视良久，终将拟好的中兴诏书搁在一旁。自南渡以来，朝廷所期者，外有足守之土，内有可传之学。到得今日，两事终未能两全。\n\n[DisasterView.GetDisaster.GetName]至此告终。来日整饬纲纪，犹有可为。"
+ aosong_nandu.3.desc: "岁终，群臣进呈海疆舆图与东文馆簿录。御前展视良久，终将拟好的中兴诏书搁在一旁。自南渡以来，朝廷所期者，外有足守之土，内有可传之学。到得今日，两事终未能两全。\n\n南渡危局至此告终。来日整饬纲纪，犹有可为。"
  aosong_nandu.3.a: "收拾旧局，以待来日"
 
  # ==========================================================
@@ -35,10 +35,10 @@
  # （原先的内阁行动 cabinet_actions/aosong_tuozhi.txt 已停用时改名为 .disabled）
  # ==========================================================
  aosong_tuozhi: "拓殖"
- aosong_tuozhi_desc: "选择一个已经完成殖民的省份，向当地迁入移民。仅限南洋、澳洲，开国故地不可使用；每个省份只能执行一次。"
+ aosong_tuozhi_desc: "选择一个已经完成殖民的省份，向当地迁入移民。省内每一处本国可居之地各迁入 1000 农民、发展度 +2；花费按地块数计，每地 50 金、最低 150 金。仅限南洋、澳洲，开国故地不可使用；每个省份只能执行一次。"
  aosong_tuozhi_select_province: "选择要拓殖的省份"
  aosong_tuozhi_no_provinces: "@trigger_no! 目前没有可用的省份 —— 目标省份必须位于南洋与澳洲、不属于开国故地、已全部殖民完成（省内没有无主的可居住地块），且之前没有执行过拓殖。"
- aosong_tuozhi_effect_tt: "向该省份迁入少量移民并提升发展度，每个省份只能使用一次"
+ aosong_tuozhi_effect_tt: "该省每一处本国可居之地各增加 1000 农民、2 点发展度；花费 = 50 金 × 本国可居地块数，最低 150 金。每个省份只能使用一次"
 
  aosong_zhucheng: "立镇"
  aosong_zhucheng_desc: "选择一个已行拓殖、还没有城镇的省份，在省内选定地块立镇并设为省会，便利商旅往来，统一管理赋役。仅限南洋、澳洲，开国故地不可使用；每个省份只能选择一处地块。"
@@ -79,7 +79,7 @@
  # ==========================================================
  aosong_zhaofu_liuwang: "招抚流亡"
  aosong_zhaofu_liuwang_desc: "招纳浮海南渡后流散各地的宋人，增加人口、稳固根基。执行后一年内，本国人口增长加快，中原各地人口增长随之放缓。每次耗费 5 稳定度与 5 正统。"
- aosong_zhaofu_liuwang_times_tt: "本行动无次数限制；施行后冷却 5 年。"
+ aosong_zhaofu_liuwang_times_tt: "可重复施行，每次须间隔 5 年。"
  aosong_zhaofu_zhongyuan_tt: "中原各地（无论归属）人口增长 −0.2%，持续 1 年。"
  aosong_renaissance_not_done_tt: "文教改革尚未告成"
  aosong_qingli_junchen: "整饬旧臣"
@@ -102,7 +102,7 @@
  # ==========================================================
  AOSONG_NANDU_PROGRESS_TITLE: "南洋与澳洲"
  AOSONG_NANDU_PROGRESS_HINT: "进入[ShowAgeName('age_3_discovery')]时须达50%。\n提前中兴须达100%。\n两者均须完成「兴复绝学」。"
- AOSONG_NANDU_PROGRESS_TT: "控制比例按我国与藩属控制的可拥有地点计算。\n范围包括南洋诸岛、美拉尼西亚、马来半岛和澳洲。\n\n$BULLET$达到50%时进度条转绿。\n$BULLET$控制全部地点方可提前中兴。\n$BULLET$两种情形均须完成「兴复绝学」。"
+ AOSONG_NANDU_PROGRESS_TT: "控制比例按我国与藩属在南洋诸岛、美拉尼西亚、马来半岛和澳洲控制的可拥有地点计算。\n\n$BULLET$控制比例达到 50% 时，进度条转为绿色。\n$BULLET$要提前中兴，须控制全部地点。\n$BULLET$无论是否提前中兴，都须完成「兴复绝学」。"
 
  # ==========================================================
  # 专用地理

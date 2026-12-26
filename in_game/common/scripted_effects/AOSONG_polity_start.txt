@@ -1,0 +1,35 @@
+﻿# 南渡成功事件和旧档月结共用此入口。已进入旧国体链的存档不得改道。
+
+asp_start = {
+	if = {
+		limit = {
+			has_or_had_tag = GSG
+			NOT = { has_variable = asp_active }
+			NOT = { has_variable = asp_done }
+			NOT = { has_variable = aosong_chain6_polity_open }
+			NOT = { has_variable = aosong_chain6_polity_committed }
+			NOT = { has_variable = aosong_chain6_polity_crown }
+			NOT = { has_variable = aosong_chain6_polity_figurehead }
+			NOT = { has_variable = aosong_chain6_polity_republic }
+			NOT = { has_variable = aosong_ending_constitutional_monarchy }
+			NOT = { has_variable = aosong_ending_crowned_republic }
+			NOT = { has_variable = aosong_ending_republic }
+		}
+		set_variable = { name = asp_active value = yes }
+		set_variable = { name = asp_hr value = 0 }
+		set_variable = { name = asp_tax value = 0 }
+		set_variable = { name = asp_army value = 0 }
+		set_variable = { name = asp_edict value = 0 }
+		set_variable = { name = asp_x value = 0 }
+		set_variable = { name = asp_t value = 0 }
+		set_variable = { name = asp_tier value = 0 }
+		set_variable = { name = asp_adm value = 0 }
+		set_variable = { name = asp_dip value = 0 }
+		set_variable = { name = asp_mil value = 0 }
+		set_variable = { name = asp_edu_tier value = 0 }
+		asp_sync_policies = yes
+		asp_refresh_ability = yes
+		activate_situation = situation:asp_polity
+		trigger_event_non_silently = asp.1
+	}
+}

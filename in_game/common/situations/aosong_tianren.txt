@@ -53,7 +53,7 @@ aosong_tianren = {
 
 	# 【2026-11-28 定：去掉全部里程碑】
 	#   原先 5 / 15 / 30 次各给一档永久国家修正（原料生产产出 / 人口增长 / 加工生产效率）。
-	#   用户确认「这个不需要有」，故整条里程碑链删除：
+	#   里程碑奖励已取消。
 	#     · 本文件不再有 on_monthly（局势本身不需要每月做事）
 	#     · 三档国家修正 main_menu/common/static_modifiers/AOSONG_tianren.txt 已删
 	#     · 事件 aosong_tianren.2/.3/.4 与对应文案已删

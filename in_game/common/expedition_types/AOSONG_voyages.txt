@@ -459,7 +459,7 @@ aosong_voyage_taixi = {
 #
 # 前置：新大陆情报 + 泰西线已完成 + 远洋科技；不指定队长（郑和 / 哥伦布 /
 # 麦哲伦 / 自选探险家皆可）。明细见设计文档 §16.5。
-# 事件 .61~.70 由事件批次负责，本文件只接线。
+# 环球事件 .61 至 .70 见 events/AOSONG_global.txt。
 # ============================================================================
 aosong_voyage_global = {
 	unique = yes
@@ -581,7 +581,7 @@ aosong_voyage_global = {
 			# 本线改为开局设、到南端海峡时清（见 on_arrive_to_waypoint）。
 			set_variable = { name = circ_in_pacific value = 1 }
 		}
-		# 一 · 起航（事件批次负责 .61）
+		# 一 · 起航（事件 .61）
 		trigger_event_non_silently = aosong_voyage.61
 	}
 
@@ -776,7 +776,7 @@ aosong_voyage_global = {
 				days = 10950
 			}
 		}
-		# 尾声（事件批次负责 .69）
+		# 尾声（事件 .69）
 		trigger_event_non_silently = aosong_voyage.69
 		# 货物结算：照抄原版 —— 丁香按首都市场价折金，并计入首都市场供给
 		if = {
@@ -816,7 +816,7 @@ aosong_voyage_global = {
 	}
 
 	on_fail = {
-		# 失败分支（事件批次负责 .70）
+		# 失败分支（事件 .70）
 		trigger_event_non_silently = aosong_voyage.70
 		scope:expedition = {
 			remove_variable = circ_survival

@@ -5,6 +5,7 @@
 #
 # 效果全在 scripted_effects/aosong_nanyang_effects.txt，本文件只做选择。
 
+# 事件选项直接调用效果，不像决议那样再套 effect 块。
 namespace = aosong_nanyang_subjects
 
 aosong_nanyang_subjects.1 = { # GSA 爪哇
@@ -20,32 +21,24 @@ aosong_nanyang_subjects.1 = { # GSA 爪哇
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSA = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSA = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSA = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSA = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -65,32 +58,24 @@ aosong_nanyang_subjects.2 = { # GSB 渤泥
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSB = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSB = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSB = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSB = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -110,32 +95,24 @@ aosong_nanyang_subjects.3 = { # GSC 吕宋
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSC = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSC = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSC = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSC = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -155,32 +132,24 @@ aosong_nanyang_subjects.4 = { # GSD 旧港
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSD = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSD = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSD = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSD = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -200,32 +169,24 @@ aosong_nanyang_subjects.5 = { # GSE 海峡
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSE = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSE = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSE = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSE = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -245,32 +206,24 @@ aosong_nanyang_subjects.6 = { # GSF 林海
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSF = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSF = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSF = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSF = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -290,32 +243,24 @@ aosong_nanyang_subjects.7 = { # GSH 东洲
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSH = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSH = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSH = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSH = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -335,32 +280,24 @@ aosong_nanyang_subjects.8 = { # GSI 东海
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSI = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSI = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSI = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSI = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -380,32 +317,24 @@ aosong_nanyang_subjects.9 = { # GSJ 西洋
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSJ = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSJ = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSJ = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSJ = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -425,32 +354,24 @@ aosong_nanyang_subjects.10 = { # GSK 昆仑
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSK = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSK = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSK = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSK = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -470,32 +391,24 @@ aosong_nanyang_subjects.11 = { # GSL 大洋
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSL = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSL = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSL = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSL = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}
@@ -515,32 +428,24 @@ aosong_nanyang_subjects.12 = { # GSM 琼台琉
 
 	option = { # 附庸
 		name = aosong_nanyang_subjects.opt.duhufu
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.duhufu_tt
 		aosong_found_nanyang_GSM = { SUBJECT_TYPE = subject_type:duhufu }
 	}
 
 	option = { # 卫戍国
 		name = aosong_nanyang_subjects.opt.xuanweisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xuanweisi_tt
 		aosong_found_nanyang_GSM = { SUBJECT_TYPE = subject_type:xuanweisi }
 	}
 
 	option = { # 朝贡国
 		name = aosong_nanyang_subjects.opt.xunjiansi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.xunjiansi_tt
 		aosong_found_nanyang_GSM = { SUBJECT_TYPE = subject_type:xunjiansi }
 	}
 
 	option = { # 三曼多
 		name = aosong_nanyang_subjects.opt.tuozhisi
-		# 注意：事件选项里效果必须直接写，不能套 effect = { }（2026-12-11 实机踩过：
-		#   套了会报 48 条 `Unknown effect effect`）。决议那边则可以套，别改反了。
 		custom_tooltip = aosong_nanyang_subjects.opt.tuozhisi_tt
 		aosong_found_nanyang_GSM = { SUBJECT_TYPE = subject_type:tuozhisi }
 	}

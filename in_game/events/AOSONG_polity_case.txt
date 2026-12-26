@@ -1,0 +1,95 @@
+﻿# 两港一饷。首场记录选择，满十二个月后揭晓。回访选项读取真相后才能清理案件。
+
+namespace = asp_case
+
+asp_case.1 = {
+	type = country_event
+	title = asp_case.1.title
+	desc = asp_case.1.desc
+	outcome = neutral
+
+	option = {
+		name = asp_case.1.investigate
+		custom_tooltip = asp_case.1.investigate_tt
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+		}
+		set_variable = { name = asp_case_choice value = 1 }
+		change_variable = { name = asp_x add = -4 }
+		clamp_variable = { name = asp_x min = -100 max = 100 }
+		asp_update_tier = yes
+		if = {
+			limit = {
+				has_variable = asp_open
+				NOT = { has_variable = asp_frozen }
+			}
+			asp_watch_cell = yes
+		}
+	}
+
+	option = {
+		name = asp_case.1.settle
+		custom_tooltip = asp_case.1.settle_tt
+		set_variable = { name = asp_case_choice value = 2 }
+	}
+
+	option = {
+		name = asp_case.1.advance
+		custom_tooltip = asp_case.1.advance_tt
+		trigger = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+		}
+		set_variable = { name = asp_case_choice value = 3 }
+		change_variable = { name = asp_x add = 4 }
+		clamp_variable = { name = asp_x min = -100 max = 100 }
+		asp_update_tier = yes
+		if = {
+			limit = {
+				has_variable = asp_open
+				NOT = { has_variable = asp_frozen }
+			}
+			asp_watch_cell = yes
+		}
+		add_gold = -50
+		if = {
+			limit = { var:asp_case_duty = 1 }
+			add_gold = 25
+		}
+		add_country_modifier = { modifier = aosong_polity_case_advance days = 365 }
+	}
+
+	option = {
+		name = asp_case.1.council
+		custom_tooltip = asp_case.1.council_tt
+		trigger = {
+			var:asp_x > -25
+			var:asp_x < 25
+		}
+		set_variable = { name = asp_case_choice value = 4 }
+		add_gold = -25
+		add_country_modifier = { modifier = aosong_polity_case_council days = 365 }
+	}
+}
+
+asp_case.2 = {
+	type = country_event
+	title = asp_case.2.title
+	desc = asp_case.2.desc
+	outcome = neutral
+
+	option = {
+		name = asp_case.2.fraud
+		custom_tooltip = asp_case.2.fraud_tt
+		trigger = { var:asp_case_fraud = 1 }
+		asp_case_resolve = yes
+	}
+
+	option = {
+		name = asp_case.2.misreport
+		custom_tooltip = asp_case.2.misreport_tt
+		trigger = { var:asp_case_fraud = 0 }
+		asp_case_resolve = yes
+	}
+}

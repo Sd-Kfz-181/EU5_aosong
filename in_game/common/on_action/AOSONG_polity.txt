@@ -1,0 +1,123 @@
+﻿# 仅在月度脉冲追加子入口，不给共享脉冲加条件。先补旧档，再依次处理 AI、漂移、能力与教育、案件和会议。
+# 议决只冻结改制和漂移。关局后仍须更新制度遗产并追踪未结案件。
+
+monthly_country_pulse = {
+	on_actions = {
+		asp_polity_migrate_pulse
+		asp_polity_monthly_pulse
+	}
+}
+
+# 迁移只针对已完成南渡的旧档。内层复核，避免跨文件合并后绕过触发条件。
+asp_polity_migrate_pulse = {
+	trigger = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = asp_active }
+		NOT = { has_variable = asp_done }
+		OR = {
+			has_variable = enabled_aosong_voyages
+			international_organization:southern_middle_kingdom ?= { leader_country ?= prev }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_or_had_tag = GSG
+				NOT = { has_variable = asp_active }
+				NOT = { has_variable = asp_done }
+				OR = {
+					has_variable = enabled_aosong_voyages
+					international_organization:southern_middle_kingdom ?= { leader_country ?= prev }
+				}
+			}
+			asp_start = yes
+		}
+	}
+}
+
+asp_polity_monthly_pulse = {
+	trigger = {
+		OR = {
+			has_variable = asp_active
+			has_variable = asp_case_open
+			has_variable = asp_legacy
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					has_variable = asp_active
+					has_variable = asp_case_open
+					has_variable = asp_legacy
+				}
+			}
+
+			if = {
+				limit = {
+					is_ai = yes
+					has_variable = asp_active
+					NOT = { has_variable = asp_frozen }
+					NOT = { has_variable = asp_case_open }
+				}
+				asp_ai_review = yes
+			}
+
+			if = {
+				limit = {
+					has_variable = asp_active
+					NOT = { has_variable = asp_frozen }
+				}
+				asp_drift = yes
+			}
+
+			if = {
+				limit = { has_variable = asp_active }
+				set_variable = { name = asp_edu_tier value = 0 }
+				if = {
+					limit = { var:asp_tier > 0 }
+					set_variable = { name = asp_edu_tier value = var:asp_tier }
+				}
+				asp_refresh_ability = yes
+				asp_refresh_school = yes
+			}
+
+			if = {
+				limit = {
+					NOT = { has_variable = asp_active }
+					has_variable = asp_legacy
+				}
+				asp_apply_legacy = yes
+			}
+
+			if = {
+				limit = {
+					OR = {
+						has_variable = asp_case_open
+						AND = {
+							has_variable = asp_active
+							NOT = { has_variable = asp_frozen }
+							NOT = { has_variable = asp_case_done }
+						}
+					}
+				}
+				asp_case_tick = yes
+			}
+
+			if = {
+				limit = { has_variable = asp_active }
+				asp_council_tick = yes
+			}
+
+			if = {
+				limit = {
+					has_variable = asp_active
+					NOT = { is_situation_active = situation:asp_polity }
+				}
+				activate_situation = situation:asp_polity
+			}
+		}
+	}
+}

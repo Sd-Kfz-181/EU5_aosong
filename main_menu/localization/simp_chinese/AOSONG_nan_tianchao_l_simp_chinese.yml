@@ -169,6 +169,8 @@
  STATIC_MODIFIER_NAME_nan_issued_great_warnings: "南天大诰已颁"
  STATIC_MODIFIER_NAME_nan_commenced_infrastructure_works: "海疆驰道大兴"
  STATIC_MODIFIER_NAME_nan_reinforced_fortifications: "海疆诸港缮防"
+ STATIC_MODIFIER_NAME_aosong_strengthened_personnel: "整饬吏部"
+ STATIC_MODIFIER_DESC_aosong_strengthened_personnel: "吏部铨叙既核，曹署澄清：内阁效率 +15%，内阁席位 +1。"
 
  # ============================================================
  # 定贡率（generic_actions/aosong_nan_tianchao.txt）

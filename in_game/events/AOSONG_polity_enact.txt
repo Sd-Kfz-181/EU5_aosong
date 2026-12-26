@@ -1,0 +1,91 @@
+﻿# 颁行失败按政体、继承、宪政和政策分别解释。重试只补缺项，留议不回滚已生效的部分。
+
+namespace = asp_enact
+
+# 失败码 1：君主格议到了非君主国头上，不强行复辟
+asp_enact.1 = {
+	type = country_event
+	title = asp_enact.1.title
+	desc = asp_enact.1.desc
+	outcome = neutral
+
+	option = {
+		name = asp_enact.retry
+		custom_tooltip = asp_enact.retry_tt
+		asp_enact = yes
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = asp_enact.archive
+		custom_tooltip = asp_enact.archive_tt
+		asp_archive = yes
+		ai_chance = { base = 75 }
+	}
+}
+
+# 失败码 2、3：共和国或共和国四年任期制没落位
+asp_enact.2 = {
+	type = country_event
+	title = asp_enact.2.title
+	desc = asp_enact.2.desc
+	outcome = neutral
+
+	option = {
+		name = asp_enact.retry
+		custom_tooltip = asp_enact.retry_tt
+		asp_enact = yes
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = asp_enact.archive
+		custom_tooltip = asp_enact.archive_tt
+		asp_archive = yes
+		ai_chance = { base = 75 }
+	}
+}
+
+# 失败码 4、5：宪政国家或宪政代议没立起来
+asp_enact.3 = {
+	type = country_event
+	title = asp_enact.3.title
+	desc = asp_enact.3.desc
+	outcome = neutral
+
+	option = {
+		name = asp_enact.retry
+		custom_tooltip = asp_enact.retry_tt
+		asp_enact = yes
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = asp_enact.archive
+		custom_tooltip = asp_enact.archive_tt
+		asp_archive = yes
+		ai_chance = { base = 75 }
+	}
+}
+
+# 失败码 6：选举政策没授出去
+asp_enact.4 = {
+	type = country_event
+	title = asp_enact.4.title
+	desc = asp_enact.4.desc
+	outcome = neutral
+
+	option = {
+		name = asp_enact.retry
+		custom_tooltip = asp_enact.retry_tt
+		asp_enact = yes
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = asp_enact.archive
+		custom_tooltip = asp_enact.archive_tt
+		asp_archive = yes
+		ai_chance = { base = 75 }
+	}
+}

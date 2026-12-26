@@ -1,0 +1,52 @@
+﻿# 按国家保存上一位受教者，先撤其增量再检查当前储君。换储和降档不重选课程、不再收费。
+# 经筵问策每人至多一次，侧重只作风味记录。
+
+asp_refresh_school = {
+	var:asp_pupil ?= {
+		if = {
+			limit = { has_variable = asp_school_tier }
+			if = { limit = { var:asp_school_tier = 1 } remove_character_modifier = aosong_polity_school_1 }
+			if = { limit = { var:asp_school_tier = 2 } remove_character_modifier = aosong_polity_school_2 }
+			if = { limit = { var:asp_school_tier = 3 } remove_character_modifier = aosong_polity_school_3 }
+			if = { limit = { var:asp_school_tier = 4 } remove_character_modifier = aosong_polity_school_4 }
+			remove_variable = asp_school_tier
+		}
+	}
+	remove_variable = asp_pupil
+
+	heir ?= {
+		if = {
+			limit = {
+				is_adult = no
+				has_child_education = asp_palace_education
+				owner ?= { var:asp_edu_tier >= 1 }
+			}
+			owner = { set_variable = { name = asp_pupil value = prev } }
+			if = {
+				limit = { owner ?= { var:asp_edu_tier = 1 } }
+				add_character_modifier = { modifier = aosong_polity_school_1 days = 40 mode = replace recalculate_immediately = yes }
+				set_variable = { name = asp_school_tier value = 1 }
+			}
+			if = {
+				limit = { owner ?= { var:asp_edu_tier = 2 } }
+				add_character_modifier = { modifier = aosong_polity_school_2 days = 40 mode = replace recalculate_immediately = yes }
+				set_variable = { name = asp_school_tier value = 2 }
+			}
+			if = {
+				limit = { owner ?= { var:asp_edu_tier = 3 } }
+				add_character_modifier = { modifier = aosong_polity_school_3 days = 40 mode = replace recalculate_immediately = yes }
+				set_variable = { name = asp_school_tier value = 3 }
+			}
+			if = {
+				limit = { owner ?= { var:asp_edu_tier = 4 } }
+				add_character_modifier = { modifier = aosong_polity_school_4 days = 40 mode = replace recalculate_immediately = yes }
+				set_variable = { name = asp_school_tier value = 4 }
+			}
+			if = {
+				limit = { NOT = { has_variable = asp_school_first_asked } }
+				set_variable = { name = asp_school_first_asked value = yes }
+				owner = { trigger_event_non_silently = asp_school.1 }
+			}
+		}
+	}
+}

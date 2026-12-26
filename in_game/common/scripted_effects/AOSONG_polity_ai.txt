@@ -1,0 +1,78 @@
+﻿# AI 每三年审议一次。先看战争，再按人事、财权、诏令、军权顺序比较上次月结的能力。
+# 每次只动一权一格，沿用玩家的十年锁。
+
+# 先确定目标再派发，避免改制后再次命中下一格。
+asp_ai_review_axis = {
+	if = {
+		limit = {
+			var:asp_ai_moved = 0
+			NOT = { has_variable = asp_lock_$axis$ }
+			has_ruler = yes
+			has_regent = no
+			var:asp_pm_$dim$ > 0
+		}
+		set_variable = { name = asp_ai_to value = var:asp_$axis$ }
+		if = { limit = { var:asp_now_$dim$ > var:asp_pm_$dim$ } change_variable = { name = asp_ai_to add = 1 } }
+		if = { limit = { var:asp_now_$dim$ < var:asp_pm_$dim$ } change_variable = { name = asp_ai_to subtract = 1 } }
+		clamp_variable = { name = asp_ai_to min = -2 max = 2 }
+		if = {
+			limit = { NOT = { var:asp_ai_to = var:asp_$axis$ } }
+			set_variable = { name = asp_ai_moved value = 1 }
+			if = { limit = { var:asp_ai_to = -2 } asp_set_$axis$_0 = yes }
+			if = { limit = { var:asp_ai_to = -1 } asp_set_$axis$_1 = yes }
+			if = { limit = { var:asp_ai_to = 0 } asp_set_$axis$_2 = yes }
+			if = { limit = { var:asp_ai_to = 1 } asp_set_$axis$_3 = yes }
+			if = { limit = { var:asp_ai_to = 2 } asp_set_$axis$_4 = yes }
+		}
+		remove_variable = asp_ai_to
+	}
+}
+
+asp_ai_review = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_variable = asp_active
+			NOT = { has_variable = asp_frozen }
+			NOT = { has_variable = asp_case_open }
+			NOT = { has_variable = asp_ai_wait }
+		}
+		set_variable = { name = asp_ai_wait value = yes years = 3 }
+		set_variable = { name = asp_ai_moved value = 0 }
+
+		if = {
+			limit = { NOT = { has_variable = asp_lock_army } }
+			set_variable = { name = asp_ai_to value = var:asp_army }
+			if = {
+				limit = { at_war = yes }
+				change_variable = { name = asp_ai_to add = 1 }
+			}
+			if = {
+				limit = {
+					at_war = no
+					var:asp_army >= 1
+				}
+				change_variable = { name = asp_ai_to subtract = 1 }
+			}
+			clamp_variable = { name = asp_ai_to min = -2 max = 2 }
+			if = {
+				limit = { NOT = { var:asp_ai_to = var:asp_army } }
+				set_variable = { name = asp_ai_moved value = 1 }
+				if = { limit = { var:asp_ai_to = -2 } asp_set_army_0 = yes }
+				if = { limit = { var:asp_ai_to = -1 } asp_set_army_1 = yes }
+				if = { limit = { var:asp_ai_to = 0 } asp_set_army_2 = yes }
+				if = { limit = { var:asp_ai_to = 1 } asp_set_army_3 = yes }
+				if = { limit = { var:asp_ai_to = 2 } asp_set_army_4 = yes }
+			}
+			remove_variable = asp_ai_to
+		}
+
+		# 只要有一权已改，后续比较就会跳过。
+		asp_ai_review_axis = { axis = hr dim = adm }
+		asp_ai_review_axis = { axis = tax dim = adm }
+		asp_ai_review_axis = { axis = edict dim = dip }
+		asp_ai_review_axis = { axis = army dim = mil }
+
+		remove_variable = asp_ai_moved
+	}
+}

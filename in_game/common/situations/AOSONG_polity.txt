@@ -1,0 +1,29 @@
+﻿# 南渡成功或旧档迁移时由脚本开启。最后一个参与国关局后结束，议决冻结期间仍可见。
+
+asp_polity = {
+	content_priority = 705
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	hint_tag = hint_asp_polity
+
+	# 起局条件：恒假 —— 只能由 asp_start 的 activate_situation 开启（绕过 can_start，
+	# 依据同 aosong_tianren：D009 golden_century.txt 同样写法）。
+	can_start = {
+		custom_tooltip = {
+			text = asp_polity_only_via_script_tt
+			always = no
+		}
+	}
+
+	# 结局：再没有国家持有 asp_active 时收起面板。
+	outcome = {
+		name = "asp_polity_outcome"
+		trigger = {
+			NOT = { any_country = { has_variable = asp_active } }
+		}
+	}
+
+	# 只有开局的国看得到。
+	visible = {
+		has_variable = asp_active
+	}
+}

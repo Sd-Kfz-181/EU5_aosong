@@ -1,0 +1,229 @@
+﻿# 四权位置 −2 至 +2，修正序号为位置加二。每次改制同步四项修正和倾向，天平按月漂移。
+# 政策倾向可达 ±110，只有天平本身限制在 ±100。
+
+# 先撤旧再应用。修正序号等于当前位置加二，五项中只保留一项。
+asp_sync_policies = {
+	if = { limit = { NOT = { var:asp_hr = -2 } } remove_country_modifier = aosong_polity_hr_0 }
+	if = { limit = { NOT = { var:asp_hr = -1 } } remove_country_modifier = aosong_polity_hr_1 }
+	if = { limit = { NOT = { var:asp_hr = 0 } } remove_country_modifier = aosong_polity_hr_2 }
+	if = { limit = { NOT = { var:asp_hr = 1 } } remove_country_modifier = aosong_polity_hr_3 }
+	if = { limit = { NOT = { var:asp_hr = 2 } } remove_country_modifier = aosong_polity_hr_4 }
+	if = { limit = { var:asp_hr = -2 } add_country_modifier = { modifier = aosong_polity_hr_0 months = -1 mode = replace } }
+	if = { limit = { var:asp_hr = -1 } add_country_modifier = { modifier = aosong_polity_hr_1 months = -1 mode = replace } }
+	if = { limit = { var:asp_hr = 0 } add_country_modifier = { modifier = aosong_polity_hr_2 months = -1 mode = replace } }
+	if = { limit = { var:asp_hr = 1 } add_country_modifier = { modifier = aosong_polity_hr_3 months = -1 mode = replace } }
+	if = { limit = { var:asp_hr = 2 } add_country_modifier = { modifier = aosong_polity_hr_4 months = -1 mode = replace } }
+	if = { limit = { NOT = { var:asp_tax = -2 } } remove_country_modifier = aosong_polity_tax_0 }
+	if = { limit = { NOT = { var:asp_tax = -1 } } remove_country_modifier = aosong_polity_tax_1 }
+	if = { limit = { NOT = { var:asp_tax = 0 } } remove_country_modifier = aosong_polity_tax_2 }
+	if = { limit = { NOT = { var:asp_tax = 1 } } remove_country_modifier = aosong_polity_tax_3 }
+	if = { limit = { NOT = { var:asp_tax = 2 } } remove_country_modifier = aosong_polity_tax_4 }
+	if = { limit = { var:asp_tax = -2 } add_country_modifier = { modifier = aosong_polity_tax_0 months = -1 mode = replace } }
+	if = { limit = { var:asp_tax = -1 } add_country_modifier = { modifier = aosong_polity_tax_1 months = -1 mode = replace } }
+	if = { limit = { var:asp_tax = 0 } add_country_modifier = { modifier = aosong_polity_tax_2 months = -1 mode = replace } }
+	if = { limit = { var:asp_tax = 1 } add_country_modifier = { modifier = aosong_polity_tax_3 months = -1 mode = replace } }
+	if = { limit = { var:asp_tax = 2 } add_country_modifier = { modifier = aosong_polity_tax_4 months = -1 mode = replace } }
+	if = { limit = { NOT = { var:asp_army = -2 } } remove_country_modifier = aosong_polity_army_0 }
+	if = { limit = { NOT = { var:asp_army = -1 } } remove_country_modifier = aosong_polity_army_1 }
+	if = { limit = { NOT = { var:asp_army = 0 } } remove_country_modifier = aosong_polity_army_2 }
+	if = { limit = { NOT = { var:asp_army = 1 } } remove_country_modifier = aosong_polity_army_3 }
+	if = { limit = { NOT = { var:asp_army = 2 } } remove_country_modifier = aosong_polity_army_4 }
+	if = { limit = { var:asp_army = -2 } add_country_modifier = { modifier = aosong_polity_army_0 months = -1 mode = replace } }
+	if = { limit = { var:asp_army = -1 } add_country_modifier = { modifier = aosong_polity_army_1 months = -1 mode = replace } }
+	if = { limit = { var:asp_army = 0 } add_country_modifier = { modifier = aosong_polity_army_2 months = -1 mode = replace } }
+	if = { limit = { var:asp_army = 1 } add_country_modifier = { modifier = aosong_polity_army_3 months = -1 mode = replace } }
+	if = { limit = { var:asp_army = 2 } add_country_modifier = { modifier = aosong_polity_army_4 months = -1 mode = replace } }
+	if = { limit = { NOT = { var:asp_edict = -2 } } remove_country_modifier = aosong_polity_edict_0 }
+	if = { limit = { NOT = { var:asp_edict = -1 } } remove_country_modifier = aosong_polity_edict_1 }
+	if = { limit = { NOT = { var:asp_edict = 0 } } remove_country_modifier = aosong_polity_edict_2 }
+	if = { limit = { NOT = { var:asp_edict = 1 } } remove_country_modifier = aosong_polity_edict_3 }
+	if = { limit = { NOT = { var:asp_edict = 2 } } remove_country_modifier = aosong_polity_edict_4 }
+	if = { limit = { var:asp_edict = -2 } add_country_modifier = { modifier = aosong_polity_edict_0 months = -1 mode = replace } }
+	if = { limit = { var:asp_edict = -1 } add_country_modifier = { modifier = aosong_polity_edict_1 months = -1 mode = replace } }
+	if = { limit = { var:asp_edict = 0 } add_country_modifier = { modifier = aosong_polity_edict_2 months = -1 mode = replace } }
+	if = { limit = { var:asp_edict = 1 } add_country_modifier = { modifier = aosong_polity_edict_3 months = -1 mode = replace } }
+	if = { limit = { var:asp_edict = 2 } add_country_modifier = { modifier = aosong_polity_edict_4 months = -1 mode = replace } }
+
+	set_variable = { name = asp_t value = 0 }
+	set_variable = { name = asp_t_tmp value = 0 }
+	change_variable = { name = asp_t_tmp add = var:asp_hr }
+	change_variable = { name = asp_t_tmp add = var:asp_edict }
+	change_variable = { name = asp_t_tmp multiply = 15 }
+	change_variable = { name = asp_t add = var:asp_t_tmp }
+	set_variable = { name = asp_t_tmp value = 0 }
+	change_variable = { name = asp_t_tmp add = var:asp_tax }
+	change_variable = { name = asp_t_tmp add = var:asp_army }
+	change_variable = { name = asp_t_tmp multiply = 12.5 }
+	change_variable = { name = asp_t add = var:asp_t_tmp }
+	remove_variable = asp_t_tmp
+}
+
+asp_update_tier = {
+	if = { limit = { var:asp_x >= 100 } set_variable = { name = asp_tier value = 4 } }
+	if = { limit = { var:asp_x >= 75 var:asp_x < 100 } set_variable = { name = asp_tier value = 3 } }
+	if = { limit = { var:asp_x >= 50 var:asp_x < 75 } set_variable = { name = asp_tier value = 2 } }
+	if = { limit = { var:asp_x >= 25 var:asp_x < 50 } set_variable = { name = asp_tier value = 1 } }
+	if = { limit = { var:asp_x <= -100 } set_variable = { name = asp_tier value = -4 } }
+	if = { limit = { var:asp_x <= -75 var:asp_x > -100 } set_variable = { name = asp_tier value = -3 } }
+	if = { limit = { var:asp_x <= -50 var:asp_x > -75 } set_variable = { name = asp_tier value = -2 } }
+	if = { limit = { var:asp_x <= -25 var:asp_x > -50 } set_variable = { name = asp_tier value = -1 } }
+	if = { limit = { var:asp_x > -25 var:asp_x < 25 } set_variable = { name = asp_tier value = 0 } }
+}
+
+asp_drift = {
+	set_variable = { name = asp_drift_delta value = var:asp_t }
+	change_variable = { name = asp_drift_delta subtract = var:asp_x }
+	change_variable = { name = asp_drift_delta multiply = 0.005 }
+	change_variable = { name = asp_x add = var:asp_drift_delta }
+	remove_variable = asp_drift_delta
+	clamp_variable = { name = asp_x min = -100 max = 100 }
+	asp_update_tier = yes
+}
+
+asp_set_hr_0 = {
+	set_variable = { name = asp_hr value = -2 }
+	set_variable = { name = asp_lock_hr value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_hr_1 = {
+	set_variable = { name = asp_hr value = -1 }
+	set_variable = { name = asp_lock_hr value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_hr_2 = {
+	set_variable = { name = asp_hr value = 0 }
+	set_variable = { name = asp_lock_hr value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_hr_3 = {
+	set_variable = { name = asp_hr value = 1 }
+	set_variable = { name = asp_lock_hr value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_hr_4 = {
+	set_variable = { name = asp_hr value = 2 }
+	set_variable = { name = asp_lock_hr value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_tax_0 = {
+	set_variable = { name = asp_tax value = -2 }
+	set_variable = { name = asp_lock_tax value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_tax_1 = {
+	set_variable = { name = asp_tax value = -1 }
+	set_variable = { name = asp_lock_tax value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_tax_2 = {
+	set_variable = { name = asp_tax value = 0 }
+	set_variable = { name = asp_lock_tax value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_tax_3 = {
+	set_variable = { name = asp_tax value = 1 }
+	set_variable = { name = asp_lock_tax value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_tax_4 = {
+	set_variable = { name = asp_tax value = 2 }
+	set_variable = { name = asp_lock_tax value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_army_0 = {
+	set_variable = { name = asp_army value = -2 }
+	set_variable = { name = asp_lock_army value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_army_1 = {
+	set_variable = { name = asp_army value = -1 }
+	set_variable = { name = asp_lock_army value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_army_2 = {
+	set_variable = { name = asp_army value = 0 }
+	set_variable = { name = asp_lock_army value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_army_3 = {
+	set_variable = { name = asp_army value = 1 }
+	set_variable = { name = asp_lock_army value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_army_4 = {
+	set_variable = { name = asp_army value = 2 }
+	set_variable = { name = asp_lock_army value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_edict_0 = {
+	set_variable = { name = asp_edict value = -2 }
+	set_variable = { name = asp_lock_edict value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_edict_1 = {
+	set_variable = { name = asp_edict value = -1 }
+	set_variable = { name = asp_lock_edict value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_edict_2 = {
+	set_variable = { name = asp_edict value = 0 }
+	set_variable = { name = asp_lock_edict value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_edict_3 = {
+	set_variable = { name = asp_edict value = 1 }
+	set_variable = { name = asp_lock_edict value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+asp_set_edict_4 = {
+	set_variable = { name = asp_edict value = 2 }
+	set_variable = { name = asp_lock_edict value = yes years = 10 }
+	asp_sync_policies = yes
+}
+
+# 关局同时撤销四权修正和十年冷却。
+asp_clear_policies = {
+	remove_country_modifier = aosong_polity_hr_0
+	remove_country_modifier = aosong_polity_hr_1
+	remove_country_modifier = aosong_polity_hr_2
+	remove_country_modifier = aosong_polity_hr_3
+	remove_country_modifier = aosong_polity_hr_4
+	remove_country_modifier = aosong_polity_tax_0
+	remove_country_modifier = aosong_polity_tax_1
+	remove_country_modifier = aosong_polity_tax_2
+	remove_country_modifier = aosong_polity_tax_3
+	remove_country_modifier = aosong_polity_tax_4
+	remove_country_modifier = aosong_polity_army_0
+	remove_country_modifier = aosong_polity_army_1
+	remove_country_modifier = aosong_polity_army_2
+	remove_country_modifier = aosong_polity_army_3
+	remove_country_modifier = aosong_polity_army_4
+	remove_country_modifier = aosong_polity_edict_0
+	remove_country_modifier = aosong_polity_edict_1
+	remove_country_modifier = aosong_polity_edict_2
+	remove_country_modifier = aosong_polity_edict_3
+	remove_country_modifier = aosong_polity_edict_4
+	remove_variable = asp_lock_hr
+	remove_variable = asp_lock_tax
+	remove_variable = asp_lock_army
+	remove_variable = asp_lock_edict
+}

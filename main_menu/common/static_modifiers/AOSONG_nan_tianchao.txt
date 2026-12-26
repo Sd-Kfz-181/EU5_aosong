@@ -50,3 +50,10 @@ nan_reinforced_fortifications = { #若改此修正，南天朝律令 aosong_nan_
 	global_fort_build_buildings_efficiency = 0.2
 }
 
+aosong_strengthened_personnel = { #加强六部·吏部的澳宋专属修正；改此修正须同步 generic_actions/aosong_nan_tianchao.txt 与本地化
+	game_data = {
+		category = country
+	}
+	government_size = 1
+	country_cabinet_efficiency = 0.15
+}

@@ -8,8 +8,8 @@ shengjizonglu_advance = {
 		has_or_had_tag = GSG
 	}
 	
-	global_life_expectancy = 5
-	global_disease_resistance = 0.10
+	global_life_expectancy = 3
+	global_disease_resistance = 0.05
 	
 	requires = apothecary_advance
 }
@@ -34,7 +34,7 @@ huoqidefamingzhe_advance  = {
 	}
 	requires = metallurgy
 	unlock_building = hand_cannon_guild
-    global_firearms_output_modifier = 0.20
+    global_firearms_output_modifier = 0.10
 }
 #宋瓷
 songci_advance = {
@@ -70,9 +70,9 @@ baizhandeshuishi_advance = {
 	potential = {
 		has_or_had_tag = GSG
 	}
-	global_maritime_presence_modifier = 0.2
-	naval_range_modifier = 0.2
-	naval_morale_modifier = 0.2
+	global_maritime_presence_modifier = 0.1
+	naval_range_modifier = 0.15
+	naval_morale_modifier = 0.08
 	
 	requires = huaxiazhengshuo_advance
 }
@@ -84,7 +84,7 @@ waijiaodejiaoxun_advance = {
 		has_or_had_tag = GSG
 	}
 	diplomatic_range_modifier = 0.2
-	trade_range_modifier = 0.20	# 【2026-11-28 定值】贸易范围 0.50 → 0.20（用户指定 +20%）
+	trade_range_modifier = 0.20
 	requires = chancery_advance
 }
  #活字印刷术
@@ -94,12 +94,9 @@ huoziyinshuashu_advance = {
 	potential = {
 		has_or_had_tag = GSG
 	}
-	# 【2026-11-27 定案】本 mod 一律不给全国识字增速（增速只允许来自首都/限量建筑，且只提当地）；
+	# 本 mod 一律不给全国识字增速（增速只允许来自首都/限量建筑，且只提当地）；
 	#   活字印刷术是本 mod 唯一的「全员」上限来源 —— 书价既廉，举国受惠，农民亦在其列。
-	global_max_literacy = 5	# 【2026-11-27 定值】活字印刷术 1 → 5（全员，本 mod 两条全员来源之一：活字印刷 + 兴复绝学）
-	# 【2026-11-27 定稿】文化传统/影响力维持原值 0.2/0.2 —— 活字印刷是科技树主干，
-	#   不动。「东方文艺复兴」事件链另给一份甜品级加成（传统 +0.10、影响力 +0.15），
-	#   两者相加即可，不必从主干上割肉。
+	global_max_literacy = 5
 	cultural_tradition_modifier = 0.2
 	cultural_influence_modifier = 0.2
 	requires = scriptorium_advance 
@@ -112,7 +109,7 @@ guangbuwanghua_advance = {
 		has_or_had_tag = GSG
 	}
 	unlock_building = huangcheng
-	global_pop_assimilation_speed_modifier = 0.2
+	global_pop_assimilation_speed_modifier = 0.1
 	requires = organized_religion
 }
 #地方治理
@@ -154,9 +151,7 @@ fuboxinjun_advance = {
 	potential = {
 		has_or_had_tag = GSG
 	}
-	land_morale_modifier = 0.15
-	military_tactics = 0.1 
-	discipline = 0.05 
+	land_morale_modifier = 0.05
 }
 #大海军的野心
 dahaijundeyexin_advance = {
@@ -167,7 +162,7 @@ dahaijundeyexin_advance = {
 	potential = {
 		has_or_had_tag = GSG
 	}
-	naval_morale_modifier = 0.15
+	naval_morale_modifier = 0.07
 	monthly_navy_tradition = 0.1
 }
 #编户齐民
@@ -179,7 +174,7 @@ bianhuqimin_advance = {
 	potential = {
 		has_or_had_tag = GSG
 	}
-	global_integration_speed_modifier = 0.20
+	global_integration_speed_modifier = 0.10
 }
 #四夷宾服
 siyibinfu_advance = {
@@ -215,7 +210,7 @@ junzhitiaozheng_advance = {
 	potential = {
 		has_or_had_tag = GSG
 	}
-	discipline = 0.05
+	discipline = 0.025
 }
 #南洋贸易的主导者
 nanyangmaoyidezhudaozhe_advance = {
@@ -226,11 +221,10 @@ nanyangmaoyidezhudaozhe_advance = {
 	potential = {
 		has_or_had_tag = GSG
 	}
-	merchant_power_from_maritime_modifier = 0.25
-	# 【2026-11-28】原 trade_income = 0.15 已删（用户指定：南洋贸易的主导者不再加贸易收入）
-	trade_range_modifier = 0.30	# 【2026-11-28 定】0.25 → 0.30
-	global_merchant_capacity_modifier = 0.20	# 【2026-11-28 定】0.15 → 0.20
-	trade_sea_efficiency = 0.15
+	merchant_power_from_maritime_modifier = 0.15
+	trade_range_modifier = 0.15
+	global_merchant_capacity_modifier = 0.10
+	trade_sea_efficiency = 0.10
 }
 #海不扬波
 haibuyangbo_advance = {
@@ -261,7 +255,7 @@ putianzhixia_advance = {
 # 【2026-12-13 定·设计 §16.8 A 方案】原版链是 mapmaking → new_world_advance
 #   （要求接纳「新大陆」制度，欧洲发源）→ explorer_commisions → open_sea_exploration；
 #   大宋等不起欧洲制度扩散，这里一次给齐三个开关。
-#   **故意不写 requires**（用户明确：不受任何思潮前置约束），depth = 0 即时代开局可点。
+# 不设思潮前置，时代开始即可研究。
 aosong_yuanhang_advance = {
 	age = age_3_discovery
 	icon = maritime_advance_age_4
@@ -505,9 +499,8 @@ aosong_gezhiyuan_advance = {
 	requires = nanyangmaoyidezhudaozhe_advance
 	ai_weight = { add = 3 }
 
-	# 【2026-11-27 定稿】科研 0.10 维持原值 —— 格致院是时代 4 的科技主干，不动。
-	research_speed_modifier = 0.10
-	global_max_literacy = 5	# 【2026-11-28 定】格致院改为全体识字上限 +5（原为只加市民）
+	research_speed_modifier = 0.05
+	global_max_literacy = 5
 }
 #市舶新制
 aosong_shibosi_advance = {
@@ -516,11 +509,10 @@ aosong_shibosi_advance = {
 	requires = haibuyangbo_advance
 	ai_weight = { add = 3 }
 
-	merchant_power_from_maritime_modifier = 0.20
-	global_merchant_capacity_modifier = 0.15
-	trade_sea_efficiency = 0.15
-	# 「市舶港」的贸易范围 +0.10 记在这里：建筑 modifier 是 location 作用域，
-	# 装不下 country 类的 trade_range_modifier（市舶司那 +0.10 在其 capital_country_modifier）
+	merchant_power_from_maritime_modifier = 0.10
+	global_merchant_capacity_modifier = 0.10
+	trade_sea_efficiency = 0.05
+	# 贸易范围是国家修正，放在科技中，避免在地点建筑上失效。
 	trade_range_modifier = 0.10
 }
 #经略海外
@@ -530,8 +522,8 @@ aosong_jinglvehaiwai_advance = {
 	requires = putianzhixia_advance
 	ai_weight = { add = 3 }
 
-	global_integration_speed_modifier = 0.20
-	global_pop_assimilation_speed_modifier = 0.15
+	global_integration_speed_modifier = 0.10
+	global_pop_assimilation_speed_modifier = 0.10
 	subject_opinions = 10
 }
 
@@ -543,7 +535,7 @@ aosong_kaochengfa_advance = {
 	requires = aosong_gezhiyuan_advance
 	ai_weight = { add = 3 }
 
-	country_cabinet_efficiency = 0.1	# 【2026-11-28 定值】0.10 → 0.1
+	country_cabinet_efficiency = 0.05
 	global_crown_estate_power = 0.05
 }
 #牧政新章
@@ -553,8 +545,8 @@ aosong_muzheng_advance = {
 	requires = aosong_jinglvehaiwai_advance
 	ai_weight = { add = 3 }
 
-	global_wool_output_modifier = 0.25
-	global_livestock_output_modifier = 0.20
+	global_wool_output_modifier = 0.15
+	global_livestock_output_modifier = 0.15
 }
 #军器监新制
 aosong_huoqiju_advance = {
@@ -563,11 +555,10 @@ aosong_huoqiju_advance = {
 	requires = huatangchongshou_advance
 	ai_weight = { add = 2 }
 
-	global_firearms_output_modifier = 0.15
-	army_artillery_power = 0.15
+	global_firearms_output_modifier = 0.10
+	army_artillery_power = 0.10
 	artillery_bonus_vs_fort = 1
-	global_iron_output_modifier = 0.20
-	discipline = 0.05
+	global_iron_output_modifier = 0.10
 }
 
 #时代6革命
@@ -578,8 +569,8 @@ aosong_shixue_advance = {
 	requires = aosong_kaochengfa_advance
 	ai_weight = { add = 3 }
 
-	research_speed_modifier = 0.15
-	global_nobles_max_literacy = 5	# 【2026-11-27 定值】石学 1 → 5（只加贵族，农民不加）
+	research_speed_modifier = 0.075
+	global_nobles_max_literacy = 5
 }
 #矿政大兴
 aosong_kuangzheng_advance = {
@@ -588,7 +579,7 @@ aosong_kuangzheng_advance = {
 	requires = aosong_muzheng_advance
 	ai_weight = { add = 3 }
 
-	global_iron_output_modifier = 0.50
+	global_iron_output_modifier = 0.20
 	global_production_efficiency = medium_production_efficiency_bonus
 }
 #新军编练
@@ -598,7 +589,7 @@ aosong_xinjun_advance = {
 	requires = xiantangchongshou_advance
 	ai_weight = { add = 2 }
 
-	discipline = 0.05
-	land_morale_modifier = 0.10
+	discipline = 0.025
+	land_morale_modifier = 0.05
 	monthly_army_tradition = 0.05
 }

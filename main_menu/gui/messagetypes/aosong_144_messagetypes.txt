@@ -1144,6 +1144,35 @@ PERFORM_aosong_tianren_reclaim_ACTION = {
 	pausepopup=no
 	message_category = government
 }
+
+# 议定四权须同时登记发起、执行和接收三种消息。
+WE_PERFORM_aosong_polity_deliberate_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+ACTION_aosong_polity_deliberate_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+PERFORM_aosong_polity_deliberate_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
 WE_PERFORM_aosong_nan_ennoble_subject_ACTION = {
 	log=yes
 	onmap=no
@@ -1265,7 +1294,7 @@ PERFORM_aosong_nan_adopt_celestial_governor_ACTION = {
 	message_category = government
 }
 
-# 【2026-12-19 新增】原学派系·格物致知
+# 原学派系·格物致知
 WE_PERFORM_aosong_yuanxue_gewu_ACTION = {
 	log=yes
 	onmap=no
@@ -1296,7 +1325,7 @@ PERFORM_aosong_yuanxue_gewu_ACTION = {
 	message_category = government
 }
 
-# 【2026-12-19 新增】原学派系·讲学传道
+# 原学派系·讲学传道
 WE_PERFORM_aosong_yuanxue_sichao_ACTION = {
 	log=yes
 	onmap=no

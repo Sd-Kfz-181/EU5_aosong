@@ -1,6 +1,6 @@
 ﻿l_simp_chinese:
  # ==========================================================
- # 澳宋 · 环球远征（批次 3）· 类型与修正本地化
+ # 澳宋 · 环球远征· 类型与修正本地化
  # in_game\common\expedition_types\AOSONG_voyages.txt 的 aosong_voyage_global
  # main_menu\common\static_modifiers\AOSONG_taixi_modifiers.txt 的 aosong_first_circumnavigation
  # 静态修正命名沿用原版两键：STATIC_MODIFIER_NAME_<键> / STATIC_MODIFIER_DESC_<键>

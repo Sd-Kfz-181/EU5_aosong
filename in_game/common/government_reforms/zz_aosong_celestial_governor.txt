@@ -7,7 +7,6 @@
 #   · 加异端容忍 tolerance_heretic（全国；原版同款用法见
 #                government_reforms\common.txt:9 等，取值 1~2 是原版常规档）
 #   · 加整合速度 global_integration_speed_modifier
-#   原第二轮稿的 location_modifier { local_unrest = -0.05 } 已按用户要求撤除。
 #
 # 两条获得路径（potential 两臂对应）：
 #   一 · 四司本身 —— subject type 的 on_enable / on_monthly

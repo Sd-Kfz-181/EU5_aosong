@@ -1,7 +1,7 @@
 ﻿l_simp_chinese:
 
 # 通用：乙案亦解锁建筑（不立即起造）
- aosong_building_unlocked_later_tt: "该衙署之制由此而定，日后可于京师或诸州自行择地起造（本次不立即兴工）"
+ aosong_building_unlocked_later_tt: "已解锁这座衙署。日后可在京师或各州选址建造，本次不会自动开工。"
 
  ############################################################
  # 一、朝廷法统（AOSONG_flavor）

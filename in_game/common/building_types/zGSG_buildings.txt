@@ -59,7 +59,7 @@ anfusi = { # 安抚使司 —— 大宋的「地方总督治所」（仿西班�
 		custom_tooltip = {
 			text = aosong_anfusi_tt
 			scope:actor = {
-				# 【2026-12-19 定】与总督 local_governor 共用名额；口径同原版 local_governor
+				# 与总督 local_governor 共用名额；口径同原版 local_governor
 				#   （covered capital_buildings.txt：它也减 anfusi，双向共享）：
 				#   合计 = anfusi + local_governor < effective_num_local_governors
 				#          - lieutenancies_in_governor_pool - itinerant_court_seat - kings_manor
@@ -155,9 +155,8 @@ yamen = { # 县衙
 	construction_demand = zhixian_construction
 
 	modifier = {
-		# 【2026-11-28 定】县衙：贵族权力 +40% / 最大控制力 +10%（满意度项已按用户要求去掉）
 		local_nobles_estate_power = 0.4
-		local_max_control = 0.1
+		local_max_control = 0.075
 	}
 }
 
@@ -173,7 +172,7 @@ gongsuo = { # 厢军（原「卫所」，执达署的升级版）
 
 	rural_settlement = yes
 	build_time = rural_build_time
-	expensive = yes	# 【2026-11-28 定】造价与执达署同级（原版即带此标记）
+	expensive = yes	# 造价与执达署同级（原版即带此标记）
 
 	forbidden_for_estates = yes
 
@@ -189,7 +188,7 @@ gongsuo = { # 厢军（原「卫所」，执达署的升级版）
 		has_advance = difangzhili_advance
 	}
 
-	# 【2026-12-18 定】与执达署同款数量上限：本国厢军数须少于 num_bailiffs（非乡村地点数）
+	# 与执达署同款数量上限：本国厢军数须少于 num_bailiffs（非乡村地点数）
 	allow = {
 		custom_tooltip = {
 			text = local_gongsuo_tt
@@ -208,7 +207,7 @@ gongsuo = { # 厢军（原「卫所」，执达署的升级版）
 
 	unique_production_methods = {
 		gongsuo_bailiff_input = {
-			# 【2026-11-28 定】与原版执达署同料，武器维护再加 0.10（原版 0.25 → 0.35）
+			# 与原版执达署同料，武器维护再加 0.10（原版 0.25 → 0.35）
 			paper = 0.1
 			tools = 0.15
 			weaponry = 0.35
@@ -218,10 +217,8 @@ gongsuo = { # 厢军（原「卫所」，执达署的升级版）
 	}
 
 	modifier = {
-		# 【2026-12-18 定】定位＝执达署的升级版（厢军）：
-		#   原版执达署三项：控制 +0.20 / 贵族权力 +1.00 / 农民自主 -0.10；
-		#   厢军改为：王室力量 +0.1（取代贵族权力）、月人力 +0.001、本地叛乱 -5%
-		local_max_control = 0.2
+		# 厢军沿用执达署名额，地方权力转向王室。
+		local_max_control = 0.15
 		local_crown_estate_power = 0.1
 		local_peasant_enfranchisment = -0.1
 		local_manpower = 0.001
@@ -285,9 +282,8 @@ aosong_weisuo = { # 卫所（厢军的升级版，须研究卫所科技）
 	}
 
 	modifier = {
-		# 卫所 = 厢军的进一步升级（2026-12-18 定数值）：
-		#   控制 +0.25、王室力量 +0.2、月人力 +5（0.005）、本地叛乱 -5%
-		local_max_control = 0.25
+		# 卫所由厢军升级。
+		local_max_control = 0.2
 		local_crown_estate_power = 0.2
 		local_peasant_enfranchisment = -0.1
 		local_manpower = 0.005
