@@ -1,0 +1,22 @@
+﻿l_simp_chinese:
+# ==============================================================
+# ==============================================================
+ # 课程
+ asp_palace_education: "东宫之学"
+ asp_palace_education_desc: "延请朝臣入东宫讲学，因材施教。\n\n就读效果为教育期间能力提升率 +100%，宫廷支出效率 −5%。东宫课程另有加成，具体数值见课程修正。"
+ # 四档课程修正
+ STATIC_MODIFIER_NAME_aosong_polity_school_1: "东宫讲学"
+ STATIC_MODIFIER_DESC_aosong_polity_school_1: "教育期间能力提升率额外 +15%。与东宫之学合计 +115%，只加快成长，不会立即增加能力。"
+ STATIC_MODIFIER_NAME_aosong_polity_school_2: "太子出阁"
+ STATIC_MODIFIER_DESC_aosong_polity_school_2: "教育期间能力提升率额外 +30%。与东宫之学合计 +130%，只加快成长，不会立即增加能力。"
+ STATIC_MODIFIER_NAME_aosong_polity_school_3: "东宫监国"
+ STATIC_MODIFIER_DESC_aosong_polity_school_3: "教育期间能力提升率额外 +40%。与东宫之学合计 +140%，只加快成长，不会立即增加能力。"
+ STATIC_MODIFIER_NAME_aosong_polity_school_4: "帝王之学"
+ STATIC_MODIFIER_DESC_aosong_polity_school_4: "教育期间能力提升率额外 +50%。与东宫之学合计 +150%，只加快成长，不会立即增加能力。"
+ # 事件
+ asp_school.1.title: "经筵问策"
+ asp_school.1.desc: "经筵讲罢，侍读尚未收卷，案头已铺开一幅海图。图上朱笔所圈，一处是税关，一处是客使泊舟的驿馆，还有一处，正扼水师出海的咽喉。\n\n「同是一港，度支、礼部、枢密院各有一番看法。殿下愿先听哪一家？」\n\n本次选择只记录研习方向，不额外增加能力，也不改变成长速度。"
+ asp_school.1.finance: "先看税簿，算一算此港岁入几何。"
+ asp_school.1.diplomacy: "先读国书，问来使所求何事。"
+ asp_school.1.military: "先辨潮汐，推演水师进退。"
+ asp_school.1.balanced: "请三家同讲，参看异同。"

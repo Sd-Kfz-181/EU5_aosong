@@ -1,0 +1,15 @@
+﻿l_simp_chinese:
+# ==============================================================
+# 键：局势 / 结局 / 提示卡 / 局势专属说明
+# ==============================================================
+ # 局势面板
+ asp_polity: "君相之衡"
+ asp_polity_desc: "南渡中兴后，「君相之衡」与「人定胜天」同时开启。\n\n人事权、财权、军权、诏令权各有一项政策。政策立即生效，天平从 0 起逐月向四项政策的合计倾向移动。偏相时由首相辅政，偏君时更看重君主自身的才干与储君的培养。"
+ asp_polity_outcome: "君相之衡已歇"
+ asp_polity_only_via_script_tt: "成功渡过「南渡危局」后自动开启。"
+ # 提示卡
+ hint_asp_polity: "[GetSituationByKey('asp_polity').GetNameWithNoTooltip]"
+ hint_asp_polity_hint_text: "$hint_asp_polity_hint_text_1$\n\n$hint_asp_polity_hint_text_2$"
+ hint_asp_polity_hint_text_1: "[GetSituationByKey('asp_polity').GetName]已开启。四权起初由君相共议，天平随政策倾向逐月变化。"
+ hint_asp_polity_hint_text_2: "#T 推荐行动#!\n@arrow_bonus_tier_3!在[situation_with_icon|e]面板选择「议定四权」，查看各项政策。新政策立即取代旧政策，改动的这一项 10 年内不能再改。"
+ hint_asp_polity_diplomatic: "「事有轻重，权有分合。愿陛下与宰执熟计之。」"

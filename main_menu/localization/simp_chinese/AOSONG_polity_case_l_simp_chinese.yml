@@ -1,0 +1,24 @@
+﻿l_simp_chinese:
+ # 课程与四案
+ asp_case.1.title: "两港一饷"
+ asp_case.1.desc: "三司勾稽饷册，查出两港各报了一笔船饷。将两份文书并在灯下一照，船名相同，连钱数也分毫不差。究竟是有人冒领，还是水师改隶时漏销了旧籍？催饷的快船已到埠，等不得公文往返了。\n\n一年后查明原委。收支按立案时的财权、诏令权和财权主办者的能力计算。"
+ asp_case.1.investigate: "交三司会勘"
+ asp_case.1.investigate_tt: "暂缓发饷，天平 −4，国库收支不变。\n一年后若查出冒领，追回 50 金，财权偏相再追回 25 金。\n若为误报，补发并抚恤共需 100 金。财权主办者能力达到 70 时只需 50 金，诏令权偏相再少付 25 金。"
+ asp_case.1.settle: "照常核销"
+ asp_case.1.settle_tt: "天平不变。一年后按例结案，无论查出冒领还是误报，国库都没有额外收支。"
+ asp_case.1.advance: "御前先发"
+ asp_case.1.advance_tt: "立即支出 50 金，财权偏君时只需 25 金。天平 +4，海军士气 +2.5%，持续 1 年。\n一年后，诏令权偏君可收回 10 金。若查出冒领，另损失 50 金，财权主办者能力达到 70 时只损失 25 金。"
+ asp_case.1.council: "御前廷议"
+ asp_case.1.council_tt: "天平高于 −25 且低于 +25 时可选。立即支出 25 金，天平不变，海军士气 +1.5%，持续 1 年。一年后结案，无额外收支。"
+ # 一年后的回访：真相由两条带条件的选项名揭晓
+ asp_case.2.title: "两港旧案已结"
+ asp_case.2.desc: "一年过去，两港的船籍、饷册和领饷人的画押俱已送到。主簿将当日的两纸申状从卷底抽出，与查报一并呈上。"
+ asp_case.2.fraud: "一船两领，果有冒饷之弊。"
+ asp_case.2.fraud_tt: "按立案时选定的办法结清收支，此案了结。"
+ asp_case.2.misreport: "两舟同名，原是改隶时漏销了旧册。"
+ asp_case.2.misreport_tt: "按立案时选定的办法结清收支，此案了结。"
+ # 两条一年期国家修正
+ STATIC_MODIFIER_NAME_aosong_polity_case_advance: "旧案先发之饷"
+ STATIC_MODIFIER_DESC_aosong_polity_case_advance: "两港旧案先行发饷，舰队当日得补给：海军士气 +2.5%，为期一年。"
+ STATIC_MODIFIER_NAME_aosong_polity_case_council: "旧案先拨之粮"
+ STATIC_MODIFIER_DESC_aosong_polity_case_council: "两港旧案留待廷议，先拨口粮、余款待查：海军士气 +1.5%，为期一年。"
