@@ -15,52 +15,52 @@ asp.1 = {
 	option = {
 		name = asp.1.hr_up
 		trigger = { var:asp_hr = 0 }
-		asp_set_hr_3 = yes
+		hidden_effect = { asp_set_hr_3 = yes }
 	}
 
 	option = {
 		name = asp.1.hr_down
 		trigger = { var:asp_hr = 0 }
-		asp_set_hr_1 = yes
+		hidden_effect = { asp_set_hr_1 = yes }
 	}
 
 	# 财政
 	option = {
 		name = asp.1.tax_up
 		trigger = { var:asp_tax = 0 }
-		asp_set_tax_3 = yes
+		hidden_effect = { asp_set_tax_3 = yes }
 	}
 
 	option = {
 		name = asp.1.tax_down
 		trigger = { var:asp_tax = 0 }
-		asp_set_tax_1 = yes
+		hidden_effect = { asp_set_tax_1 = yes }
 	}
 
 	# 军事
 	option = {
 		name = asp.1.army_up
 		trigger = { var:asp_army = 0 }
-		asp_set_army_3 = yes
+		hidden_effect = { asp_set_army_3 = yes }
 	}
 
 	option = {
 		name = asp.1.army_down
 		trigger = { var:asp_army = 0 }
-		asp_set_army_1 = yes
+		hidden_effect = { asp_set_army_1 = yes }
 	}
 
 	# 诏令
 	option = {
 		name = asp.1.edict_up
 		trigger = { var:asp_edict = 0 }
-		asp_set_edict_3 = yes
+		hidden_effect = { asp_set_edict_3 = yes }
 	}
 
 	option = {
 		name = asp.1.edict_down
 		trigger = { var:asp_edict = 0 }
-		asp_set_edict_1 = yes
+		hidden_effect = { asp_set_edict_1 = yes }
 	}
 
 	# 照旧：四项皆不动，天平照原样逐月移动
@@ -141,7 +141,7 @@ asp.3 = {
 			NOT = { has_variable = asp_lock_hr }
 			OR = { var:asp_hr = -1 }
 		}
-		asp_set_hr_0 = yes
+		hidden_effect = { asp_set_hr_0 = yes }
 	}
 
 	# 目标 −1：中书拟任（相邻现职 =-2 或 =0）
@@ -153,7 +153,7 @@ asp.3 = {
 			NOT = { has_variable = asp_lock_hr }
 			OR = { var:asp_hr = -2 var:asp_hr = 0 }
 		}
-		asp_set_hr_1 = yes
+		hidden_effect = { asp_set_hr_1 = yes }
 	}
 
 	# 目标 0：君相共议（相邻现职 =-1 或 =1）
@@ -165,7 +165,7 @@ asp.3 = {
 			NOT = { has_variable = asp_lock_hr }
 			OR = { var:asp_hr = -1 var:asp_hr = 1 }
 		}
-		asp_set_hr_2 = yes
+		hidden_effect = { asp_set_hr_2 = yes }
 	}
 
 	# 目标 +1：御前选任（相邻现职 =0 或 =2）
@@ -177,7 +177,7 @@ asp.3 = {
 			NOT = { has_variable = asp_lock_hr }
 			OR = { var:asp_hr = 0 var:asp_hr = 2 }
 		}
-		asp_set_hr_3 = yes
+		hidden_effect = { asp_set_hr_3 = yes }
 	}
 
 	# 目标 +2：圣裁独断（相邻现职 =1）
@@ -189,7 +189,7 @@ asp.3 = {
 			NOT = { has_variable = asp_lock_hr }
 			OR = { var:asp_hr = 1 }
 		}
-		asp_set_hr_4 = yes
+		hidden_effect = { asp_set_hr_4 = yes }
 	}
 
 	option = {
@@ -213,7 +213,7 @@ asp.4 = {
 			NOT = { has_variable = asp_lock_tax }
 			OR = { var:asp_tax = -1 }
 		}
-		asp_set_tax_0 = yes
+		hidden_effect = { asp_set_tax_0 = yes }
 	}
 
 	# 目标 −1：中书会计（相邻现职 =-2 或 =0）
@@ -225,7 +225,7 @@ asp.4 = {
 			NOT = { has_variable = asp_lock_tax }
 			OR = { var:asp_tax = -2 var:asp_tax = 0 }
 		}
-		asp_set_tax_1 = yes
+		hidden_effect = { asp_set_tax_1 = yes }
 	}
 
 	# 目标 0：内外分财（相邻现职 =-1 或 =1）
@@ -237,7 +237,7 @@ asp.4 = {
 			NOT = { has_variable = asp_lock_tax }
 			OR = { var:asp_tax = -1 var:asp_tax = 1 }
 		}
-		asp_set_tax_2 = yes
+		hidden_effect = { asp_set_tax_2 = yes }
 	}
 
 	# 目标 +1：御前勾检（相邻现职 =0 或 =2）
@@ -249,7 +249,7 @@ asp.4 = {
 			NOT = { has_variable = asp_lock_tax }
 			OR = { var:asp_tax = 0 var:asp_tax = 2 }
 		}
-		asp_set_tax_3 = yes
+		hidden_effect = { asp_set_tax_3 = yes }
 	}
 
 	# 目标 +2：内帑总制（相邻现职 =1）
@@ -261,7 +261,7 @@ asp.4 = {
 			NOT = { has_variable = asp_lock_tax }
 			OR = { var:asp_tax = 1 }
 		}
-		asp_set_tax_4 = yes
+		hidden_effect = { asp_set_tax_4 = yes }
 	}
 
 	option = {
@@ -285,7 +285,7 @@ asp.5 = {
 			NOT = { has_variable = asp_lock_army }
 			OR = { var:asp_army = -1 }
 		}
-		asp_set_army_0 = yes
+		hidden_effect = { asp_set_army_0 = yes }
 	}
 
 	# 目标 −1：二府议兵（相邻现职 =-2 或 =0）
@@ -297,7 +297,7 @@ asp.5 = {
 			NOT = { has_variable = asp_lock_army }
 			OR = { var:asp_army = -2 var:asp_army = 0 }
 		}
-		asp_set_army_1 = yes
+		hidden_effect = { asp_set_army_1 = yes }
 	}
 
 	# 目标 0：文武分职（相邻现职 =-1 或 =1）
@@ -309,7 +309,7 @@ asp.5 = {
 			NOT = { has_variable = asp_lock_army }
 			OR = { var:asp_army = -1 var:asp_army = 1 }
 		}
-		asp_set_army_2 = yes
+		hidden_effect = { asp_set_army_2 = yes }
 	}
 
 	# 目标 +1：御前节制（相邻现职 =0 或 =2）
@@ -321,7 +321,7 @@ asp.5 = {
 			NOT = { has_variable = asp_lock_army }
 			OR = { var:asp_army = 0 var:asp_army = 2 }
 		}
-		asp_set_army_3 = yes
+		hidden_effect = { asp_set_army_3 = yes }
 	}
 
 	# 目标 +2：天子统军（相邻现职 =1）
@@ -333,7 +333,7 @@ asp.5 = {
 			NOT = { has_variable = asp_lock_army }
 			OR = { var:asp_army = 1 }
 		}
-		asp_set_army_4 = yes
+		hidden_effect = { asp_set_army_4 = yes }
 	}
 
 	option = {
@@ -357,7 +357,7 @@ asp.6 = {
 			NOT = { has_variable = asp_lock_edict }
 			OR = { var:asp_edict = -1 }
 		}
-		asp_set_edict_0 = yes
+		hidden_effect = { asp_set_edict_0 = yes }
 	}
 
 	# 目标 −1：台谏封驳（相邻现职 =-2 或 =0）
@@ -369,7 +369,7 @@ asp.6 = {
 			NOT = { has_variable = asp_lock_edict }
 			OR = { var:asp_edict = -2 var:asp_edict = 0 }
 		}
-		asp_set_edict_1 = yes
+		hidden_effect = { asp_set_edict_1 = yes }
 	}
 
 	# 目标 0：中书覆奏（相邻现职 =-1 或 =1）
@@ -381,7 +381,7 @@ asp.6 = {
 			NOT = { has_variable = asp_lock_edict }
 			OR = { var:asp_edict = -1 var:asp_edict = 1 }
 		}
-		asp_set_edict_2 = yes
+		hidden_effect = { asp_set_edict_2 = yes }
 	}
 
 	# 目标 +1：御前直降（相邻现职 =0 或 =2）
@@ -393,7 +393,7 @@ asp.6 = {
 			NOT = { has_variable = asp_lock_edict }
 			OR = { var:asp_edict = 0 var:asp_edict = 2 }
 		}
-		asp_set_edict_3 = yes
+		hidden_effect = { asp_set_edict_3 = yes }
 	}
 
 	# 目标 +2：中旨径行（相邻现职 =1）
@@ -405,7 +405,7 @@ asp.6 = {
 			NOT = { has_variable = asp_lock_edict }
 			OR = { var:asp_edict = 1 }
 		}
-		asp_set_edict_4 = yes
+		hidden_effect = { asp_set_edict_4 = yes }
 	}
 
 	option = {

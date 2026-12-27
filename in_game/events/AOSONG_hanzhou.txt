@@ -1,0 +1,78 @@
+namespace = asp_hanzhou
+
+asp_hanzhou.1 = {
+	type = country_event
+	title = asp_hanzhou.1.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:asp_legacy = 1 }
+				desc = asp_hanzhou.1.democracy
+			}
+			triggered_desc = {
+				trigger = { var:asp_legacy = 2 }
+				desc = asp_hanzhou.1.crown
+			}
+			triggered_desc = {
+				trigger = { var:asp_legacy = 4 }
+				desc = asp_hanzhou.1.gentry
+			}
+			triggered_desc = { desc = asp_hanzhou.1.houses }
+		}
+	}
+	outcome = neutral
+
+	option = {
+		name = asp_hanzhou.1.school
+		custom_tooltip = asp_hanzhou.1.school_tt
+		set_variable = { name = asp_hanzhou_book value = 1 }
+		asp_hanzhou_check_petition = yes
+	}
+	option = {
+		name = asp_hanzhou.1.land
+		custom_tooltip = asp_hanzhou.1.land_tt
+		set_variable = { name = asp_hanzhou_book value = 2 }
+		asp_hanzhou_check_petition = yes
+	}
+	option = {
+		name = asp_hanzhou.1.close
+		custom_tooltip = asp_hanzhou.1.close_tt
+	}
+}
+
+asp_hanzhou.2 = {
+	type = country_event
+	title = asp_hanzhou.2.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:asp_hanzhou_book = 1 }
+				desc = asp_hanzhou.2.school
+			}
+			triggered_desc = { desc = asp_hanzhou.2.land }
+		}
+	}
+	outcome = neutral
+
+	option = {
+		name = asp_hanzhou.2.hear
+		custom_tooltip = asp_hanzhou.2.hear_tt
+		trigger_event_non_silently = asp_hanzhou.3
+	}
+	option = {
+		name = asp_hanzhou.2.keep
+		custom_tooltip = asp_hanzhou.2.keep_tt
+	}
+}
+
+asp_hanzhou.3 = {
+	type = country_event
+	title = asp_hanzhou.3.title
+	desc = asp_hanzhou.3.desc
+	outcome = neutral
+
+	option = {
+		name = asp_hanzhou.3.end
+		custom_tooltip = asp_hanzhou.3.end_tt
+	}
+}

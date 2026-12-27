@@ -1,0 +1,31 @@
+# 只接已颁行的四种共和遗产。共用君相之衡的月结，兼容已颁行的旧档。
+# 先记已发，等待玩家回应期间不重复投递。迟开的会议可在 1836 年内补齐。
+asp_hanzhou_tick = {
+	if = {
+		limit = {
+			NOT = { has_variable = asp_hanzhou_invited }
+			OR = {
+				var:asp_legacy = 1
+				var:asp_legacy = 2
+				var:asp_legacy = 4
+				var:asp_legacy = 7
+			}
+		}
+		set_variable = { name = asp_hanzhou_invited value = yes }
+		trigger_event_non_silently = asp_hanzhou.1
+	}
+	else = { asp_hanzhou_check_petition = yes }
+}
+
+# 读档或迟办会议时，选册当日也检查一次，免去额外等待一个月。
+asp_hanzhou_check_petition = {
+	if = {
+		limit = {
+			current_date >= 1835.12.1
+			has_variable = asp_hanzhou_book
+			NOT = { has_variable = asp_hanzhou_petition }
+		}
+		set_variable = { name = asp_hanzhou_petition value = yes }
+		trigger_event_non_silently = asp_hanzhou.2
+	}
+}

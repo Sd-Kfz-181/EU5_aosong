@@ -223,6 +223,11 @@ asp_refresh_ability = {
 	set_variable = { name = asp_pm_adm value = 0 }
 	set_variable = { name = asp_pm_dip value = 0 }
 	set_variable = { name = asp_pm_mil value = 0 }
+	# 肖像和三维使用同一位首相。空缺、换人或结局后不保留旧引用。
+	if = {
+		limit = { has_variable = asp_portrait_pm }
+		remove_variable = asp_portrait_pm
+	}
 	every_cabinet_character = {
 		limit = {
 			has_character_modifier = head_of_the_cabinet_modifier
@@ -232,6 +237,13 @@ asp_refresh_ability = {
 	}
 	if = {
 		limit = { exists = scope:asp_pm scope:asp_pm = { has_character_modifier = head_of_the_cabinet_modifier } }
+		if = {
+			limit = {
+				has_variable = asp_active
+				NOT = { has_variable = asp_legacy }
+			}
+			set_variable = { name = asp_portrait_pm value = scope:asp_pm }
+		}
 		set_variable = { name = asp_pm_adm value = scope:asp_pm.adm }
 		set_variable = { name = asp_pm_dip value = scope:asp_pm.dip }
 		set_variable = { name = asp_pm_mil value = scope:asp_pm.mil }

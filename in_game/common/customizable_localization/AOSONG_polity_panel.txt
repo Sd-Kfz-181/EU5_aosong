@@ -1,0 +1,74 @@
+﻿# 只读。先匹配已议决的方案，再匹配会议开始时的主案，最后才是随天平变化的主案。
+AosongPolityStage = {
+	type = country
+	text = { localization_key = asp_ui_archived trigger = { has_variable = asp_done has_variable = asp_legacy var:asp_legacy = 0 } }
+	text = { localization_key = asp_ui_enacted trigger = { has_variable = asp_done has_variable = asp_legacy var:asp_legacy > 0 } }
+	text = { localization_key = asp_ui_repair trigger = { has_variable = asp_fail_code var:asp_fail_code > 0 has_variable = asp_active } }
+	text = { localization_key = asp_ui_transfer trigger = { has_variable = asp_transfer } }
+	text = { localization_key = asp_ui_frozen trigger = { has_variable = asp_frozen } }
+	text = { localization_key = asp_ui_meeting trigger = { has_variable = asp_meet_cell } }
+	text = { localization_key = asp_ui_open trigger = { has_variable = asp_open } }
+	text = { localization_key = asp_ui_paused trigger = { OR = { has_regent = yes var:asp_ruler_adult = 0 } } }
+	text = { localization_key = asp_ui_vacant trigger = { var:asp_tier < 0 NOT = { has_variable = asp_portrait_pm } } }
+	text = { localization_key = asp_ui_assist trigger = { var:asp_tier < 0 } }
+	text = { localization_key = asp_ui_personal trigger = { var:asp_tier > 0 } }
+	text = { localization_key = asp_ui_joint }
+}
+
+AosongPolitySchool = {
+	type = country
+	text = { localization_key = asp_ui_school_1 trigger = { has_variable = asp_pupil var:asp_edu_tier = 1 } }
+	text = { localization_key = asp_ui_school_2 trigger = { has_variable = asp_pupil var:asp_edu_tier = 2 } }
+	text = { localization_key = asp_ui_school_3 trigger = { has_variable = asp_pupil var:asp_edu_tier = 3 } }
+	text = { localization_key = asp_ui_school_4 trigger = { has_variable = asp_pupil var:asp_edu_tier = 4 } }
+	text = { localization_key = asp_ui_available trigger = { has_variable = asp_edu_tier var:asp_edu_tier > 0 } }
+	text = { localization_key = asp_ui_unavailable }
+}
+
+AosongPolityCongressTitle = {
+	type = country
+	text = { localization_key = asp_ui_archived trigger = { has_variable = asp_done has_variable = asp_legacy var:asp_legacy = 0 } }
+	text = { localization_key = asp_ui_enacted trigger = { has_variable = asp_done has_variable = asp_legacy var:asp_legacy > 0 } }
+	text = { localization_key = asp_ui_repair trigger = { has_variable = asp_fail_code var:asp_fail_code > 0 has_variable = asp_active } }
+	text = { localization_key = asp_ui_transfer trigger = { has_variable = asp_transfer } }
+	text = { localization_key = asp_ui_decided trigger = { has_variable = asp_choice } }
+	text = { localization_key = asp_ui_meeting trigger = { has_variable = asp_meet_cell } }
+	text = { localization_key = asp_ui_ready trigger = { has_variable = asp_open var:asp_stable >= 36 } }
+	text = { localization_key = asp_ui_open trigger = { has_variable = asp_open } }
+	text = { localization_key = asp_ui_congress }
+}
+
+AosongPolityProposal = {
+	type = country
+	text = { localization_key = asp_ui_before trigger = { NOT = { has_variable = asp_open } } }
+	text = { localization_key = asp_ui_result_1 trigger = { has_variable = asp_choice var:asp_choice = 1 } }
+	text = { localization_key = asp_ui_result_2 trigger = { has_variable = asp_choice var:asp_choice = 2 } }
+	text = { localization_key = asp_ui_result_3 trigger = { has_variable = asp_choice var:asp_choice = 3 } }
+	text = { localization_key = asp_ui_result_4 trigger = { has_variable = asp_choice var:asp_choice = 4 } }
+	text = { localization_key = asp_ui_result_5 trigger = { has_variable = asp_choice var:asp_choice = 5 } }
+	text = { localization_key = asp_ui_result_6 trigger = { has_variable = asp_choice var:asp_choice = 6 } }
+	text = { localization_key = asp_ui_result_7 trigger = { has_variable = asp_choice var:asp_choice = 7 } }
+	text = { localization_key = asp_ui_result_8 trigger = { has_variable = asp_choice var:asp_choice = 8 } }
+	text = { localization_key = asp_ui_result_9 trigger = { has_variable = asp_choice var:asp_choice = 9 } }
+
+	text = { localization_key = asp_ui_result_1 trigger = { has_variable = asp_meet_cell var:asp_meet_cell = 1 } }
+	text = { localization_key = asp_ui_result_2 trigger = { has_variable = asp_meet_cell var:asp_meet_cell = 2 } }
+	text = { localization_key = asp_ui_result_3 trigger = { has_variable = asp_meet_cell var:asp_meet_cell = 3 } }
+	text = { localization_key = asp_ui_result_4 trigger = { has_variable = asp_meet_cell var:asp_meet_cell = 4 } }
+	text = { localization_key = asp_ui_result_5 trigger = { has_variable = asp_meet_cell var:asp_meet_cell = 5 } }
+	text = { localization_key = asp_ui_result_6 trigger = { has_variable = asp_meet_cell var:asp_meet_cell = 6 } }
+	text = { localization_key = asp_ui_result_7 trigger = { has_variable = asp_meet_cell var:asp_meet_cell = 7 } }
+	text = { localization_key = asp_ui_result_8 trigger = { has_variable = asp_meet_cell var:asp_meet_cell = 8 } }
+	text = { localization_key = asp_ui_result_9 trigger = { has_variable = asp_meet_cell var:asp_meet_cell = 9 } }
+
+	text = { localization_key = asp_ui_result_1 trigger = { has_variable = asp_cell var:asp_cell = 1 } }
+	text = { localization_key = asp_ui_result_2 trigger = { has_variable = asp_cell var:asp_cell = 2 } }
+	text = { localization_key = asp_ui_result_3 trigger = { has_variable = asp_cell var:asp_cell = 3 } }
+	text = { localization_key = asp_ui_result_4 trigger = { has_variable = asp_cell var:asp_cell = 4 } }
+	text = { localization_key = asp_ui_result_5 trigger = { has_variable = asp_cell var:asp_cell = 5 } }
+	text = { localization_key = asp_ui_result_6 trigger = { has_variable = asp_cell var:asp_cell = 6 } }
+	text = { localization_key = asp_ui_result_7 trigger = { has_variable = asp_cell var:asp_cell = 7 } }
+	text = { localization_key = asp_ui_result_8 trigger = { has_variable = asp_cell var:asp_cell = 8 } }
+	text = { localization_key = asp_ui_result_9 trigger = { has_variable = asp_cell var:asp_cell = 9 } }
+	text = { localization_key = asp_ui_before }
+}

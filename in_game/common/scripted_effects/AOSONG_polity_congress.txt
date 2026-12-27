@@ -3,8 +3,12 @@
 
 asp_congress_deliberate = {
 	set_variable = { name = asp_open value = yes }
-	asp_read_cell = yes
-	set_variable = { name = asp_last_cell value = var:asp_cell }
+	# 选项预览不执行变量写入，首议生效后再读取两轴。
+	if = {
+		limit = { has_variable = asp_open }
+		asp_read_cell = yes
+		set_variable = { name = asp_last_cell value = var:asp_cell }
+	}
 	set_variable = { name = asp_stable value = 0 }
 	set_variable = { name = asp_wait value = yes years = 3 }
 }

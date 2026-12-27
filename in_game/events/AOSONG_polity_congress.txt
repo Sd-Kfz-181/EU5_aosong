@@ -14,14 +14,14 @@ asp_congress.1 = {
 		change_variable = { name = asp_x add = -5 }
 		clamp_variable = { name = asp_x min = -100 max = 100 }
 		asp_update_tier = yes
-		asp_congress_deliberate = yes
+		hidden_effect = { asp_congress_deliberate = yes }
 		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = asp_congress.1.keep
 		custom_tooltip = asp_congress.1.keep_tt
-		asp_congress_deliberate = yes
+		hidden_effect = { asp_congress_deliberate = yes }
 		ai_chance = { base = 50 }
 	}
 
@@ -31,7 +31,7 @@ asp_congress.1 = {
 		change_variable = { name = asp_x add = 5 }
 		clamp_variable = { name = asp_x min = -100 max = 100 }
 		asp_update_tier = yes
-		asp_congress_deliberate = yes
+		hidden_effect = { asp_congress_deliberate = yes }
 		ai_chance = { base = 50 }
 	}
 }
@@ -649,70 +649,70 @@ asp_congress.3 = {
 		name = asp_congress.3.enact.1
 		custom_tooltip = asp_congress.3.enact.1_tt
 		trigger = { var:asp_choice = 1 }
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 50 }
 	}
 	option = {
 		name = asp_congress.3.enact.2
 		custom_tooltip = asp_congress.3.enact.2_tt
 		trigger = { var:asp_choice = 2 }
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 50 }
 	}
 	option = {
 		name = asp_congress.3.enact.3
 		custom_tooltip = asp_congress.3.enact.3_tt
 		trigger = { var:asp_choice = 3 }
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 50 }
 	}
 	option = {
 		name = asp_congress.3.enact.4
 		custom_tooltip = asp_congress.3.enact.4_tt
 		trigger = { var:asp_choice = 4 }
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 50 }
 	}
 	option = {
 		name = asp_congress.3.enact.5
 		custom_tooltip = asp_congress.3.enact.5_tt
 		trigger = { var:asp_choice = 5 }
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 50 }
 	}
 	option = {
 		name = asp_congress.3.enact.6
 		custom_tooltip = asp_congress.3.enact.6_tt
 		trigger = { var:asp_choice = 6 }
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 50 }
 	}
 	option = {
 		name = asp_congress.3.enact.7
 		custom_tooltip = asp_congress.3.enact.7_tt
 		trigger = { var:asp_choice = 7 }
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 50 }
 	}
 	option = {
 		name = asp_congress.3.enact.8
 		custom_tooltip = asp_congress.3.enact.8_tt
 		trigger = { var:asp_choice = 8 }
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 50 }
 	}
 	option = {
 		name = asp_congress.3.enact.9
 		custom_tooltip = asp_congress.3.enact.9_tt
 		trigger = { var:asp_choice = 9 }
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 50 }
 	}
 
 	option = {
 		name = asp_congress.3.archive
 		custom_tooltip = asp_congress.3.archive_tt
-		asp_archive = yes
+		hidden_effect = { asp_archive = yes }
 		ai_chance = { base = 5 }
 	}
 }

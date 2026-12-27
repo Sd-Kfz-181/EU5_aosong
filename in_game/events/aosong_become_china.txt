@@ -1,4 +1,4 @@
-﻿# ============================================================
+# ============================================================
 # 承继大统 · 变身中华（CHI）
 #
 # 门槛两条，缺一不可：
@@ -10,19 +10,10 @@
 #         MUG_f（required_locations_fraction = 0.8）写 value >= 1.0。
 #   ② 已即天朝（middle_kingdom）天子位
 #
-# 变身后「只是换 tag」：国号、国旗、地图颜色、形容词一仍大宋之旧。
-#   靠原版现成的 change_tag_cosmetic 脚本效果
-#   （in_game/common/scripted_effects/country_effects.txt:1265）一次改回：
-#       change_country_name       = $tag$
-#       change_country_flag       = $tag$          （hidden_effect 内）
-#       change_country_color      = map_$tag$      （hidden_effect 内）
-#       change_country_adjective  = $tag$_ADJ      （hidden_effect 内）
-#   若不改，国名会落到 CHI 的本地化键（country_names_l_simp_chinese.yml:2996
-#   的 CHI = 「中华」），而大宋的 GSG / GSG_ADJ 都是「宋」。
-#   map_GSG 见 main_menu/common/named_colors/GSG.txt。
+# 承继后先恢复宋的外观，再按新政体恢复适用的国号和当前选旗。
 #
 # form_country 会执行 CHI_f 的 form_effect（本 mod 已改写）：
-#   change_government_type = monarchy        —— 大宋本就是 monarchy，等同无事
+#   change_government_type = monarchy        —— 共和路线也会改行君主制
 #   rtr_recreate_middle_kingdom = yes        —— 见 scripted_effects/situation_effects.txt:125
 #       · 天朝不在则重建；已在则只把本国设为领袖（我们已是领袖，故不重建）
 #       · 补置六部官僚（six_boards_bureaucracy）
@@ -105,11 +96,11 @@ aosong_become_china.1 = {
 
 		form_country = formable_country:CHI_f
 
-		# 外表一仍大宋之旧：国号「宋」、大宋国旗、大宋地图色、形容词「宋」
 		change_tag_cosmetic = { tag = GSG }
-
-		# 【2026-11-29】change_tag_cosmetic 内部的 change_country_flag = GSG 会把旗键
-		#   重置回开局龙旗；玩家若已用常驻决议选过金线金盘/白线白盘，这里按变量刷回来。
+		if = {
+			limit = { has_variable = asp_legacy }
+			aosong_apply_polity_name = yes
+		}
 		aosong_apply_country_flag = yes
 
 		add_stability = stability_ultimate_bonus

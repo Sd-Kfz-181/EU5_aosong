@@ -12,14 +12,14 @@ asp_enact.1 = {
 	option = {
 		name = asp_enact.retry
 		custom_tooltip = asp_enact.retry_tt
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 25 }
 	}
 
 	option = {
 		name = asp_enact.archive
 		custom_tooltip = asp_enact.archive_tt
-		asp_archive = yes
+		hidden_effect = { asp_archive = yes }
 		ai_chance = { base = 75 }
 	}
 }
@@ -34,14 +34,14 @@ asp_enact.2 = {
 	option = {
 		name = asp_enact.retry
 		custom_tooltip = asp_enact.retry_tt
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 25 }
 	}
 
 	option = {
 		name = asp_enact.archive
 		custom_tooltip = asp_enact.archive_tt
-		asp_archive = yes
+		hidden_effect = { asp_archive = yes }
 		ai_chance = { base = 75 }
 	}
 }
@@ -56,14 +56,14 @@ asp_enact.3 = {
 	option = {
 		name = asp_enact.retry
 		custom_tooltip = asp_enact.retry_tt
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 25 }
 	}
 
 	option = {
 		name = asp_enact.archive
 		custom_tooltip = asp_enact.archive_tt
-		asp_archive = yes
+		hidden_effect = { asp_archive = yes }
 		ai_chance = { base = 75 }
 	}
 }
@@ -78,14 +78,14 @@ asp_enact.4 = {
 	option = {
 		name = asp_enact.retry
 		custom_tooltip = asp_enact.retry_tt
-		asp_enact = yes
+		hidden_effect = { asp_enact = yes }
 		ai_chance = { base = 25 }
 	}
 
 	option = {
 		name = asp_enact.archive
 		custom_tooltip = asp_enact.archive_tt
-		asp_archive = yes
+		hidden_effect = { asp_archive = yes }
 		ai_chance = { base = 75 }
 	}
 }

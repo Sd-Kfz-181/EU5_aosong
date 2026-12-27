@@ -142,7 +142,7 @@ asp_enact = {
 		}
 
 		if = {
-			limit = { var:asp_fail_code = 0 }
+			limit = { has_variable = asp_fail_code var:asp_fail_code = 0 }
 			set_variable = { name = asp_legacy value = var:asp_choice }
 
 			if = {
@@ -158,9 +158,12 @@ asp_enact = {
 				capital ?= { if = { limit = { NOT = { has_building = building_type:zhengshitang } } change_building_level_in_location = { building = building_type:zhengshitang value = 1 } } else = { change_development = development_weak_bonus } }
 			}
 
+			aosong_apply_polity_name = yes
+			aosong_adopt_polity_flag = yes
 			asp_finish_polity = yes
 		}
-		else = {
+		else_if = {
+			limit = { has_variable = asp_fail_code }
 			if = { limit = { var:asp_fail_code = 1 } trigger_event_non_silently = { id = asp_enact.1 } }
 			else_if = { limit = { OR = { var:asp_fail_code = 2 var:asp_fail_code = 3 } } trigger_event_non_silently = { id = asp_enact.2 } }
 			else_if = { limit = { OR = { var:asp_fail_code = 4 var:asp_fail_code = 5 } } trigger_event_non_silently = { id = asp_enact.3 } }
@@ -177,7 +180,8 @@ asp_archive = {
 			NOT = { has_variable = asp_done }
 		}
 		set_variable = { name = asp_legacy value = 0 }
-		asp_finish_polity = yes
+		# 留议预览不会写入遗产，不能提前结算人物能力。
+		if = { limit = { has_variable = asp_legacy } asp_finish_polity = yes }
 	}
 }
 

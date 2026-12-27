@@ -30,16 +30,39 @@
         }
     }
 
-    # ---- 大宋（GSG）帝国级称号：未建南天朝称「官家」，既建则进为「天子」 ----
-    #
-    # 【匹配规则】customizable_localization **自上而下取第一个 trigger 通过的**
-    # （铁证：本文件每个 text 组的末尾都有一个 fallback = yes 兜底，
-    #   若是「最后一个通过者胜出」，fallback 就没必要放在末尾了）。
-    # 故把这两条插在「以下是原版内容」之前，就能抢在原版 rank_empire_dynasty
-    # （第 506 行：判「汉语系 或 是原版天朝领袖」→ 显示「王朝」）的前面。
-    #
-    # 门控一律用 tag = GSG，不用 has_or_had_tag —— 后者会把大宋的属国一并放行。
+    # 颁行后的国号已经完整，不能再叠加「大」或「联邦」。留议与未议决者沿用旧称。
+    text = {
+        localization_key = rank_asp_republic
+        trigger = {
+            has_variable = aosong_polity_name_checked
+            government_type = government_type:republic
+            OR = { var:asp_legacy = 1 var:asp_legacy = 2 var:asp_legacy = 4 var:asp_legacy = 7 }
+            OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
+        }
+    }
+    text = {
+        localization_key = rank_asp_monarchy
+        trigger = {
+            has_variable = aosong_polity_name_checked
+            government_type = government_type:monarchy
+            OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
+            OR = { var:asp_legacy = 3 var:asp_legacy = 5 var:asp_legacy = 6 var:asp_legacy = 8 var:asp_legacy = 9 }
+        }
+    }
 
+    # 共和政体已生效但颁行受阻。补缺或留议期间保留旧国号，元首随实际政体改称。
+    text = {
+        localization_key = rank_asp_pending_republic
+        trigger = {
+            country_rank_is_empire = yes
+            government_type = government_type:republic
+            has_variable = asp_fail_code
+            var:asp_fail_code > 0
+            OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
+        }
+    }
+
+    # 大宋帝国级称号优先于原版王朝。南天朝领袖称天子，其余称官家。
     text = {
         localization_key = rank_empire_guanjia
         trigger = {
@@ -2571,6 +2594,7 @@ country_flavor_heir = {
 		localization_key = country_flavor_heir_aosong
 		# aosong_tag_chi_gate —— 同上：变身 CHI 后仍用大宋专属称号
 		trigger = {
+			NOT = { AND = { government_type = government_type:republic OR = { has_variable = aosong_polity_name_checked has_variable = asp_fail_code } } }
 			OR = {
 				tag = GSG
 				AND = { tag = CHI  has_or_had_tag = GSG }
@@ -2685,6 +2709,7 @@ country_flavor_regent = {
 		localization_key = country_flavor_regent_aosong
 		# aosong_tag_chi_gate —— 同上：变身 CHI 后仍用大宋专属称号
 		trigger = {
+			NOT = { AND = { government_type = government_type:republic OR = { has_variable = aosong_polity_name_checked has_variable = asp_fail_code } } }
 			OR = {
 				tag = GSG
 				AND = { tag = CHI  has_or_had_tag = GSG }
@@ -2743,6 +2768,7 @@ country_flavor_consort = {
 		localization_key = country_flavor_consort_aosong
 		# aosong_tag_chi_gate —— 同上：变身 CHI 后仍用大宋专属称号
 		trigger = {
+			NOT = { AND = { government_type = government_type:republic OR = { has_variable = aosong_polity_name_checked has_variable = asp_fail_code } } }
 			OR = {
 				tag = GSG
 				AND = { tag = CHI  has_or_had_tag = GSG }

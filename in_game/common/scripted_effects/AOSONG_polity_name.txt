@@ -1,0 +1,56 @@
+# 只改显示国名与修饰语，保留国家标签、颜色和玩家选定的旗帜。
+# 承继大统会改行君主制，不能把原来的共和国名套回去。
+aosong_apply_polity_name = {
+	if = {
+		limit = { government_type = government_type:republic }
+		if = {
+			limit = { var:asp_legacy = 1 }
+			change_country_name = AOSONG_NAME_DEMOCRATIC
+			change_country_adjective = AOSONG_NAME_DEMOCRATIC_ADJ
+		}
+		else_if = {
+			limit = { var:asp_legacy = 2 }
+			change_country_name = AOSONG_NAME_CROWNED
+			change_country_adjective = AOSONG_NAME_CROWNED_ADJ
+		}
+		else_if = {
+			limit = { var:asp_legacy = 4 }
+			change_country_name = AOSONG_NAME_PROVINCES
+			change_country_adjective = AOSONG_NAME_PROVINCES_ADJ
+		}
+		else_if = {
+			limit = { var:asp_legacy = 7 }
+			change_country_name = AOSONG_NAME_UNION
+			change_country_adjective = AOSONG_NAME_UNION_ADJ
+		}
+	}
+	else_if = {
+		limit = { government_type = government_type:monarchy }
+		if = {
+			limit = { var:asp_legacy = 3 }
+			change_country_name = AOSONG_NAME_CONSTITUTIONAL
+			change_country_adjective = AOSONG_NAME_CONSTITUTIONAL_ADJ
+		}
+		else_if = {
+			limit = { var:asp_legacy = 5 }
+			change_country_name = AOSONG_NAME_SONG
+			change_country_adjective = AOSONG_NAME_SONG_ADJ
+		}
+		else_if = {
+			limit = { var:asp_legacy = 6 }
+			change_country_name = AOSONG_NAME_ENLIGHTENED
+			change_country_adjective = AOSONG_NAME_ENLIGHTENED_ADJ
+		}
+		else_if = {
+			limit = { var:asp_legacy = 8 }
+			change_country_name = AOSONG_NAME_IMPERIAL
+			change_country_adjective = AOSONG_NAME_IMPERIAL_ADJ
+		}
+		else_if = {
+			limit = { var:asp_legacy = 9 }
+			change_country_name = AOSONG_NAME_DYNASTY
+			change_country_adjective = AOSONG_NAME_DYNASTY_ADJ
+		}
+	}
+	set_variable = { name = aosong_polity_name_checked value = yes }
+}
