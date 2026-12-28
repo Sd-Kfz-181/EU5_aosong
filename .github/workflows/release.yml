@@ -1,0 +1,140 @@
+# 推 v* 标签即发版：把「模组本体」打成干净 zip 挂到 Release。
+#
+# 只收 in_game / main_menu / loading_screen / .metadata / README.txt —— 仓库文档（README.md、
+# CHANGELOG.md）、dev 脚本、.git* 一律不进包；资产名 aosong_v<版本>.zip，
+# 包内顶层目录与模组 ID 统一为 aosong。
+# 用仓库自带 GITHUB_TOKEN，不依赖任何本地凭据。
+#
+# 发版规则见 CONTRIBUTING.md「版本与发版」：每个新版本号必须先发 vx.y.z-preview.1
+# 预览版；正式版 vx.y.z 只有在同名预览 tag 已存在时才允许打包。本工作流强制检查。
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 需要读取历史 tag，校验正式版是否已有预览 tag
+
+      - name: 校验标签与 metadata 版本一致
+        run: |
+          set -euo pipefail
+          ver="$(python3 -c 'import json;print(json.load(open(".metadata/metadata.json",encoding="utf-8-sig"))["version"])')"
+          if [ "v${ver}" != "${GITHUB_REF_NAME}" ]; then
+            echo "标签 ${GITHUB_REF_NAME} 与 .metadata/metadata.json 的版本 ${ver} 不一致" >&2
+            exit 1
+          fi
+          python3 -c 'import json,sys; sys.exit(0 if json.load(open(".metadata/metadata.json",encoding="utf-8-sig"))["id"] == "aosong" else "模组 ID 与安装目录不一致")'
+          echo "版本一致：${ver}"
+
+      - name: 正式版必须先有预览版
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          case "${tag}" in
+            *preview*|*beta*|*alpha*|*rc*)
+              echo "预览版 ${tag}：跳过预览前置校验"
+              exit 0
+              ;;
+          esac
+          base="${tag#v}"
+          previews="$(git tag --list "v${base}-preview.*")"
+          if [ -n "${previews}" ]; then
+            echo "前置预览已存在："
+            echo "${previews}"
+          else
+            echo "拒绝发布正式版 ${tag}：仓库里没有 v${base}-preview.* 预览 tag。" >&2
+            echo "新版本必须先发 v${base}-preview.1 预览，验证通过后再发正式版。" >&2
+            exit 1
+          fi
+
+      - name: 打包干净 mod 包
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          mkdir -p pkg
+          cp -r in_game main_menu loading_screen .metadata pkg/
+          cp README.txt pkg/
+          mv pkg aosong
+          residue="$(find aosong \( -name '.git*' -o -name 'dev' -o -name 'CHANGELOG.md' -o -name 'README.md' -o -name '__pycache__' -o -name '*.pyc' \) -print)"
+          if [ -n "${residue}" ]; then
+            echo "包里混入开发残留：" >&2
+            echo "${residue}" >&2
+            exit 1
+          fi
+          python3 - "${tag}" <<'PY'
+          import hashlib, pathlib, sys, zipfile
+          tag = sys.argv[1]
+          root = pathlib.Path('aosong')
+          files = sorted((p for p in root.rglob('*') if p.is_file()),
+                         key=lambda p: p.relative_to(root).as_posix())
+          out = pathlib.Path(f'aosong_{tag}.zip')
+          with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+              for p in files:
+                  z.write(p, p.as_posix())
+          manifest = ''.join(
+              f'{hashlib.sha256(p.read_bytes()).hexdigest()}  ./{p.relative_to(root).as_posix()}\n'
+              for p in files)
+          print(f'文件数：{len(files)}')
+          print(f'清单指纹：{hashlib.sha256(manifest.encode()).hexdigest()}')
+          print(f'包大小：{out.stat().st_size} 字节')
+          print(f'包 sha256：{hashlib.sha256(out.read_bytes()).hexdigest()}')
+          PY
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          awk -v pat="## ${tag}" '
+            !grab && index($0, pat) == 1 { grab = 1; next }
+            grab && /^## / { exit }
+            grab { print }
+          ' CHANGELOG.md > section.md
+          if [ ! -s section.md ]; then
+            echo "CHANGELOG.md 里没有 ${tag} 的段落，先补变更记录再打 tag" >&2
+            exit 1
+          fi
+          title="$(python3 - "${tag}" <<'PY'
+          import re, sys
+          tag = sys.argv[1]
+          head = ''
+          for line in open('CHANGELOG.md', encoding='utf-8'):
+              if line.startswith('## ' + tag):
+                  head = line.rstrip('\n')
+                  break
+          extra = head[len('## ' + tag):].strip()
+          extra = re.sub(r'^·\s*', '', extra)
+          extra = re.split(r'[（(]', extra)[0].strip()
+          print((tag + ' · ' + extra).strip() if extra else tag)
+          PY
+          )"
+          cat > body.md <<'EOF'
+          **安装**：解压后把 `aosong` 整个目录放进
+
+          ```
+          …\Documents\Paradox Interactive\Europa Universalis V\mod\
+          ```
+
+          启动器里启用即可。界面语言用简体中文（`l_simp_chinese`）。
+
+          EOF
+          printf '**sha256**：`%s`\n\n---\n\n' "$(sha256sum "aosong_${tag}.zip" | cut -d' ' -f1)" >> body.md
+          cat section.md >> body.md
+          # 预览版（beta/alpha/rc）标成 Pre-release，否则最新一条会把正式版的 Latest 顶掉
+          prerelease=""
+          case "${tag}" in
+            *preview*|*beta*|*alpha*|*rc*) prerelease="--prerelease" ;;
+          esac
+          gh release create "${tag}" "aosong_${tag}.zip" --verify-tag \
+            --title "${title}" --notes-file body.md ${prerelease}
