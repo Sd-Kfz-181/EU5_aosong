@@ -28,6 +28,21 @@ loading_screen_scene_aosong_fields = {
 	}
 }
 
+loading_screen_scene_aosong_harbor = {
+	ecs_illustration_image = {
+		list = "loading_screen_aosong_harbor_layer8"
+		pdxmesh = "layer_8_mesh"
+		name = "illustration_override_anims"
+	}
+	gfx_environment_file = "gfx/illustrations/environment2.txt"
+	camera = {
+		camera_near_far = { 0.11 100000 }
+		camera_fov_y_degrees = 37.5
+		camera_position = { 0 0 -125 }
+		camera_look_at = { 0 0 1000 }
+	}
+}
+
 loading_screen_scene_aosong_treasure = {
 	ecs_illustration_image = {
 		list = "loading_screen_aosong_treasure_layer8"

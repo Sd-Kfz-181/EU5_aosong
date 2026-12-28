@@ -1,4 +1,156 @@
-﻿aosong_suifachongshou = {
+﻿aosong_juzhuangjiaqi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_juzhuangjiaqi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_juzhuangjiaqi
+	}
+}
+
+aosong_gaijinjuzhuangjiaqi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_gaijinjuzhuangjiaqi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_gaijinjuzhuangjiaqi
+	}
+}
+
+aosong_huoshenghuochongjiaqi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_huoshenghuochongjiaqi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_huoshenghuochongjiaqi
+	}
+}
+
+aosong_suifachongqibing = {
+	texture = "gfx/interface/illustrations/units/a_GSG_suifachongqibing.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_suifachongqibing
+	}
+}
+
+aosong_huatangchongqibing = {
+	texture = "gfx/interface/illustrations/units/a_GSG_huatangchongqibing.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_huatangchongqibing
+	}
+}
+
+aosong_xiantangchongqibing = {
+	texture = "gfx/interface/illustrations/units/a_GSG_xiantangchongqibing.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_xiantangchongqibing
+	}
+}
+
+aosong_raoyeyouqi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_raoyeyouqi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_raoyeyouqi
+	}
+}
+
+aosong_gaijinraoyeyouqi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_gaijinraoyeyouqi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_gaijinraoyeyouqi
+	}
+}
+
+aosong_huoshengmachongyouqi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_huoshengmachongyouqi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_huoshengmachongyouqi
+	}
+}
+
+aosong_suifachongqingqi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_suifachongqingqi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_suifachongqingqi
+	}
+}
+
+aosong_huatangchongqingqi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_huatangchongqingqi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_huatangchongqingqi
+	}
+}
+
+aosong_xiantangchongqingqi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_xiantangchongqingqi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_xiantangchongqingqi
+	}
+}
+
+aosong_shenbinushi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_shenbinushi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_shenbinushi
+	}
+}
+
+aosong_shenbiliannushi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_shenbiliannushi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_shenbiliannushi
+	}
+}
+
+aosong_burenjiashi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_burenjiashi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_burenjiashi
+	}
+}
+
+aosong_gaijinburenjiashi = {
+	texture = "gfx/interface/illustrations/units/a_GSG_gaijinburenjiashi.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_gaijinburenjiashi
+	}
+}
+
+aosong_tuhuoqiangshou = {
+	texture = "gfx/interface/illustrations/units/a_GSG_tuhuoqiangshou.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_tuhuoqiangshou
+	}
+}
+
+aosong_huomenchongshou = {
+	texture = "gfx/interface/illustrations/units/a_GSG_huomenchongshou.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_huomenchongshou
+	}
+}
+
+aosong_huoshengchongshou = {
+	texture = "gfx/interface/illustrations/units/a_GSG_huoshengchongshou.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_huoshengchongshou
+	}
+}
+
+aosong_suifachongshou = {
 	texture = "gfx/interface/illustrations/units/a_GSG_suifachongshou.dds"
 	priority = 910000
 	trigger = {

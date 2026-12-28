@@ -16,6 +16,15 @@ loading_screen_aosong_fields_layer8 = {
 	tag = "loading_screen_aosong_fields_layer8"
 }
 
+loading_screen_aosong_harbor_layer8 = {
+	illustration_image = {
+		texture_file = "gfx/loading_screen_assets/aosong/loading_screen_aosong_harbor_metadata_os1920x1080_d0x0.dds"
+		priority = 1
+		weight = 1
+	}
+	tag = "loading_screen_aosong_harbor_layer8"
+}
+
 loading_screen_aosong_treasure_layer8 = {
 	illustration_image = {
 		texture_file = "gfx/loading_screen_assets/aosong/loading_screen_aosong_treasure_metadata_os1920x1080_d0x0.dds"

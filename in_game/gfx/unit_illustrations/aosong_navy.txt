@@ -1,0 +1,50 @@
+﻿# 澳宋水师特殊船兵种插图（2026-12-29）
+# 每个特殊船兵种独立绑定；priority 高于原版通用 navy_light_ship 插图。
+
+aosong_songchuan = {
+	texture = "gfx/interface/illustrations/units/a_GSG_songchuan.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_songchuan
+	}
+}
+
+aosong_zheyangchuan = {
+	texture = "gfx/interface/illustrations/units/a_GSG_zheyangchuan.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_zheyangchuan
+	}
+}
+
+aosong_zongfanzheyangchuan = {
+	texture = "gfx/interface/illustrations/units/a_GSG_zongfanzheyangchuan.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_zongfanzheyangchuan
+	}
+}
+
+aosong_nanyangzheyangchuan = {
+	texture = "gfx/interface/illustrations/units/a_GSG_nanyangzheyangchuan.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_nanyangzheyangchuan
+	}
+}
+
+aosong_nanyangzhachuan = {
+	texture = "gfx/interface/illustrations/units/a_GSG_nanyangzhachuan.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_nanyangzhachuan
+	}
+}
+
+aosong_nanyangfeijianchuan = {
+	texture = "gfx/interface/illustrations/units/a_GSG_nanyangfeijianchuan.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_nanyangfeijianchuan
+	}
+}
