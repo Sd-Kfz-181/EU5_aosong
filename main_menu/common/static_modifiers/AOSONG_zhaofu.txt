@@ -11,9 +11,9 @@
 # 时效不写在这里：由调用侧的 add_country_modifier { years = 1 } 控制。
 ###############################################################
 
-# 流民来归：全国人口增长 +2%（挂一年）
+# 流民来归：全国人口增长 +2.5%（挂一年）
 aosong_zhaofu_refugee_boom = {
-	global_population_growth = 0.02
+	global_population_growth = 0.025
 }
 
 # 招纳流民·澳洲落地：本国澳大利亚地块人口增长 +0.5%/年（挂一年）

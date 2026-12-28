@@ -40,9 +40,33 @@
             OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
         }
     }
+    # 定制后保留天平终值。完整国号使用空前缀，称谓与定制前同档。
+    text = {
+        localization_key = rank_asp_guanjia
+        trigger = {
+            has_variable = asp_x
+            var:asp_x <= -25
+            has_variable = aosong_polity_name_checked
+            government_type = government_type:monarchy
+            OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
+            OR = { var:asp_legacy = 3 var:asp_legacy = 5 var:asp_legacy = 6 var:asp_legacy = 8 var:asp_legacy = 9 }
+        }
+    }
+    text = {
+        localization_key = rank_asp_tianzi
+        trigger = {
+            has_variable = asp_x
+            var:asp_x > -25 var:asp_x <= 25
+            has_variable = aosong_polity_name_checked
+            government_type = government_type:monarchy
+            OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
+            OR = { var:asp_legacy = 3 var:asp_legacy = 5 var:asp_legacy = 6 var:asp_legacy = 8 var:asp_legacy = 9 }
+        }
+    }
     text = {
         localization_key = rank_asp_monarchy
         trigger = {
+            OR = { NOT = { has_variable = asp_x } var:asp_x > 25 }
             has_variable = aosong_polity_name_checked
             government_type = government_type:monarchy
             OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
@@ -62,11 +86,41 @@
         }
     }
 
-    # 大宋帝国级称号优先于原版王朝。南天朝领袖称天子，其余称官家。
+    # 君相之衡开启后按天平实值称呼，−25 归官家，+25 归天子。
     text = {
         localization_key = rank_empire_guanjia
         trigger = {
             country_rank_is_empire = yes
+            OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
+            has_variable = asp_x
+            var:asp_x <= -25
+        }
+    }
+    text = {
+        localization_key = rank_empire_nan_tianzi
+        trigger = {
+            country_rank_is_empire = yes
+            OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
+            has_variable = asp_x
+            var:asp_x > -25 var:asp_x <= 25
+        }
+    }
+    text = {
+        localization_key = rank_aosong_huangdi
+        trigger = {
+            country_rank_is_empire = yes
+            OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
+            has_variable = asp_x
+            var:asp_x > 25
+        }
+    }
+
+    # 解锁前仍按南天朝领袖身份称天子或官家。
+    text = {
+        localization_key = rank_empire_guanjia
+        trigger = {
+            country_rank_is_empire = yes
+            NOT = { has_variable = asp_x }
             # aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；不用裸 has_or_had_tag（会把属国一并放行，见本文件注释）
             OR = {
                 tag = GSG
@@ -79,6 +133,7 @@
         localization_key = rank_empire_nan_tianzi
         trigger = {
             country_rank_is_empire = yes
+            NOT = { has_variable = asp_x }
             # aosong_tag_chi_gate —— 入主中原后 tag 变 CHI；不用裸 has_or_had_tag（会把属国一并放行，见本文件注释）
             OR = {
                 tag = GSG

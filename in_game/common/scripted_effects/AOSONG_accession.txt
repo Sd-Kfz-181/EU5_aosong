@@ -1,0 +1,95 @@
+﻿# 已定制的君主国保留制度档位，不用旧天平覆盖遗产。
+asp_accession = {
+	if = {
+		limit = { has_variable = asp_active }
+		asp_update_tier = yes
+	}
+
+	# 兼容已有储君成年记录的旧档。复位也按本次即位时的能力取值。
+	ruler = {
+		if = {
+			limit = { has_variable = asp_birth_adm }
+			remove_variable = asp_birth_adm
+			remove_variable = asp_birth_dip
+			remove_variable = asp_birth_mil
+		}
+		if = {
+			limit = { has_character_modifier = aosong_polity_emperor_talent }
+			remove_character_modifier = aosong_polity_emperor_talent
+		}
+	}
+	# 与月结共用取值、取整、替换及摄政暂停规则。确认选项不再发放数值。
+	asp_refresh_ability = yes
+	if = {
+		limit = { var:asp_tier = -4 }
+		if = {
+			limit = { ruler = { is_female = yes } }
+			trigger_event_non_silently = asp_accession.2
+		}
+		else = { trigger_event_non_silently = asp_accession.1 }
+	}
+	else_if = {
+		limit = { var:asp_tier = -3 }
+		if = {
+			limit = { ruler = { is_female = yes } }
+			trigger_event_non_silently = asp_accession.4
+		}
+		else = { trigger_event_non_silently = asp_accession.3 }
+	}
+	else_if = {
+		limit = { var:asp_tier = -2 }
+		if = {
+			limit = { ruler = { is_female = yes } }
+			trigger_event_non_silently = asp_accession.6
+		}
+		else = { trigger_event_non_silently = asp_accession.5 }
+	}
+	else_if = {
+		limit = { var:asp_tier = -1 }
+		if = {
+			limit = { ruler = { is_female = yes } }
+			trigger_event_non_silently = asp_accession.8
+		}
+		else = { trigger_event_non_silently = asp_accession.7 }
+	}
+	else_if = {
+		limit = { var:asp_tier = 0 }
+		if = {
+			limit = { ruler = { is_female = yes } }
+			trigger_event_non_silently = asp_accession.10
+		}
+		else = { trigger_event_non_silently = asp_accession.9 }
+	}
+	else_if = {
+		limit = { var:asp_tier = 1 }
+		if = {
+			limit = { ruler = { is_female = yes } }
+			trigger_event_non_silently = asp_accession.12
+		}
+		else = { trigger_event_non_silently = asp_accession.11 }
+	}
+	else_if = {
+		limit = { var:asp_tier = 2 }
+		if = {
+			limit = { ruler = { is_female = yes } }
+			trigger_event_non_silently = asp_accession.14
+		}
+		else = { trigger_event_non_silently = asp_accession.13 }
+	}
+	else_if = {
+		limit = { var:asp_tier = 3 }
+		if = {
+			limit = { ruler = { is_female = yes } }
+			trigger_event_non_silently = asp_accession.16
+		}
+		else = { trigger_event_non_silently = asp_accession.15 }
+	}
+	else_if = {
+		limit = { var:asp_tier = 4 }
+		if = {
+			limit = { ruler = { is_female = yes } }
+			trigger_event_non_silently = asp_accession.18
+		}
+		else = { trigger_event_non_silently = asp_accession.17 }
+	}
+}

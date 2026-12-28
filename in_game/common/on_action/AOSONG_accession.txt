@@ -1,0 +1,18 @@
+﻿# 原版继位回调以国家为 root。仅处理在位者更替，摄政交接、共和换届不派发。
+on_new_ruler = {
+	on_actions = { asp_new_sovereign }
+}
+
+asp_new_sovereign = {
+	trigger = {
+		OR = { tag = GSG AND = { tag = CHI has_or_had_tag = GSG } }
+		OR = { has_variable = asp_active has_variable = asp_done }
+		government_type = government_type:monarchy
+		exists = scope:new_ruler
+		ruler ?= scope:new_ruler
+		NOT = { AND = { exists = scope:old_ruler scope:old_ruler = scope:new_ruler } }
+	}
+	effect = {
+		asp_accession = yes
+	}
+}

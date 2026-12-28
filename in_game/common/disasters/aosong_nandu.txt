@@ -44,6 +44,8 @@ aosong_nandu = {
 		global_pop_assimilation_speed_modifier = -0.20
 		# 【2026-11-28 定】南渡期间全力向海外送人：每月殖民迁移 +50%
 		colonial_migration_size_modifier = 0.5
+		colonial_maintenance_efficiency = 0.20
+		create_colonial_charter_cost_modifier = -0.20
 	}
 
 	on_start = {

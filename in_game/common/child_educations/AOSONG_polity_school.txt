@@ -9,10 +9,17 @@ asp_palace_education = {
 	allow = {
 		is_heir = yes
 		is_adult = no
-		owner ?= { var:asp_edu_tier >= 1 }
+		custom_tooltip = {
+			text = asp_palace_education_requirement_tt
+			owner ?= { has_variable = asp_edu_tier var:asp_edu_tier >= 1 }
+		}
 	}
 	price_to_select = select_expensive_child_education
 	price_to_deselect = deselect_expensive_child_education
+
+	on_education_start_effect = {
+		owner ?= { asp_refresh_school = yes }
+	}
 
 	modifier = {
 		character_child_education_modifier = 1

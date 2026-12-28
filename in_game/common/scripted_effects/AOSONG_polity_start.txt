@@ -20,9 +20,9 @@ asp_start = {
 		set_variable = { name = asp_tax value = 0 }
 		set_variable = { name = asp_army value = 0 }
 		set_variable = { name = asp_edict value = 0 }
-		set_variable = { name = asp_x value = 0 }
+		set_variable = { name = asp_x value = -25 }
 		set_variable = { name = asp_t value = 0 }
-		set_variable = { name = asp_tier value = 0 }
+		asp_update_tier = yes
 		set_variable = { name = asp_adm value = 0 }
 		set_variable = { name = asp_dip value = 0 }
 		set_variable = { name = asp_mil value = 0 }

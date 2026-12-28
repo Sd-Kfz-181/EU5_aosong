@@ -78,7 +78,7 @@
  # 灾难中的可用行动（generic_actions/aosong_nandu_actions.txt）
  # ==========================================================
  aosong_zhaofu_liuwang: "招抚流亡"
- aosong_zhaofu_liuwang_desc: "招纳浮海南渡后流散各地的宋人，增加人口、稳固根基。执行后一年内，本国人口增长加快，中原各地人口增长随之放缓。每次耗费 5 稳定度与 5 正统。"
+ aosong_zhaofu_liuwang_desc: "招纳浮海南渡后流散各地的宋人，增加人口、稳固根基。执行后一年内，本国人口增长 +2.5%，中原各地人口增长 −0.2%。每次耗费 5 稳定度与 5 正统。"
  aosong_zhaofu_liuwang_times_tt: "可重复施行，每次须间隔 5 年。"
  aosong_zhaofu_zhongyuan_tt: "中原各地（无论归属）人口增长 −0.2%，持续 1 年。"
  aosong_renaissance_not_done_tt: "文教改革尚未告成"

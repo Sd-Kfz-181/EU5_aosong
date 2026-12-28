@@ -1,0 +1,253 @@
+﻿namespace = asp_accession
+
+# 相权4档 · 御座之下
+asp_accession.1 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_01.dds"
+	title = asp_accession.1.title
+	desc = asp_accession.1.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.1.a
+		custom_tooltip = asp_accession.minister_tt
+	}
+}
+
+# 相权4档 · 金殿新朝
+asp_accession.2 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_02.dds"
+	title = asp_accession.2.title
+	desc = asp_accession.2.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.2.a
+		custom_tooltip = asp_accession.minister_tt
+	}
+}
+
+# 相权3档 · 合符
+asp_accession.3 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_03.dds"
+	title = asp_accession.3.title
+	desc = asp_accession.3.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.3.a
+		custom_tooltip = asp_accession.minister_tt
+	}
+}
+
+# 相权3档 · 帘前议事
+asp_accession.4 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_04.dds"
+	title = asp_accession.4.title
+	desc = asp_accession.4.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.4.a
+		custom_tooltip = asp_accession.minister_tt
+	}
+}
+
+# 相权2档 · 雨中进札
+asp_accession.5 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_05.dds"
+	title = asp_accession.5.title
+	desc = asp_accession.5.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.5.a
+		custom_tooltip = asp_accession.minister_tt
+	}
+}
+
+# 相权2档 · 新朝旧牍
+asp_accession.6 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_06.dds"
+	title = asp_accession.6.title
+	desc = asp_accession.6.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.6.a
+		custom_tooltip = asp_accession.minister_tt
+	}
+}
+
+# 相权1档 · 降阶问政
+asp_accession.7 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_07.dds"
+	title = asp_accession.7.title
+	desc = asp_accession.7.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.7.a
+		custom_tooltip = asp_accession.minister_tt
+	}
+}
+
+# 相权1档 · 笏上小字
+asp_accession.8 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_08.dds"
+	title = asp_accession.8.title
+	desc = asp_accession.8.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.8.a
+		custom_tooltip = asp_accession.minister_tt
+	}
+}
+
+# 君相共议 · 同看一图
+asp_accession.9 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_09.dds"
+	title = asp_accession.9.title
+	desc = asp_accession.9.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.9.a
+		custom_tooltip = asp_accession.council_tt
+	}
+}
+
+# 君相共议 · 御案两端
+asp_accession.10 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_10.dds"
+	title = asp_accession.10.title
+	desc = asp_accession.10.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.10.a
+		custom_tooltip = asp_accession.council_tt
+	}
+}
+
+# 君权1档 · 第一笔朱
+asp_accession.11 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_11.dds"
+	title = asp_accession.11.title
+	desc = asp_accession.11.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.11.a
+		custom_tooltip = asp_accession.crown_tt
+	}
+}
+
+# 君权1档 · 朱笔留白
+asp_accession.12 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_12.dds"
+	title = asp_accession.12.title
+	desc = asp_accession.12.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.12.a
+		custom_tooltip = asp_accession.crown_tt
+	}
+}
+
+# 君权2档 · 凭栏点舶
+asp_accession.13 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_13.dds"
+	title = asp_accession.13.title
+	desc = asp_accession.13.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.13.a
+		custom_tooltip = asp_accession.crown_tt
+	}
+}
+
+# 君权2档 · 海门受朝
+asp_accession.14 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_14.dds"
+	title = asp_accession.14.title
+	desc = asp_accession.14.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.14.a
+		custom_tooltip = asp_accession.crown_tt
+	}
+}
+
+# 君权3档 · 兵符在握
+asp_accession.15 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_15.dds"
+	title = asp_accession.15.title
+	desc = asp_accession.15.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.15.a
+		custom_tooltip = asp_accession.crown_tt
+	}
+}
+
+# 君权3档 · 殿前授节
+asp_accession.16 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_16.dds"
+	title = asp_accession.16.title
+	desc = asp_accession.16.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.16.a
+		custom_tooltip = asp_accession.crown_tt
+	}
+}
+
+# 君权4档 · 御前四匣
+asp_accession.17 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_17.dds"
+	title = asp_accession.17.title
+	desc = asp_accession.17.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.17.a
+		custom_tooltip = asp_accession.crown_tt
+	}
+}
+
+# 君权4档 · 雨窗初政
+asp_accession.18 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_accession_18.dds"
+	title = asp_accession.18.title
+	desc = asp_accession.18.desc
+	outcome = neutral
+
+	option = {
+		name = asp_accession.18.a
+		custom_tooltip = asp_accession.crown_tt
+	}
+}

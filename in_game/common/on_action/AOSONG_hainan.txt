@@ -1,0 +1,30 @@
+﻿# 全岛易主时检查一次。月结兼顾已吞并全岛的旧档与和谈批量转让。
+on_location_changed_owner = {
+	on_actions = { aosong_hainan_transfer }
+}
+
+aosong_hainan_transfer = {
+	trigger = {
+		is_in_scripted_geography = scripted_geography:aosong_hainan_geography
+		exists = scope:winner
+		scope:winner = {
+			has_or_had_tag = GSG
+			NOT = { has_variable = aosong_hainan_restored }
+		}
+	}
+	effect = {
+		scope:winner = { aosong_check_hainan = yes }
+	}
+}
+
+monthly_country_pulse = {
+	on_actions = { aosong_hainan_monthly }
+}
+
+aosong_hainan_monthly = {
+	trigger = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_hainan_restored }
+	}
+	effect = { aosong_check_hainan = yes }
+}

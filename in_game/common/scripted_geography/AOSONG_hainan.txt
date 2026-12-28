@@ -1,0 +1,8 @@
+﻿# 与经略海南的割地范围一致，不含雷州半岛。
+aosong_hainan_geography = {
+	province_definition = {
+		qiongzhou_province
+		nanningjun_province
+		wananjun_province
+	}
+}

@@ -328,7 +328,3 @@
  AOSONG_FACTION_COST_HNEG10: "-10@harmony!"
  AOSONG_FACTION_COST_HPOS10: "+10@harmony!"
  AOSONG_FACTION_COST_NONE: ""
-
- # ── 三教派系未定提醒（顶栏绿色旗）──
- AOSONG_FACTION_REMINDER_ALERT_TITLE: "三教派系未定"
- AOSONG_FACTION_REMINDER_ALERT_TOOLTIP: "仍有派系未选择增益。\n点击打开「三教事务」，在「派系」页为士林、僧伽、道流各选一项增益。设立原学后，士林改称书院。\n三个派系都选好后，提醒自动消失。"

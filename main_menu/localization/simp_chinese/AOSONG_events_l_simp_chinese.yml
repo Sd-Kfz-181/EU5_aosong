@@ -275,3 +275,8 @@
  STATIC_MODIFIER_NAME_aosong_privateer_patron: "给牌纵掠"
  STATIC_MODIFIER_DESC_aosong_privateer_patron: "官给牌照，听海寇造船出海劫敌之舶：私掠船存续之力 +25%，许募私掠；然纵寇为兵，威望月损 0.02。"
  STATIC_MODIFIER_NAME_aosong_tribute_received: "四夷来王"
+
+ aosong_military.7.title: "珠崖归版"
+ aosong_military.7.desc: "琼山城下，最后一船军粮刚卸到岸，南宁、万安两军的户籍也送到了。押送簿册的老吏从箱底取出一方旧印，印文磨得只剩半边，依稀还辨得出一个「宋」字。\n\n昔日行朝沿海而南，舟中人望见琼山，尚以为来日便可泊岸。谁料一帆出海，子孙竟生长于万里之外。如今渡海而来的将士，许多人平生头一回踏上故土。\n\n朝廷命有司核对旧籍，补录归户，撤去军前权设的关卡。自今琼州、南宁军、万安军，赋役、狱讼悉依内地之制。"
+ aosong_military.7.a: "收起军籍，换上民册。"
+ aosong_military.7.a_tt: "海南全岛已纳入大宋核心，岛上各地均按核心领土治理。"

@@ -1,0 +1,22 @@
+﻿# 从地点易主钩子调用时 root 是地点，不能拿来和所有者比较。
+aosong_check_hainan = {
+	save_scope_as = aosong_hainan_country
+	if = {
+		limit = {
+			location:qiongshan = { owner ?= scope:aosong_hainan_country }
+			scripted_geography:aosong_hainan_geography = {
+				NOT = {
+					any_location_in_scripted_geography = {
+						is_ownable = yes
+						OR = {
+							NOT = { exists = owner }
+							NOT = { owner ?= scope:aosong_hainan_country }
+						}
+					}
+				}
+			}
+		}
+		set_variable = aosong_hainan_restored
+		trigger_event_non_silently = aosong_military.7
+	}
+}

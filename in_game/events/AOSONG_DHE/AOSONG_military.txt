@@ -509,3 +509,35 @@ aosong_military.6 = { # 北探归报 —— 由 aosong_military.5 甲案（募�
 		add_stability = stability_weak_bonus
 	}
 }
+
+# 七、珠崖归版。易主结算时即整合，不因玩家搁置事件而把核心授予后来的领主。
+aosong_military.7 = {
+	type = country_event
+	title = aosong_military.7.title
+	desc = aosong_military.7.desc
+	outcome = positive
+	fire_only_once = yes
+
+	illustration_tags = {
+		10 = exterior
+		10 = armed
+	}
+
+	immediate = {
+		scripted_geography:aosong_hainan_geography = {
+			every_location_in_scripted_geography = {
+				limit = { is_ownable = yes owner ?= root }
+				if = {
+					limit = { NOT = { is_core_of = root } }
+					add_core = root
+				}
+				change_integration_level = core
+			}
+		}
+	}
+
+	option = {
+		name = aosong_military.7.a
+		custom_tooltip = aosong_military.7.a_tt
+	}
+}

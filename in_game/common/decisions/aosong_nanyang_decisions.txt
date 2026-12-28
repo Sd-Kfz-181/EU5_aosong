@@ -1,7 +1,7 @@
 ﻿# ===== 南洋十二国 · 置司决议（2026-12-11 定）=====
 #
 # 一国一道决议，门槛：该国地盘的 30%（按可拥有地点计，分母见 scripted_geography
-#   aosong_ny_*_geography）。满门槛后决议出现，点开弹出事件，由玩家择定衙门（四司属国类型）。
+#   aosong_ny_*_geography）。开局可见，达标后可执行，点开弹出事件，由玩家择定衙门（四司属国类型）。
 #
 # 只认宋一系（has_or_had_tag = GSG）：变身中华（CHI）后仍可用。
 # 造过就用国家变量关门（不靠 country_exists —— 该 tag 在 setup 里仍有定义，
@@ -13,16 +13,18 @@ aosong_declare_GSA_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSA }
-		scripted_geography:aosong_ny_GSA_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSA_subject_requirement_tt
+			scripted_geography:aosong_ny_GSA_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -50,16 +52,18 @@ aosong_declare_GSB_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSB }
-		scripted_geography:aosong_ny_GSB_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSB_subject_requirement_tt
+			scripted_geography:aosong_ny_GSB_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -87,16 +91,18 @@ aosong_declare_GSC_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSC }
-		scripted_geography:aosong_ny_GSC_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSC_subject_requirement_tt
+			scripted_geography:aosong_ny_GSC_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -124,16 +130,18 @@ aosong_declare_GSD_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSD }
-		scripted_geography:aosong_ny_GSD_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSD_subject_requirement_tt
+			scripted_geography:aosong_ny_GSD_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -161,16 +169,18 @@ aosong_declare_GSE_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSE }
-		scripted_geography:aosong_ny_GSE_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSE_subject_requirement_tt
+			scripted_geography:aosong_ny_GSE_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -198,16 +208,18 @@ aosong_declare_GSF_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSF }
-		scripted_geography:aosong_ny_GSF_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSF_subject_requirement_tt
+			scripted_geography:aosong_ny_GSF_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -235,16 +247,18 @@ aosong_declare_GSH_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSH }
-		scripted_geography:aosong_ny_GSH_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSH_subject_requirement_tt
+			scripted_geography:aosong_ny_GSH_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -272,16 +286,18 @@ aosong_declare_GSI_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSI }
-		scripted_geography:aosong_ny_GSI_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSI_subject_requirement_tt
+			scripted_geography:aosong_ny_GSI_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -309,16 +325,18 @@ aosong_declare_GSJ_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSJ }
-		scripted_geography:aosong_ny_GSJ_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSJ_subject_requirement_tt
+			scripted_geography:aosong_ny_GSJ_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -346,16 +364,18 @@ aosong_declare_GSK_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSK }
-		scripted_geography:aosong_ny_GSK_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSK_subject_requirement_tt
+			scripted_geography:aosong_ny_GSK_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -383,16 +403,18 @@ aosong_declare_GSL_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSL }
-		scripted_geography:aosong_ny_GSL_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSL_subject_requirement_tt
+			scripted_geography:aosong_ny_GSL_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {
@@ -420,16 +442,18 @@ aosong_declare_GSM_subject = {
 	potential = {
 		has_or_had_tag = GSG
 		NOT = { has_variable = aosong_ny_founded_GSM }
-		scripted_geography:aosong_ny_GSM_geography = {
-			any_location_in_scripted_geography = {
-				percent >= 0.3
-				owner ?= root
-			}
-		}
 	}
 
 	allow = {
-		always = yes
+		custom_tooltip = {
+			text = aosong_declare_GSM_subject_requirement_tt
+			scripted_geography:aosong_ny_GSM_geography = {
+				any_location_in_scripted_geography = {
+					percent >= 0.3
+					owner ?= root
+				}
+			}
+		}
 	}
 
 	ai_will_do = {

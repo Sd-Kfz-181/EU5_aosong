@@ -1,5 +1,5 @@
 ﻿# 君相能力。刷新分三步，读取本人和首相能力、逐维计算、按增量变化替换国家修正。
-# 相权按现值限制到 100，君权按成年快照计算。只补国家收益，人物属性不变。
+# 相权按现值限制到 100，君权按登基记录计算。只补国家收益，人物属性不变。
 
 # 只在增量变化时替换原有修正，零档不发。
 asp_apply_dimension = {
@@ -147,7 +147,7 @@ asp_calc_dimension = {
 	remove_variable = asp_$dim$_calc
 }
 
-# 局势中即使处于零档也要记成年能力。结局后只为保留能力机制的路线记档。
+# 成年新君在登基时取值，幼主成年或局势初启时在此补记。结局后只为保留能力机制的路线记档。
 asp_refresh_ability = {
 	set_variable = { name = asp_adm value = 0 }
 	set_variable = { name = asp_dip value = 0 }
@@ -182,18 +182,6 @@ asp_refresh_ability = {
 			}
 		}
 		ruler ?= {
-			if = {
-				limit = {
-					is_adult = yes
-					NOT = { has_variable = asp_birth_adm }
-				}
-				set_variable = { name = asp_birth_adm value = adm }
-				set_variable = { name = asp_birth_dip value = dip }
-				set_variable = { name = asp_birth_mil value = mil }
-				add_character_modifier = { modifier = aosong_polity_emperor_talent days = -1 mode = add_and_extend }
-			}
-		}
-		heir ?= {
 			if = {
 				limit = {
 					is_adult = yes

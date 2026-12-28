@@ -108,13 +108,13 @@
 
  # ---- 五 · 经略海南 ----
  aosong_jinglve_hainan: "经略海南"
- aosong_jinglve_hainan_desc: "中原方沸，无暇南顾。请复珠崖（海南）故土：解锁专属宣战理由，此后可持此理由兴兵，而战果只许割取海北海南一区之地。一生只行一次。"
- aosong_jinglve_effect_tt: "解锁宣战理由[ShowCasusBelliName('cb_GSG_hainan')]：此后凡据有海北海南之地者，皆可持此理由向其宣战；战争目标只许割取该区之地。"
+ aosong_jinglve_hainan_desc: "中原方沸，无暇南顾。请发舟师，渡海收复珠崖故土。大宋直接拥有海南全岛后，将触发「珠崖归版」，全岛成为大宋核心。"
+ aosong_jinglve_effect_tt: "解锁宣战理由[ShowCasusBelliName('cb_GSG_hainan')]，只可割取琼州、南宁军、万安军辖地。\n直接拥有海南全岛后获得全岛核心。仅占领或由属国持有均不计入。"
 
  WE_PERFORM_aosong_jinglve_hainan_ACTION_SETUP: "当我们请复珠崖故土，为经略海南之计。"
  WE_PERFORM_aosong_jinglve_hainan_ACTION_HEADER: "$MESSENGER$"
  WE_PERFORM_aosong_jinglve_hainan_ACTION_TITLE: "经略海南"
- WE_PERFORM_aosong_jinglve_hainan_ACTION_DESC: "我国获得专属宣战理由「经略海南」，此后可持此理由兴兵，而战果只许割取海北海南一区之地。"
+ WE_PERFORM_aosong_jinglve_hainan_ACTION_DESC: "我国获得专属宣战理由「经略海南」，此后可持此理由兴兵，而战果只许割取海南岛上的土地。"
  WE_PERFORM_aosong_jinglve_hainan_ACTION_EFFECTS: "$EFFECT$"
  WE_PERFORM_aosong_jinglve_hainan_ACTION_LOG: "我国请复珠崖故土，朝议许以经略海南之权。"
  WE_PERFORM_aosong_jinglve_hainan_ACTION_BTN1: "好的"
