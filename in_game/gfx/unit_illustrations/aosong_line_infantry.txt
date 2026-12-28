@@ -1,0 +1,23 @@
+﻿aosong_suifachongshou = {
+	texture = "gfx/interface/illustrations/units/a_GSG_suifachongshou.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_suifachongshou
+	}
+}
+
+aosong_huatangchongshou = {
+	texture = "gfx/interface/illustrations/units/a_GSG_huatangchongshou.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_huatangchongshou
+	}
+}
+
+aosong_xiantangchongshou = {
+	texture = "gfx/interface/illustrations/units/a_GSG_xiantangchongshou.dds"
+	priority = 910000
+	trigger = {
+		is_unit_type = a_GSG_xiantangchongshou
+	}
+}

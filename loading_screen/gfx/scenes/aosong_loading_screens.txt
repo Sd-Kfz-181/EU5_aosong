@@ -1,0 +1,44 @@
+﻿loading_screen_scene_aosong_north = {
+	ecs_illustration_image = {
+		list = "loading_screen_aosong_north_layer8"
+		pdxmesh = "layer_8_mesh"
+		name = "illustration_override_anims"
+	}
+	gfx_environment_file = "gfx/illustrations/environment2.txt"
+	camera = {
+		camera_near_far = { 0.11 100000 }
+		camera_fov_y_degrees = 37.5
+		camera_position = { 0 0 -125 }
+		camera_look_at = { 0 0 1000 }
+	}
+}
+
+loading_screen_scene_aosong_fields = {
+	ecs_illustration_image = {
+		list = "loading_screen_aosong_fields_layer8"
+		pdxmesh = "layer_8_mesh"
+		name = "illustration_override_anims"
+	}
+	gfx_environment_file = "gfx/illustrations/environment2.txt"
+	camera = {
+		camera_near_far = { 0.11 100000 }
+		camera_fov_y_degrees = 37.5
+		camera_position = { 0 0 -125 }
+		camera_look_at = { 0 0 1000 }
+	}
+}
+
+loading_screen_scene_aosong_treasure = {
+	ecs_illustration_image = {
+		list = "loading_screen_aosong_treasure_layer8"
+		pdxmesh = "layer_8_mesh"
+		name = "illustration_override_anims"
+	}
+	gfx_environment_file = "gfx/illustrations/environment2.txt"
+	camera = {
+		camera_near_far = { 0.11 100000 }
+		camera_fov_y_degrees = 37.5
+		camera_position = { 0 0 -125 }
+		camera_look_at = { 0 0 1000 }
+	}
+}
