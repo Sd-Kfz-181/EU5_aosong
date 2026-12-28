@@ -81,7 +81,9 @@ southern_middle_kingdom = {
 		# 朝贡国受外敌攻击时，天子自动收到应援召唤（原版行为，始终保留）。
 		scope:actor = { is_member_of_international_organization = international_organization:southern_middle_kingdom }
 		scope:actor = { NOT = { is_leader_of_international_organization = international_organization:southern_middle_kingdom } }
-		scope:recipient = { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
+		# 引擎预检时可能尚未选定受召国。只有目标明确且为天子时才自动召唤。
+		exists = scope:recipient
+		scope:recipient ?= { is_leader_of_international_organization = international_organization:southern_middle_kingdom }
 		scope:target ?= {
 			NOT = {
 				is_member_of_international_organization = root

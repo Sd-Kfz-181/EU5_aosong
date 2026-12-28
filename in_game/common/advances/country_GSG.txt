@@ -3,7 +3,7 @@
 #重修圣济总录
 shengjizonglu_advance = {
 	age = age_1_traditions
-	icon = kor_court_poetry
+	icon = shengjizonglu_advance
 	potential = {
 		has_or_had_tag = GSG
 	}
@@ -16,7 +16,7 @@ shengjizonglu_advance = {
 #华夏正朔
 huaxiazhengshuo_advance = {
 	age = age_1_traditions
-	icon = tributary_system
+	icon = huaxiazhengshuo_advance
 	potential = {
 		has_or_had_tag = GSG
 	}
@@ -66,7 +66,7 @@ qiqifazhandexingaofeng_advance = {
 #百战的水师
 baizhandeshuishi_advance = {
 	age = age_1_traditions
-	icon = cha_towers_on_water
+	icon = baizhandeshuishi_advance
 	potential = {
 		has_or_had_tag = GSG
 	}
@@ -79,7 +79,7 @@ baizhandeshuishi_advance = {
 #外交的教训
 waijiaodejiaoxun_advance = {
 	age = age_1_traditions
-	icon = cba_lineage_of_taira
+	icon = waijiaodejiaoxun_advance
 	potential = {
 		has_or_had_tag = GSG
 	}
@@ -90,7 +90,7 @@ waijiaodejiaoxun_advance = {
  #活字印刷术
 huoziyinshuashu_advance = { 
 	age = age_1_traditions
-	icon = kor_metal_movable_type
+	icon = huoziyinshuashu_advance
 	potential = {
 		has_or_had_tag = GSG
 	}
@@ -104,7 +104,7 @@ huoziyinshuashu_advance = {
 #广布王化
 guangbuwanghua_advance = { 
 	age = age_1_traditions 
-	icon = dai_thuan_thien
+	icon = guangbuwanghua_advance
 	potential = {
 		has_or_had_tag = GSG
 	}
@@ -115,7 +115,7 @@ guangbuwanghua_advance = {
 #地方治理
 difangzhili_advance = { 
 	age = age_1_traditions
-	icon = tusi_titles
+	icon = difangzhili_advance
 	potential = {
 		
 		has_or_had_tag = GSG
@@ -134,7 +134,7 @@ difangzhili_advance = {
 #卫所
 weisuo_advance = {
 	age = age_2_renaissance
-	icon = tusi_titles
+	icon = weisuo_advance
 	potential = {
 		has_or_had_tag = GSG
 	}
@@ -145,7 +145,7 @@ weisuo_advance = {
 #伏波新军
 fuboxinjun_advance = {
 	age = age_2_renaissance
-	icon = jurchen_honor
+	icon = fuboxinjun_advance
 	requires = land_morale_recovery_renaissance_advance
 
 	potential = {
@@ -156,7 +156,7 @@ fuboxinjun_advance = {
 #大海军的野心
 dahaijundeyexin_advance = {
 	age = age_2_renaissance
-	icon = por_bombardeiros
+	icon = dahaijundeyexin_advance
 	requires = protected_harbor_advance
 
 	potential = {
@@ -168,7 +168,7 @@ dahaijundeyexin_advance = {
 #编户齐民
 bianhuqimin_advance = {
 	age = age_2_renaissance
-	icon = dai_don_dien
+	icon = bianhuqimin_advance
 	requires = bureaucracy_law_advance
 
 	potential = {
@@ -179,7 +179,7 @@ bianhuqimin_advance = {
 #四夷宾服
 siyibinfu_advance = {
 	age = age_2_renaissance
-	icon = dai_thuan_thien
+	icon = siyibinfu_advance
 	requires = fuboxinjun_advance
 
 	potential = {
@@ -191,7 +191,7 @@ siyibinfu_advance = {
 #率土之滨，莫非王臣
 shuaituzhibing_advance = {
 	age = age_2_renaissance
-	icon = middle_kingdom
+	icon = shuaituzhibing_advance
 	requires = fuboxinjun_advance
 
 	potential = {
@@ -204,7 +204,7 @@ shuaituzhibing_advance = {
 #军制调整
 junzhitiaozheng_advance = {
 	age = age_3_discovery
-	icon = a_dynamic_society
+	icon = junzhitiaozheng_advance
 	requires = correct_box_advance_discovery
 
 	potential = {
@@ -215,7 +215,7 @@ junzhitiaozheng_advance = {
 #南洋贸易的主导者
 nanyangmaoyidezhudaozhe_advance = {
 	age = age_3_discovery
-	icon = dai_trade_advance
+	icon = nanyangmaoyidezhudaozhe_advance
 	requires = coastal_trade_routes_advance
 
 	potential = {
@@ -229,7 +229,7 @@ nanyangmaoyidezhudaozhe_advance = {
 #海不扬波
 haibuyangbo_advance = {
 	age = age_3_discovery
-	icon = grand_military_parades
+	icon = haibuyangbo_advance
 	requires = nanyangmaoyidezhudaozhe_advance
 
 	potential = {
@@ -242,7 +242,7 @@ haibuyangbo_advance = {
 #普天之下莫非王土
 putianzhixia_advance = {
 	age = age_3_discovery
-	icon = middle_kingdom
+	icon = putianzhixia_advance
 	requires = nanyangmaoyidezhudaozhe_advance
 
 	potential = {
@@ -258,7 +258,7 @@ putianzhixia_advance = {
 # 不设思潮前置，时代开始即可研究。
 aosong_yuanhang_advance = {
 	age = age_3_discovery
-	icon = maritime_advance_age_4
+	icon = aosong_yuanhang_advance
 	depth = 0
 
 	potential = {

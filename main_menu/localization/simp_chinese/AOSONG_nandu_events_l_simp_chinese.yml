@@ -3,47 +3,47 @@
  # ================= 南渡 · 风波（.10~.14） =================
 
  aosong_nandu.10.title: "飓风覆舟"
- aosong_nandu.10.desc: "海上大风，三昼夜不息。风定，港中断桅相枕，新舟十损其三。沿海田禾尽伏，州县具报溺亡失踪之数，请急发常平仓以济生者。"
+ aosong_nandu.10.desc: "风过后的第一只小舟是从田里划回来的。船上挤了两家老小，船尾还牵着一头在屋脊旁捡回的耕牛。\n\n海上大风，三昼夜不息。风定，港中断桅相枕，新舟十损其三。沿海田禾尽伏，州县具报溺亡失踪之数，请急发常平仓以济生者。"
  aosong_nandu.10.a: "开仓赈济，免除租赋"
 
  aosong_nandu.11.title: "番部夜袭"
- aosong_nandu.11.desc: "昨夜大雨，新附诸部中有人乘暗入营，杀伤戍卒，掠粮械而去。边吏请发兵，通事却说，前月划定的牧地尚有争端未决。"
+ aosong_nandu.11.desc: "天亮后清点失物，营门外拾到一柄短刀。认刀的通事沉默片刻，说前日来争牧地的几个人里，就有它的主人。\n\n昨夜大雨，新附诸部中有人乘暗入营，杀伤戍卒，掠粮械而去。边吏请发兵，通事却说，前月划定的牧地尚有争端未决。"
  aosong_nandu.11.a: "先查明缘由，再视情形剿抚"
 
  aosong_nandu.12.title: "瘴疠流行"
- aosong_nandu.12.desc: "入夏以来，雨潦不退，营中寒热之疾相染。医官遍视病卒，见高阜列帐者独少病，请趁晴日移营，分处病者。"
+ aosong_nandu.12.desc: "同一营的两面旗，一面插在坡上，一面插在水边。清早吹号，坡上的人已列好队，水边还不断有人扶着同伴出帐。\n\n入夏以来，雨潦不退，营中寒热之疾相染。医官遍视病卒，见高阜列帐者独少病，请趁晴日移营，分处病者。"
  aosong_nandu.12.a: "迁移营地，救治患病军民"
  aosong_nandu_12_effect_tt: "全国所有人口满意度轻微下降"
 
  aosong_nandu.13.title: "士卒思归"
- aosong_nandu.13.desc: "军中夜闻乡曲，隔帐应和者甚众。戍卒久不得代，近来每有归舟解缆，点名便少几人。将佐上言，徒严逃亡之禁，恐无以安众心。"
+ aosong_nandu.13.desc: "一封家书在营中传了大半夜。信末只说门前那棵枣树今年结得好，几个同村的老卒却为那树究竟长在巷子的哪一头争了起来。\n\n军中夜闻乡曲，隔帐应和者甚众。戍卒久不得代，近来每有归舟解缆，点名便少几人。将佐上言，徒严逃亡之禁，恐无以安众心。"
  aosong_nandu.13.a: "安排轮换，设赏安定军心"
 
  aosong_nandu.14.title: "粮船不继"
- aosong_nandu.14.desc: "新垦之田尚未登谷，沿海诸州仰给于漕。今风坏禾稼，粮舟又过期不至。守臣启仓验米，所余已不足支至下月。"
+ aosong_nandu.14.desc: "瞭望台上有人报说海面见帆，码头顷刻聚满了挑夫。待船靠岸，舱里装的却是给新田用的犁铧。\n\n新垦之田尚未登谷，沿海诸州仰给于漕。今风坏禾稼，粮舟又过期不至。守臣启仓验米，所余已不足支至下月。"
  aosong_nandu.14.a: "拨款购粮，鼓励百姓出粮"
  aosong_nandu_14_effect_tt: "全国各省粮食储备下降 10%"
 
  # ================= 南渡 · 里程碑（.20~.25） =================
 
  aosong_nandu.20.title: "新城落成"
- aosong_nandu.20.desc: "壕堑既成，城门初启。负担入市者循街而行，昔日栖身旧垒的父老也来观望。有人指着桥边新开的茶肆笑道：「此处倒像故乡。」"
+ aosong_nandu.20.desc: "守门的老卒领到一串新钥匙，试开试锁了几遍，忽然问身旁的同伴：「咱们守了半辈子营门，今夜起也有城可守了？」\n\n壕堑既成，城门初启。负担入市者循街而行，昔日栖身旧垒的父老也来观望。有人指着桥边新开的茶肆笑道：「此处倒像故乡。」"
  aosong_nandu.20.a: "赐名新城，免除三年赋税"
 
  aosong_nandu.21.title: "都会初兴"
- aosong_nandu.21.desc: "南都之外，又见一处都会。早潮未退，埠头已有数种乡音相杂，牙人袖藏货样，往来于舟楫之间。市舶官请增吏掌簿，以应日繁之事。"
+ aosong_nandu.21.desc: "挑菜的农人赶早进城，半路遇上另一拨挑着空筐往回走的。问起才知，城外新埠头趁夜开市，第一轮早市已经散了。\n\n南都之外，又见一处都会。早潮未退，埠头已有数种乡音相杂，牙人袖藏货样，往来于舟楫之间。市舶官请增吏掌簿，以应日繁之事。"
  aosong_nandu.21.a: "设立市舶司，制定税则"
 
  aosong_nandu.22.title: "番邦来朝"
- aosong_nandu.22.desc: "海外使者奉表来朝，所贡皆乡土珍物。殿上数易通事，方知其意在通好，愿岁遣舟来。礼官请赐印绶，以信往还。"
+ aosong_nandu.22.desc: "使者入殿之前，特意向馆伴讨了一张白纸。众人只当他要补写贡单，他却提笔画出本国港湾，细细标明了入港宜候的潮时。\n\n海外使者奉表来朝，所贡皆乡土珍物。殿上数易通事，方知其意在通好，愿岁遣舟来。礼官请赐印绶，以信往还。"
  aosong_nandu.22.a: "赐以冠带印绶，厚礼遣归"
 
  aosong_nandu.23.title: "海疆初定"
- aosong_nandu.23.desc: "自南洋至澳洲，朝廷与诸藩所辖之地已占四分之一。舆图上，隔海相望的州县渐多。舟师远行，沿途也有了汲水补粮之处。"
+ aosong_nandu.23.desc: "一名老船户来换路引。吏员照旧给他开了几张出境文书，他指着沿途港名笑道：「这几处如今都能拿咱们的关牒通行了。」\n\n自南洋至澳洲，朝廷与诸藩所辖之地已占四分之一。舆图上，隔海相望的州县渐多。舟师远行，沿途也有了汲水补粮之处。"
  aosong_nandu.23.a: "命史官绘制新的疆域图"
 
  aosong_nandu.24.title: "拓地千里"
- aosong_nandu.24.desc: "职方呈上新图，旧时一幅可尽之地，今须连案方能展读。海道绵延，远郡一牒往返，动辄数月。群臣请因山川远近，分置州县。"
+ aosong_nandu.24.desc: "传驿的吏员有个旧习惯，每添一条新路，便在壁图上牵一道红线。近日沿墙已无处落钉，只好把线牵到了对面梁柱上。\n\n职方呈上新图，旧时一幅可尽之地，今须连案方能展读。海道绵延，远郡一牒往返，动辄数月。群臣请因山川远近，分置州县。"
  aosong_nandu.24.a: "增设州县，任命地方官员"
 
  aosong_nandu.25.title: "东极新洲"
@@ -53,54 +53,56 @@
  # ================= 南洋十二国开国 =================
 
  aosong_kaiguo.1.title: "爪哇开国"
- aosong_kaiguo.1.desc: "满者伯夷故地，水渠纵横。乡老携田籍来见，所问头一件事，便是来岁修渠的工役如何分派。朝廷因旧都设府，命众推举执政，四年一任。"
+ aosong_kaiguo.1.desc: "插秧时节，上下游的村子各派一人，沿着田埂走到分水口。木闸上的刻痕还清清楚楚，往年主持开闸的官员却已卸任，众人便来问新府该听谁的号令。\n\n满者伯夷故地，水渠纵横。乡老携田籍来见，所问头一件事，便是来岁修渠的工役如何分派。朝廷因旧都设府，命众推举执政，四年一任。"
  aosong_kaiguo.1.a: "循旧渠，安稻户"
 
  aosong_kaiguo.2.title: "渤泥开国"
- aosong_kaiguo.2.desc: "渤泥诸河各有乡约，海船入河须雇熟知沙洲的舟子。诸部推长者持桨为信，愿与宋人共守河口，岁岁通市。"
+ aosong_kaiguo.2.desc: "掌书记请各部在约书上署名，众人却先要等退潮。水一落，河心露出一条长长的沙脊，上下游的界址便都说得明白了。\n\n渤泥诸河各有乡约，海船入河须雇熟知沙洲的舟子。诸部推长者持桨为信，愿与宋人共守河口，岁岁通市。"
  aosong_kaiguo.2.a: "从其乡约，共守河口"
 
  aosong_kaiguo.3.title: "吕宋开国"
- aosong_kaiguo.3.desc: "吕宋诸港遣人奉上海图，上记礁石水深，下记各澳可泊船数。朝廷命藏正本于有司，副本留港，听往来舟人传抄。"
+ aosong_kaiguo.3.desc: "绘图的水手在礁石旁画了半截船桅。有人嫌不合图例，他说那是旧年触礁沉船所余，后来人远远看见，便知道该转舵了。\n\n吕宋诸港遣人奉上海图，上记礁石水深，下记各澳可泊船数。朝廷命藏正本于有司，副本留港，听往来舟人传抄。"
  aosong_kaiguo.3.a: "录其水程，便于来舶"
 
  aosong_kaiguo.4.title: "旧港开国"
- aosong_kaiguo.4.desc: "舟师溯河而上，遥见埠头张灯。旧港父老捧来历年商簿，卷首仍书宋室年号。守臣请就故城开府，使流寓之人有所归。"
+ aosong_kaiguo.4.desc: "暮色中，船上有人照着家传旧调唱起一支采茶歌。第一遍还未唱完，隔河便有人接上了下一句。\n\n舟师溯河而上，遥见埠头张灯。旧港父老捧来历年商簿，卷首仍书宋室年号。守臣请就故城开府，使流寓之人有所归。"
  aosong_kaiguo.4.a: "访求旧籍，安集侨民"
 
  aosong_kaiguo.5.title: "海峡开国"
- aosong_kaiguo.5.desc: "峡口夜雾四合，舟师循岸上灯火而入。两岸居民相约，风雨之夜轮流守灯。朝廷嘉其义，命新府统筹守峡之事。"
+ aosong_kaiguo.5.desc: "旧日守灯的油钱全凭过船随意施舍。风季将至，掌灯人把一盏空灯搁在案上，请众人趁着今日聚齐，议一议这一冬的灯油。\n\n峡口夜雾四合，舟师循岸上灯火而入。两岸居民相约，风雨之夜轮流守灯。朝廷嘉其义，命新府统筹守峡之事。"
  aosong_kaiguo.5.a: "两岸守望，昼夜相应"
 
  aosong_kaiguo.6.title: "林海开国"
- aosong_kaiguo.6.desc: "香岛诸长各携一囊新香，来会于望加锡。席间议定，林园仍循乡约，海市共奉宋廷颁下的权衡。"
+ aosong_kaiguo.6.desc: "赶集那日，同一袋丁香在两杆秤上差了足足一把。卖主和买主各自发誓秤是祖上传的，谁也不肯认短。\n\n香岛诸长各携一囊新香，来会于望加锡。席间议定，林园仍循乡约，海市共奉宋廷颁下的权衡。"
  aosong_kaiguo.6.a: "护其香林，信其市约"
 
  aosong_kaiguo.7.title: "东洲开国"
- aosong_kaiguo.7.desc: "宋舶初至，乡人驾长舟出迎，引入背风小湾。两下言语未通，先以淡水换铁器。及通事至，诸部愿与海客同守泊舟之约。"
+ aosong_kaiguo.7.desc: "第一场南风来得急，陌生海岸上到处是白浪。正当船主打算抛去压舱的货物时，浪尖上忽然冒出一排起落整齐的木桨。\n\n宋舶初至，乡人驾长舟出迎，引入背风小湾。两下言语未通，先以淡水换铁器。及通事至，诸部愿与海客同守泊舟之约。"
  aosong_kaiguo.7.a: "留其舟路，守约相安"
 
  aosong_kaiguo.8.title: "东海开国"
- aosong_kaiguo.8.desc: "新几内亚沿岸诸部各守其湾，旧无共主。今诸部长者会于海滨，议定各存乡俗，共推执政，四年一任，奉宋正朔。"
+ aosong_kaiguo.8.desc: "议事的棚子搭在退潮后的沙滩上。各湾来人都将船头朝外，约定众人没有议妥之前，谁也不先推舟下水。\n\n新几内亚沿岸诸部各守其湾，旧无共主。今诸部长者会于海滨，议定各存乡俗，共推执政，四年一任，奉宋正朔。"
  aosong_kaiguo.8.a: "广置通事，听各部陈情"
 
  aosong_kaiguo.9.title: "西洋开国"
- aosong_kaiguo.9.desc: "宝船抵锡兰，山寺钟声随风入港。当地商人携肉桂与珠贝来见，请留通事常驻，使东西商旅不再因一言之误而失市。"
+ aosong_kaiguo.9.desc: "两家商人争了半日，只等通事拿来一小片树皮。原来一方说的「一束」是新剥下来的湿皮，另一方说的却是晒干扎好的成货。\n\n宝船抵锡兰，山寺钟声随风入港。当地商人携肉桂与珠贝来见，请留通事常驻，使东西商旅不再因一言之误而失市。"
  aosong_kaiguo.9.a: "通诸国语，和远近商"
 
  aosong_kaiguo.10.title: "昆仑开国"
- aosong_kaiguo.10.desc: "远舶归来，献上昆仑海道图。图旁密书沿岸泉井与牧场，皆岛人亲指。朝廷因其地远，允就近议事，具册随舶来报。"
+ aosong_kaiguo.10.desc: "舵师最珍惜的一笔记号画在一片空白海岸上。那年船中淡水将尽，正是在那里，有个牧童领他们穿过沙丘，找到一眼清泉。\n\n远舶归来，献上昆仑海道图。图旁密书沿岸泉井与牧场，皆岛人亲指。朝廷因其地远，允就近议事，具册随舶来报。"
  aosong_kaiguo.10.a: "慎选守臣，许以便宜行事"
 
  aosong_kaiguo.11.title: "大洋开国"
- aosong_kaiguo.11.desc: "远航之舟循飞鸟寻得陆地，岛人以小舟送水相迎。舵工回朝，所献不独海图，另有诸岛相传的星路歌。朝廷命择要港通好。"
+ aosong_kaiguo.11.desc: "船上一个孩子入夜就唱歌，唱到某一句，掌舵人便抬头看一看星位。宋使听了几夜，才知那孩子正背诵着回家的路。\n\n远航之舟循飞鸟寻得陆地，岛人以小舟送水相迎。舵工回朝，所献不独海图，另有诸岛相传的星路歌。朝廷命择要港通好。"
  aosong_kaiguo.11.a: "录其星路，报以厚礼"
 
  aosong_kaiguo.12.title: "琼台琉开国"
- aosong_kaiguo.12.desc: "三地使舟先后至阙，所奉表章各有乡音，所请却同，皆愿合力护持南北海道。朝廷许其共置一司，各港分守旧汛。"
+ aosong_kaiguo.12.desc: "琼州船户认得南来的风，琉球舟师熟知北去的水，台湾渔人则能说出两路相会处有哪些暗礁。三方的海图摊在一处，才接成了一条完整航线。\n\n三地使舟先后至阙，所奉表章各有乡音，所请却同，皆愿合力护持南北海道。朝廷许其共置一司，各港分守旧汛。"
  aosong_kaiguo.12.a: "合三地之力，护南北归舟"
 
  # ================= 南天朝面板 · 羁縻四司 =================
 
  AOSONG_NAN_DIANZHI: "南天朝典制"
- AOSONG_NAN_JIMI_STATUS: "[InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_duhufu').GetValue] 都护府 · [InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_xuanweisi').GetValue] 宣慰司 · [InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_xunjiansi').GetValue] 巡检司 · [InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_tuozhisi').GetValue] 经略司"
+ AOSONG_NAN_JIMI_NORTH: "都护府 [FixedPointToInt(InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_duhufu').GetValue)]　　宣慰司 [FixedPointToInt(InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_xuanweisi').GetValue)]"
+ AOSONG_NAN_JIMI_SOUTH: "巡检司 [FixedPointToInt(InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_xunjiansi').GetValue)]　　经略司 [FixedPointToInt(InternationalOrganizationsView.GetInternationalOrganization.GetLeaderCountry.MakeScope.GetVariable('aosong_jimi_tuozhisi').GetValue)]"
+ AOSONG_NAN_JIMI_STATUS: "羁縻四司\n按南天朝天子直属属国的现行制度统计，每月更新。\n不计间接附庸及仅有朝贡关系的成员。"

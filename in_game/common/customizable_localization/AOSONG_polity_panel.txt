@@ -40,6 +40,7 @@ AosongPolityCongressTitle = {
 
 AosongPolityProposal = {
 	type = country
+	text = { localization_key = asp_ui_revolution trigger = { has_variable = asp_s1_issued NOT = { has_variable = asp_open } } }
 	text = { localization_key = asp_ui_before trigger = { NOT = { has_variable = asp_open } } }
 	text = { localization_key = asp_ui_result_1 trigger = { has_variable = asp_choice var:asp_choice = 1 } }
 	text = { localization_key = asp_ui_result_2 trigger = { has_variable = asp_choice var:asp_choice = 2 } }

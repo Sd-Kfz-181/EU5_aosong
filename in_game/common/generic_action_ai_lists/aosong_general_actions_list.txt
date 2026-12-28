@@ -26,6 +26,18 @@ aosong_general_actions_list = {
 		aosong_zhucheng
 		# 2026-11-28：「人定胜天」局势的改天换地行动
 		aosong_tianren_reclaim
+		aosong_resettle_location
+		aosong_resettle_location_filtered
+		aosong_resettle_location_stop
+		aosong_resettle_province
+		aosong_resettle_province_filtered
+		aosong_resettle_province_stop
+		aosong_resettle_area
+		aosong_resettle_area_filtered
+		aosong_resettle_area_stop
+		aosong_resettle_region
+		aosong_resettle_region_filtered
+		aosong_resettle_region_stop
 
 		aosong_polity_deliberate
 	}

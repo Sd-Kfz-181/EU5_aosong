@@ -6,10 +6,7 @@
 #
 # 三处有意不同：
 #   1. 律令页签文字改为 NAN_TIANCHAO_LAWS（南天朝律令）
-#   2. 删去 payee_block / payment_block / payers_list_block 三处翻转 ——
-#      原版天朝是「天子付钱给众属国」，故原版把「付款国/受款国」标签对调；
-#      南天朝是「属国纳贡于天子」（aosong_nan_tribute），付款方本就是众属国、
-#      受款方本就是天子，用 panels/organization 的默认块即为正解。
+#   2. 天子按月回赐成员，沿用组织支付页。四司数目在旗帜下方。
 #   3. 「探索」页签：宝船自 v2.1.25 起改用原版真实远征（expedition_type:treasure_fleet_expedition），
 #      故页签恢复原版天朝的四块实况（提督 / 航程进度 / 礼金回赐 / 到访国），另加两张自有状态卡
 #      （无在途 / 他国在途）；末尾 expand = {} 撑开剩余高度。
@@ -47,43 +44,26 @@ organization_geodiplomatic_theme = {
 				texture_density = 2
 			}
 		}
-	}
-	# ---- 仿神罗「帝国宪法」：打开律目大按钮，并把羁縻四司的现状列在其下 ----
-	#
-	# 【神罗的帝国宪法到底是什么】它**不是**一个独立页签 ——
-	# hre.gui:14 只是把左上角 common_ios_subheader_select_menu_button 的标题
-	# 写成了 IMPERIAL_CONSTITUTION，点进去就是律目（帝国政策）界面。
-	# 南天朝本就有十组律目，故照抄这个思路即可，不必去动
-	# common.gui 的 header_secondary_tabs（那里面 blockoverride "content"
-	# 会把所有页签一起替换掉，风险极大）。
-	#
-	# 第二行取领袖国（大宋）的变量显示羁縻四司的数量；
-	# 取法照原版先例：
-	#   gui/panels/organization/hre.gui 一带的
-	#   InternationalOrganizationsView.GetInternationalOrganization
-	#     .GetLeaderCountry.MakeScope.GetVariable
-	blockoverride "common_ios_subheader_select_menu_button" {
-		visible = yes
-	}
-
-	blockoverride "select_menu_button_text" {
-		text_single = {
-			margin_bottom = 3
-			align = left
-			autoresize = yes
-			minimumsize = { 150 18 }
-			maximumsize = { 150 18 }
-			fontsize = 14
-			text = "AOSONG_NAN_DIANZHI"
-		}
-		text_single = {
-			align = left
-			autoresize = yes
-			minimumsize = { 153 10 }
-			maximumsize = { 153 12 }
-			fontsize = 11
-			text = "AOSONG_NAN_JIMI_STATUS"
-			default_format = "#yellow_titles"
+		# 将四司放在旗帜下方，原生律令页签仍负责打开律目。
+		widget = {
+			parentanchor = right|top
+			position = { -28 105 }
+			size = { 249 66 }
+			using = bg_cabinet_card_frame
+			background = { using = color_black_texture alpha = 0.75 }
+			tooltip = "AOSONG_NAN_JIMI_STATUS"
+			text_single = {
+				parentanchor = hcenter|top position = { 0 5 }
+				size = { 241 26 } align = center|nobaseline
+				fontsize = 17 default_format = "#yellow_titles"
+				text = "AOSONG_NAN_JIMI_NORTH"
+			}
+			text_single = {
+				parentanchor = hcenter|top position = { 0 33 }
+				size = { 241 26 } align = center|nobaseline
+				fontsize = 17
+				text = "AOSONG_NAN_JIMI_SOUTH"
+			}
 		}
 	}
 

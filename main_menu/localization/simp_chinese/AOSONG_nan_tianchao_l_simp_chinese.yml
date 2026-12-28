@@ -202,7 +202,7 @@
 
  # ---- 远航事件（events/aosong_nan_voyage.txt）----
  aosong_nan_voyage.1.title: "宝船启航"
- aosong_nan_voyage.1.desc: "楼船百尺，帆樯连云。天子遣宝船赍金币浮海，宣扬威德于未至之境。此一去，风涛万里，归期未卜。"
+ aosong_nan_voyage.1.desc: "解缆前，送行的人争着把家书塞给船员。有人问回航时还在这座码头等么，老水手指了指岸边新栽的柳树，说等它长高些再来。\n\n楼船百尺，帆樯连云。天子遣宝船赍金币浮海，宣扬威德于未至之境。此一去，风涛万里，归期未卜。"
  aosong_nan_voyage.1.a: "望其早归"
  aosong_nan_voyage.2.title: "宝船归来"
  aosong_nan_voyage.2.desc: "历数载风涛，宝船载方物、图籍与远人之使而还。天子受其献，颁赏有差；市舶之利自此益广，海外诸国始知南天朝之盛 —— 四夷来朝，朝廷威仪因之益隆。"

@@ -830,6 +830,7 @@ aosong_restoration.11 = { # 澳宋之命（整条律，只能解锁；甲案即�
 	# 中兴诸事之首：南渡之初便要定下「穷极四海」还是「辟疆拓土」的国策，
 	# 故不设年份与规模门槛，开局即可触发（1337 年起，月概率 30 → 数月内必至）。
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_restoration_11.dds"
 	title = aosong_restoration.11.title
 	desc = aosong_restoration.11.desc
 	outcome = neutral
@@ -851,10 +852,6 @@ aosong_restoration.11 = { # 澳宋之命（整条律，只能解锁；甲案即�
 		NOT = { has_unlocked_law_trigger = { type = aosongzhiming } }
 	}
 
-	illustration_tags = {
-		10 = interior
-		10 = regular
-	}
 
 	immediate = {
 		event_illustration_government_estate_effect = yes

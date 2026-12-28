@@ -109,6 +109,7 @@ aosong_remnants.4 = {
 aosong_remnants.5 = {
 	type = country_event
 	title = aosong_remnants.5.title
+	image = "gfx/interface/illustrations/aosong/aosong_remnants_5.dds"
 	desc = aosong_remnants.5.desc
 	outcome = positive
 

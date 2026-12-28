@@ -1,9 +1,127 @@
-﻿# 三场事件按首议、会议、颁行推进。会议选项使用开会快照，快慢选项对应是否需要交接。
+﻿# 选定下一幕才会在下次月结发出。保留原初议、会议与颁行的事件编号。
 
 namespace = asp_congress
 
+asp_congress.10 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_revolution_1.dds"
+	title = asp_congress.10.title
+	desc = asp_congress.10.desc
+	outcome = neutral
+
+	option = {
+		name = asp_congress.10.left
+		custom_tooltip = asp_congress.10.left_tt
+		hidden_effect = {
+			change_variable = { name = asp_x add = -2 }
+			clamp_variable = { name = asp_x min = -100 max = 100 }
+			asp_update_tier = yes
+			set_variable = { name = asp_revolution_next value = 11 }
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.10.keep
+		custom_tooltip = asp_congress.10.keep_tt
+		hidden_effect = {
+			set_variable = { name = asp_revolution_next value = 11 }
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.10.right
+		custom_tooltip = asp_congress.10.right_tt
+		hidden_effect = {
+			change_variable = { name = asp_x add = 2 }
+			clamp_variable = { name = asp_x min = -100 max = 100 }
+			asp_update_tier = yes
+			set_variable = { name = asp_revolution_next value = 11 }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+asp_congress.11 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_revolution_2.dds"
+	title = asp_congress.11.title
+	desc = asp_congress.11.desc
+	outcome = neutral
+
+	option = {
+		name = asp_congress.11.left
+		custom_tooltip = asp_congress.11.left_tt
+		hidden_effect = {
+			change_variable = { name = asp_x add = -2 }
+			clamp_variable = { name = asp_x min = -100 max = 100 }
+			asp_update_tier = yes
+			set_variable = { name = asp_revolution_next value = 12 }
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.11.keep
+		custom_tooltip = asp_congress.11.keep_tt
+		hidden_effect = {
+			set_variable = { name = asp_revolution_next value = 12 }
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.11.right
+		custom_tooltip = asp_congress.11.right_tt
+		hidden_effect = {
+			change_variable = { name = asp_x add = 2 }
+			clamp_variable = { name = asp_x min = -100 max = 100 }
+			asp_update_tier = yes
+			set_variable = { name = asp_revolution_next value = 12 }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+asp_congress.12 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_revolution_3.dds"
+	title = asp_congress.12.title
+	desc = asp_congress.12.desc
+	outcome = neutral
+
+	option = {
+		name = asp_congress.12.left
+		custom_tooltip = asp_congress.12.left_tt
+		hidden_effect = {
+			change_variable = { name = asp_x add = -3 }
+			clamp_variable = { name = asp_x min = -100 max = 100 }
+			asp_update_tier = yes
+			set_variable = { name = asp_revolution_next value = 1 }
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.12.keep
+		custom_tooltip = asp_congress.12.keep_tt
+		hidden_effect = {
+			set_variable = { name = asp_revolution_next value = 1 }
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.12.right
+		custom_tooltip = asp_congress.12.right_tt
+		hidden_effect = {
+			change_variable = { name = asp_x add = 3 }
+			clamp_variable = { name = asp_x min = -100 max = 100 }
+			asp_update_tier = yes
+			set_variable = { name = asp_revolution_next value = 1 }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
 asp_congress.1 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_congress_1.dds"
 	title = asp_congress.1.title
 	desc = asp_congress.1.desc
 	outcome = neutral
@@ -11,33 +129,77 @@ asp_congress.1 = {
 	option = {
 		name = asp_congress.1.left
 		custom_tooltip = asp_congress.1.left_tt
-		change_variable = { name = asp_x add = -5 }
-		clamp_variable = { name = asp_x min = -100 max = 100 }
-		asp_update_tier = yes
-		hidden_effect = { asp_congress_deliberate = yes }
+		hidden_effect = {
+			change_variable = { name = asp_x add = -5 }
+			clamp_variable = { name = asp_x min = -100 max = 100 }
+			asp_update_tier = yes
+			asp_congress_deliberate = yes
+		}
 		ai_chance = { base = 50 }
 	}
-
 	option = {
 		name = asp_congress.1.keep
 		custom_tooltip = asp_congress.1.keep_tt
-		hidden_effect = { asp_congress_deliberate = yes }
+		hidden_effect = {
+			asp_congress_deliberate = yes
+		}
 		ai_chance = { base = 50 }
 	}
-
 	option = {
 		name = asp_congress.1.right
 		custom_tooltip = asp_congress.1.right_tt
-		change_variable = { name = asp_x add = 5 }
-		clamp_variable = { name = asp_x min = -100 max = 100 }
-		asp_update_tier = yes
-		hidden_effect = { asp_congress_deliberate = yes }
+		hidden_effect = {
+			change_variable = { name = asp_x add = 5 }
+			clamp_variable = { name = asp_x min = -100 max = 100 }
+			asp_update_tier = yes
+			set_variable = { name = asp_revolution_next value = 13 }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+asp_congress.13 = {
+	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_revolution_5.dds"
+	title = asp_congress.13.title
+	desc = asp_congress.13.desc
+	outcome = neutral
+
+	option = {
+		name = asp_congress.13.left
+		custom_tooltip = asp_congress.13.left_tt
+		hidden_effect = {
+			change_variable = { name = asp_x add = -5 }
+			clamp_variable = { name = asp_x min = -100 max = 100 }
+			asp_update_tier = yes
+			asp_congress_deliberate = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.13.keep
+		custom_tooltip = asp_congress.13.keep_tt
+		hidden_effect = {
+			asp_congress_deliberate = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = asp_congress.13.right
+		custom_tooltip = asp_congress.13.right_tt
+		hidden_effect = {
+			change_variable = { name = asp_x add = 5 }
+			clamp_variable = { name = asp_x min = -100 max = 100 }
+			asp_update_tier = yes
+			asp_congress_deliberate = yes
+		}
 		ai_chance = { base = 50 }
 	}
 }
 
 asp_congress.2 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_congress_1.dds"
 	title = asp_congress.2.title
 	desc = asp_congress.2.desc
 	outcome = neutral
@@ -640,6 +802,7 @@ asp_congress.2 = {
 }
 
 asp_congress.3 = {
+	image = "gfx/interface/illustrations/aosong/asp_revolution_6.dds"
 	type = country_event
 	title = asp_congress.3.title
 	desc = asp_congress.3.desc

@@ -1,0 +1,7 @@
+﻿# 独立于引擎的 -debug_mode，普通启动和测试启动均默认关闭。
+aosong_development = {
+	default = aosong_dev_off
+	aosong_dev_off = { flag = general_rule }
+	aosong_dev_fast = { flag = general_rule }
+	aosong_dev_hold = { flag = general_rule }
+}

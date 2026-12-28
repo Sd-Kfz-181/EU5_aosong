@@ -1,0 +1,29 @@
+﻿# 首次月结校正旧档。新档没有旧旗记录时不重设旗帜。
+monthly_country_pulse = { on_actions = { aosong_flag_recover } }
+aosong_flag_recover = {
+	trigger = {
+		has_or_had_tag = GSG
+		NOT = { has_variable = aosong_flag_checked }
+	}
+	effect = {
+		if = {
+			limit = { has_or_had_tag = GSG NOT = { has_variable = aosong_flag_checked } }
+			set_variable = aosong_flag_checked
+			if = {
+				limit = {
+					OR = {
+						has_variable = asp_legacy
+						has_variable = aosong_flag_style
+						has_variable = aosong_huanghan_flag_gold
+						has_variable = aosong_huanghan_flag_white
+					}
+				}
+				aosong_apply_country_flag = yes
+			}
+			if = {
+				limit = { NOT = { has_variable = aosong_taixi_flag_pending } }
+				aosong_offer_taixi_flag = yes
+			}
+		}
+	}
+}

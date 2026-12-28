@@ -1,4 +1,4 @@
-namespace = asp_hanzhou
+﻿namespace = asp_hanzhou
 
 asp_hanzhou.1 = {
 	type = country_event

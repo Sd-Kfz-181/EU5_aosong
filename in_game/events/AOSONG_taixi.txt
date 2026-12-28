@@ -38,6 +38,7 @@ namespace = aosong_voyage
 # 起航：海图尽处（单向）
 aosong_voyage.32 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_32.dds"
 	title = aosong_voyage.32.title
 	desc = aosong_voyage.32.desc
 	outcome = neutral
@@ -55,6 +56,7 @@ aosong_voyage.32 = {
 # 抵摩加迪沙 / 蒙巴萨：层期引水
 aosong_voyage.33 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_33.dds"
 	title = aosong_voyage.33.title
 	desc = aosong_voyage.33.desc
 	outcome = neutral
@@ -86,6 +88,7 @@ aosong_voyage.33 = {
 # 抵桑给巴尔 / 桌湾：风暴角 →（90 天）越令之议
 aosong_voyage.34 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_34.dds"
 	title = aosong_voyage.34.title
 	desc = aosong_voyage.34.desc
 	outcome = neutral
@@ -155,6 +158,7 @@ aosong_voyage.35 = {
 # 抵塞维利亚：泰西初港 →（30 天）番王之礼
 aosong_voyage.36 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_36.dds"
 	title = aosong_voyage.36.title
 	desc = aosong_voyage.36.desc
 	outcome = neutral
@@ -243,6 +247,7 @@ aosong_voyage.37 = {
 # 抵里斯本：泰西旧图
 aosong_voyage.38 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_38.dds"
 	title = aosong_voyage.38.title
 	desc = aosong_voyage.38.desc
 	outcome = positive
@@ -468,6 +473,7 @@ aosong_voyage.43 = {
 # 教廷接见（抉择三）→（30 天）西儒东来
 aosong_voyage.44 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_44.dds"
 	title = aosong_voyage.44.title
 	desc = aosong_voyage.44.desc
 	outcome = neutral

@@ -22,26 +22,64 @@ asp_congress_convene = {
 }
 
 asp_council_tick = {
+	# 大革命时代首次月结启动议饷。旧档已发出初议或已开议时避免重复发出。
 	if = {
 		limit = {
 			has_variable = asp_active
+			current_age = age_6_revolutions
+			NOT = { has_variable = asp_revolution_next }
 			NOT = { has_variable = asp_s1_issued }
-			current_date >= 1800.1.1
-			current_date < 1835.1.1
+			NOT = { has_variable = asp_s1_late }
+			NOT = { has_variable = asp_open }
+			NOT = { has_variable = asp_frozen }
 		}
 		set_variable = { name = asp_s1_issued value = yes }
-		trigger_event_non_silently = { id = asp_congress.1 }
+		trigger_event_non_silently = { id = asp_congress.10 }
 	}
 
-	if = {
+	else_if = {
 		limit = {
 			has_variable = asp_active
 			NOT = { has_variable = asp_open }
-			NOT = { has_variable = asp_s1_late }
-			current_date >= 1835.1.1
+			NOT = { has_variable = asp_frozen }
+			has_variable = asp_revolution_next
+			var:asp_revolution_next = 11
 		}
-		set_variable = { name = asp_s1_late value = yes }
+		remove_variable = asp_revolution_next
+		trigger_event_non_silently = { id = asp_congress.11 }
+	}
+	else_if = {
+		limit = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_open }
+			NOT = { has_variable = asp_frozen }
+			has_variable = asp_revolution_next
+			var:asp_revolution_next = 12
+		}
+		remove_variable = asp_revolution_next
+		trigger_event_non_silently = { id = asp_congress.12 }
+	}
+	else_if = {
+		limit = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_open }
+			NOT = { has_variable = asp_frozen }
+			has_variable = asp_revolution_next
+			var:asp_revolution_next = 1
+		}
+		remove_variable = asp_revolution_next
 		trigger_event_non_silently = { id = asp_congress.1 }
+	}
+	else_if = {
+		limit = {
+			has_variable = asp_active
+			NOT = { has_variable = asp_open }
+			NOT = { has_variable = asp_frozen }
+			has_variable = asp_revolution_next
+			var:asp_revolution_next = 13
+		}
+		remove_variable = asp_revolution_next
+		trigger_event_non_silently = { id = asp_congress.13 }
 	}
 
 	if = {
@@ -79,8 +117,6 @@ asp_council_tick = {
 			has_variable = asp_open
 			var:asp_stable >= 36
 			NOT = { has_variable = asp_wait }
-			current_date >= 1807.1.1
-			current_date < 1831.1.1
 		}
 		set_variable = { name = asp_s2_issued value = yes }
 		trigger_event_non_silently = { id = asp_congress.2 }
@@ -115,7 +151,6 @@ asp_council_tick = {
 			NOT = { has_variable = asp_s3_issued }
 			has_variable = asp_frozen
 			NOT = { has_variable = asp_transfer }
-			current_date >= 1814.1.1
 		}
 		set_variable = { name = asp_s3_issued value = yes }
 		trigger_event_non_silently = { id = asp_congress.3 }

@@ -99,14 +99,15 @@ shibogang = { # 市舶港 —— 大宋专属港口
 
 	modifier = {
 		max_ships_built_at_same_time = 2
-		local_sailors = 0.03
+		# 200 人用工，按每月水手效率上限 0.0125 折算。
+		local_sailors = 0.0025
 		can_build_ships_in_this_location = yes
 		harbor_suitability = 0.15
 		local_repair_speed = 0.04
 		local_ship_build_speed = 0.1
 		building_owner_maritime_presence = 0.02
-		merchant_capacity_from_building = 0.25
-		merchant_power_from_building = 0.20
+		local_merchant_capacity = 0.25
+		local_merchant_power = 0.20
 		# 贸易范围的 +0.10 不写在这里：建筑 modifier 是 location 作用域
 		# （building_types\readme.txt），trade_range_modifier 是 country 类，
 		# 故记到成就它的 aosong_shibosi_advance（市舶新制）上。
@@ -203,6 +204,7 @@ yanhaizhizhisi = { # 沿海制置使司 —— 大宋的「海军治所」
 	modifier = {
 		local_proximity_source = 70
 		local_maritime_presence = 1
-		local_sailors = 0.05
+		# 100 人用工，按每月水手效率上限 0.0125 折算。
+		local_sailors = 0.00125
 	}
 }

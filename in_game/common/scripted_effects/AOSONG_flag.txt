@@ -1,41 +1,67 @@
-﻿# 选旗、颁行国体、变身中华共用入口。旧档的两枚旗标只在尚未选新旗时读取。
+﻿# 国体颁行前只认泰西归航时议定的旗式。中华变身也由此复原，旧档不能凭旧旗号取得金旗。
 aosong_apply_country_flag = {
 	if = {
-		limit = { has_variable = aosong_flag_style }
-		if = { limit = { var:aosong_flag_style = 1 } change_country_flag = GSG_hh_gold }
-		else_if = { limit = { var:aosong_flag_style = 2 } change_country_flag = GSG_hh_white }
-		else_if = { limit = { var:aosong_flag_style = 3 } change_country_flag = GSG_hh_plain }
-		else_if = { limit = { var:aosong_flag_style = 4 } change_country_flag = GSG_hanzhou }
-		else = { change_country_flag = GSG }
+		limit = { has_variable = asp_legacy var:asp_legacy > 0 }
+		aosong_adopt_polity_flag = yes
 	}
 	else_if = {
-		limit = { has_variable = aosong_huanghan_flag_gold }
+		limit = {
+			has_variable = aosong_nandu_early_victory
+			has_variable = aosong_taixi_flag_chosen
+			var:aosong_flag_style ?= 1
+		}
 		change_country_flag = GSG_hh_gold
 	}
 	else_if = {
-		limit = { has_variable = aosong_huanghan_flag_white }
+		limit = {
+			has_variable = aosong_taixi_flag_chosen
+			has_variable = aosong_flag_style
+			var:aosong_flag_style = 2
+		}
 		change_country_flag = GSG_hh_white
 	}
 	else = {
+		set_variable = { name = aosong_flag_style value = 0 }
 		change_country_flag = GSG
 	}
 }
 
-# 国民会议可能通过妥协案。按成功颁行的国体归列，留议（0）不换旗。
+# 读取颁行后的结果，不能提前读主案。留议不换旗。
 aosong_adopt_polity_flag = {
 	if = {
+		limit = { var:asp_legacy = 9 }
+		set_variable = { name = aosong_flag_style value = 1 }
+		change_country_flag = GSG_hh_gold
+	}
+	else_if = {
 		limit = { OR = { var:asp_legacy = 1 var:asp_legacy = 4 var:asp_legacy = 7 } }
 		set_variable = { name = aosong_flag_style value = 4 }
-		aosong_apply_country_flag = yes
+		change_country_flag = GSG_hanzhou
 	}
 	else_if = {
 		limit = { OR = { var:asp_legacy = 2 var:asp_legacy = 5 var:asp_legacy = 8 } }
 		set_variable = { name = aosong_flag_style value = 3 }
-		aosong_apply_country_flag = yes
+		change_country_flag = GSG_hh_plain
 	}
 	else_if = {
-		limit = { OR = { var:asp_legacy = 3 var:asp_legacy = 6 var:asp_legacy = 9 } }
+		limit = { OR = { var:asp_legacy = 3 var:asp_legacy = 6 } }
 		set_variable = { name = aosong_flag_style value = 2 }
-		aosong_apply_country_flag = yes
+		change_country_flag = GSG_hh_white
+	}
+}
+
+# 只在真正归航后开放。调试用的思潮结算不代表到访欧洲。
+aosong_offer_taixi_flag = {
+	if = {
+		limit = {
+			has_or_had_tag = GSG
+			is_ai = no
+			has_variable = aosong_taixi_done
+			has_variable = aosong_known_in_europe
+			NOT = { has_variable = aosong_taixi_flag_offered }
+			OR = { NOT = { has_variable = asp_legacy } var:asp_legacy ?= 0 }
+		}
+		set_variable = aosong_taixi_flag_offered
+		trigger_event_non_silently = aosong_flag.1
 	}
 }

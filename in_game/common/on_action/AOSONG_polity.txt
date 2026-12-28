@@ -1,4 +1,4 @@
-# 仅在月度脉冲追加子入口，不给共享脉冲加条件。先补旧档，再依次处理 AI、漂移、能力与教育、案件和会议。
+﻿# 仅在月度脉冲追加子入口，不给共享脉冲加条件。先补旧档，再依次处理 AI、漂移、能力与教育、案件和会议。
 # 议决只冻结改制和漂移。关局后仍须更新制度遗产并追踪未结案件。
 
 monthly_country_pulse = {
@@ -98,15 +98,6 @@ asp_polity_monthly_pulse = {
 						NOT = { has_variable = aosong_polity_name_checked }
 					}
 					aosong_apply_polity_name = yes
-				}
-				# 旧档已颁行但尚无新旗记录时补换一次。此后尊重手动改旗。
-				if = {
-					limit = {
-						has_variable = asp_done
-						var:asp_legacy > 0
-						NOT = { has_variable = aosong_flag_style }
-					}
-					aosong_adopt_polity_flag = yes
 				}
 				if = {
 					limit = {

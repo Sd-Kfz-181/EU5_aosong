@@ -12,18 +12,29 @@ namespace = aosong_tianren
 ###############################################################
 aosong_tianren.1 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_tianren_1.dds"
 	category = situation_event
 	title = aosong_tianren.1.title
 	desc = aosong_tianren.1.desc
 	outcome = neutral
 
-	illustration_tags = {
-		10 = interior
-		10 = regular
-	}
 
 	option = {
 		name = aosong_tianren.1.a
 		add_prestige = prestige_weak_bonus
 	}
+}
+
+# 仅自动停迁时告知玩家，路线已在月度脉冲中撤销。
+aosong_tianren.10 = {
+	type = country_event
+	category = situation_event
+	title = aosong_tianren.10.title
+	desc = aosong_tianren.10.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = interior
+		10 = regular
+	}
+	option = { name = aosong_tianren.10.a }
 }

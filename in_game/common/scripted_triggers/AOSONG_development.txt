@@ -1,0 +1,23 @@
+﻿# 自动入口只在玩家控制的宋国生效。控制台入口只影响当前存档的发起国。
+aosong_dev_enabled = {
+	is_ai = no
+	has_or_had_tag = GSG
+	OR = {
+		has_game_rule = aosong_dev_fast
+		has_game_rule = aosong_dev_hold
+		has_variable = aosong_dev_console
+	}
+}
+
+aosong_dev_victory = {
+	has_variable = aosong_dev_finish
+	aosong_dev_enabled = yes
+	has_variable = aosong_renaissance_completed
+}
+
+aosong_dev_pending = {
+	aosong_dev_enabled = yes
+	NOT = { has_variable = aosong_dev_finish }
+	NOT = { has_variable = enabled_aosong_voyages }
+	any_active_disaster = { disaster_type = disaster_type:aosong_nandu }
+}

@@ -5,15 +5,12 @@
 ############################################
 aosong_nandu.1 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_nandu_1.dds"
 	category = situation_event
 	title = aosong_nandu.1.title
 	desc = aosong_nandu.1.desc
 	outcome = neutral
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
 
 	option = {
 		name = aosong_nandu.1.a
@@ -30,15 +27,12 @@ aosong_nandu.1 = {
 ########################################
 aosong_nandu.2 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_nandu_2.dds"
 	category = situation_event
 	title = aosong_nandu.2.title
 	desc = aosong_nandu.2.desc
 	outcome = neutral
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
 
 	immediate = {
 		# 南天朝为 unique，故先判是否已存在，避免重复创建
@@ -62,13 +56,6 @@ aosong_nandu.2 = {
 					set_leader_country = prev
 					save_scope_as = target
 				}
-
-				# 【2026-11-29】换旗与成立南天朝解耦：旗面改由常驻决议
-				#   aosong_change_flag_decision（→ 事件 aosong_flag.1）随时钦定，
-				#   本事件不再碰旗键，也不再动 aosong_huanghan_flag_* 变量。
-				#   原来这里有一句 change_country_flag = GSG（强制刷新旗键），
-				#   现在旗键与旗列表一一对应，重设回 GSG 反而会把玩家已选的金/白旗
-				#   打回开局龙旗，故整句删除。
 
 				# 南天朝既立，八条实律随之开禁（liubu / chiling 只是选择容器，不入表）。
 				# 解锁变量必须写在组织身上：国家版 unlock_law_effect 把
@@ -123,7 +110,6 @@ aosong_nandu.2 = {
 		asp_start = yes
 	}
 
-	# 换旗独立于中兴奖励，由常驻决议触发 aosong_flag.1。
 	option = {
 		name = aosong_nandu.2.a
 		add_prestige = prestige_weak_bonus
@@ -138,15 +124,12 @@ aosong_nandu.2 = {
 ##########################################################
 aosong_nandu.3 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_nandu_3.dds"
 	category = situation_event
 	title = aosong_nandu.3.title
 	desc = aosong_nandu.3.desc
 	outcome = neutral
 
-	illustration_tags = {
-		10 = regular
-		10 = interior
-	}
 
 	option = {
 		name = aosong_nandu.3.a

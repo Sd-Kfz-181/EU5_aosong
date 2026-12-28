@@ -1,0 +1,34 @@
+﻿# 第一次月结先开放工程、科技和决议。至少保留一个月供检查灾难面板。
+monthly_country_pulse = {
+	on_actions = { aosong_dev_monthly }
+}
+
+aosong_dev_monthly = {
+	trigger = {
+		aosong_dev_enabled = yes
+		NOT = { has_variable = aosong_dev_auto_done }
+	}
+	effect = {
+		if = {
+			limit = { aosong_dev_enabled = yes NOT = { has_variable = aosong_dev_auto_done } }
+			if = {
+				limit = { NOT = { has_variable = aosong_dev_ready } }
+				aosong_dev_prepare = yes
+			}
+			else_if = {
+				limit = { has_game_rule = aosong_dev_fast aosong_dev_pending = yes }
+				aosong_dev_complete = yes
+			}
+			else_if = {
+				limit = {
+					OR = {
+						NOT = { has_game_rule = aosong_dev_fast }
+						has_variable = enabled_aosong_voyages
+						has_variable = aosong_dev_finish
+					}
+				}
+				set_variable = aosong_dev_auto_done
+			}
+		}
+	}
+}

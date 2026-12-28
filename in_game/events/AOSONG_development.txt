@@ -1,0 +1,91 @@
+﻿namespace = aosong_dev
+
+# 没有自动调用方。用于已有测试档或命令行直接开局，确认前不改变国家。
+aosong_dev.2 = {
+	orphan = yes
+	type = country_event
+	category = situation_event
+	title = aosong_dev.2.title
+	desc = aosong_dev.2.desc
+	outcome = neutral
+	illustration_tags = { 10 = interior 10 = regular }
+	trigger = { is_ai = no has_or_had_tag = GSG }
+	option = {
+		name = aosong_dev.2.enable
+		trigger = { is_ai = no has_or_had_tag = GSG }
+		hidden_effect = {
+			set_variable = aosong_dev_console
+			aosong_dev_prepare = yes
+			trigger_event_non_silently = aosong_dev.1
+		}
+	}
+	option = { name = aosong_dev.close }
+}
+
+aosong_dev.1 = {
+	type = country_event
+	category = situation_event
+	title = aosong_dev.1.title
+	desc = aosong_dev.1.desc
+	outcome = neutral
+	illustration_tags = { 10 = interior 10 = regular }
+	trigger = { aosong_dev_enabled = yes }
+	option = {
+		name = aosong_dev.1.finish
+		trigger = { aosong_dev_pending = yes }
+		custom_tooltip = aosong_dev.1.finish_tt
+		hidden_effect = { aosong_dev_complete = yes }
+	}
+	option = {
+		name = aosong_dev.1.start
+		trigger = {
+			aosong_dev_enabled = yes
+			NOT = { has_variable = aosong_dev_ready }
+		}
+		hidden_effect = { aosong_dev_prepare = yes }
+	}
+	option = {
+		name = aosong_dev.1.first
+		trigger = {
+			aosong_dev_enabled = yes
+			has_variable = asp_active
+			NOT = { has_variable = asp_s1_issued }
+			NOT = { has_variable = asp_open }
+			NOT = { has_variable = asp_frozen }
+		}
+		hidden_effect = {
+			set_variable = asp_s1_issued
+			trigger_event_non_silently = asp_congress.10
+		}
+	}
+	option = {
+		name = aosong_dev.1.vote
+		trigger = {
+			aosong_dev_enabled = yes
+			has_variable = asp_active
+			has_variable = asp_open
+			NOT = { has_variable = asp_s2_issued }
+			NOT = { has_variable = asp_frozen }
+		}
+		custom_tooltip = aosong_dev.1.vote_tt
+		hidden_effect = {
+			set_variable = asp_s2_issued
+			trigger_event_non_silently = asp_congress.2
+		}
+	}
+	option = {
+		name = aosong_dev.1.reform
+		trigger = {
+			aosong_dev_enabled = yes
+			has_variable = enabled_aosong_voyages
+			NOT = { has_reform = government_reform:aosong_hunyi_quxia }
+		}
+		add_reform = government_reform:aosong_hunyi_quxia
+	}
+	option = {
+		name = aosong_dev.1.funds
+		trigger = { aosong_dev_enabled = yes }
+		aosong_dev_supplies = yes
+	}
+	option = { name = aosong_dev.close }
+}

@@ -441,6 +441,7 @@ aosong_voyage_taixi = {
 		# 泰西既至：欧洲从此知道远东有个大宋（设计 §16.3；1470 年极西人上书的前提）
 		set_variable = { name = aosong_known_in_europe value = yes }
 		# 五 · 归航：宝船归朝
+		set_variable = aosong_taixi_flag_pending
 		trigger_event_non_silently = aosong_voyage.52
 	}
 	on_fail = {

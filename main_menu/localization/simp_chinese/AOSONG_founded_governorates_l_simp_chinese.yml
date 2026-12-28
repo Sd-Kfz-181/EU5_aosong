@@ -1,61 +1,61 @@
 ﻿l_simp_chinese:
 
  aosong_founded_governorates.1.title: "置爪哇总督府谕"
- aosong_founded_governorates.1.desc: "有司奏：爪哇诸港已附，请置总督府，以统其地。彼处米粮丰饶，旧王遗俗尚存，侨商与土民杂处。朝议其新建之藩当以何为先。"
+ aosong_founded_governorates.1.desc: "爪哇稻熟，几家大户各自开渠引水，末尾几个村子却等不到一滴。乡民请新府派人来听一听旧日分水的规矩。\n\n有司奏：爪哇诸港已附，请置总督府，以统其地。彼处米粮丰饶，旧王遗俗尚存，侨商与土民杂处。朝议其新建之藩当以何为先。"
  aosong_founded_governorates.1.a: "宽课抚民，存其旧俗"
  aosong_founded_governorates.1.b: "核赋均役，布我宋法"
 
  aosong_founded_governorates.2.title: "置渤泥总督府谕"
- aosong_founded_governorates.2.desc: "渤泥在婆罗洲，河海交错，林产充盈。诸部酋长新奉正朔，侨民希望通商。有司请定所以抚新藩者。"
+ aosong_founded_governorates.2.desc: "同一条河上的藤货，顺水运到海口要换三回船。上游各部愿将货直接送到宋舶旁边，下游舟户听说，连夜过江来见通事。\n\n渤泥在婆罗洲，河海交错，林产充盈。诸部酋长新奉正朔，侨民希望通商。有司请定所以抚新藩者。"
  aosong_founded_governorates.2.a: "抚辑诸部，厚往薄来"
  aosong_founded_governorates.2.b: "清查土产，均定市税"
 
  aosong_founded_governorates.3.title: "置吕宋总督府谕"
- aosong_founded_governorates.3.desc: "吕宋诸港既开，银船东来，商旅辐辏。新藩北接东洋航路，南连香料诸岛，其民华洋杂处。朝廷诏问经略之宜。"
+ aosong_founded_governorates.3.desc: "银船停泊的外湾和本地小舟往来的内港，只隔一道沙脊。两边牙人各请在自己这头设关，带来的保人挤满了驿馆。\n\n吕宋诸港既开，银船东来，商旅辐辏。新藩北接东洋航路，南连香料诸岛，其民华洋杂处。朝廷诏问经略之宜。"
  aosong_founded_governorates.3.a: "听其因俗为治，休养港市"
  aosong_founded_governorates.3.b: "责成户口关榷，实边固防"
 
  aosong_founded_governorates.4.title: "置旧港总督府谕"
- aosong_founded_governorates.4.desc: "旧港本室利佛逝故都，亦宋人渡海南来最先聚居之地。今侨领与王裔共请立府。旧人怀旧，新附未安，朝论宜有以处之。"
+ aosong_founded_governorates.4.desc: "老会馆开门迎客，堂上两把交椅并排而设。一把留给侨领，一把留给旧王之后。待宣谕的官员登堂，二人又一齐起身让座。\n\n旧港本室利佛逝故都，亦宋人渡海南来最先聚居之地。今侨领与王裔共请立府。旧人怀旧，新附未安，朝论宜有以处之。"
  aosong_founded_governorates.4.a: "笃念旧侨，宽其贡赋"
  aosong_founded_governorates.4.b: "收其版籍，明定官制"
 
  aosong_founded_governorates.5.title: "置海峡总督府谕"
- aosong_founded_governorates.5.desc: "满剌加、柔佛当两洋要冲。新府初立，土著王公观望，商舶亦疑税则未定。朝议或先示恩信，或先申法令。"
+ aosong_founded_governorates.5.desc: "一条船在海峡这头纳过税，到了那头又有人登船验货。船主把两张税单钉在同一块木板上，送作新府开门的头一件呈状。\n\n满剌加、柔佛当两洋要冲。新府初立，土著王公观望，商舶亦疑税则未定。朝议或先示恩信，或先申法令。"
  aosong_founded_governorates.5.a: "申盟约以安王公，缓定税则"
  aosong_founded_governorates.5.b: "先立关榷，明示舟师护商之法"
 
  aosong_founded_governorates.6.title: "置林海总督府谕"
- aosong_founded_governorates.6.desc: "苏拉威西、马鲁古之间雨林深密，香料所出，诸岛酋长新附。新府以斗室驭万岛，不可徒恃兵威。"
+ aosong_founded_governorates.6.desc: "丁香树尚未开花，来订货的船主已把银子送到了村口。园主指着山坡说，树是他家种的，进山的路却要问过另一位长老。\n\n苏拉威西、马鲁古之间雨林深密，香料所出，诸岛酋长新附。新府以斗室驭万岛，不可徒恃兵威。"
  aosong_founded_governorates.6.a: "因俗宣抚，听诸岛仍其旧长"
  aosong_founded_governorates.6.b: "设官置市，使香料尽入国课"
 
  aosong_founded_governorates.7.title: "置东洲总督府谕"
- aosong_founded_governorates.7.desc: "东洲即新西兰双岛，远在极南信风之外。毛利诸部奉正朔，侨民方营牧渔。土宇辽阔而朝廷鞭长莫及。"
+ aosong_founded_governorates.7.desc: "沿岸新扎的牧栏一直伸到水边，拦住了长舟上岸的旧道。部中长者领垦户去看沙上两道深痕，说每逢风暴，几村的船都从这里拖上高处。\n\n东洲即新西兰双岛，远在极南信风之外。毛利诸部奉正朔，侨民方营牧渔。土宇辽阔而朝廷鞭长莫及。"
  aosong_founded_governorates.7.a: "远人宜宽，许其自治，不轻更张"
  aosong_founded_governorates.7.b: "置官编户，渐行宋法以固远藩"
 
  aosong_founded_governorates.8.title: "置东海总督府谕"
- aosong_founded_governorates.8.desc: "新几内亚沿岸诸湾既归版图，土酋与侨商杂处，西舶亦窥其港。新府为南东前哨，所重在守港通译。"
+ aosong_founded_governorates.8.desc: "领港人在湾口举桨示警，甲板上的通事却听不懂他喊些什么。随船商人解释道，绕过方才那座山岬，岸上便另说一种话了。\n\n新几内亚沿岸诸湾既归版图，土酋与侨商杂处，西舶亦窥其港。新府为南东前哨，所重在守港通译。"
  aosong_founded_governorates.8.a: "联结诸部，以互市为守，不轻扰土民"
  aosong_founded_governorates.8.b: "增戍置官，先固沿岸诸湾"
 
  aosong_founded_governorates.9.title: "置西洋总督府谕"
- aosong_founded_governorates.9.desc: "锡兰佛寺林立，珍珠香药为诸番之冠。新府远在西洋，僧俗王侯方观朝廷所为。朝议新附之区当先何者。"
+ aosong_founded_governorates.9.desc: "采珠人开海之前，照旧要把头一份珠子送进寺中。掌簿官问这笔该算税还是布施，随行的僧人请他到村里看看寺田养活了多少孤儿。\n\n锡兰佛寺林立，珍珠香药为诸番之冠。新府远在西洋，僧俗王侯方观朝廷所为。朝议新附之区当先何者。"
  aosong_founded_governorates.9.a: "护其佛寺旧俗，宽其贡献，以怀远人"
  aosong_founded_governorates.9.b: "设立市舶关榷，定印度洋商税以实府库"
 
  aosong_founded_governorates.10.title: "置昆仑总督府谕"
- aosong_founded_governorates.10.desc: "昆仑即马达加斯加，远在西南海。西人于岛上筑垒，土酋犹未尽服。今赖舟师新立总督府。"
+ aosong_founded_governorates.10.desc: "新筑的寨门刚刚竖起，运水的牛车却停在林边。泉井归附近几个村社合用，赶车人要先弄明白，往后驻军汲水守谁家的约。\n\n昆仑即马达加斯加，远在西南海。西人于岛上筑垒，土酋犹未尽服。今赖舟师新立总督府。"
  aosong_founded_governorates.10.a: "结土酋为盟，缓图西人，以固我港"
  aosong_founded_governorates.10.b: "先置官员兵备，收番舶税以自强"
 
  aosong_founded_governorates.11.title: "置大洋总督府谕"
- aosong_founded_governorates.11.desc: "夏威夷诸岛孤悬大洋，波利尼西亚舟民以风信往来。新府既立，或宜存其旧俗，联为岛盟，不必遽设郡县。"
+ aosong_founded_governorates.11.desc: "随使而来的舟师不用纸笔，只指着夜空，一一说出从本岛往各岛该迎着哪颗星行船。问及哪一岛能号令其余，他摇了摇头。\n\n夏威夷诸岛孤悬大洋，波利尼西亚舟民以风信往来。新府既立，或宜存其旧俗，联为岛盟，不必遽设郡县。"
  aosong_founded_governorates.11.a: "存其航海祭祖之俗，立岛盟，宽其贡"
  aosong_founded_governorates.11.b: "置官修廪，渐编岛民为户，以固远洋补给"
 
  aosong_founded_governorates.12.title: "置琼台琉总督府谕"
- aosong_founded_governorates.12.desc: "琼州本宋旧疆，台湾方事垦辟，琉球世奉正朔。今合三地为一名督府，地近根本，不可与他远藩同例。"
+ aosong_founded_governorates.12.desc: "琼州的旧吏带来印簿，台湾的垦户递上田图，琉球使者捧出历年往来的国书。新任掌书记看着三样东西，问该从哪一本起卷。\n\n琼州本宋旧疆，台湾方事垦辟，琉球世奉正朔。今合三地为一总督府，地近根本，不可与他远藩同例。"
  aosong_founded_governorates.12.a: "养民兴学，宽其徭役，使三地乐于内附"
  aosong_founded_governorates.12.b: "清查田籍海课，立学校，编流民，以为南洋门户"

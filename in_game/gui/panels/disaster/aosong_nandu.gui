@@ -1,16 +1,4 @@
-﻿# ===== 大宋「南渡危局」灾难面板 =====
-#
-# 文件名必须等于灾难键名（game/in_game/gui/panels/disaster/ 下同例：
-#   fate_of_the_phoenix.gui、decline_of_majapahit.gui、sinicization_disaster.gui）。
-# 没有这个文件，灾难就只套 disasters_common.gui 的默认骨架 —— 结束条件一栏是空的。
-#
-# 两块内容：
-#   一 · disaster_secondary_tab 的「结束条件」可展开卡片（照抄 fate_of_the_phoenix.gui:59）
-#   二 · main_content 的占领进度卡（容器 disaster_card_common 照抄 decline_of_majapahit.gui:138）
-#
-# 默认槽带固定刻度，改用全宽进度条。两种颜色共用控制比例，绿色仅表示达到时代结算的疆域要求。
-# 文教与提前中兴的判定仍由灾难脚本处理。
-
+﻿# 南渡危局沿用原版灾难骨架。疆域读控制比例，文教读顺序完成数。
 disaster_panel = {
 
 	##################################### MAIN IMAGE #####################################
@@ -52,170 +40,161 @@ disaster_panel = {
 
 	blockoverride "disaster_main_content_subheader" {}
 
-	##################################### MAIN CONTENT #####################################
 
 	blockoverride "main_content" {
-		disaster_card_common = {
-
-			# ---- 卡片标题条：经略海外（托尔德西里亚斯条约的图标恰合此意） ----
-			blockoverride "common_header_icon_texture" {
-				texture = "gfx/interface/icons/situations/treaty_of_tordesillas.dds"
+		card_common = {
+			blockoverride "header_decor_templates" {
+				using = bg_card_header_01_diplomacy
+				using = bg_cabinet_card_frame
 			}
-			blockoverride "common_header_text" {
-				text = "AOSONG_NANDU_PROGRESS_TITLE"
+			blockoverride "common_header_icon_texture" { texture = "gfx/interface/icons/disasters/aosong_nandu.dds" }
+			blockoverride "common_header_text" { text = "AOSONG_NANDU_PROGRESS_TITLE" }
+			blockoverride "common_header_extra_right" {
+				text_single = {
+					autoresize = yes
+					raw_text = "[FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_owned_count').GetValue)] / [FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_total_count').GetValue)]"
+				}
 			}
-
+			blockoverride "card_common_bottom_margin" { margin = { 16 7 } }
 			blockoverride "common_bottom_content" {
 				vbox = {
 					layoutpolicy_horizontal = expanding
-					margin = { 10 8 }
 					spacing = 6
-
-					# ============ 第一行：大百分比（左） · 已占/总数（右） ============
-					hbox = {
-						layoutpolicy_horizontal = expanding
-						minimumsize = { -1 32 }
-
-						text_single = {
-							layoutpolicy_horizontal = expanding
-							align = left|nobaseline
-							using = Font_Size_Big
-							default_format = "#yellow_titles"
-							text = "[FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue)|-=2%]"
-							datacontext = "[DisasterView.GetDisaster.GetOwner]"
-							tooltipwidget = {
-								ContextualTooltipType = {
-									blockoverride "title_icon_texture" {
-										texture = "gfx/interface/icons/situations/treaty_of_tordesillas.dds"
-									}
-									blockoverride "title_text" {
-										text = "AOSONG_NANDU_PROGRESS_TITLE"
-									}
-									blockoverride "tooltip_content" {
-										TooltipTextBlock = {
-											blockoverride "text" {
-												text = "AOSONG_NANDU_PROGRESS_TT"
-											}
-										}
-									}
-								}
-							}
-						}
-
-						text_single = {
-							autoresize = yes
-							align = right|nobaseline
-							using = Font_Size_Small
-							raw_text = "[FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_owned_count').GetValue)] / [FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_total_count').GetValue)]"
-							datacontext = "[DisasterView.GetDisaster.GetOwner]"
-						}
-					}
-
-					# ============ 第二行：疆域控制比例 ============
+					tooltip = "AOSONG_NANDU_PROGRESS_TT"
 					widget = {
 						layoutpolicy_horizontal = expanding
-						size = { -1 14 }
-						using = bg_cabinet_card_frame
-
-						progressbar = {
-							visible = "[Not(GreaterThanOrEqualTo_CFixedPoint(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue, '(CFixedPoint)0.5'))]"
-							size = { 100% 100% }
-							progresstexture = "gfx/interface/progressbars/progress_bar_red_alt.dds"
-							noprogresstexture = "gfx/interface/progressbars/progress_bar_grey_alt.dds"
-							texture_density = 2
-							spriteType = Corneredstretched
-							spriteborder = { 12 0 }
-							direction = horizontal
-							min = 0
-							max = 100
-							value = "[Multiply_float(FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue), '(float)100')]"
-						}
-
-						progressbar = {
-							visible = "[GreaterThanOrEqualTo_CFixedPoint(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue, '(CFixedPoint)0.5')]"
-							size = { 100% 100% }
-							progresstexture = "gfx/interface/progressbars/progress_bar_green_alt.dds"
-							noprogresstexture = "gfx/interface/progressbars/progress_bar_grey_alt.dds"
-							texture_density = 2
-							spriteType = Corneredstretched
-							spriteborder = { 12 0 }
-							direction = horizontal
-							min = 0
-							max = 100
-							value = "[Multiply_float(FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue), '(float)100')]"
-						}
+						size = { -1 28 }
+						text_single = { parentanchor = left|vcenter autoresize = yes fontsize = 20 default_format = "#yellow_titles" raw_text = "[Multiply_float(FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue), '(float)100')|1]%" }
+						text_single = { parentanchor = center autoresize = yes fontsize = 16 text = "AOSONG_NANDU_HALF" }
+						text_single = { parentanchor = right|vcenter autoresize = yes fontsize = 16 text = "AOSONG_NANDU_FULL" }
 					}
-
-					# ============ 第三行：达标提示 ============
-					text_multi = {
+					hbox = {
 						layoutpolicy_horizontal = expanding
-						autoresize = yes
-						using = Font_Size_Medium
-						text = "AOSONG_NANDU_PROGRESS_HINT"
+						using = situation_disaster_progressbar_with_thresholds
+						blockoverride "progressbar_with_thresholds_size" { size = { 420 16 } using = bg_progress_bar_frame }
+						blockoverride "progress_bar_value_low" { value = "[Min_float(Multiply_float(FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue), '(float)100'), '(float)50')]" }
+						blockoverride "progress_bar_progresstexture_low" { progresstexture = "gfx/interface/progressbars/progress_bar_goldish.dds" }
+						blockoverride "progress_bar_min_max" { min = 0 max = 50 }
+						blockoverride "progress_bar_size_mid" { position = { 50% 0 } size = { 50% 100% } }
+						blockoverride "progress_bar_progresstexture_mid" { progresstexture = "gfx/interface/progressbars/progress_bar_green_alt.dds" }
+						blockoverride "progress_bar_value_mid" { value = "[Max_float(Subtract_float(Multiply_float(FixedPointToFloat(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_nandu_progress').GetValue), '(float)100'), '(float)50'), '(float)0')]" }
+						blockoverride "progress_bar_size_high" { visible = no }
+						blockoverride "progress_threshold_bar_extra" {
+							progressbar_center_divider = { parentanchor = center size = { 10 24 } }
+						}
 					}
+					text_single = { layoutpolicy_horizontal = expanding size = { -1 26 } align = center|nobaseline fontsize = 16 text = "AOSONG_NANDU_PROGRESS_HINT" }
 				}
 			}
 		}
-
-		# ============ 文教改革卡（2026-11-27：南渡危局第二战线） ============
-		# 进度读国家变量 aosong_wenjiao_steps（0~6），由 on_action 的
-		# aosong_nandu_wenjiao_pulse 每月刷新（灾难 on_start 也先算一次）。
-		disaster_card_common = {
-			blockoverride "common_header_icon_texture" {
-				texture = "gfx/interface/icons/institutions/legalism.dds"
+		card_common = {
+			blockoverride "header_decor_templates" {
+				using = bg_card_header_situation
+				using = bg_cabinet_card_frame
 			}
-			blockoverride "common_header_text" {
-				text = "AOSONG_WENJIAO_TITLE"
+			blockoverride "common_header_icon_texture" { texture = "gfx/interface/icons/institutions/legalism.dds" }
+			blockoverride "common_header_text" { text = "AOSONG_WENJIAO_TITLE" }
+			blockoverride "common_header_extra_right" {
+				text_single = { autoresize = yes raw_text = "[FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue)] / 6" }
 			}
+			blockoverride "card_common_bottom_margin" { margin = { 12 6 } }
 			blockoverride "common_bottom_content" {
 				vbox = {
 					layoutpolicy_horizontal = expanding
-					margin = { 10 8 }
-					spacing = 6
-
 					hbox = {
 						layoutpolicy_horizontal = expanding
-						minimumsize = { -1 22 }
-						text_single = {
-							layoutpolicy_horizontal = expanding
-							align = left|nobaseline
-							using = Font_Size_Medium
-							text = "AOSONG_WENJIAO_COUNT"
-						}
-						text_single = {
-							autoresize = yes
-							align = right|nobaseline
-							using = Font_Size_Medium
-							raw_text = "[FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue)] / 6"
-							datacontext = "[DisasterView.GetDisaster.GetOwner]"
-						}
-					}
-
-					text_multi = {
-						layoutpolicy_horizontal = expanding
-						autoresize = yes
-						using = Font_Size_Medium
-						text = "AOSONG_WENJIAO_HINT"
-					}
-
 					widget = {
 						layoutpolicy_horizontal = expanding
-						size = { -1 14 }
-						using = bg_cabinet_card_frame
-						datacontext = "[DisasterView.GetDisaster.GetOwner]"
-						progressbar = {
-							size = { 100% 100% }
-							progresstexture = "gfx/interface/progressbars/progress_bar_goldish.dds"
-							noprogresstexture = "gfx/interface/progressbars/progress_bar_grey_alt.dds"
-							texture_density = 2
-							spriteType = Corneredstretched
-							spriteborder = { 12 0 }
-							direction = horizontal
-							min = 0
-							max = 6
-							value = "[FixedPointToInt(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue)]"
+						size = { 66 68 }
+						tooltip = "AOSONG_WENJIAO_TT_1"
+						icon = { parentanchor = hcenter|top size = { 40 40 } texture = "gfx/interface/icons/institutions/legalism.dds" }
+						icon = {
+							parentanchor = hcenter|top position = { 15 23 } size = { 22 22 }
+							texture = "gfx/interface/icons/disasters/end_requirements_green.dds"
+							visible = "[GreaterThanOrEqualTo_CFixedPoint(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue, '(CFixedPoint)1')]"
+						}
+						text_single = {
+							parentanchor = hcenter|bottom size = { 100% 24 } align = center|nobaseline
+							fontsize = 16 text = "AOSONG_WENJIAO_STEP_1"
 						}
 					}
+					widget = {
+						layoutpolicy_horizontal = expanding
+						size = { 66 68 }
+						tooltip = "AOSONG_WENJIAO_TT_2"
+						icon = { parentanchor = hcenter|top size = { 40 40 } texture = "gfx/interface/icons/institutions/meritocracy.dds" }
+						icon = {
+							parentanchor = hcenter|top position = { 15 23 } size = { 22 22 }
+							texture = "gfx/interface/icons/disasters/end_requirements_green.dds"
+							visible = "[GreaterThanOrEqualTo_CFixedPoint(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue, '(CFixedPoint)2')]"
+						}
+						text_single = {
+							parentanchor = hcenter|bottom size = { 100% 24 } align = center|nobaseline
+							fontsize = 16 text = "AOSONG_WENJIAO_STEP_2"
+						}
+					}
+					widget = {
+						layoutpolicy_horizontal = expanding
+						size = { 66 68 }
+						tooltip = "AOSONG_WENJIAO_TT_3"
+						icon = { parentanchor = hcenter|top size = { 40 40 } texture = "gfx/interface/icons/institutions/scientific_revolution.dds" }
+						icon = {
+							parentanchor = hcenter|top position = { 15 23 } size = { 22 22 }
+							texture = "gfx/interface/icons/disasters/end_requirements_green.dds"
+							visible = "[GreaterThanOrEqualTo_CFixedPoint(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue, '(CFixedPoint)3')]"
+						}
+						text_single = {
+							parentanchor = hcenter|bottom size = { 100% 24 } align = center|nobaseline
+							fontsize = 16 text = "AOSONG_WENJIAO_STEP_3"
+						}
+					}
+					widget = {
+						layoutpolicy_horizontal = expanding
+						size = { 66 68 }
+						tooltip = "AOSONG_WENJIAO_TT_4"
+						icon = { parentanchor = hcenter|top size = { 40 40 } texture = "gfx/interface/icons/institutions/printing_press.dds" }
+						icon = {
+							parentanchor = hcenter|top position = { 15 23 } size = { 22 22 }
+							texture = "gfx/interface/icons/disasters/end_requirements_green.dds"
+							visible = "[GreaterThanOrEqualTo_CFixedPoint(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue, '(CFixedPoint)4')]"
+						}
+						text_single = {
+							parentanchor = hcenter|bottom size = { 100% 24 } align = center|nobaseline
+							fontsize = 16 text = "AOSONG_WENJIAO_STEP_4"
+						}
+					}
+					widget = {
+						layoutpolicy_horizontal = expanding
+						size = { 66 68 }
+						tooltip = "AOSONG_WENJIAO_TT_5"
+						icon = { parentanchor = hcenter|top size = { 40 40 } texture = "gfx/interface/icons/institutions/global_trade.dds" }
+						icon = {
+							parentanchor = hcenter|top position = { 15 23 } size = { 22 22 }
+							texture = "gfx/interface/icons/disasters/end_requirements_green.dds"
+							visible = "[GreaterThanOrEqualTo_CFixedPoint(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue, '(CFixedPoint)5')]"
+						}
+						text_single = {
+							parentanchor = hcenter|bottom size = { 100% 24 } align = center|nobaseline
+							fontsize = 16 text = "AOSONG_WENJIAO_STEP_5"
+						}
+					}
+					widget = {
+						layoutpolicy_horizontal = expanding
+						size = { 66 68 }
+						tooltip = "AOSONG_WENJIAO_TT_6"
+						icon = { parentanchor = hcenter|top size = { 40 40 } texture = "gfx/interface/icons/institutions/renaissance.dds" }
+						icon = {
+							parentanchor = hcenter|top position = { 15 23 } size = { 22 22 }
+							texture = "gfx/interface/icons/disasters/end_requirements_green.dds"
+							visible = "[GreaterThanOrEqualTo_CFixedPoint(DisasterView.GetDisaster.GetOwner.MakeScope.GetVariable('aosong_wenjiao_steps').GetValue, '(CFixedPoint)6')]"
+						}
+						text_single = {
+							parentanchor = hcenter|bottom size = { 100% 24 } align = center|nobaseline
+							fontsize = 16 text = "AOSONG_WENJIAO_STEP_6"
+						}
+					}
+					}
+					text_single = { layoutpolicy_horizontal = expanding size = { -1 27 } align = center|nobaseline fontsize = 16 text = "AOSONG_WENJIAO_DATE" tooltip = "AOSONG_WENJIAO_HINT" }
 				}
 			}
 		}

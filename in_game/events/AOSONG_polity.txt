@@ -5,6 +5,7 @@ namespace = asp
 # .1 中兴第一诏：四权默认居中，可各向君或相移一格
 asp.1 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/asp_1.dds"
 	title = asp.1.title
 	desc = asp.1.desc
 	outcome = neutral

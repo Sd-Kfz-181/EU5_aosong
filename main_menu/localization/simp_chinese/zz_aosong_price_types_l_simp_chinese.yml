@@ -1,6 +1,6 @@
 ﻿l_simp_chinese:
 
- # aosong_144 自用版：自定义 price 与 price cost modifier 的本地化（生成物，勿手改）
+ # 澳宋：自定义 price 与 price cost modifier 的本地化（生成物，勿手改）
  add_religious_aspect_sanjiao: "立原学"
  MODIFIER_TYPE_NAME_add_religious_aspect_sanjiao_cost_modifier: "立原学费用"
  MODIFIER_TYPE_DESC_add_religious_aspect_sanjiao_cost_modifier: "影响立原学所需付出的代价。"

@@ -1,6 +1,6 @@
 ﻿l_simp_chinese:
  # ===========================================================================
- # aosong_144 自用版补的本地化（原 mod 缺这些键，1.4.4 会派生成伪英文）
+ # 澳宋缺失条目的简中本地化
  #   - 4 个内阁动作的引擎固定后缀（_action/_active/_action_progress/…）
  #   - 6 个自建官僚的 modifier type 名称与说明
  # ===========================================================================
@@ -40,7 +40,7 @@
 
  MODIFIER_TYPE_DESC_may_convert_vassals_to_nan_governors: "允许把附庸转化为南天朝流官治理的属国。"
 
- # ---- 建筑维护生产方法（原 mod 缺键，1.4.4 派生成伪英文）----
+ # ---- 建筑维护生产方法----
  shumiyuanfu_maintenance: "枢密院维护"
  zhengshitang_maintenance: "政事堂维护"
  dalisi_maintenance: "大理寺维护"
@@ -54,8 +54,8 @@
  guozijian_maintenance: "国子监维护"
  sifangguan_maintenance: "四方馆维护"
  shibosi_maintenance: "市舶司维护"
- shibogang_maintenance: "市舶纲维护"
- yanhaizhizhisi_maintenance: "沿海制置司维护"
+ shibogang_maintenance: "市舶港维护"
+ yanhaizhizhisi_maintenance: "沿海制置使司维护"
  anfusi_maintenance: "安抚司维护"
  yamen_maintenance: "衙门维护"
  gongsuo_bailiff_input: "公所差役"

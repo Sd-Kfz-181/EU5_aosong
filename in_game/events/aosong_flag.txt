@@ -5,22 +5,21 @@ aosong_flag.1 = {
 	title = aosong_flag.1.title
 	desc = aosong_flag.1.desc
 	outcome = neutral
-
-	illustration_tags = {
-		10 = interior
-		10 = happy
-	}
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_36.dds"
 
 	option = {
 		name = aosong_flag.1.a
 		hidden_effect = {
+			set_variable = aosong_taixi_flag_chosen
 			set_variable = { name = aosong_flag_style value = 0 }
 			aosong_apply_country_flag = yes
 		}
 	}
 	option = {
 		name = aosong_flag.1.b
+		trigger = { has_variable = aosong_nandu_early_victory }
 		hidden_effect = {
+			set_variable = aosong_taixi_flag_chosen
 			set_variable = { name = aosong_flag_style value = 1 }
 			aosong_apply_country_flag = yes
 		}
@@ -28,21 +27,8 @@ aosong_flag.1 = {
 	option = {
 		name = aosong_flag.1.c
 		hidden_effect = {
+			set_variable = aosong_taixi_flag_chosen
 			set_variable = { name = aosong_flag_style value = 2 }
-			aosong_apply_country_flag = yes
-		}
-	}
-	option = {
-		name = aosong_flag.1.d
-		hidden_effect = {
-			set_variable = { name = aosong_flag_style value = 3 }
-			aosong_apply_country_flag = yes
-		}
-	}
-	option = {
-		name = aosong_flag.1.e
-		hidden_effect = {
-			set_variable = { name = aosong_flag_style value = 4 }
 			aosong_apply_country_flag = yes
 		}
 	}

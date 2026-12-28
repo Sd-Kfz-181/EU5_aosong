@@ -1,47 +1,242 @@
-# ==============================================================
-# 澳宋「人定胜天」局势面板（最小覆盖）
-#
-# 基准：原版 gui/panels/situation/columbian_exchange.gui（同样是「啥都不改」的最小面板），
-#       默认版式由同目录 common.gui 的 type situation_panel 提供：
-#         · 头图  —— [GetSituationIllustration(局势)]，即
-#                    gfx/interface/illustrations/situation/aosong_tianren.dds
-#         · 行动区 —— situations_actions 模板自动列出本局势可用的 generic_actions
-#                    （即 aosong_tianren_reclaim，见 generic_action_ai_lists 登记）
-#
-# 本文件只做三件事：
-#   ① 右侧表头显示「已改造地块」计数（读局势变量 aosong_tianren_count）
-#   ② 副标题区留空
-#   ③ 结局提示块留空 —— 本局势 can_end 恒假、永不结束，没有结局文案可读
-# ==============================================================
-situation_panel = {
-
-	##################################### TOP HEADER #####################################
-
-	blockoverride "situation_header_right" {
-		expand = {}
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				align = right|nobaseline
-				text = "aosong_tianren_count"
-				default_format = "#subtle_name"
+﻿# 由局势原生行动列表决定可用范围和科技解锁。界面仅切换人群，不写入国家变量。
+types AosongTianrenWidgets {
+	type ast_note = text_single {
+		layoutpolicy_horizontal = expanding
+		size = { -1 28 }
+		align = center|nobaseline
+		fontsize = 17
+	}
+	type ast_action = targetted_button_regular {
+		size = { 218 42 }
+		enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+		block "ast_label" {}
+		button_tooltip_override = { title = "[GenericAction.GetName]" }
+		scripted_action_tooltip = {
+			click_type = left
+			click_mode = single
+			action_name = "[GenericAction.GetLeftClickKey]"
+			actor = "[SituationView.GetPlayer]"
+			parameter = {
+				parameter_name = "recipient"
+				parameter_value = "[SituationView.GetActiveSituation.GetSituation]"
 			}
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				align = right|nobaseline
-				fontsize = 13
-				text = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_tianren_count').GetValue]"
+		}
+		scripted_action_tooltip = {
+			click_type = left
+			click_mode = confirm
+			action_name = "[GenericAction.GetLeftClickAndHoldKey]"
+			actor = "[SituationView.GetPlayer]"
+			parameter = {
+				parameter_name = "recipient"
+				parameter_value = "[SituationView.GetActiveSituation.GetSituation]"
+			}
+		}
+		blockoverride "tooltip" {
+			tooltipwidget = {
+				ContextualTooltipType = {
+					blockoverride "title_text" { text = "[GenericAction.GetNameWithNoTooltip]" }
+					blockoverride "concept_link" { text = "[situation|e]" }
+					blockoverride "title_icon" {
+						icon = { using = tooltip_title_icon_size texture = "[SituationView.GetActiveSituation.GetIcon]" }
+					}
+					blockoverride "tooltip_content" { using = action_tooltip_inner_content }
+				}
 			}
 		}
 	}
+}
 
-	##################################### SUBHEADER #####################################
-
+situation_panel = {
+	blockoverride "situation_header_right" {
+		expand = {}
+		text_single = {
+			autoresize = yes
+			raw_text = "[Localize('aosong_tianren_count')]  [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_tianren_count').GetValue|0]"
+		}
+	}
+	blockoverride "situation_tab_buttons" {}
 	blockoverride "situation_subheader_content" {}
-
-	##################################### MAIN CONTENT #####################################
-
 	blockoverride "situation_panel_outcome_hint" {}
-	blockoverride "situation_panel_main_content" {}
+	blockoverride "situation_panel_main_content_top" {}
+	blockoverride "situation_panel_main_actions" {
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			datamodel = "[SituationView.GetActionGroups]"
+			item = {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 10
+					ignoreinvisible = yes
+					card_common = {
+						blockoverride "card_bg" { using = bg_paper_card_situations }
+						blockoverride "header_decor_templates" {
+							using = bg_card_header_01_society
+							using = bg_cabinet_card_frame
+						}
+						blockoverride "common_header_icon_texture" { texture = "gfx/interface/icons/situations/aosong_tianren.dds" }
+						blockoverride "common_header_text" { text = "ast_land" }
+						blockoverride "common_header_extra_right" {  }
+						blockoverride "card_common_bottom_margin" { margin = { 12 10 } }
+						blockoverride "common_bottom_content" {
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								ignoreinvisible = yes
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									ignoreinvisible = yes
+									datamodel = "[ActionGroup.GetActions]"
+									item = {
+										hbox = {
+											visible = "[EqualTo_string(GenericAction.GetKey, 'aosong_tianren_reclaim')]"
+											layoutpolicy_horizontal = expanding
+											ast_action = { blockoverride "ast_label" { text = "aosong_tianren_reclaim" } }
+											ast_note = { text = "ast_reclaim_price" }
+										}
+									}
+								}
+							}
+						}
+					}
+					card_common = {
+						blockoverride "card_bg" { using = bg_paper_card_situations }
+						blockoverride "header_decor_templates" {
+							using = bg_card_header_01_government
+							using = bg_cabinet_card_frame
+						}
+						blockoverride "common_header_icon_texture" { texture = "gfx/interface/icons/situations/aosong_resettle.dds" }
+						blockoverride "common_header_text" { text = "ast_settle" }
+						blockoverride "common_header_extra_right" { text_single = { autoresize = yes fontsize = 16 text = "ast_rate" } }
+						blockoverride "card_common_bottom_margin" { margin = { 12 10 } }
+						blockoverride "common_bottom_content" {
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								ignoreinvisible = yes
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									visible = "[Not(SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_cost').IsSet)]"
+									ignoreinvisible = yes
+									spacing = 7
+									header_secondary_tabs = {
+										blockoverride "content" {
+											button_secondary_tab_alt = {
+												using = layoutpolicy_expanding
+												blockoverride "tab_text" { text = "ast_all" }
+												down = "[SituationView.Vars.NotExistOrHasValue('as_people', 'all')]"
+												action_tooltip = {
+													title = "ast_all"
+													on_action = "[SituationView.Vars.Set('as_people', 'all')]"
+												}
+											}
+											button_secondary_tab_alt = {
+												using = layoutpolicy_expanding
+												blockoverride "tab_text" { text = "ast_selected" }
+												down = "[SituationView.Vars.HasValue('as_people', 'selected')]"
+												action_tooltip = {
+													title = "ast_selected"
+													on_action = "[SituationView.Vars.Set('as_people', 'selected')]"
+												}
+											}
+										}
+									}
+									ast_note = { text = "[SelectLocalization(SituationView.Vars.HasValue('as_people', 'selected'), 'ast_pick_filtered', 'ast_pick')]" }
+									hbox = {
+										layoutpolicy_horizontal = expanding
+										ignoreinvisible = yes
+										spacing = 10
+										datamodel = "[ActionGroup.GetActions]"
+										item = {
+											ast_action = {
+											icon = {
+												parentanchor = left|vcenter position = { 10 0 } size = { 26 26 }
+												alwaystransparent = yes
+												visible = "[Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_location'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_location_filtered'))]"
+												texture = "gfx/interface/icons/map_subdivisons/location.dds"
+											}
+											icon = {
+												parentanchor = left|vcenter position = { 10 0 } size = { 26 26 }
+												alwaystransparent = yes
+												visible = "[Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_province'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_province_filtered'))]"
+												texture = "gfx/interface/icons/map_subdivisons/province.dds"
+											}
+												visible = "[Or(And(SituationView.Vars.NotExistOrHasValue('as_people', 'all'), Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_location'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_province'))), And(SituationView.Vars.HasValue('as_people', 'selected'), Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_location_filtered'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_province_filtered'))))]"
+												blockoverride "ast_label" {
+													text = "[SelectLocalization(Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_location'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_location_filtered')), 'ast_location', 'ast_province')]"
+												}
+											}
+										}
+									}
+									hbox = {
+										layoutpolicy_horizontal = expanding
+										ignoreinvisible = yes
+										spacing = 10
+										datamodel = "[ActionGroup.GetActions]"
+										item = {
+											ast_action = {
+											icon = {
+												parentanchor = left|vcenter position = { 10 0 } size = { 26 26 }
+												alwaystransparent = yes
+												visible = "[Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_area'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_area_filtered'))]"
+												texture = "gfx/interface/icons/map_subdivisons/area.dds"
+											}
+											icon = {
+												parentanchor = left|vcenter position = { 10 0 } size = { 26 26 }
+												alwaystransparent = yes
+												visible = "[Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_region'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_region_filtered'))]"
+												texture = "gfx/interface/icons/map_subdivisons/region.dds"
+											}
+												visible = "[Or(And(SituationView.Vars.NotExistOrHasValue('as_people', 'all'), Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_area'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_region'))), And(SituationView.Vars.HasValue('as_people', 'selected'), Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_area_filtered'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_region_filtered'))))]"
+												blockoverride "ast_label" {
+													text = "[SelectLocalization(Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_area'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_area_filtered')), 'ast_area', 'ast_region')]"
+												}
+											}
+										}
+									}
+									ast_note = { tooltip = "ast_terms_tt" text = "ast_terms" default_format = "#yellow_titles" }
+								}
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									visible = "[SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_cost').IsSet]"
+									ignoreinvisible = yes
+									datamodel = "[ActionGroup.GetActions]"
+									item = {
+										vbox = {
+											visible = "[Not(EqualTo_string(GenericAction.GetKey, 'aosong_tianren_reclaim'))]"
+											layoutpolicy_horizontal = expanding
+											ignoreinvisible = yes
+											spacing = 8
+											ast_note = {
+												visible = "[EqualTo_string(GenericAction.GetKey, 'aosong_resettle_location_stop')]"
+												raw_text = "[SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_from').GetLocation.GetName]   →   [SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_to').GetLocation.GetName]"
+											}
+											ast_note = {
+												visible = "[EqualTo_string(GenericAction.GetKey, 'aosong_resettle_province_stop')]"
+												raw_text = "[SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_from').GetProvince.GetName]   →   [SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_to').GetProvince.GetName]"
+											}
+											ast_note = {
+												visible = "[EqualTo_string(GenericAction.GetKey, 'aosong_resettle_area_stop')]"
+												raw_text = "[SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_from').GetArea.GetName]   →   [SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_to').GetArea.GetName]"
+											}
+											ast_note = {
+												visible = "[EqualTo_string(GenericAction.GetKey, 'aosong_resettle_region_stop')]"
+												raw_text = "[SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_from').GetRegion.GetName]   →   [SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_to').GetRegion.GetName]"
+											}
+											ast_note = {
+												visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_people').GetValue, '(CFixedPoint)0')]"
+												text = "ast_pending"
+											}
+											ast_note = {
+												visible = "[Not(EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_people').GetValue, '(CFixedPoint)0'))]"
+												raw_text = "[Localize('ast_monthly')] [SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_people').GetValue|0] [Localize('ast_bill')] [SituationView.GetPlayer.MakeScope.GetVariable('aosong_resettle_cost').GetValue|2] @gold!"
+											}
+											ast_action = { blockoverride "ast_label" { text = "[GenericAction.GetNameWithNoTooltip]" } }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }

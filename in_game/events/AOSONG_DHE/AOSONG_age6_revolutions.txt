@@ -1119,7 +1119,7 @@ aosong_age6.21 = { # 公共之言
 
 }
 
-aosong_age6.22 = { # 最后的国体
+aosong_age6.22 = { # 夺仓之后，御座何置
 	type = country_event
 	title = aosong_age6.22.title
 	desc = aosong_age6.22.desc
@@ -1140,7 +1140,7 @@ aosong_age6.22 = { # 最后的国体
 		current_date < 1824.1.1
 		has_ruler = yes
 		# 已开君相之衡新局、或旧局已完结的国家不走这条旧案，
-		# 免得与 asp_congress 三场争同一场「最后的国体」
+		# 避免与君相之衡的国体初议重复
 		NOT = { has_variable = asp_active }
 		NOT = { has_variable = asp_done }
 	}

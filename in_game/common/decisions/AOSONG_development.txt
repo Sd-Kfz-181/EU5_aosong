@@ -1,0 +1,12 @@
+﻿aosong_dev_panel = {
+	decision_category = country_specific_decisions
+	potential = { aosong_dev_enabled = yes }
+	allow = { always = yes }
+	ai_will_do = { value = 0 }
+	illustration_tags = { 10 = interior 10 = regular }
+	option = {
+		name = aosong_dev_panel.a
+		ai_chance = { value = 0 }
+		effect = { trigger_event_non_silently = aosong_dev.1 }
+	}
+}

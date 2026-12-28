@@ -1,0 +1,26 @@
+﻿monthly_country_pulse = {
+	on_actions = { aosong_resettle_monthly }
+}
+
+aosong_resettle_monthly = {
+	trigger = { has_variable = aosong_resettle_cost }
+	effect = {
+		if = {
+			limit = { has_variable = aosong_resettle_cost }
+			save_temporary_scope_as = actor
+			set_variable = { name = aosong_resettle_people value = 0 }
+			if = {
+				limit = { aosong_resettle_can_continue = yes }
+				aosong_resettle_batch = yes
+			}
+			if = {
+				limit = { var:aosong_resettle_people < 1 }
+				aosong_resettle_stop = yes
+				if = {
+					limit = { is_ai = no }
+					trigger_event_non_silently = aosong_tianren.10
+				}
+			}
+		}
+	}
+}

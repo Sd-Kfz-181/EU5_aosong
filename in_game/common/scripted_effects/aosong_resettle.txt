@@ -1,0 +1,180 @@
+﻿# 对每个可迁地点执行。以千人为单位累计符合条件的人口，按人口加权抽取一组。
+aosong_resettle_collect = {
+	every_pop = {
+		limit = {
+			pop_size >= 0.1
+			trigger_if = {
+				limit = { scope:actor = { has_variable = aosong_resettle_culture } }
+				culture = scope:actor.var:aosong_resettle_culture
+				religion = scope:actor.var:aosong_resettle_religion
+			}
+		}
+		add_to_list = aosong_candidates
+		scope:actor = { change_variable = { name = aosong_eligible add = prev.pop_size } }
+	}
+}
+
+# 国家作用域。每月一批，无省份笛卡尔积。路线与人口筛选保存在发起国。
+aosong_resettle_batch = {
+	set_variable = { name = aosong_eligible value = 0 }
+	set_variable = { name = aosong_resettle_people value = 0 }
+	set_variable = { name = aosong_resettle_cost value = 0 }
+	if = {
+		limit = { var:aosong_resettle_level = 1 }
+		var:aosong_resettle_from = {
+			if = {
+				limit = { aosong_resettle_origin_ok = yes }
+				aosong_resettle_collect = yes
+			}
+		}
+		var:aosong_resettle_to = {
+			if = {
+				limit = { aosong_resettle_receiving = yes }
+				save_temporary_scope_as = aosong_landing
+			}
+		}
+	}
+	else_if = {
+		limit = { var:aosong_resettle_level = 2 }
+		var:aosong_resettle_from = {
+			every_location_in_province = {
+				limit = { aosong_resettle_origin_ok = yes }
+				aosong_resettle_collect = yes
+			}
+		}
+		var:aosong_resettle_to = {
+			random_location_in_province = {
+				limit = { aosong_resettle_receiving = yes }
+				save_temporary_scope_as = aosong_landing
+			}
+		}
+	}
+	else_if = {
+		limit = { var:aosong_resettle_level = 3 }
+		var:aosong_resettle_from = {
+			every_location_in_area = {
+				limit = { aosong_resettle_origin_ok = yes }
+				aosong_resettle_collect = yes
+			}
+		}
+		var:aosong_resettle_to = {
+			random_location_in_area = {
+				limit = { aosong_resettle_receiving = yes }
+				save_temporary_scope_as = aosong_landing
+			}
+		}
+	}
+	else_if = {
+		limit = { var:aosong_resettle_level = 4 }
+		var:aosong_resettle_from = {
+			every_location_in_region = {
+				limit = { aosong_resettle_origin_ok = yes }
+				aosong_resettle_collect = yes
+			}
+		}
+		var:aosong_resettle_to = {
+			random_location_in_region = {
+				limit = { aosong_resettle_receiving = yes }
+				save_temporary_scope_as = aosong_landing
+			}
+		}
+	}
+	if = {
+		limit = { var:aosong_eligible >= 1 exists = scope:aosong_landing }
+		random_in_list = {
+			list = aosong_candidates
+			weight = {
+				base = 0
+				modifier = { add = pop_size }
+			}
+			save_temporary_scope_as = aosong_settlers
+		}
+		if = {
+			limit = { exists = scope:aosong_settlers }
+			aosong_resettle_transfer = yes
+		}
+	}
+	remove_variable = aosong_eligible
+}
+
+# 名额以人计。千人值直接取整即千分之一。单组每月不超过 1%。
+# 已有人口 × (1 - 容量占比) 是剩余空间的保守下界，避免对接近零的占比做除法。
+aosong_resettle_transfer = {
+	set_variable = {
+		name = aosong_quota
+		value = {
+			value = var:aosong_eligible
+			max = var:aosong_resettle_cap
+			max = { value = scope:aosong_settlers.pop_size multiply = 10 }
+			max = {
+				value = 1
+				subtract = scope:aosong_landing.location_population_percentage
+				multiply = 1000
+				multiply = scope:aosong_landing.population
+			}
+			floor = yes
+		}
+	}
+	if = {
+		limit = {
+			var:aosong_quota >= 1
+			gold >= { value = var:aosong_quota multiply = 0.03 }
+		}
+		set_variable = { name = aosong_before value = scope:aosong_settlers.pop_size }
+		scope:aosong_settlers = {
+			split_pop = {
+				size = { value = scope:actor.var:aosong_quota divide = 1000 }
+				location = scope:aosong_landing
+			}
+		}
+		# 同一效果内读取原人口组的差值，避免将自然增长或其他迁徙计入账单。
+		set_variable = {
+			name = aosong_resettle_people
+			value = {
+				value = var:aosong_before
+				subtract = scope:aosong_settlers.pop_size
+				multiply = 1000
+				round = yes
+				min = 0
+			}
+		}
+		remove_variable = aosong_before
+		set_variable = {
+			name = aosong_resettle_cost
+			value = { value = var:aosong_resettle_people multiply = 0.03 }
+		}
+		add_gold = { value = var:aosong_resettle_cost multiply = -1 }
+		if = {
+			limit = {
+				var:aosong_resettle_level = 1
+				var:aosong_resettle_people > 0
+				NOT = { has_variable = aosong_strain_active }
+			}
+			set_variable = { name = aosong_strain_active value = yes }
+			var:aosong_resettle_from = {
+				add_location_modifier = { modifier = aosong_resettle_strain years = -1 mode = add_and_extend }
+			}
+			var:aosong_resettle_to = {
+				add_location_modifier = { modifier = aosong_resettle_strain years = -1 mode = add_and_extend }
+			}
+		}
+	}
+	remove_variable = aosong_quota
+}
+
+aosong_resettle_stop = {
+	if = {
+		limit = { has_variable = aosong_strain_active }
+		var:aosong_resettle_from = { remove_location_modifier = aosong_resettle_strain }
+		var:aosong_resettle_to = { remove_location_modifier = aosong_resettle_strain }
+		remove_variable = aosong_strain_active
+	}
+	remove_variable = aosong_resettle_from
+	remove_variable = aosong_resettle_to
+	remove_variable = aosong_resettle_level
+	remove_variable = aosong_resettle_cost
+	remove_variable = aosong_resettle_cap
+	remove_variable = aosong_resettle_people
+	if = { limit = { has_variable = aosong_resettle_culture } remove_variable = aosong_resettle_culture }
+	if = { limit = { has_variable = aosong_resettle_religion } remove_variable = aosong_resettle_religion }
+}

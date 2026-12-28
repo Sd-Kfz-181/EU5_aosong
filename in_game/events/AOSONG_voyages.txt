@@ -154,6 +154,7 @@ aosong_voyage.8 = {
 
 aosong_voyage.9 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_9.dds"
 	title = aosong_voyage.9.title
 	desc = aosong_voyage.9.desc
 	outcome = positive
@@ -463,6 +464,7 @@ aosong_voyage.26 = {
 
 aosong_voyage.27 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_27.dds"
 	title = aosong_voyage.27.title
 	desc = aosong_voyage.27.desc
 	outcome = negative

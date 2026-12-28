@@ -1,6 +1,6 @@
 ﻿xinjiudang_law = {
 	law_category = administrative
-	icon = status_of_the_han_law
+	icon = xinjiudang_law
 	potential = {
 		has_or_had_tag = GSG
 		has_unlocked_law_trigger = { type = xinjiudang_law }
@@ -35,7 +35,7 @@
 
 aosongzhiming = {
 	law_category = administrative
-	icon = colonial_policy
+	icon = aosongzhiming
 	potential = {
 		has_or_had_tag = GSG
 		has_unlocked_law_trigger = { type = aosongzhiming }

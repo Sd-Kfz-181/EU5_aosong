@@ -1,0 +1,36 @@
+﻿# 地点。为避免把人口送进已满地点，另在执行时按剩余空间限制人数。
+aosong_resettle_receiving = {
+	owner ?= scope:actor
+	population >= 1
+	location_population_percentage < 1
+	NOT = { has_variable = mvthem_move_pop_active }
+}
+
+aosong_resettle_origin_ok = {
+	owner ?= scope:actor
+	NOT = { has_variable = mvthem_move_pop_active }
+	OR = {
+		location_population_percentage > 0.05
+		population > 30
+	}
+	trigger_if = {
+		limit = { scope:actor = { var:aosong_resettle_level > 1 } }
+		province = { population > 1 }
+	}
+}
+
+# 国家。每月只从当时仍属本国的地点取人。省份消失、路线失效或占比跌破门槛均结束。
+aosong_resettle_can_continue = {
+	has_variable = aosong_tianren_unlocked
+	is_situation_active = situation:aosong_tianren
+	is_ai = no
+	exists = var:aosong_resettle_from
+	exists = var:aosong_resettle_to
+	trigger_if = {
+		limit = { has_variable = aosong_resettle_culture }
+		var:aosong_resettle_from = {
+			culture_percentage = { culture = scope:actor.var:aosong_resettle_culture value >= 0.01 }
+			religion_percentage = { religion = scope:actor.var:aosong_resettle_religion value >= 0.01 }
+		}
+	}
+}

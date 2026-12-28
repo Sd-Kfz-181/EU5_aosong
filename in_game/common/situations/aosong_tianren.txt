@@ -5,7 +5,7 @@
 #       给国家变量 aosong_tianren_unlocked → activate_situation → 弹 aosong_tianren.1
 # 生命周期：不自然生成（can_start 恒假，只能由事件 activate）、不自动结束（can_end 恒假）。
 # 可见：只有解锁过的国家看得到（澳宋；变身后 tag 变 CHI 也照样持有该变量）。
-# 面板：gui/panels/situation/aosong_tianren.gui（最小覆盖，行动区自动列 aosong_tianren_reclaim）
+# 面板：gui/panels/situation/aosong_tianren.gui（最小覆盖，行动区自动列出改天换地与移民行动）
 #
 # 计数变量挂在本局势身上（situation scope），由行动 effect 每次 +1：
 #   aosong_tianren_count —— 已改造地块数，仅用于面板表头显示。

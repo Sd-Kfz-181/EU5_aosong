@@ -65,6 +65,7 @@ aosong_voyage.46 = {
 # ---------------------------------------------------------------------------
 aosong_voyage.47 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_47.dds"
 	title = aosong_voyage.47.title
 	desc = aosong_voyage.47.desc
 	outcome = positive
@@ -92,6 +93,7 @@ aosong_voyage.47 = {
 # ---------------------------------------------------------------------------
 aosong_voyage.48 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_48.dds"
 	title = aosong_voyage.48.title
 	desc = aosong_voyage.48.desc
 	outcome = positive
@@ -147,6 +149,7 @@ aosong_voyage.49 = {
 # ---------------------------------------------------------------------------
 aosong_voyage.50 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_50.dds"
 	title = aosong_voyage.50.title
 	desc = aosong_voyage.50.desc
 	outcome = positive
@@ -200,12 +203,17 @@ aosong_voyage.51 = {
 # ---------------------------------------------------------------------------
 aosong_voyage.52 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_52.dds"
 	title = aosong_voyage.52.title
 	desc = aosong_voyage.52.desc
 	outcome = positive
 
 	option = {
 		name = aosong_voyage.52.a
+		hidden_effect = {
+			remove_variable = aosong_taixi_flag_pending
+			aosong_offer_taixi_flag = yes
+		}
 		add_prestige = prestige_mild_bonus
 		add_legitimacy = legitimacy_weak_bonus
 		trigger_event_non_silently = {
@@ -400,6 +408,7 @@ aosong_voyage.58 = {
 # ---------------------------------------------------------------------------
 aosong_voyage.59 = {
 	type = country_event
+	image = "gfx/interface/illustrations/aosong/aosong_voyage_59.dds"
 	title = {
 		first_valid = {
 			triggered_desc = {

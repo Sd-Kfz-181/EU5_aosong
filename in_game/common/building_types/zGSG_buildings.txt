@@ -286,7 +286,8 @@ aosong_weisuo = { # 卫所（厢军的升级版，须研究卫所科技）
 		local_max_control = 0.2
 		local_crown_estate_power = 0.2
 		local_peasant_enfranchisment = -0.1
-		local_manpower = 0.005
+		# 200 人用工，按每月人力效率上限 0.01875 折算。
+		local_manpower = 0.00375
 		local_unrest = -0.05
 	}
 }

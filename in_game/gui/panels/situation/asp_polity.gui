@@ -3,14 +3,15 @@
 types AosongPolityWidgets {
 	type asp_policy_tile = widget {
 		size = { 80 35 }
-		background = { using = color_white_texture alpha = 0.075 }
+		block "asp_wing" {}
+		using = bg_cabinet_card_frame
 		icon = {
 			size = { 100% 100% }
 			texture = "gfx/interface/progressbars/progress_bar_goldish.dds"
 			spriteType = Corneredstretched
 			spriteborder = { 12 0 }
 			texture_density = 2
-			alpha = 0.55
+			alpha = 0.8
 			alwaystransparent = yes
 			block "asp_selected" {}
 		}
@@ -18,7 +19,7 @@ types AosongPolityWidgets {
 			parentanchor = center
 			align = center|nobaseline
 			size = { 100% 100% }
-			fontsize = 15
+			fontsize = 16
 			alwaystransparent = yes
 			block "asp_policy_name" {}
 		}
@@ -29,7 +30,7 @@ types AosongPolityWidgets {
 		layoutpolicy_horizontal = fixed
 		size = { 80 32 }
 		align = center|nobaseline
-		fontsize = 15
+		fontsize = 16
 		default_format = "#header_titles"
 	}
 
@@ -38,7 +39,7 @@ types AosongPolityWidgets {
 		layoutpolicy_horizontal = fixed
 		size = { 100 32 }
 		align = center|nobaseline
-		fontsize = 15
+		fontsize = 16
 	}
 
 	type asp_row_name = text_single {
@@ -46,14 +47,14 @@ types AosongPolityWidgets {
 		layoutpolicy_horizontal = fixed
 		size = { 144 32 }
 		align = left|nobaseline
-		fontsize = 15
+		fontsize = 16
 	}
 
 	type asp_column_title = text_single {
 		autoresize = no
 		layoutpolicy_horizontal = fixed
 		size = { 126 30 }
-		fontsize = 15
+		fontsize = 16
 		align = center|nobaseline
 		default_format = "#header_titles"
 	}
@@ -62,7 +63,7 @@ types AosongPolityWidgets {
 		layoutpolicy_horizontal = fixed
 		size = { 126 32 }
 		align = center|nobaseline
-		fontsize = 15
+		fontsize = 16
 		using = bg_cabinet_card_frame
 	}
 
@@ -72,7 +73,7 @@ types AosongPolityWidgets {
 		align = center|nobaseline
 		default_format = "#header_titles"
 		fontsize = 18
-		using = bg_card_header_01_geopolitics
+		block "asp_heading" { using = bg_card_header_situation }
 		background = {
 			texture = "gfx/interface/component_decoration/ios/middlekingdom/middlekingdom_secondcard_decor.dds"
 			texture_density = 2
@@ -95,17 +96,16 @@ situation_panel = {
 				size = { 320 35 }
 				widget = {
 					size = { 100% 14 }
+					using = bg_progress_bar_frame
 					parentanchor = hcenter|top
 					position = { 0 1 }
-					background = {
-						texture = "gfx/interface/progressbars/progress_bar_grey_alt.dds"
-						spriteType = stretched
-					}
+					icon = { size = { 50% 100% } texture = "gfx/interface/progressbars/war_progress_blue.dds" alpha = 0.56 alwaystransparent = yes }
+					icon = { parentanchor = right|top size = { 50% 100% } texture = "gfx/interface/progressbars/war_progress_red.dds" alpha = 0.56 alwaystransparent = yes }
 					progressbar = {
 						size = { 50% 100% }
 						parentanchor = left|top
 						mirror = horizontal
-						progresstexture = "gfx/interface/progressbars/progress_bar_green_alt.dds"
+						progresstexture = "gfx/interface/progressbars/progress_bar_goldish.dds"
 						noprogresstexture = "gfx/interface/icons/unit_view/moral_bar_transparent.dds"
 						spriteType = Corneredstretched
 						spriteborder = { 12 0 }
@@ -127,23 +127,23 @@ situation_panel = {
 						value = "[Max_float(FixedPointToFloat(SituationView.GetPlayer.MakeScope.GetVariable('asp_x').GetValue), '(float)0')]"
 					}
 					# 分档刻度，每格 25 点。
-					icon = { parentanchor = center position = { -120 0 } size = { 2 12 } using = color_white_texture alpha = 0.5 }
-					icon = { parentanchor = center position = { -80 0 } size = { 2 20 } using = color_white_texture alpha = 0.5 }
-					icon = { parentanchor = center position = { -40 0 } size = { 2 12 } using = color_white_texture alpha = 0.5 }
-					icon = { parentanchor = center position = { 0 0 } size = { 2 20 } using = color_white_texture alpha = 0.95 }
-					icon = { parentanchor = center position = { 40 0 } size = { 2 12 } using = color_white_texture alpha = 0.5 }
-					icon = { parentanchor = center position = { 80 0 } size = { 2 20 } using = color_white_texture alpha = 0.5 }
-					icon = { parentanchor = center position = { 120 0 } size = { 2 12 } using = color_white_texture alpha = 0.5 }
+					progressbar_center_divider = { parentanchor = center position = { -120 0 } size = { 5 12 } }
+					progressbar_center_divider = { parentanchor = center position = { -80 0 } size = { 5 20 } }
+					progressbar_center_divider = { parentanchor = center position = { -40 0 } size = { 5 12 } }
+					progressbar_center_divider = { parentanchor = center position = { 0 0 } size = { 10 24 } }
+					progressbar_center_divider = { parentanchor = center position = { 40 0 } size = { 5 12 } }
+					progressbar_center_divider = { parentanchor = center position = { 80 0 } size = { 5 20 } }
+					progressbar_center_divider = { parentanchor = center position = { 120 0 } size = { 5 12 } }
 				}
-				text_single = { parentanchor = center position = { -160 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 14 raw_text = "100" }
-				text_single = { parentanchor = center position = { -120 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 14 raw_text = "75" }
-				text_single = { parentanchor = center position = { -80 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 14 raw_text = "50" }
-				text_single = { parentanchor = center position = { -40 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 14 raw_text = "25" }
-				text_single = { parentanchor = center position = { 0 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 14 raw_text = "0" }
-				text_single = { parentanchor = center position = { 40 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 14 raw_text = "25" }
-				text_single = { parentanchor = center position = { 80 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 14 raw_text = "50" }
-				text_single = { parentanchor = center position = { 120 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 14 raw_text = "75" }
-				text_single = { parentanchor = center position = { 160 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 14 raw_text = "100" }
+				text_single = { parentanchor = center position = { -160 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 15 raw_text = "100" }
+				text_single = { parentanchor = center position = { -120 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 15 raw_text = "75" }
+				text_single = { parentanchor = center position = { -80 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 15 raw_text = "50" }
+				text_single = { parentanchor = center position = { -40 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 15 raw_text = "25" }
+				text_single = { parentanchor = center position = { 0 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 15 raw_text = "0" }
+				text_single = { parentanchor = center position = { 40 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 15 raw_text = "25" }
+				text_single = { parentanchor = center position = { 80 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 15 raw_text = "50" }
+				text_single = { parentanchor = center position = { 120 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 15 raw_text = "75" }
+				text_single = { parentanchor = center position = { 160 8 } autoresize = no size = { 34 20 } align = center|nobaseline fontsize = 15 raw_text = "100" }
 			}
 			text_single = { autoresize = yes text = "asp_ui_crown" }
 			icon = { size = { 26 26 } texture = "gfx/interface/icons/character_roles/ruler.dds" }
@@ -181,7 +181,7 @@ situation_panel = {
 				background = { using = color_black_texture alpha = 0.70 }
 				autoresize = no size = { 170 27 }
 				align = center|nobaseline
-				fontsize = 15
+				fontsize = 16
 				default_format = "#header_titles"
 				text = "[Character.GetNameToFitWithNoTooltip('(int32)10', '(bool)no')]"
 			}
@@ -202,7 +202,7 @@ situation_panel = {
 				background = { using = color_black_texture alpha = 0.70 }
 				autoresize = no size = { 170 27 }
 				align = center|nobaseline
-				fontsize = 15
+				fontsize = 16
 				default_format = "#header_titles"
 				text = "[Character.GetNameToFitWithNoTooltip('(int32)10', '(bool)no')]"
 			}
@@ -247,16 +247,16 @@ situation_panel = {
 				spacing = 4
 				tooltip = "asp_ui_balance_tt"
 				hbox = {
-					text_single = { autoresize = no size = { 70 24 } fontsize = 14 align = center|nobaseline text = "asp_ui_balance" }
-					text_single = { autoresize = no size = { 63 24 } fontsize = 15 align = center|nobaseline default_format = "#header_titles" text = "[SituationView.GetPlayer.MakeScope.GetVariable('asp_x').GetValue|2]" }
+					text_single = { autoresize = no size = { 70 24 } fontsize = 15 align = center|nobaseline text = "asp_ui_balance" }
+					text_single = { autoresize = no size = { 63 24 } fontsize = 16 align = center|nobaseline default_format = "#header_titles" text = "[SituationView.GetPlayer.MakeScope.GetVariable('asp_x').GetValue|2]" }
 				}
 				hbox = {
-					text_single = { autoresize = no size = { 70 24 } fontsize = 14 align = center|nobaseline text = "asp_ui_target" }
-					text_single = { autoresize = no size = { 63 24 } fontsize = 15 align = center|nobaseline default_format = "#header_titles" text = "[SituationView.GetPlayer.MakeScope.GetVariable('asp_t').GetValue|1]" }
+					text_single = { autoresize = no size = { 70 24 } fontsize = 15 align = center|nobaseline text = "asp_ui_target" }
+					text_single = { autoresize = no size = { 63 24 } fontsize = 16 align = center|nobaseline default_format = "#header_titles" text = "[SituationView.GetPlayer.MakeScope.GetVariable('asp_t').GetValue|1]" }
 				}
 				hbox = {
-					text_single = { autoresize = no size = { 70 24 } fontsize = 14 align = center|nobaseline text = "asp_ui_tier" }
-					text_single = { autoresize = no size = { 63 24 } fontsize = 15 align = center|nobaseline default_format = "#header_titles" text = "[SituationView.GetPlayer.MakeScope.GetVariable('asp_tier').GetValue|0]" }
+					text_single = { autoresize = no size = { 70 24 } fontsize = 15 align = center|nobaseline text = "asp_ui_tier" }
+					text_single = { autoresize = no size = { 63 24 } fontsize = 16 align = center|nobaseline default_format = "#header_titles" text = "[SituationView.GetPlayer.MakeScope.GetVariable('asp_tier').GetValue|0]" }
 				}
 			}
 		}
@@ -303,9 +303,12 @@ situation_panel = {
 		hbox = {
 			layoutpolicy_horizontal = expanding
 			spacing = 8
+			using = bg_paper_card_situations
+			using = bg_cabinet_card_frame
+			margin = { 10 6 }
 			text_single = {
 				layoutpolicy_horizontal = expanding
-				fontsize = 15
+				fontsize = 16
 				text = "[SituationView.GetPlayer.Custom('AosongPolityStage')]"
 			}
 			targetted_button_regular = {
@@ -338,18 +341,20 @@ situation_panel = {
 	blockoverride "situation_panel_main_content" {
 		vbox = {
 			layoutpolicy_horizontal = expanding
-			spacing = 3
+			spacing = 4
+			using = bg_paper_card_situations
+			using = bg_cabinet_card_frame
 			asp_caption = { text = "asp_ui_powers_title" tooltip = "asp_ui_lock_tt" }
 			hbox = {
 				layoutpolicy_horizontal = expanding
 				spacing = 3
 				expand = {}
 				asp_col = { text = "asp_ui_powers" }
-				asp_col = { text = "asp_ui_pm" }
-				asp_col = { text = "asp_ui_lean_pm" }
-				asp_col = { text = "asp_ui_shared" }
-				asp_col = { text = "asp_ui_lean_crown" }
-				asp_col = { text = "asp_ui_crown" }
+				asp_col = { background = { using = color_mid_green_texture alpha = 0.9 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } text = "asp_ui_pm" }
+				asp_col = { background = { using = color_mid_blue_texture alpha = 0.9 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } text = "asp_ui_lean_pm" }
+				asp_col = { background = { using = color_default_brown_texture alpha = 0.9 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } text = "asp_ui_shared" }
+				asp_col = { background = { using = color_desat_red_texture alpha = 0.9 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } text = "asp_ui_lean_crown" }
+				asp_col = { background = { using = color_dark_red_texture alpha = 0.9 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } text = "asp_ui_crown" }
 				expand = {}
 			}
 			hbox = {
@@ -357,30 +362,36 @@ situation_panel = {
 				spacing = 3
 				expand = {}
 				asp_col = {
+					using = bg_card_header_01_government
 					text = "[SelectLocalization(SituationView.GetPlayer.MakeScope.GetVariable('asp_lock_hr').IsSet, 'asp_ui_hr_locked', 'asp_ui_hr')]"
 					tooltip = "asp_ui_lock_tt"
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_mid_green_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.3.m2"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_hr').GetValue, '(CFixedPoint)-2')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_hr_0" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_mid_blue_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.3.m1"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_hr').GetValue, '(CFixedPoint)-1')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_hr_1" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_default_brown_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.3.z"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_hr').GetValue, '(CFixedPoint)0')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_hr_2" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_desat_red_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.3.p1"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_hr').GetValue, '(CFixedPoint)1')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_hr_3" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_dark_red_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.3.p2"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_hr').GetValue, '(CFixedPoint)2')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_hr_4" }
@@ -392,30 +403,36 @@ situation_panel = {
 				spacing = 3
 				expand = {}
 				asp_col = {
+					using = bg_card_header_01_economy
 					text = "[SelectLocalization(SituationView.GetPlayer.MakeScope.GetVariable('asp_lock_tax').IsSet, 'asp_ui_tax_locked', 'asp_ui_tax')]"
 					tooltip = "asp_ui_lock_tt"
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_mid_green_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.4.m2"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_tax').GetValue, '(CFixedPoint)-2')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_tax_0" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_mid_blue_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.4.m1"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_tax').GetValue, '(CFixedPoint)-1')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_tax_1" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_default_brown_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.4.z"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_tax').GetValue, '(CFixedPoint)0')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_tax_2" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_desat_red_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.4.p1"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_tax').GetValue, '(CFixedPoint)1')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_tax_3" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_dark_red_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.4.p2"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_tax').GetValue, '(CFixedPoint)2')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_tax_4" }
@@ -427,30 +444,36 @@ situation_panel = {
 				spacing = 3
 				expand = {}
 				asp_col = {
+					using = bg_card_header_01_military
 					text = "[SelectLocalization(SituationView.GetPlayer.MakeScope.GetVariable('asp_lock_army').IsSet, 'asp_ui_army_locked', 'asp_ui_army')]"
 					tooltip = "asp_ui_lock_tt"
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_mid_green_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.5.m2"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_army').GetValue, '(CFixedPoint)-2')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_army_0" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_mid_blue_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.5.m1"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_army').GetValue, '(CFixedPoint)-1')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_army_1" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_default_brown_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.5.z"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_army').GetValue, '(CFixedPoint)0')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_army_2" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_desat_red_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.5.p1"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_army').GetValue, '(CFixedPoint)1')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_army_3" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_dark_red_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.5.p2"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_army').GetValue, '(CFixedPoint)2')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_army_4" }
@@ -462,30 +485,36 @@ situation_panel = {
 				spacing = 3
 				expand = {}
 				asp_col = {
+					using = bg_card_header_01_advances
 					text = "[SelectLocalization(SituationView.GetPlayer.MakeScope.GetVariable('asp_lock_edict').IsSet, 'asp_ui_edict_locked', 'asp_ui_edict')]"
 					tooltip = "asp_ui_lock_tt"
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_mid_green_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.6.m2"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_edict').GetValue, '(CFixedPoint)-2')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_edict_0" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_mid_blue_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.6.m1"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_edict').GetValue, '(CFixedPoint)-1')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_edict_1" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_default_brown_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.6.z"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_edict').GetValue, '(CFixedPoint)0')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_edict_2" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_desat_red_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.6.p1"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_edict').GetValue, '(CFixedPoint)1')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_edict_3" }
 				}
 				asp_policy_tile = {
+					blockoverride "asp_wing" { background = { using = color_dark_red_texture alpha = 0.48 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 					tooltip = "asp.6.p2"
 					blockoverride "asp_selected" { visible = "[EqualTo_CFixedPoint(SituationView.GetPlayer.MakeScope.GetVariable('asp_edict').GetValue, '(CFixedPoint)2')]" }
 					blockoverride "asp_policy_name" { text = "STATIC_MODIFIER_NAME_aosong_polity_edict_4" }
@@ -495,7 +524,7 @@ situation_panel = {
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				align = center|nobaseline
-				fontsize = 14
+				fontsize = 15
 				size = { -1 22 }
 				visible = "[Not(SituationView.GetPlayer.MakeScope.GetVariable('asp_frozen').IsSet)]"
 				text = "asp_ui_policy_help"
@@ -526,13 +555,13 @@ situation_panel = {
 					margin = { 10 10 }
 					layoutpolicy_horizontal = expanding
 					spacing = 3
-					asp_caption = { text = "asp_ui_ability" tooltip = "asp_ui_ability_tt" }
+					asp_caption = { blockoverride "asp_heading" { using = bg_card_header_01_government } text = "asp_ui_ability" tooltip = "asp_ui_ability_tt" }
 					hbox = {
 						expand = {}
 						asp_row_name = { text = "asp_ui_source" default_format = "#header_titles" }
-						asp_number = { text = "asp_ui_adm" default_format = "#header_titles" }
-						asp_number = { text = "asp_ui_dip" default_format = "#header_titles" }
-						asp_number = { text = "asp_ui_mil" default_format = "#header_titles" }
+						asp_number = { using = bg_card_header_01_government text = "asp_ui_adm" default_format = "#header_titles" }
+						asp_number = { using = bg_card_header_01_diplomacy text = "asp_ui_dip" default_format = "#header_titles" }
+						asp_number = { using = bg_card_header_01_military text = "asp_ui_mil" default_format = "#header_titles" }
 						expand = {}
 					}
 					hbox = {
@@ -579,7 +608,7 @@ situation_panel = {
 						size = { -1 26 }
 						layoutpolicy_horizontal = expanding
 						align = center|nobaseline
-						fontsize = 14
+						fontsize = 15
 						text = "[SituationView.GetPlayer.Custom('AosongPolitySchool')]"
 						tooltip = "asp_ui_school_tt"
 					}
@@ -599,7 +628,7 @@ situation_panel = {
 					margin = { 10 10 }
 					layoutpolicy_horizontal = expanding
 					spacing = 4
-					asp_caption = { text = "[SituationView.GetPlayer.Custom('AosongPolityCongressTitle')]" tooltip = "asp_ui_congress_tt" }
+					asp_caption = { blockoverride "asp_heading" { using = bg_card_header_01_diplomacy } text = "[SituationView.GetPlayer.Custom('AosongPolityCongressTitle')]" tooltip = "asp_ui_congress_tt" }
 					text_single = {
 						layoutpolicy_horizontal = expanding
 						align = center|nobaseline
@@ -613,8 +642,8 @@ situation_panel = {
 						tooltip = "asp_ui_stable_tt"
 						expand = {}
 						asp_row_name = { text = "asp_ui_stable" }
-						progressbar = {
-							size = { 218 13 }
+						progressbar_framed = {
+							size = { 218 16 }
 							progresstexture = "gfx/interface/progressbars/progress_bar_goldish.dds"
 							noprogresstexture = "gfx/interface/progressbars/progress_bar_grey_alt.dds"
 							spriteType = Corneredstretched
@@ -631,39 +660,39 @@ situation_panel = {
 						layoutpolicy_horizontal = expanding
 						expand = {}
 						asp_number = { text = "asp_ui_values" default_format = "#header_titles" }
-						asp_column_title = { text = "asp_ui_pm" }
-						asp_column_title = { text = "asp_ui_shared" }
-						asp_column_title = { text = "asp_ui_crown" }
+						asp_column_title = { background = { using = color_mid_green_texture alpha = 0.9 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } text = "asp_ui_pm" }
+						asp_column_title = { background = { using = color_default_brown_texture alpha = 0.9 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } text = "asp_ui_shared" }
+						asp_column_title = { background = { using = color_dark_red_texture alpha = 0.9 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } text = "asp_ui_crown" }
 						expand = {}
 					}
 					hbox = {
 						layoutpolicy_horizontal = expanding
 						expand = {}
 						asp_number = { text = "asp_ui_liberal" }
-						asp_outcome = { text = "asp_congress.2.main.1" tooltip = "asp_ui_result_1" }
-						asp_outcome = { text = "asp_congress.2.main.2" tooltip = "asp_ui_result_2" }
-						asp_outcome = { text = "asp_congress.2.main.3" tooltip = "asp_ui_result_3" }
+						asp_outcome = { text = "asp_congress.2.main.1" tooltip = "asp_ui_result_1" background = { using = color_mid_green_texture alpha = 0.45 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
+						asp_outcome = { text = "asp_congress.2.main.2" tooltip = "asp_ui_result_2" background = { using = color_default_brown_texture alpha = 0.45 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
+						asp_outcome = { text = "asp_congress.2.main.3" tooltip = "asp_ui_result_3" background = { using = color_dark_red_texture alpha = 0.45 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 						expand = {}
 					}
 					hbox = {
 						layoutpolicy_horizontal = expanding
 						expand = {}
 						asp_number = { text = "asp_ui_middle" }
-						asp_outcome = { text = "asp_congress.2.main.4" tooltip = "asp_ui_result_4" }
-						asp_outcome = { text = "asp_congress.2.main.5" tooltip = "asp_ui_result_5" }
-						asp_outcome = { text = "asp_congress.2.main.6" tooltip = "asp_ui_result_6" }
+						asp_outcome = { text = "asp_congress.2.main.4" tooltip = "asp_ui_result_4" background = { using = color_mid_green_texture alpha = 0.45 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
+						asp_outcome = { text = "asp_congress.2.main.5" tooltip = "asp_ui_result_5" background = { using = color_default_brown_texture alpha = 0.45 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
+						asp_outcome = { text = "asp_congress.2.main.6" tooltip = "asp_ui_result_6" background = { using = color_dark_red_texture alpha = 0.45 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 						expand = {}
 					}
 					hbox = {
 						layoutpolicy_horizontal = expanding
 						expand = {}
 						asp_number = { text = "asp_ui_absolute" }
-						asp_outcome = { text = "asp_congress.2.main.7" tooltip = "asp_ui_result_7" }
-						asp_outcome = { text = "asp_congress.2.main.8" tooltip = "asp_ui_result_8" }
-						asp_outcome = { text = "asp_congress.2.main.9" tooltip = "asp_ui_result_9" }
+						asp_outcome = { text = "asp_congress.2.main.7" tooltip = "asp_ui_result_7" background = { using = color_mid_green_texture alpha = 0.45 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
+						asp_outcome = { text = "asp_congress.2.main.8" tooltip = "asp_ui_result_8" background = { using = color_default_brown_texture alpha = 0.45 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
+						asp_outcome = { text = "asp_congress.2.main.9" tooltip = "asp_ui_result_9" background = { using = color_dark_red_texture alpha = 0.45 modify_texture = { using = overlay_cloth_texture blend_mode = overlay alpha = 0.35 } } }
 						expand = {}
 					}
-					text_single = { layoutpolicy_horizontal = expanding align = center|nobaseline size = { -1 24 } fontsize = 14 text = "asp_ui_border" }
+					text_single = { layoutpolicy_horizontal = expanding align = center|nobaseline size = { -1 24 } fontsize = 15 text = "asp_ui_border" }
 					expand = {}
 				}
 			}

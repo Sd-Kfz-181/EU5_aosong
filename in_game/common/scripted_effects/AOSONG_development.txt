@@ -1,0 +1,148 @@
+﻿# 只由调试月结和调试菜单调用。不得直接挂到开局或普通中兴事件。
+aosong_dev_supplies = {
+	add_gold = 10000
+	add_stability = 60
+	add_prestige = 50
+	add_government_power = 50
+	if = {
+		limit = { religion = religion:sanjiao }
+		add_righteousness = 60
+	}
+}
+
+aosong_dev_prepare = {
+	if = {
+		limit = { aosong_dev_enabled = yes NOT = { has_variable = aosong_dev_ready } }
+		set_variable = aosong_dev_ready
+		aosong_dev_supplies = yes
+		aosong_dev_research = yes
+		aosong_dev_buildings = yes
+		set_variable = aosong_yuanxue_allowed
+		set_variable = aosong_northern_resolve
+		aosong_zhenghe_join_effect = yes
+	}
+}
+
+# 用真实灾难的 on_end 执行中兴，不能直接重复触发 .2 或伪造占领比例。
+aosong_dev_complete = {
+	if = {
+		limit = { aosong_dev_pending = yes }
+		aosong_dev_prepare = yes
+		set_variable = aosong_renaissance_s1
+		set_variable = aosong_renaissance_s2
+		set_variable = aosong_renaissance_s3
+		set_variable = aosong_renaissance_s4
+		set_variable = aosong_renaissance_s5
+		aosong_renaissance_finish_effect = yes
+		aosong_renaissance_update_progress = yes
+		set_variable = aosong_east_africa_done
+		set_variable = aosong_new_world_known
+		aosong_taixi_insight_effect = yes
+		set_variable = aosong_remnants_done
+		set_variable = aosong_may_seek_kaifeng
+		set_variable = aosong_dev_finish
+		set_variable = aosong_dev_auto_done
+	}
+}
+
+# 仅开放施工资格，保留原决议、选址、建造队列和建筑上限。
+aosong_dev_buildings = {
+	set_variable = aosong_construction_warrant_jiageku
+	set_variable = aosong_construction_warrant_guozijian
+	set_variable = aosong_construction_warrant_sitianjian
+	set_variable = aosong_construction_warrant_boguyuan
+	set_variable = aosong_construction_warrant_sifangguan
+	set_variable = aosong_construction_warrant_shibosi
+	set_variable = aosong_construction_warrant_shuishifu
+	set_variable = aosong_construction_warrant_shumiyuanfu
+	set_variable = aosong_construction_warrant_zhengshitang
+	set_variable = aosong_construction_warrant_sansiyuan
+	set_variable = aosong_construction_warrant_dalisi
+	set_variable = aosong_construction_warrant_liubuyamen
+	set_variable = aosong_construction_warrant_huangcheng
+	set_variable = aosong_unlock_jiageku
+	set_variable = aosong_unlock_guozijian
+	set_variable = aosong_unlock_sitianjian
+	set_variable = aosong_unlock_boguyuan
+	set_variable = aosong_unlock_sifangguan
+	set_variable = aosong_unlock_shibosi
+	set_variable = aosong_unlock_shuishifu
+	set_variable = aosong_unlock_shumiyuanfu
+	set_variable = aosong_unlock_zhengshitang
+	set_variable = aosong_unlock_sansiyuan
+	set_variable = aosong_unlock_dalisi
+	set_variable = aosong_unlock_liubuyamen
+	set_variable = aosong_unlock_danei
+	set_variable = aosong_unlock_shibogang
+	unlock_policy_effect = { type = aozhouxingzai }
+}
+
+# 大宋专属科技、三教科技、三档移民科技。只对本国授予，不推进世界时代。
+aosong_dev_research = {
+	if = { limit = { NOT = { has_advance = shengjizonglu_advance } } research_advance = advance_type:shengjizonglu_advance }
+	if = { limit = { NOT = { has_advance = huaxiazhengshuo_advance } } research_advance = advance_type:huaxiazhengshuo_advance }
+	if = { limit = { NOT = { has_advance = songci_advance } } research_advance = advance_type:songci_advance }
+	if = { limit = { NOT = { has_advance = qiqifazhandexingaofeng_advance } } research_advance = advance_type:qiqifazhandexingaofeng_advance }
+	if = { limit = { NOT = { has_advance = baizhandeshuishi_advance } } research_advance = advance_type:baizhandeshuishi_advance }
+	if = { limit = { NOT = { has_advance = waijiaodejiaoxun_advance } } research_advance = advance_type:waijiaodejiaoxun_advance }
+	if = { limit = { NOT = { has_advance = huoziyinshuashu_advance } } research_advance = advance_type:huoziyinshuashu_advance }
+	if = { limit = { NOT = { has_advance = guangbuwanghua_advance } } research_advance = advance_type:guangbuwanghua_advance }
+	if = { limit = { NOT = { has_advance = difangzhili_advance } } research_advance = advance_type:difangzhili_advance }
+	if = { limit = { NOT = { has_advance = weisuo_advance } } research_advance = advance_type:weisuo_advance }
+	if = { limit = { NOT = { has_advance = fuboxinjun_advance } } research_advance = advance_type:fuboxinjun_advance }
+	if = { limit = { NOT = { has_advance = dahaijundeyexin_advance } } research_advance = advance_type:dahaijundeyexin_advance }
+	if = { limit = { NOT = { has_advance = bianhuqimin_advance } } research_advance = advance_type:bianhuqimin_advance }
+	if = { limit = { NOT = { has_advance = siyibinfu_advance } } research_advance = advance_type:siyibinfu_advance }
+	if = { limit = { NOT = { has_advance = shuaituzhibing_advance } } research_advance = advance_type:shuaituzhibing_advance }
+	if = { limit = { NOT = { has_advance = junzhitiaozheng_advance } } research_advance = advance_type:junzhitiaozheng_advance }
+	if = { limit = { NOT = { has_advance = nanyangmaoyidezhudaozhe_advance } } research_advance = advance_type:nanyangmaoyidezhudaozhe_advance }
+	if = { limit = { NOT = { has_advance = haibuyangbo_advance } } research_advance = advance_type:haibuyangbo_advance }
+	if = { limit = { NOT = { has_advance = putianzhixia_advance } } research_advance = advance_type:putianzhixia_advance }
+	if = { limit = { NOT = { has_advance = aosong_yuanhang_advance } } research_advance = advance_type:aosong_yuanhang_advance }
+	if = { limit = { NOT = { has_advance = raoyeyouqi_advance } } research_advance = advance_type:raoyeyouqi_advance }
+	if = { limit = { NOT = { has_advance = juzhuangjiaqi_advance } } research_advance = advance_type:juzhuangjiaqi_advance }
+	if = { limit = { NOT = { has_advance = burenjiashi_advance } } research_advance = advance_type:burenjiashi_advance }
+	if = { limit = { NOT = { has_advance = shenbinushi_advance } } research_advance = advance_type:shenbinushi_advance }
+	if = { limit = { NOT = { has_advance = tuhuoqiangshou_advance } } research_advance = advance_type:tuhuoqiangshou_advance }
+	if = { limit = { NOT = { has_advance = gaijinraoyeyouqi_advance } } research_advance = advance_type:gaijinraoyeyouqi_advance }
+	if = { limit = { NOT = { has_advance = gaijinjuzhuangjiaqi_advance } } research_advance = advance_type:gaijinjuzhuangjiaqi_advance }
+	if = { limit = { NOT = { has_advance = gaijinburenjiashi_advance } } research_advance = advance_type:gaijinburenjiashi_advance }
+	if = { limit = { NOT = { has_advance = shenbiliannushi_advance } } research_advance = advance_type:shenbiliannushi_advance }
+	if = { limit = { NOT = { has_advance = huomenchongshou_advance } } research_advance = advance_type:huomenchongshou_advance }
+	if = { limit = { NOT = { has_advance = huoshenghuochongjiaqi_advance } } research_advance = advance_type:huoshenghuochongjiaqi_advance }
+	if = { limit = { NOT = { has_advance = huoshengmachongyouqi_advance } } research_advance = advance_type:huoshengmachongyouqi_advance }
+	if = { limit = { NOT = { has_advance = huoshengchongshou_advance } } research_advance = advance_type:huoshengchongshou_advance }
+	if = { limit = { NOT = { has_advance = suifachongqibing_advance } } research_advance = advance_type:suifachongqibing_advance }
+	if = { limit = { NOT = { has_advance = suifachongqingqi_advance } } research_advance = advance_type:suifachongqingqi_advance }
+	if = { limit = { NOT = { has_advance = suifachongshou_advance } } research_advance = advance_type:suifachongshou_advance }
+	if = { limit = { NOT = { has_advance = huatangchongqibing_advance } } research_advance = advance_type:huatangchongqibing_advance }
+	if = { limit = { NOT = { has_advance = huatangchongqingqi_advance } } research_advance = advance_type:huatangchongqingqi_advance }
+	if = { limit = { NOT = { has_advance = huatangchongshou_advance } } research_advance = advance_type:huatangchongshou_advance }
+	if = { limit = { NOT = { has_advance = xiantangchongqibing_advance } } research_advance = advance_type:xiantangchongqibing_advance }
+	if = { limit = { NOT = { has_advance = xiantangchongqingqi_advance } } research_advance = advance_type:xiantangchongqingqi_advance }
+	if = { limit = { NOT = { has_advance = xiantangchongshou_advance } } research_advance = advance_type:xiantangchongshou_advance }
+	if = { limit = { NOT = { has_advance = songchuan_advance } } research_advance = advance_type:songchuan_advance }
+	if = { limit = { NOT = { has_advance = zheyangchuan_advance } } research_advance = advance_type:zheyangchuan_advance }
+	if = { limit = { NOT = { has_advance = zongfanzheyangchuan_advance } } research_advance = advance_type:zongfanzheyangchuan_advance }
+	if = { limit = { NOT = { has_advance = nanyangzheyangchuan_advance } } research_advance = advance_type:nanyangzheyangchuan_advance }
+	if = { limit = { NOT = { has_advance = nanyangzhachuan_advance } } research_advance = advance_type:nanyangzhachuan_advance }
+	if = { limit = { NOT = { has_advance = nanyangfeijianchuan_advance } } research_advance = advance_type:nanyangfeijianchuan_advance }
+	if = { limit = { NOT = { has_advance = aosong_gezhiyuan_advance } } research_advance = advance_type:aosong_gezhiyuan_advance }
+	if = { limit = { NOT = { has_advance = aosong_shibosi_advance } } research_advance = advance_type:aosong_shibosi_advance }
+	if = { limit = { NOT = { has_advance = aosong_jinglvehaiwai_advance } } research_advance = advance_type:aosong_jinglvehaiwai_advance }
+	if = { limit = { NOT = { has_advance = aosong_kaochengfa_advance } } research_advance = advance_type:aosong_kaochengfa_advance }
+	if = { limit = { NOT = { has_advance = aosong_muzheng_advance } } research_advance = advance_type:aosong_muzheng_advance }
+	if = { limit = { NOT = { has_advance = aosong_huoqiju_advance } } research_advance = advance_type:aosong_huoqiju_advance }
+	if = { limit = { NOT = { has_advance = aosong_shixue_advance } } research_advance = advance_type:aosong_shixue_advance }
+	if = { limit = { NOT = { has_advance = aosong_kuangzheng_advance } } research_advance = advance_type:aosong_kuangzheng_advance }
+	if = { limit = { NOT = { has_advance = aosong_xinjun_advance } } research_advance = advance_type:aosong_xinjun_advance }
+	if = { limit = { NOT = { has_advance = aosong_civil_service } } research_advance = advance_type:aosong_civil_service }
+	if = { limit = { NOT = { has_advance = aosong_academies } } research_advance = advance_type:aosong_academies }
+	if = { limit = { NOT = { has_advance = aosong_neo_confucian } } research_advance = advance_type:aosong_neo_confucian }
+	if = { limit = { NOT = { has_advance = aosong_rite_system } } research_advance = advance_type:aosong_rite_system }
+	if = { limit = { NOT = { has_advance = aosong_grand_unity } } research_advance = advance_type:aosong_grand_unity }
+	if = { limit = { NOT = { has_advance = aosong_tianxia } } research_advance = advance_type:aosong_tianxia }
+	if = { limit = { NOT = { has_advance = grant_privilege_cost_modifier_renaissance_advance } } research_advance = advance_type:grant_privilege_cost_modifier_renaissance_advance }
+	if = { limit = { NOT = { has_advance = crown_power_advance_discovery } } research_advance = advance_type:crown_power_advance_discovery }
+	if = { limit = { NOT = { has_advance = imperial_ambitions } } research_advance = advance_type:imperial_ambitions }
+}

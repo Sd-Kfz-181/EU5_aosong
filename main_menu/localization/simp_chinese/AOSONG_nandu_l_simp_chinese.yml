@@ -5,7 +5,7 @@
  # ==========================================================
  aosong_nandu: "南渡危局"
  aosong_nandu_desc: "崖山一战，宋室浮海南渡。近一甲子以来，大梁城郭日盛，稻田渐及郊野。然海上风涛难测，朝中新旧相争，府库所藏，未足以支四方。倘有一日泰西舟师东来，吾辈何以守此江山？"
- aosong_nandu_monthly: "$BULLET$进入[ShowAgeName('age_3_discovery')]时，我国与藩属须控制南洋、澳洲至少 50% 的可拥有地点，并完成「兴复绝学」六项决议。\n$BULLET$此前若已控制 100% 且六事俱成，可提前中兴。\n$BULLET$届时若有一项未成，危局将以「纲纪不振」收场。"
+ aosong_nandu_monthly: "$BULLET$进入[ShowAgeName('age_3_discovery')]时，我国与藩属须控制南洋、澳洲至少 50% 的可拥有地点，并完成「兴复绝学」六项决议。\n$BULLET$此前若已控制 100% 且六事俱成，可提前中兴。提前中兴后，泰西归航时可选金线金盘皇汉旗。\n$BULLET$届时若有一项未成，危局将以「纲纪不振」收场。"
  aosong_nandu_end_trigger_tt: "进入[ShowAgeName('age_3_discovery')]时，须完成「兴复绝学」，且我国与藩属在南洋、澳洲的控制比例达到 50%，否则失败。若提前达到 100% 且六事俱成，可提前中兴。"
  aosong_nandu_target_reached_tt: "我国与藩属已控制南洋、澳洲至少 50% 的可拥有地点"
 
@@ -101,8 +101,8 @@
  # 灾难面板 gui（in_game/gui/panels/disaster/aosong_nandu.gui）
  # ==========================================================
  AOSONG_NANDU_PROGRESS_TITLE: "南洋与澳洲"
- AOSONG_NANDU_PROGRESS_HINT: "进入[ShowAgeName('age_3_discovery')]时须达50%。\n提前中兴须达100%。\n两者均须完成「兴复绝学」。"
- AOSONG_NANDU_PROGRESS_TT: "控制比例按我国与藩属在南洋诸岛、美拉尼西亚、马来半岛和澳洲控制的可拥有地点计算。\n\n$BULLET$控制比例达到 50% 时，进度条转为绿色。\n$BULLET$要提前中兴，须控制全部地点。\n$BULLET$无论是否提前中兴，都须完成「兴复绝学」。"
+ AOSONG_NANDU_PROGRESS_HINT: "[ShowAgeName('age_3_discovery')]之初须达半数，尽取可提前中兴。"
+ AOSONG_NANDU_PROGRESS_TT: "只计我国与藩属在周饶（澳洲）、印度尼西亚、槐洲（美拉尼西亚）和马来半岛控制的可拥有地点。仅有核心不计入。\n金色表示前半程，超过一半的部分以绿色显示。"
 
  # ==========================================================
  # 专用地理
@@ -118,3 +118,18 @@
  AOSONG_WENJIAO_TITLE: "文教改革"
  AOSONG_WENJIAO_COUNT: "已完成决议"
  AOSONG_WENJIAO_HINT: "依次颁行以下六项决议\n「求遗书」「复讲学」\n「观象制器」「名实有征」\n「九译通辞」「九流化成」\n末项须在危局期间颁行\n限1342年至1436年"
+ AOSONG_NANDU_HALF: "中兴 50%"
+ AOSONG_NANDU_FULL: "提前中兴 100%"
+ AOSONG_WENJIAO_DATE: "中兴须完成六事。末项限危局期间 1342 至 1436 年。"
+ AOSONG_WENJIAO_STEP_1: "求遗书"
+ AOSONG_WENJIAO_STEP_2: "复讲学"
+ AOSONG_WENJIAO_STEP_3: "观象制器"
+ AOSONG_WENJIAO_STEP_4: "名实有征"
+ AOSONG_WENJIAO_STEP_5: "九译通辞"
+ AOSONG_WENJIAO_STEP_6: "九流化成"
+ AOSONG_WENJIAO_TT_1: "文教第一事　$AOSONG_WENJIAO_STEP_1$\n\n$aosong_qiuyishu_decision.desc$"
+ AOSONG_WENJIAO_TT_2: "文教第二事　$AOSONG_WENJIAO_STEP_2$\n\n$aosong_fujiangxue_decision.desc$\n\n$aosong_fujiangxue_need_guozijian_tt$"
+ AOSONG_WENJIAO_TT_3: "文教第三事　$AOSONG_WENJIAO_STEP_3$\n\n$aosong_guanxiang_decision.desc$"
+ AOSONG_WENJIAO_TT_4: "文教第四事　$AOSONG_WENJIAO_STEP_4$\n\n$aosong_mingzheng_decision.desc$"
+ AOSONG_WENJIAO_TT_5: "文教第五事　$AOSONG_WENJIAO_STEP_5$\n\n$aosong_jiuyi_decision.desc$"
+ AOSONG_WENJIAO_TT_6: "文教第六事　$AOSONG_WENJIAO_STEP_6$\n\n$aosong_jiuliuhuacheng_decision.desc$"

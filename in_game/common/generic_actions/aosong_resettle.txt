@@ -1,0 +1,1000 @@
+﻿# 人定胜天：一国同时维持一条路线。选择器的目标类型固定，按层级和筛选方式拆分。
+aosong_resettle_location = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			NOT = { has_variable = aosong_resettle_cost }
+			is_rebel_country = no
+			num_locations > 2
+		}
+	}
+	allow = {
+		scope:actor = {
+			total_population >= 1
+			gold >= 0.03
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = location
+		source = actor
+		target_flag = origin
+		name = "aosong_resettle_origin"
+		none_available_msg_key = "aosong_resettle_no_origin"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			population >= 1
+			owner = scope:actor
+			NOT = { has_variable = mvthem_move_pop_active }
+			OR = {
+				location_population_percentage > 0.05
+				population > 30
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = location
+		source = actor
+		target_flag = destination
+		name = "aosong_resettle_destination"
+		none_available_msg_key = "aosong_resettle_no_destination"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			owner = scope:actor
+			NOT = { has_variable = mvthem_move_pop_active }
+			population >= 1
+			location_population_percentage < 1
+			NOT = { province_definition = scope:origin.province_definition }
+		}
+	}
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { exists = scope:origin exists = scope:destination }
+				custom_tooltip = aosong_resettle_location_tt
+				hidden_effect = {
+					set_variable = { name = aosong_resettle_from value = scope:origin }
+					set_variable = { name = aosong_resettle_to value = scope:destination }
+					set_variable = { name = aosong_resettle_level value = 1 }
+					set_variable = { name = aosong_resettle_cost value = 0 }
+					set_variable = { name = aosong_resettle_cap value = 100 }
+					set_variable = { name = aosong_resettle_people value = 0 }
+				}
+			}
+		}
+	}
+}
+
+aosong_resettle_location_filtered = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			NOT = { has_variable = aosong_resettle_cost }
+			is_rebel_country = no
+			num_locations > 2
+		}
+	}
+	allow = {
+		scope:actor = {
+			total_population >= 1
+			gold >= 0.03
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = location
+		source = actor
+		target_flag = origin
+		name = "aosong_resettle_origin"
+		none_available_msg_key = "aosong_resettle_no_origin"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			population >= 1
+			owner = scope:actor
+			NOT = { has_variable = mvthem_move_pop_active }
+			OR = {
+				location_population_percentage > 0.05
+				population > 30
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = culture
+		source = actor
+		target_flag = chosen_culture
+		name = "aosong_resettle_chosen_culture"
+		none_available_msg_key = "aosong_resettle_no_chosen_culture"
+		column = { data = name }
+		column = { data = culture_percentage_in_country }
+		visible = {
+			scope:origin = {
+				culture_percentage = {
+					culture = root
+					value >= 0.01
+				}
+				any_pop = {
+					culture = root
+				}
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = chosen_religion
+		name = "aosong_resettle_chosen_religion"
+		none_available_msg_key = "aosong_resettle_no_chosen_religion"
+		column = { data = name }
+		column = { data = religion_percentage_in_country }
+		visible = {
+			scope:origin = {
+				religion_percentage = {
+					religion = root
+					value >= 0.01
+				}
+				any_pop = {
+					culture = scope:chosen_culture
+					religion = root
+				}
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = location
+		source = actor
+		target_flag = destination
+		name = "aosong_resettle_destination"
+		none_available_msg_key = "aosong_resettle_no_destination"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			owner = scope:actor
+			NOT = { has_variable = mvthem_move_pop_active }
+			population >= 1
+			location_population_percentage < 1
+			NOT = { province_definition = scope:origin.province_definition }
+		}
+	}
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { exists = scope:origin exists = scope:destination exists = scope:chosen_culture exists = scope:chosen_religion }
+				custom_tooltip = aosong_resettle_location_filtered_tt
+				hidden_effect = {
+					set_variable = { name = aosong_resettle_from value = scope:origin }
+					set_variable = { name = aosong_resettle_to value = scope:destination }
+					set_variable = { name = aosong_resettle_level value = 1 }
+					set_variable = { name = aosong_resettle_cost value = 0 }
+					set_variable = { name = aosong_resettle_culture value = scope:chosen_culture }
+					set_variable = { name = aosong_resettle_religion value = scope:chosen_religion }
+					set_variable = { name = aosong_resettle_cap value = 100 }
+					set_variable = { name = aosong_resettle_people value = 0 }
+				}
+			}
+		}
+	}
+}
+
+aosong_resettle_location_stop = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			has_variable = aosong_resettle_cost
+			has_variable = aosong_resettle_level
+			trigger_if = {
+				limit = { has_variable = aosong_resettle_level }
+				var:aosong_resettle_level = 1
+			}
+		}
+	}
+	allow = {
+		scope:actor = {
+			always = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	effect = {
+		scope:actor = {
+			custom_tooltip = aosong_resettle_stop_tt
+			hidden_effect = { aosong_resettle_stop = yes }
+		}
+	}
+}
+
+aosong_resettle_province = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			NOT = { has_variable = aosong_resettle_cost }
+			is_rebel_country = no
+			num_locations > 2
+			has_advance = grant_privilege_cost_modifier_renaissance_advance
+		}
+	}
+	allow = {
+		scope:actor = {
+			total_population >= 5
+			gold >= 0.03
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = province
+		source = actor
+		target_flag = origin
+		name = "aosong_resettle_origin"
+		none_available_msg_key = "aosong_resettle_no_origin"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			owner = scope:actor
+			population > 1
+		}
+	}
+	select_trigger = {
+		looking_for_a = province
+		source = actor
+		target_flag = destination
+		name = "aosong_resettle_destination"
+		none_available_msg_key = "aosong_resettle_no_destination"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_location_in_province = { aosong_resettle_receiving = yes }
+			NOT = { this = scope:origin }
+		}
+	}
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { exists = scope:origin exists = scope:destination }
+				custom_tooltip = aosong_resettle_province_tt
+				hidden_effect = {
+					set_variable = { name = aosong_resettle_from value = scope:origin }
+					set_variable = { name = aosong_resettle_to value = scope:destination }
+					set_variable = { name = aosong_resettle_level value = 2 }
+					set_variable = { name = aosong_resettle_cost value = 0 }
+					set_variable = { name = aosong_resettle_cap value = 250 }
+					set_variable = { name = aosong_resettle_people value = 0 }
+				}
+			}
+		}
+	}
+}
+
+aosong_resettle_province_filtered = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			NOT = { has_variable = aosong_resettle_cost }
+			is_rebel_country = no
+			num_locations > 2
+			has_advance = grant_privilege_cost_modifier_renaissance_advance
+		}
+	}
+	allow = {
+		scope:actor = {
+			total_population >= 5
+			gold >= 0.03
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = province
+		source = actor
+		target_flag = origin
+		name = "aosong_resettle_origin"
+		none_available_msg_key = "aosong_resettle_no_origin"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			owner = scope:actor
+			population > 1
+		}
+	}
+	select_trigger = {
+		looking_for_a = culture
+		source = actor
+		target_flag = chosen_culture
+		name = "aosong_resettle_chosen_culture"
+		none_available_msg_key = "aosong_resettle_no_chosen_culture"
+		column = { data = name }
+		column = { data = culture_percentage_in_country }
+		visible = {
+			scope:origin = {
+				culture_percentage = {
+					culture = root
+					value >= 0.01
+				}
+				any_location_in_province = {
+					owner ?= scope:actor
+					any_pop = {
+						culture = root
+					}
+				}
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = chosen_religion
+		name = "aosong_resettle_chosen_religion"
+		none_available_msg_key = "aosong_resettle_no_chosen_religion"
+		column = { data = name }
+		column = { data = religion_percentage_in_country }
+		visible = {
+			scope:origin = {
+				religion_percentage = {
+					religion = root
+					value >= 0.01
+				}
+				any_location_in_province = {
+					owner ?= scope:actor
+					any_pop = {
+						culture = scope:chosen_culture
+						religion = root
+					}
+				}
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = province
+		source = actor
+		target_flag = destination
+		name = "aosong_resettle_destination"
+		none_available_msg_key = "aosong_resettle_no_destination"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_location_in_province = { aosong_resettle_receiving = yes }
+			NOT = { this = scope:origin }
+		}
+	}
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { exists = scope:origin exists = scope:destination exists = scope:chosen_culture exists = scope:chosen_religion }
+				custom_tooltip = aosong_resettle_province_filtered_tt
+				hidden_effect = {
+					set_variable = { name = aosong_resettle_from value = scope:origin }
+					set_variable = { name = aosong_resettle_to value = scope:destination }
+					set_variable = { name = aosong_resettle_level value = 2 }
+					set_variable = { name = aosong_resettle_cost value = 0 }
+					set_variable = { name = aosong_resettle_culture value = scope:chosen_culture }
+					set_variable = { name = aosong_resettle_religion value = scope:chosen_religion }
+					set_variable = { name = aosong_resettle_cap value = 250 }
+					set_variable = { name = aosong_resettle_people value = 0 }
+				}
+			}
+		}
+	}
+}
+
+aosong_resettle_province_stop = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			has_variable = aosong_resettle_cost
+			has_variable = aosong_resettle_level
+			trigger_if = {
+				limit = { has_variable = aosong_resettle_level }
+				var:aosong_resettle_level = 2
+			}
+		}
+	}
+	allow = {
+		scope:actor = {
+			always = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	effect = {
+		scope:actor = {
+			custom_tooltip = aosong_resettle_stop_tt
+			hidden_effect = { aosong_resettle_stop = yes }
+		}
+	}
+}
+
+aosong_resettle_area = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			NOT = { has_variable = aosong_resettle_cost }
+			is_rebel_country = no
+			has_advance = crown_power_advance_discovery
+		}
+	}
+	allow = {
+		scope:actor = {
+			total_population >= 5
+			gold >= 0.03
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = area
+		source = actor
+		target_flag = origin
+		name = "aosong_resettle_origin"
+		none_available_msg_key = "aosong_resettle_no_origin"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_province_in_area = {
+				owner = scope:actor
+				population > 1
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = area
+		source = actor
+		target_flag = destination
+		name = "aosong_resettle_destination"
+		none_available_msg_key = "aosong_resettle_no_destination"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_location_in_area = { aosong_resettle_receiving = yes }
+			NOT = { this = scope:origin }
+		}
+	}
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { exists = scope:origin exists = scope:destination }
+				custom_tooltip = aosong_resettle_area_tt
+				hidden_effect = {
+					set_variable = { name = aosong_resettle_from value = scope:origin }
+					set_variable = { name = aosong_resettle_to value = scope:destination }
+					set_variable = { name = aosong_resettle_level value = 3 }
+					set_variable = { name = aosong_resettle_cost value = 0 }
+					set_variable = { name = aosong_resettle_cap value = 500 }
+					set_variable = { name = aosong_resettle_people value = 0 }
+				}
+			}
+		}
+	}
+}
+
+aosong_resettle_area_filtered = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			NOT = { has_variable = aosong_resettle_cost }
+			is_rebel_country = no
+			has_advance = crown_power_advance_discovery
+		}
+	}
+	allow = {
+		scope:actor = {
+			total_population >= 5
+			gold >= 0.03
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = area
+		source = actor
+		target_flag = origin
+		name = "aosong_resettle_origin"
+		none_available_msg_key = "aosong_resettle_no_origin"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_province_in_area = {
+				owner = scope:actor
+				population > 1
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = culture
+		source = actor
+		target_flag = chosen_culture
+		name = "aosong_resettle_chosen_culture"
+		none_available_msg_key = "aosong_resettle_no_chosen_culture"
+		column = { data = name }
+		column = { data = culture_percentage_in_country }
+		visible = {
+			scope:origin = {
+				culture_percentage = {
+					culture = root
+					value >= 0.01
+				}
+				any_location_in_area = {
+					owner ?= scope:actor
+					province = { population > 1 }
+					any_pop = {
+						culture = root
+					}
+				}
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = chosen_religion
+		name = "aosong_resettle_chosen_religion"
+		none_available_msg_key = "aosong_resettle_no_chosen_religion"
+		column = { data = name }
+		column = { data = religion_percentage_in_country }
+		visible = {
+			scope:origin = {
+				religion_percentage = {
+					religion = root
+					value >= 0.01
+				}
+				any_location_in_area = {
+					owner ?= scope:actor
+					province = { population > 1 }
+					any_pop = {
+						culture = scope:chosen_culture
+						religion = root
+					}
+				}
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = area
+		source = actor
+		target_flag = destination
+		name = "aosong_resettle_destination"
+		none_available_msg_key = "aosong_resettle_no_destination"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_location_in_area = { aosong_resettle_receiving = yes }
+			NOT = { this = scope:origin }
+		}
+	}
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { exists = scope:origin exists = scope:destination exists = scope:chosen_culture exists = scope:chosen_religion }
+				custom_tooltip = aosong_resettle_area_filtered_tt
+				hidden_effect = {
+					set_variable = { name = aosong_resettle_from value = scope:origin }
+					set_variable = { name = aosong_resettle_to value = scope:destination }
+					set_variable = { name = aosong_resettle_level value = 3 }
+					set_variable = { name = aosong_resettle_cost value = 0 }
+					set_variable = { name = aosong_resettle_culture value = scope:chosen_culture }
+					set_variable = { name = aosong_resettle_religion value = scope:chosen_religion }
+					set_variable = { name = aosong_resettle_cap value = 500 }
+					set_variable = { name = aosong_resettle_people value = 0 }
+				}
+			}
+		}
+	}
+}
+
+aosong_resettle_area_stop = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			has_variable = aosong_resettle_cost
+			has_variable = aosong_resettle_level
+			trigger_if = {
+				limit = { has_variable = aosong_resettle_level }
+				var:aosong_resettle_level = 3
+			}
+		}
+	}
+	allow = {
+		scope:actor = {
+			always = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	effect = {
+		scope:actor = {
+			custom_tooltip = aosong_resettle_stop_tt
+			hidden_effect = { aosong_resettle_stop = yes }
+		}
+	}
+}
+
+aosong_resettle_region = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			NOT = { has_variable = aosong_resettle_cost }
+			is_rebel_country = no
+			has_advance = imperial_ambitions
+		}
+	}
+	allow = {
+		scope:actor = {
+			total_population >= 5
+			gold >= 0.03
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = region
+		source = actor
+		target_flag = origin
+		name = "aosong_resettle_origin"
+		none_available_msg_key = "aosong_resettle_no_origin"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_area_in_region = {
+				any_province_in_area = {
+					owner = scope:actor
+					population > 1
+				}
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = region
+		source = actor
+		target_flag = destination
+		name = "aosong_resettle_destination"
+		none_available_msg_key = "aosong_resettle_no_destination"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_location_in_region = { aosong_resettle_receiving = yes }
+			NOT = { this = scope:origin }
+		}
+	}
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { exists = scope:origin exists = scope:destination }
+				custom_tooltip = aosong_resettle_region_tt
+				hidden_effect = {
+					set_variable = { name = aosong_resettle_from value = scope:origin }
+					set_variable = { name = aosong_resettle_to value = scope:destination }
+					set_variable = { name = aosong_resettle_level value = 4 }
+					set_variable = { name = aosong_resettle_cost value = 0 }
+					set_variable = { name = aosong_resettle_cap value = 1000 }
+					set_variable = { name = aosong_resettle_people value = 0 }
+				}
+			}
+		}
+	}
+}
+
+aosong_resettle_region_filtered = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			NOT = { has_variable = aosong_resettle_cost }
+			is_rebel_country = no
+			has_advance = imperial_ambitions
+		}
+	}
+	allow = {
+		scope:actor = {
+			total_population >= 5
+			gold >= 0.03
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = region
+		source = actor
+		target_flag = origin
+		name = "aosong_resettle_origin"
+		none_available_msg_key = "aosong_resettle_no_origin"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_area_in_region = {
+				any_province_in_area = {
+					owner = scope:actor
+					population > 1
+				}
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = culture
+		source = actor
+		target_flag = chosen_culture
+		name = "aosong_resettle_chosen_culture"
+		none_available_msg_key = "aosong_resettle_no_chosen_culture"
+		column = { data = name }
+		column = { data = culture_percentage_in_country }
+		visible = {
+			scope:origin = {
+				culture_percentage = {
+					culture = root
+					value >= 0.01
+				}
+				any_location_in_region = {
+					owner ?= scope:actor
+					province = { population > 1 }
+					any_pop = {
+						culture = root
+					}
+				}
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = religion
+		source = actor
+		target_flag = chosen_religion
+		name = "aosong_resettle_chosen_religion"
+		none_available_msg_key = "aosong_resettle_no_chosen_religion"
+		column = { data = name }
+		column = { data = religion_percentage_in_country }
+		visible = {
+			scope:origin = {
+				religion_percentage = {
+					religion = root
+					value >= 0.01
+				}
+				any_location_in_region = {
+					owner ?= scope:actor
+					province = { population > 1 }
+					any_pop = {
+						culture = scope:chosen_culture
+						religion = root
+					}
+				}
+			}
+		}
+	}
+	select_trigger = {
+		looking_for_a = region
+		source = actor
+		target_flag = destination
+		name = "aosong_resettle_destination"
+		none_available_msg_key = "aosong_resettle_no_destination"
+		column = { data = name }
+		column = { data = population }
+		visible = {
+			any_location_in_region = { aosong_resettle_receiving = yes }
+			NOT = { this = scope:origin }
+		}
+	}
+	effect = {
+		scope:actor = {
+			if = {
+				limit = { exists = scope:origin exists = scope:destination exists = scope:chosen_culture exists = scope:chosen_religion }
+				custom_tooltip = aosong_resettle_region_filtered_tt
+				hidden_effect = {
+					set_variable = { name = aosong_resettle_from value = scope:origin }
+					set_variable = { name = aosong_resettle_to value = scope:destination }
+					set_variable = { name = aosong_resettle_level value = 4 }
+					set_variable = { name = aosong_resettle_cost value = 0 }
+					set_variable = { name = aosong_resettle_culture value = scope:chosen_culture }
+					set_variable = { name = aosong_resettle_religion value = scope:chosen_religion }
+					set_variable = { name = aosong_resettle_cap value = 1000 }
+					set_variable = { name = aosong_resettle_people value = 0 }
+				}
+			}
+		}
+	}
+}
+
+aosong_resettle_region_stop = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 60
+	automation_tick = never
+	automation_tick_frequency = 12
+	ai_will_do = { add = 0 }
+	potential = {
+		scope:actor = {
+			has_variable = aosong_tianren_unlocked
+			is_ai = no
+			has_variable = aosong_resettle_cost
+			has_variable = aosong_resettle_level
+			trigger_if = {
+				limit = { has_variable = aosong_resettle_level }
+				var:aosong_resettle_level = 4
+			}
+		}
+	}
+	allow = {
+		scope:actor = {
+			always = yes
+		}
+	}
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:aosong_tianren = this
+			situation_is_active = yes
+		}
+	}
+	effect = {
+		scope:actor = {
+			custom_tooltip = aosong_resettle_stop_tt
+			hidden_effect = { aosong_resettle_stop = yes }
+		}
+	}
+}
