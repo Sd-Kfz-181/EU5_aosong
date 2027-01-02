@@ -1,0 +1,4 @@
+﻿lab_png_forest_closed = { game_data = { category = location } movement_blocked = yes road_building_blocked = yes  constructions_stalled = yes local_migration_speed_modifier = -1 }
+lab_developed_farmland = { game_data = { category = location } local_food_production_mult = 0.10 local_construction_speed = 0.05 }
+lab_developed_grassland = { game_data = { category = location } local_food_production_mult = 0.05 local_population_capacity_modifier = 0.05 }
+lab_managed_woodland = { game_data = { category = location } local_construction_speed = 0.05 local_raw_material_output = 0.03 }

@@ -1,0 +1,9 @@
+﻿layer={
+ name="hz436_works_layer"
+ fade_in=0
+ fade_out=18
+ disabled=22
+ category=""
+ masks="off|low|medium|high"
+ visibility_tags=""
+}

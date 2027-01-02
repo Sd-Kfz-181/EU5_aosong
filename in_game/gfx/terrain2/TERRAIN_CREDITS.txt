@@ -1,0 +1,7 @@
+Modified elevation detail from Mapzen Terrain Tiles (2026-12-30).
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017.
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.
+Approximate registration, filtered and exaggerated for fictional terrain.

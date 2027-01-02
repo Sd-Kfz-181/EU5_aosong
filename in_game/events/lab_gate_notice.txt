@@ -1,0 +1,50 @@
+﻿namespace = lab_gate_notice
+lab_gate_notice.1 = {
+ type = country_event
+ hide_portraits = yes
+ title = lab_gate_notice.t
+ desc = lab_gate_notice.1.desc
+ outcome = neutral
+ option = { name = lab_gate_notice.a }
+}
+lab_gate_notice.2 = {
+ type = country_event
+ hide_portraits = yes
+ title = lab_gate_notice.t
+ desc = lab_gate_notice.2.desc
+ outcome = neutral
+ option = { name = lab_gate_notice.a }
+}
+lab_gate_notice.3 = {
+ type = country_event
+ hide_portraits = yes
+ title = lab_gate_notice.t
+ desc = lab_gate_notice.3.desc
+ outcome = neutral
+ option = { name = lab_gate_notice.a }
+}
+lab_gate_notice.4 = {
+ type = country_event
+ hide_portraits = yes
+ title = lab_gate_notice.t
+ desc = lab_gate_notice.4.desc
+ outcome = neutral
+ option = { name = lab_gate_notice.a }
+}
+lab_gate_notice.5 = {
+ type = country_event
+ hide_portraits = yes
+ title = lab_gate_notice.t
+ desc = lab_gate_notice.5.desc
+ outcome = neutral
+ option = { name = lab_gate_notice.a }
+}
+
+lab_gate_notice.6 = {
+ type = country_event
+ hide_portraits = yes
+ title = lab_gate_notice.t
+ desc = lab_gate_notice.6.desc
+ outcome = neutral
+ option = { name = lab_gate_notice.a }
+}

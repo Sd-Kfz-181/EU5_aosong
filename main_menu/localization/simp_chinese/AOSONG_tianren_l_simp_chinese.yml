@@ -11,11 +11,11 @@
  aosong_tianren_desc: "南渡之初，舟中一囊种谷，今日已是阡陌相连。各州县呈上土宜簿，请因地制宜，试种新谷，另辟牧场。\n\n可改造澳洲的非矿产地块，也可在本国安排一条移民路线，不占用内阁。按实际迁移人数月结，每 100 人 3 金。研究「特权与义务的成文法」「治国之道」「帝国野心」后，分别开放省份、地区、区域迁移。可在此停止移民。"
  aosong_tianren_legend: "原产改造"
  aosong_tianren_outcome: "人定胜天"
- aosong_tianren_count: "已改造地块"
+ aosong_tianren_count: "手动改产地块"
  aosong_tianren_only_via_nandu_tt: "此局势只能由「南渡危局」功成事件开启。"
  # 行动
  aosong_tianren_reclaim: "改天换地"
- aosong_tianren_reclaim_desc: "先选一处本国在澳洲的非矿产地块，再选适合当地水土的原产。\n\n每次花费 150 金和 5 威望，须间隔 1 年才能再次改造。改造期间，当地繁荣受损，可用的原产劳力减少 1。"
+ aosong_tianren_reclaim_desc: "先选一处本国在澳洲的非矿产地块，再选适合当地水土的原产。\n\n每次花费 150 金和 5 威望，须间隔 1 年才能再次改造。改造期间，当地繁荣受损，可用的原产劳力减少 1。\n地形工程完成后，水土合适的地块自动改为农牧原产。本行动用于精细微调，手动调整会被保留；规划矿产不会被提前改产。"
  # none_available_msg_key 的文案必须以 @trigger_no! 图标开头，
  # 否则引擎 interaction_target.cpp:1434 会报
  #   Key ... doesn't exist or doesn't start with trigger_no icon

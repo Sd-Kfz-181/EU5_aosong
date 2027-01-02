@@ -1,0 +1,9 @@
+﻿# RGO transition only on real diagnostic/completion boundary, never from lab_reconcile.
+# Formal aosong_tianren_reclaim must call lab436_protect_player_rgo_choice in the actual target_location scope after player or AI changes raw material.
+# Original city/other inherited RGO, ngumbari and boon_wurrung are not subjects of these experimental transitions.
+lab436_protect_player_rgo_choice = { set_variable = { name = lab436_rgo_player_selected value = 1 } }
+lab436_rgo_1_complete = { location:kaniyang = { if = { limit = { raw_material = goods:millet NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = lab436_rgo_auto_wheat } } change_raw_material = goods:wheat set_variable = { name = lab436_rgo_auto_wheat value = 1 } } } }
+lab436_rgo_1_diagnostic_rollback = { location:kaniyang = { if = { limit = { has_variable = lab436_rgo_auto_wheat } if = { limit = { raw_material = goods:wheat NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:millet } remove_variable = lab436_rgo_auto_wheat } } }
+lab436_rgo_3_complete = { location:ngadjuri = { if = { limit = { raw_material = goods:millet NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = lab436_rgo_auto_wheat } } change_raw_material = goods:wheat set_variable = { name = lab436_rgo_auto_wheat value = 1 } } } }
+lab436_rgo_3_diagnostic_rollback = { location:ngadjuri = { if = { limit = { has_variable = lab436_rgo_auto_wheat } if = { limit = { raw_material = goods:wheat NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:millet } remove_variable = lab436_rgo_auto_wheat } } }
+lab436_rgo_diagnostic_reset = { lab436_rgo_1_diagnostic_rollback = yes lab436_rgo_3_diagnostic_rollback = yes aosong_mineral_diagnostic_rollback = yes aosong_agriculture_diagnostic_rollback = yes }

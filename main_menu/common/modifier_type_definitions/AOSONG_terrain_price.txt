@@ -1,0 +1,6 @@
+﻿aosong_terrain_preview_price_cost_modifier={
+	percent=yes
+	game_data={
+		category=country
+	}
+}

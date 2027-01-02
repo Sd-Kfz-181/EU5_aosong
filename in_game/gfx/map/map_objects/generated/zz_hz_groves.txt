@@ -1,0 +1,165 @@
+﻿object={
+ name="hz_grove_0_low"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_low"
+ pdxmesh="vegetation_diorama_tree_single_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_0_low.bin"
+}
+object={
+ name="hz_grove_0_medium"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_medium"
+ pdxmesh="vegetation_diorama_tree_single_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_0_medium.bin"
+}
+object={
+ name="hz_grove_0_high"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_high"
+ pdxmesh="vegetation_diorama_tree_single_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_0_high.bin"
+}
+object={
+ name="hz_grove_1_low"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_low"
+ pdxmesh="vegetation_diorama_tree_single1_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_1_low.bin"
+}
+object={
+ name="hz_grove_1_medium"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_medium"
+ pdxmesh="vegetation_diorama_tree_single1_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_1_medium.bin"
+}
+object={
+ name="hz_grove_1_high"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_high"
+ pdxmesh="vegetation_diorama_tree_single1_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_1_high.bin"
+}
+object={
+ name="hz_grove_2_low"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_low"
+ pdxmesh="vegetation_diorama_tree_single2_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_2_low.bin"
+}
+object={
+ name="hz_grove_2_medium"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_medium"
+ pdxmesh="vegetation_diorama_tree_single2_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_2_medium.bin"
+}
+object={
+ name="hz_grove_2_high"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_high"
+ pdxmesh="vegetation_diorama_tree_single2_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_2_high.bin"
+}
+object={
+ name="hz_grove_3_low"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_low"
+ pdxmesh="vegetation_diorama_tree_single3_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_3_low.bin"
+}
+object={
+ name="hz_grove_3_medium"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_medium"
+ pdxmesh="vegetation_diorama_tree_single3_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_3_medium.bin"
+}
+object={
+ name="hz_grove_3_high"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_high"
+ pdxmesh="vegetation_diorama_tree_single3_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_grove_3_high.bin"
+}
+object={
+ name="hz_crag_low"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_low"
+ pdxmesh="sm_rock_a_01_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_crag_low.bin"
+}
+object={
+ name="hz_crag_medium"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_medium"
+ pdxmesh="sm_rock_a_01_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_crag_medium.bin"
+}
+object={
+ name="hz_crag_high"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="vegetation_high"
+ pdxmesh="sm_rock_a_01_mesh"
+ transform_bin_file="gfx/map/map_objects/hz_crag_high.bin"
+}

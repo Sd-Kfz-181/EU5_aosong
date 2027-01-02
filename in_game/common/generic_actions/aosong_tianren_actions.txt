@@ -95,11 +95,15 @@ aosong_tianren_reclaim = {
 			region = region:australia_region
 			NOT = { raw_material ?= scope:target_good }
 			NOT = { aosong_tianren_is_mineral = yes }
+			NOT = { aosong_mineral_reserved_location = yes }
 			aosong_tianren_location_ok = yes
+			NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } }
 		}
 	}
 
 	effect = {
+		if = {
+			limit = { scope:target_location ?= { NOT = { aosong_mineral_reserved_location = yes } } }
 		# 与原版 move_ow_good_to_new_location:361-372 逐字一致
 		scope:target_location ?= {
 			change_max_raw_material_workers = {
@@ -110,12 +114,14 @@ aosong_tianren_reclaim = {
 			}
 			change_prosperity = prosperity_weak_penalty
 			change_raw_material = scope:target_good
+			lab436_protect_player_rgo_choice = yes
 		}
 		# 计数记在局势身上（面板表头与 5/15/30 里程碑共用）
 		scope:actor = {
 			situation:aosong_tianren = {
 				change_variable = { name = aosong_tianren_count add = 1 }
 			}
+		}
 		}
 	}
 

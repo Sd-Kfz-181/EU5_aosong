@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ STATIC_MODIFIER_NAME_lab_corridor_closed: "工程区封锁（尚未完成改造）"
+ lab_corridor_closed: "工程区封锁（尚未完成改造）"
+ STATIC_MODIFIER_NAME_lab_probe_lake_flooded: "实验湖床蓄水封锁（地图仍是陆地）"
+ lab_probe_lake_flooded: "实验湖床蓄水封锁（地图仍是陆地）"

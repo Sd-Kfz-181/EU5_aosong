@@ -1,0 +1,72 @@
+﻿colonial_charter_monthly_pulse = {
+ on_actions = { lab_gate_charter_review }
+}
+lab_gate_charter_review = {
+ effect = {
+  if = {
+   limit = {
+    exists = scope:target.province_definition
+    scope:target.province_definition = { this = province_definition:hz_gate_12_province }
+    situation:lab_tianren = {
+     situation_is_active = yes
+     has_variable = lab_stage2
+     has_variable = lab_stage3
+     OR = { var:lab_stage2 < 1 var:lab_stage3 < 2 }
+    }
+   }
+   debug_log = "LAB GATE CHARTER WITHDRAWN projects 2+3 thresholds 1+2"
+   if = { limit = { is_ai = no } trigger_event_non_silently = lab_gate_notice.6 }
+   destroy_colonial_charter = scope:target
+  }
+  else_if = {
+   limit = {
+    exists = scope:target.province_definition
+    scope:target.province_definition = { OR = { this = province_definition:hz_gate_01_province this = province_definition:hz_size_hz_spring_40_province this = province_definition:hz_gate_04_province this = province_definition:hz_size_hz_spring_35_province this = province_definition:hz_size_hz_spring_44_province this = province_definition:hz_gate_05_province } }
+    situation:lab_tianren = { situation_is_active = yes has_variable = lab_stage1 var:lab_stage1 < 2 }
+   }
+   debug_log = "LAB GATE CHARTER WITHDRAWN project 1 threshold 2"
+   if = { limit = { is_ai = no } trigger_event_non_silently = lab_gate_notice.1 }
+   destroy_colonial_charter = scope:target
+  }
+  else_if = {
+   limit = {
+    exists = scope:target.province_definition
+    scope:target.province_definition = { OR = { this = province_definition:hz_gate_06_province this = province_definition:hz_gate_07_province } }
+    situation:lab_tianren = { situation_is_active = yes has_variable = lab_stage2 var:lab_stage2 < 2 }
+   }
+   debug_log = "LAB GATE CHARTER WITHDRAWN project 2 threshold 2"
+   if = { limit = { is_ai = no } trigger_event_non_silently = lab_gate_notice.2 }
+   destroy_colonial_charter = scope:target
+  }
+  else_if = {
+   limit = {
+    exists = scope:target.province_definition
+    scope:target.province_definition = { OR = { this = province_definition:hz_gate_08_province this = province_definition:hz_boundary_fringe6_province this = province_definition:hz37_pr_iningai_province_02 this = province_definition:hz_size_hz42_hz37_hz_dry_38_01_01_province this = province_definition:hz42_pr_hz37_pr_iningai_province_02_01 this = province_definition:hz37_pr_kamilaroi_province_02 this = province_definition:hz37_pr_meru_province_03 this = province_definition:hz_size_hz_dry_49_province this = province_definition:hz42_pr_hz37_pr_meru_province_04_01 this = province_definition:hz_gate_15_province this = province_definition:hz42_pr_tidni_province_01 this = province_definition:hz37_pr_meru_province_04 this = province_definition:hz_size_hz42_south_australian_desert_01_province this = province_definition:hz42_pr_hz37_pr_meru_province_03_01 this = province_definition:hz_gate_19_province this = province_definition:hz_gate_20_province } }
+    situation:lab_tianren = { situation_is_active = yes has_variable = lab_stage3 var:lab_stage3 < 2 }
+   }
+   debug_log = "LAB GATE CHARTER WITHDRAWN project 3 threshold 2"
+   if = { limit = { is_ai = no } trigger_event_non_silently = lab_gate_notice.3 }
+   destroy_colonial_charter = scope:target
+  }
+  else_if = {
+   limit = {
+    exists = scope:target.province_definition
+    scope:target.province_definition = { OR = { this = province_definition:hz42_pr_hz37_pr_kamilaroi_province_02_01 this = province_definition:hz_size_hz42_hz_dry_45_01_province this = province_definition:hz_gate_22_province } }
+    situation:lab_tianren = { situation_is_active = yes has_variable = lab_stage4 var:lab_stage4 < 2 }
+   }
+   debug_log = "LAB GATE CHARTER WITHDRAWN project 4 threshold 2"
+   if = { limit = { is_ai = no } trigger_event_non_silently = lab_gate_notice.4 }
+   destroy_colonial_charter = scope:target
+  }
+  else_if = {
+   limit = {
+    exists = scope:target.province_definition
+    scope:target.province_definition = { OR = { this = province_definition:hz_gate_23_province this = province_definition:hz_gate_24_province this = province_definition:cendrawasih_province } }
+    situation:lab_tianren = { situation_is_active = yes has_variable = lab_stage5 var:lab_stage5 < 1 }
+   }
+   debug_log = "LAB GATE CHARTER WITHDRAWN project 5 threshold 1"
+   if = { limit = { is_ai = no } trigger_event_non_silently = lab_gate_notice.5 }
+   destroy_colonial_charter = scope:target
+  }
+ }
+}

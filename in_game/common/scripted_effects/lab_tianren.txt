@@ -1,0 +1,338 @@
+﻿lab436_apply_1 = {
+if = { limit = { situation:lab_tianren = { var:lab_stage1 >= 1 } }
+  location:hz42_gurbillup_01 = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+  lab_gate_open1 = yes
+  lab_lake_flood1 = yes
+  lab436_part_1_1_on = yes
+  lab_river_1_on = yes
+ } else = {
+  location:hz42_gurbillup_01 = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+  lab_gate_close1 = yes
+  lab_lake_dry1 = yes
+  lab436_part_1_1_off = yes
+  lab_river_1_off = yes
+ }
+if = { limit = { situation:lab_tianren = { var:lab_stage1 = 2 } }
+  location:manjimup = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+  lab436_part_1_2_on = yes
+  location:kaniyang = { if = { limit = { has_location_modifier = lab_climate_proxy } remove_location_modifier = lab_climate_proxy } }
+ } else = {
+  location:manjimup = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+  lab436_part_1_2_off = yes
+  location:kaniyang = { if = { limit = { has_location_modifier = lab_climate_proxy } remove_location_modifier = lab_climate_proxy } }
+ }
+if = { limit = { situation:lab_tianren = { var:lab_stage1 = 1 } }
+  location:badimala = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+ } else = {
+  location:badimala = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+ }
+ lab436_model_state_1 = yes
+ aosong_port_project_1_sync = yes
+}
+lab436_apply_2 = {
+if = { limit = { situation:lab_tianren = { var:lab_stage2 >= 1 } }
+  location:budjanga = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+  lab_gate_open2 = yes
+  lab_lake_flood2 = yes
+  lab436_part_2_1_on = yes
+  lab_river_2_on = yes
+ } else = {
+  location:budjanga = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+  lab_gate_close2 = yes
+  lab_lake_dry2 = yes
+  lab436_part_2_1_off = yes
+  lab_river_2_off = yes
+ }
+if = { limit = { situation:lab_tianren = { var:lab_stage2 = 2 } }
+  location:gunindiri = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+  lab436_part_2_2_on = yes
+  location:ngumbari = { if = { limit = { has_location_modifier = lab_climate_proxy } remove_location_modifier = lab_climate_proxy } }
+ } else = {
+  location:gunindiri = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+  lab436_part_2_2_off = yes
+  location:ngumbari = { if = { limit = { has_location_modifier = lab_climate_proxy } remove_location_modifier = lab_climate_proxy } }
+ }
+if = { limit = { situation:lab_tianren = { var:lab_stage2 = 1 } }
+  location:hz_spring_26 = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+ } else = {
+  location:hz_spring_26 = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+ }
+ aosong_mineral_flood_state_2 = yes
+ lab436_model_state_2 = yes
+ aosong_port_project_2_sync = yes
+}
+lab436_apply_3 = {
+if = { limit = { situation:lab_tianren = { var:lab_stage3 >= 1 } }
+  location:hz42_ngadjuri_02 = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+  lab_gate_open3 = yes
+  lab_lake_flood3 = yes
+  lab436_part_3_1_on = yes
+ } else = {
+  location:hz42_ngadjuri_02 = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+  lab_gate_close3 = yes
+  lab_lake_dry3 = yes
+  lab436_part_3_1_off = yes
+ }
+if = { limit = { situation:lab_tianren = { var:lab_stage3 = 2 } }
+  location:hz42_hz37_hz_dry_38_01_01 = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+  lab436_part_3_2_on = yes
+  location:ngadjuri = { if = { limit = { has_location_modifier = lab_climate_proxy } remove_location_modifier = lab_climate_proxy } }
+ } else = {
+  location:hz42_hz37_hz_dry_38_01_01 = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+  lab436_part_3_2_off = yes
+  location:ngadjuri = { if = { limit = { has_location_modifier = lab_climate_proxy } remove_location_modifier = lab_climate_proxy } }
+ }
+if = { limit = { situation:lab_tianren = { var:lab_stage3 = 1 } }
+  location:wemba_wemba = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+ } else = {
+  location:wemba_wemba = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+ }
+ lab436_model_state_3 = yes
+ aosong_port_project_3_sync = yes
+}
+lab436_apply_4 = {
+if = { limit = { situation:lab_tianren = { var:lab_stage4 >= 1 } }
+  location:marbul = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+  lab_gate_open4 = yes
+  lab_lake_flood4 = yes
+  lab436_part_4_1_on = yes
+ } else = {
+  location:marbul = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+  lab_gate_close4 = yes
+  lab_lake_dry4 = yes
+  lab436_part_4_1_off = yes
+ }
+if = { limit = { situation:lab_tianren = { var:lab_stage4 = 2 } }
+  location:hz42_marbul_01 = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+  lab436_part_4_2_on = yes
+  location:boon_wurrung = { if = { limit = { has_location_modifier = lab_climate_proxy } remove_location_modifier = lab_climate_proxy } }
+ } else = {
+  location:hz42_marbul_01 = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+  lab436_part_4_2_off = yes
+  location:boon_wurrung = { if = { limit = { has_location_modifier = lab_climate_proxy } remove_location_modifier = lab_climate_proxy } }
+ }
+if = { limit = { situation:lab_tianren = { var:lab_stage4 = 1 } }
+  location:builoo = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+ } else = {
+  location:builoo = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+ }
+ aosong_mineral_flood_state_4 = yes
+ lab436_model_state_4 = yes
+ aosong_port_project_4_sync = yes
+}
+lab436_apply_5 = {
+if = { limit = { situation:lab_tianren = { var:lab_stage5 >= 1 } }
+  lab_png_gate_open = yes
+  lab436_part_5_1_on = yes
+ } else = {
+  lab_png_gate_close = yes
+  lab436_part_5_1_off = yes
+ }
+if = { limit = { situation:lab_tianren = { var:lab_stage5 = 2 } }
+  location:zimakani_jungle = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+  lab436_part_5_2_on = yes
+ } else = {
+  location:zimakani_jungle = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+  lab436_part_5_2_off = yes
+ }
+if = { limit = { situation:lab_tianren = { var:lab_stage5 = 1 } }
+  location:niksek_jungle = { if = { limit = { is_canal_open = yes } set_canal_open = no } }
+ } else = {
+  location:niksek_jungle = { if = { limit = { is_canal_open = no } set_canal_open = yes } }
+ }
+ lab436_model_state_5 = yes
+}
+lab436_migrate = { situation:lab_tianren = {
+ if = { limit = { NOT = { has_variable = lab_stage1 } } if = { limit = { has_variable = lab_done1 var:lab_done1 = 1 } set_variable = { name = lab_stage1 value = 2 } } else = { set_variable = { name = lab_stage1 value = 0 } } }
+ if = { limit = { var:lab_stage1 > 2 } set_variable = { name = lab_stage1 value = 2 } } else_if = { limit = { var:lab_stage1 < 0 } set_variable = { name = lab_stage1 value = 0 } }
+ if = { limit = { NOT = { has_variable = lab_stage2 } } if = { limit = { has_variable = lab_done2 var:lab_done2 = 1 } set_variable = { name = lab_stage2 value = 2 } } else = { set_variable = { name = lab_stage2 value = 0 } } }
+ if = { limit = { var:lab_stage2 > 2 } set_variable = { name = lab_stage2 value = 2 } } else_if = { limit = { var:lab_stage2 < 0 } set_variable = { name = lab_stage2 value = 0 } }
+ if = { limit = { NOT = { has_variable = lab_stage3 } } if = { limit = { has_variable = lab_done3 var:lab_done3 = 1 } set_variable = { name = lab_stage3 value = 2 } } else = { set_variable = { name = lab_stage3 value = 0 } } }
+ if = { limit = { var:lab_stage3 > 2 } set_variable = { name = lab_stage3 value = 2 } } else_if = { limit = { var:lab_stage3 < 0 } set_variable = { name = lab_stage3 value = 0 } }
+ if = { limit = { NOT = { has_variable = lab_stage4 } } if = { limit = { has_variable = lab_done4 var:lab_done4 = 1 } set_variable = { name = lab_stage4 value = 2 } } else = { set_variable = { name = lab_stage4 value = 0 } } }
+ if = { limit = { var:lab_stage4 > 2 } set_variable = { name = lab_stage4 value = 2 } } else_if = { limit = { var:lab_stage4 < 0 } set_variable = { name = lab_stage4 value = 0 } }
+ if = { limit = { NOT = { has_variable = lab_stage5 } } if = { limit = { has_variable = lab_done2 var:lab_done2 = 1 } set_variable = { name = lab_stage5 value = 2 } } else = { set_variable = { name = lab_stage5 value = 0 } } }
+ if = { limit = { var:lab_stage5 > 2 } set_variable = { name = lab_stage5 value = 2 } } else_if = { limit = { var:lab_stage5 < 0 } set_variable = { name = lab_stage5 value = 0 } }
+ } }
+lab_recount = { situation:lab_tianren = { set_variable = { name = lab_count value = 0 }
+ if = { limit = { var:lab_stage1 = 2 } set_variable = { name = lab_done1 value = 1 } change_variable = { name = lab_count add = 1 } } else = { set_variable = { name = lab_done1 value = 0 } }
+ if = { limit = { var:lab_stage2 = 2 } set_variable = { name = lab_done2 value = 1 } change_variable = { name = lab_count add = 1 } } else = { set_variable = { name = lab_done2 value = 0 } }
+ if = { limit = { var:lab_stage3 = 2 } set_variable = { name = lab_done3 value = 1 } change_variable = { name = lab_count add = 1 } } else = { set_variable = { name = lab_done3 value = 0 } }
+ if = { limit = { var:lab_stage4 = 2 } set_variable = { name = lab_done4 value = 1 } change_variable = { name = lab_count add = 1 } } else = { set_variable = { name = lab_done4 value = 0 } }
+ if = { limit = { var:lab_stage5 = 2 } set_variable = { name = lab_done5 value = 1 } change_variable = { name = lab_count add = 1 } } else = { set_variable = { name = lab_done5 value = 0 } }
+ } 
+ aosong_terrain_ui_sync = yes
+}
+lab_reconcile = { if = { limit = { situation:lab_tianren = { situation_is_active = yes } } lab436_migrate = yes lab_recount = yes
+ lab436_apply_1 = yes
+ lab436_apply_2 = yes
+ lab436_apply_3 = yes
+ lab436_apply_4 = yes
+ lab436_apply_5 = yes
+ situation:lab_tianren = { set_variable = { name = lab_gate_initialized value = 1 } } debug_log = "AU436 RECONCILED"
+ } }
+
+
+
+
+
+lab_region_1_apply = { lab436_apply_1 = yes }
+
+
+
+
+lab_region_2_apply = { lab436_apply_2 = yes }
+
+
+
+
+lab_region_3_apply = { lab436_apply_3 = yes }
+
+
+
+
+lab_region_4_apply = { lab436_apply_4 = yes }
+
+
+
+
+lab_region_5_apply = { lab436_apply_5 = yes }
+lab436_summary = {
+ debug_log = "AU436 SUM_BEGIN"
+ debug_log_date = yes
+ situation:lab_tianren = { if = { limit = { var:lab_stage1 = 0 } debug_log = "AU436 STATE 1 0 yes" } else = { debug_log = "AU436 STATE 1 0 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage1 = 1 } debug_log = "AU436 STATE 1 1 yes" } else = { debug_log = "AU436 STATE 1 1 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage1 = 2 } debug_log = "AU436 STATE 1 2 yes" } else = { debug_log = "AU436 STATE 1 2 no" } }
+ location:hz42_gurbillup_01 = { if = { limit = { is_canal_open = no } debug_log = "AU436 WATER 1 yes" } else = { debug_log = "AU436 WATER 1 no" } }
+ location:manjimup = { if = { limit = { is_canal_open = no } debug_log = "AU436 PLANT 1 yes" } else = { debug_log = "AU436 PLANT 1 no" } }
+ location:badimala = { if = { limit = { is_canal_open = no } debug_log = "AU436 WORK_GROUND 1 yes" } else = { debug_log = "AU436 WORK_GROUND 1 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage2 = 0 } debug_log = "AU436 STATE 2 0 yes" } else = { debug_log = "AU436 STATE 2 0 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage2 = 1 } debug_log = "AU436 STATE 2 1 yes" } else = { debug_log = "AU436 STATE 2 1 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage2 = 2 } debug_log = "AU436 STATE 2 2 yes" } else = { debug_log = "AU436 STATE 2 2 no" } }
+ location:budjanga = { if = { limit = { is_canal_open = no } debug_log = "AU436 WATER 2 yes" } else = { debug_log = "AU436 WATER 2 no" } }
+ location:gunindiri = { if = { limit = { is_canal_open = no } debug_log = "AU436 PLANT 2 yes" } else = { debug_log = "AU436 PLANT 2 no" } }
+ location:hz_spring_26 = { if = { limit = { is_canal_open = no } debug_log = "AU436 WORK_GROUND 2 yes" } else = { debug_log = "AU436 WORK_GROUND 2 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage3 = 0 } debug_log = "AU436 STATE 3 0 yes" } else = { debug_log = "AU436 STATE 3 0 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage3 = 1 } debug_log = "AU436 STATE 3 1 yes" } else = { debug_log = "AU436 STATE 3 1 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage3 = 2 } debug_log = "AU436 STATE 3 2 yes" } else = { debug_log = "AU436 STATE 3 2 no" } }
+ location:hz42_ngadjuri_02 = { if = { limit = { is_canal_open = no } debug_log = "AU436 WATER 3 yes" } else = { debug_log = "AU436 WATER 3 no" } }
+ location:hz42_hz37_hz_dry_38_01_01 = { if = { limit = { is_canal_open = no } debug_log = "AU436 PLANT 3 yes" } else = { debug_log = "AU436 PLANT 3 no" } }
+ location:wemba_wemba = { if = { limit = { is_canal_open = no } debug_log = "AU436 WORK_GROUND 3 yes" } else = { debug_log = "AU436 WORK_GROUND 3 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage4 = 0 } debug_log = "AU436 STATE 4 0 yes" } else = { debug_log = "AU436 STATE 4 0 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage4 = 1 } debug_log = "AU436 STATE 4 1 yes" } else = { debug_log = "AU436 STATE 4 1 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage4 = 2 } debug_log = "AU436 STATE 4 2 yes" } else = { debug_log = "AU436 STATE 4 2 no" } }
+ location:marbul = { if = { limit = { is_canal_open = no } debug_log = "AU436 WATER 4 yes" } else = { debug_log = "AU436 WATER 4 no" } }
+ location:hz42_marbul_01 = { if = { limit = { is_canal_open = no } debug_log = "AU436 PLANT 4 yes" } else = { debug_log = "AU436 PLANT 4 no" } }
+ location:builoo = { if = { limit = { is_canal_open = no } debug_log = "AU436 WORK_GROUND 4 yes" } else = { debug_log = "AU436 WORK_GROUND 4 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage5 = 0 } debug_log = "AU436 STATE 5 0 yes" } else = { debug_log = "AU436 STATE 5 0 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage5 = 1 } debug_log = "AU436 STATE 5 1 yes" } else = { debug_log = "AU436 STATE 5 1 no" } }
+ situation:lab_tianren = { if = { limit = { var:lab_stage5 = 2 } debug_log = "AU436 STATE 5 2 yes" } else = { debug_log = "AU436 STATE 5 2 no" } }
+ location:zimakani_jungle = { if = { limit = { is_canal_open = no } debug_log = "AU436 PLANT 5 yes" } else = { debug_log = "AU436 PLANT 5 no" } }
+ location:niksek_jungle = { if = { limit = { is_canal_open = no } debug_log = "AU436 WORK_GROUND 5 yes" } else = { debug_log = "AU436 WORK_GROUND 5 no" } }
+ debug_log = "AU436 SUM_END"
+}
+lab_check = { lab436_summary = yes }
+lab436_read = { lab436_summary = yes lab435_read = yes }
+lab436_sample = { lab436_summary = yes lab435_sample = yes }
+
+aosong_terrain_initialize = {
+ if = { limit = { situation:lab_tianren = { situation_is_active = yes } } lab_reconcile = yes }
+ else = {
+  c:GSG ?= { activate_situation = situation:lab_tianren }
+  if = { limit = { situation:lab_tianren = { situation_is_active = yes } } lab_reconcile = yes }
+ }
+}
+
+aosong_terrain_project_1_advance = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage1 = 0 } }
+  situation:lab_tianren = { set_variable = { name = lab_stage1 value = 1 } }
+  lab_recount = yes
+  lab436_apply_1 = yes
+  aosong_mineral_project_1_phase_1_finish = yes
+  aosong_agriculture_project_dispatch = yes
+ }
+ else_if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage1 = 1 } }
+  lab436_rgo_1_complete = yes
+  situation:lab_tianren = { set_variable = { name = lab_stage1 value = 2 } }
+  lab_recount = yes
+  lab436_apply_1 = yes
+  aosong_mineral_project_1_phase_2_finish = yes
+  aosong_agriculture_project_dispatch = yes
+ }
+}
+
+aosong_terrain_project_2_advance = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage2 = 0 } }
+  situation:lab_tianren = { set_variable = { name = lab_stage2 value = 1 } }
+  lab_recount = yes
+  lab436_apply_2 = yes
+  aosong_agriculture_project_dispatch = yes
+ }
+ else_if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage2 = 1 } }
+  
+  situation:lab_tianren = { set_variable = { name = lab_stage2 value = 2 } }
+  lab_recount = yes
+  lab436_apply_2 = yes
+  aosong_mineral_project_2_phase_2_finish = yes
+  aosong_agriculture_project_dispatch = yes
+ }
+}
+
+aosong_terrain_project_3_advance = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage3 = 0 } }
+  situation:lab_tianren = { set_variable = { name = lab_stage3 value = 1 } }
+  lab_recount = yes
+  lab436_apply_3 = yes
+  aosong_agriculture_project_dispatch = yes
+ }
+ else_if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage3 = 1 } }
+  lab436_rgo_3_complete = yes
+  situation:lab_tianren = { set_variable = { name = lab_stage3 value = 2 } }
+  lab_recount = yes
+  lab436_apply_3 = yes
+  aosong_mineral_project_3_phase_2_finish = yes
+  aosong_agriculture_project_dispatch = yes
+ }
+}
+
+aosong_terrain_project_4_advance = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage4 = 0 } }
+  situation:lab_tianren = { set_variable = { name = lab_stage4 value = 1 } }
+  lab_recount = yes
+  lab436_apply_4 = yes
+  aosong_mineral_project_4_phase_1_finish = yes
+  aosong_agriculture_project_dispatch = yes
+ }
+ else_if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage4 = 1 } }
+  
+  situation:lab_tianren = { set_variable = { name = lab_stage4 value = 2 } }
+  lab_recount = yes
+  lab436_apply_4 = yes
+  aosong_mineral_project_4_phase_2_finish = yes
+  aosong_agriculture_project_dispatch = yes
+ }
+}
+
+aosong_terrain_project_5_advance = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage5 = 0 } }
+  situation:lab_tianren = { set_variable = { name = lab_stage5 value = 1 } }
+  lab_recount = yes
+  lab436_apply_5 = yes
+ }
+ else_if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage5 = 1 } }
+  
+  situation:lab_tianren = { set_variable = { name = lab_stage5 value = 2 } }
+  lab_recount = yes
+  lab436_apply_5 = yes
+ }
+}

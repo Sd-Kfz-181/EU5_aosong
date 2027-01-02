@@ -1,0 +1,3 @@
+﻿lab_climate_proxy = { game_data = { category = location } local_population_capacity_modifier = 0.10 }
+lab_corridor_closed = { game_data = { category = location } movement_blocked = yes road_building_blocked = yes  constructions_stalled = yes local_migration_speed_modifier = -1 }
+lab_probe_lake_flooded = { game_data = { category = location } movement_blocked = yes road_building_blocked = yes }

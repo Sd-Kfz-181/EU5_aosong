@@ -1,0 +1,821 @@
+﻿lab_gate_close1 = {
+ location:hz_way_01 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_06 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_07 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_11 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_16 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_18 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_21 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_22 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:buljigu = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_21 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_21 key = lab_corridor_closed value = -2 } } }
+ location:hz_fringe_15 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_16 key = lab_corridor_closed value = -2 } } }
+ location:hz_fringe_16 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_16 key = lab_corridor_closed value = -2 } } }
+ location:hz_fringe_3 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_21 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_21 key = lab_corridor_closed value = -2 } } }
+ location:hz_ikala_1 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_07 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_07 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_26 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_01 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_27 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_01 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_30 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_11 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_11 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_34 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_16 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_34 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_22 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_22 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_35 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_06 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_06 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_35 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_18 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_18 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_35 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_22 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_22 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_36 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_06 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_06 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_36 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_21 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_21 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_37 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_01 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_40 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_11 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_11 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_40 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_18 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_18 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_44 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_01 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_44 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_06 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_06 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_44 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_07 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_07 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_45 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_16 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_01 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_26 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_26 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_01 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_27 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_27 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_01 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_37 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_37 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_01 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_44 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_44 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_06 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_35 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_35 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_06 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_36 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_36 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_06 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_44 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_44 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_07 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_ikala_1 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_ikala_1 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_07 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_44 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_44 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_11 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_30 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_30 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_11 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_40 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_16 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_fringe_15 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_fringe_15 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_16 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_fringe_16 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_fringe_16 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_16 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_34 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_34 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_16 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_45 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_45 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_18 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_35 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_35 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_18 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_40 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_21 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:buljigu key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:buljigu key = lab_corridor_closed value = -2 } } }
+ location:hz_way_21 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_fringe_3 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_fringe_3 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_21 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_36 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_36 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_22 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_34 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_34 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_22 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_35 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_35 key = lab_corridor_closed value = -2 } } }
+}
+
+lab_gate_open1 = {
+ location:hz_way_01 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_06 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_07 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_11 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_16 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_18 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_21 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_22 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:buljigu = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_21 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_21 key = lab_corridor_closed } } }
+ location:hz_fringe_15 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_16 key = lab_corridor_closed } } }
+ location:hz_fringe_16 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_16 key = lab_corridor_closed } } }
+ location:hz_fringe_3 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_21 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_21 key = lab_corridor_closed } } }
+ location:hz_ikala_1 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_07 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_07 key = lab_corridor_closed } } }
+ location:hz_spring_26 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_01 key = lab_corridor_closed } } }
+ location:hz_spring_27 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_01 key = lab_corridor_closed } } }
+ location:hz_spring_30 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_11 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_11 key = lab_corridor_closed } } }
+ location:hz_spring_34 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_16 key = lab_corridor_closed } } }
+ location:hz_spring_34 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_22 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_22 key = lab_corridor_closed } } }
+ location:hz_spring_35 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_06 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_06 key = lab_corridor_closed } } }
+ location:hz_spring_35 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_18 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_18 key = lab_corridor_closed } } }
+ location:hz_spring_35 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_22 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_22 key = lab_corridor_closed } } }
+ location:hz_spring_36 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_06 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_06 key = lab_corridor_closed } } }
+ location:hz_spring_36 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_21 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_21 key = lab_corridor_closed } } }
+ location:hz_spring_37 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_01 key = lab_corridor_closed } } }
+ location:hz_spring_40 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_11 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_11 key = lab_corridor_closed } } }
+ location:hz_spring_40 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_18 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_18 key = lab_corridor_closed } } }
+ location:hz_spring_44 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_01 key = lab_corridor_closed } } }
+ location:hz_spring_44 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_06 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_06 key = lab_corridor_closed } } }
+ location:hz_spring_44 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_07 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_07 key = lab_corridor_closed } } }
+ location:hz_spring_45 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_16 key = lab_corridor_closed } } }
+ location:hz_way_01 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_26 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_26 key = lab_corridor_closed } } }
+ location:hz_way_01 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_27 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_27 key = lab_corridor_closed } } }
+ location:hz_way_01 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_37 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_37 key = lab_corridor_closed } } }
+ location:hz_way_01 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_44 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_44 key = lab_corridor_closed } } }
+ location:hz_way_06 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_35 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_35 key = lab_corridor_closed } } }
+ location:hz_way_06 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_36 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_36 key = lab_corridor_closed } } }
+ location:hz_way_06 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_44 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_44 key = lab_corridor_closed } } }
+ location:hz_way_07 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_ikala_1 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_ikala_1 key = lab_corridor_closed } } }
+ location:hz_way_07 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_44 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_44 key = lab_corridor_closed } } }
+ location:hz_way_11 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_30 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_30 key = lab_corridor_closed } } }
+ location:hz_way_11 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_40 key = lab_corridor_closed } } }
+ location:hz_way_16 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_15 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_fringe_15 key = lab_corridor_closed } } }
+ location:hz_way_16 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_16 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_fringe_16 key = lab_corridor_closed } } }
+ location:hz_way_16 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_34 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_34 key = lab_corridor_closed } } }
+ location:hz_way_16 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_45 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_45 key = lab_corridor_closed } } }
+ location:hz_way_18 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_35 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_35 key = lab_corridor_closed } } }
+ location:hz_way_18 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_40 key = lab_corridor_closed } } }
+ location:hz_way_21 = { if = { limit = { has_scripted_proximity_to = { target = location:buljigu key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:buljigu key = lab_corridor_closed } } }
+ location:hz_way_21 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_3 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_fringe_3 key = lab_corridor_closed } } }
+ location:hz_way_21 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_36 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_36 key = lab_corridor_closed } } }
+ location:hz_way_22 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_34 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_34 key = lab_corridor_closed } } }
+ location:hz_way_22 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_35 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_35 key = lab_corridor_closed } } }
+}
+
+lab_gate_close2 = {
+ location:hz_way_02 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_14 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_fringe_20 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_14 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_26 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_02 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_02 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_40 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_02 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_02 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_40 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_14 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_41 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_14 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_43 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_02 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_02 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_02 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_26 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_26 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_02 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_40 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_02 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_43 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_43 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_14 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_fringe_20 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_fringe_20 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_14 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_40 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_14 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_41 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_41 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_14 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:kundal key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:kundal key = lab_corridor_closed value = -2 } } }
+ location:hz_way_14 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:martu key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:martu key = lab_corridor_closed value = -2 } } }
+ location:kundal = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_14 key = lab_corridor_closed value = -2 } } }
+ location:martu = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_14 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_05 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_spring_32 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_05 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_05 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_05 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_32 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_32 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_05 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:jingili key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:jingili key = lab_corridor_closed value = -2 } } }
+ location:jingili = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_05 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_05 key = lab_corridor_closed value = -2 } } }
+}
+
+lab_gate_open2 = {
+ location:hz_way_02 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_14 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_fringe_20 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_14 key = lab_corridor_closed } } }
+ location:hz_spring_26 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_02 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_02 key = lab_corridor_closed } } }
+ location:hz_spring_40 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_02 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_02 key = lab_corridor_closed } } }
+ location:hz_spring_40 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_14 key = lab_corridor_closed } } }
+ location:hz_spring_41 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_14 key = lab_corridor_closed } } }
+ location:hz_spring_43 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_02 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_02 key = lab_corridor_closed } } }
+ location:hz_way_02 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_26 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_26 key = lab_corridor_closed } } }
+ location:hz_way_02 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_40 key = lab_corridor_closed } } }
+ location:hz_way_02 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_43 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_43 key = lab_corridor_closed } } }
+ location:hz_way_14 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_20 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_fringe_20 key = lab_corridor_closed } } }
+ location:hz_way_14 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_40 key = lab_corridor_closed } } }
+ location:hz_way_14 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_41 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_41 key = lab_corridor_closed } } }
+ location:hz_way_14 = { if = { limit = { has_scripted_proximity_to = { target = location:kundal key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:kundal key = lab_corridor_closed } } }
+ location:hz_way_14 = { if = { limit = { has_scripted_proximity_to = { target = location:martu key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:martu key = lab_corridor_closed } } }
+ location:kundal = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_14 key = lab_corridor_closed } } }
+ location:martu = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_14 key = lab_corridor_closed } } }
+ location:hz_way_05 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_spring_32 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_05 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_05 key = lab_corridor_closed } } }
+ location:hz_way_05 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_32 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_32 key = lab_corridor_closed } } }
+ location:hz_way_05 = { if = { limit = { has_scripted_proximity_to = { target = location:jingili key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:jingili key = lab_corridor_closed } } }
+ location:jingili = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_05 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_05 key = lab_corridor_closed } } }
+}
+
+lab_gate_close3 = {
+ location:hz_way_03 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_04 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_08 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_09 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_12 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_17 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_19 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_way_23 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:hz_dry_53 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_03 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_03 key = lab_corridor_closed value = -2 } } }
+ location:hz_fringe_10 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_12 key = lab_corridor_closed value = -2 } } }
+ location:hz_fringe_23 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_04 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_04 key = lab_corridor_closed value = -2 } } }
+ location:hz_fringe_30 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_03 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_03 key = lab_corridor_closed value = -2 } } }
+ location:hz_fringe_36 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_09 key = lab_corridor_closed value = -2 } } }
+ location:hz_fringe_36 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_12 key = lab_corridor_closed value = -2 } } }
+ location:hz_fringe_7 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_04 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_04 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_02 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_09 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_24 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_08 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_08 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_24 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_17 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_17 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_24 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_19 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_19 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_28 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_09 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_28 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_12 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_29 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_09 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_29 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_12 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_31 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_12 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_31 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_17 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_17 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_32 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_17 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_17 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_37 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_19 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_19 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_38 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_03 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_03 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_38 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_08 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_08 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_38 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_23 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_23 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_03 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_dry_53 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_dry_53 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_03 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_fringe_30 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_fringe_30 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_03 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_38 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_38 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_04 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_fringe_23 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_fringe_23 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_04 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_fringe_7 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_fringe_7 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_04 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:maiawali key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:maiawali key = lab_corridor_closed value = -2 } } }
+ location:hz_way_08 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_24 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_24 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_08 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_38 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_38 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_09 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_fringe_36 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_fringe_36 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_09 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_02 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_02 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_09 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_28 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_28 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_09 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_29 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_29 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_09 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:karuwali key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:karuwali key = lab_corridor_closed value = -2 } } }
+ location:hz_way_12 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_fringe_10 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_fringe_10 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_12 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_fringe_36 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_fringe_36 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_12 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_28 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_28 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_12 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_29 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_29 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_12 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_31 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_31 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_17 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_24 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_24 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_17 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_31 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_31 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_17 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_32 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_32 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_19 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_24 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_24 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_19 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_37 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_37 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_23 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_38 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_38 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_23 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:wanbiri key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:wanbiri key = lab_corridor_closed value = -2 } } }
+ location:karuwali = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_09 key = lab_corridor_closed value = -2 } } }
+ location:maiawali = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_04 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_04 key = lab_corridor_closed value = -2 } } }
+ location:wanbiri = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_23 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_23 key = lab_corridor_closed value = -2 } } }
+}
+
+lab_gate_open3 = {
+ location:hz_way_03 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_04 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_08 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_09 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_12 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_17 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_19 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_way_23 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:hz_dry_53 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_03 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_03 key = lab_corridor_closed } } }
+ location:hz_fringe_10 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_12 key = lab_corridor_closed } } }
+ location:hz_fringe_23 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_04 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_04 key = lab_corridor_closed } } }
+ location:hz_fringe_30 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_03 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_03 key = lab_corridor_closed } } }
+ location:hz_fringe_36 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_09 key = lab_corridor_closed } } }
+ location:hz_fringe_36 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_12 key = lab_corridor_closed } } }
+ location:hz_fringe_7 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_04 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_04 key = lab_corridor_closed } } }
+ location:hz_spring_02 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_09 key = lab_corridor_closed } } }
+ location:hz_spring_24 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_08 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_08 key = lab_corridor_closed } } }
+ location:hz_spring_24 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_17 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_17 key = lab_corridor_closed } } }
+ location:hz_spring_24 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_19 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_19 key = lab_corridor_closed } } }
+ location:hz_spring_28 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_09 key = lab_corridor_closed } } }
+ location:hz_spring_28 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_12 key = lab_corridor_closed } } }
+ location:hz_spring_29 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_09 key = lab_corridor_closed } } }
+ location:hz_spring_29 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_12 key = lab_corridor_closed } } }
+ location:hz_spring_31 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_12 key = lab_corridor_closed } } }
+ location:hz_spring_31 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_17 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_17 key = lab_corridor_closed } } }
+ location:hz_spring_32 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_17 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_17 key = lab_corridor_closed } } }
+ location:hz_spring_37 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_19 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_19 key = lab_corridor_closed } } }
+ location:hz_spring_38 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_03 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_03 key = lab_corridor_closed } } }
+ location:hz_spring_38 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_08 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_08 key = lab_corridor_closed } } }
+ location:hz_spring_38 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_23 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_23 key = lab_corridor_closed } } }
+ location:hz_way_03 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_dry_53 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_dry_53 key = lab_corridor_closed } } }
+ location:hz_way_03 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_30 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_fringe_30 key = lab_corridor_closed } } }
+ location:hz_way_03 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_38 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_38 key = lab_corridor_closed } } }
+ location:hz_way_04 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_23 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_fringe_23 key = lab_corridor_closed } } }
+ location:hz_way_04 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_7 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_fringe_7 key = lab_corridor_closed } } }
+ location:hz_way_04 = { if = { limit = { has_scripted_proximity_to = { target = location:maiawali key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:maiawali key = lab_corridor_closed } } }
+ location:hz_way_08 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_24 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_24 key = lab_corridor_closed } } }
+ location:hz_way_08 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_38 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_38 key = lab_corridor_closed } } }
+ location:hz_way_09 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_36 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_fringe_36 key = lab_corridor_closed } } }
+ location:hz_way_09 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_02 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_02 key = lab_corridor_closed } } }
+ location:hz_way_09 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_28 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_28 key = lab_corridor_closed } } }
+ location:hz_way_09 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_29 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_29 key = lab_corridor_closed } } }
+ location:hz_way_09 = { if = { limit = { has_scripted_proximity_to = { target = location:karuwali key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:karuwali key = lab_corridor_closed } } }
+ location:hz_way_12 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_10 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_fringe_10 key = lab_corridor_closed } } }
+ location:hz_way_12 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_36 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_fringe_36 key = lab_corridor_closed } } }
+ location:hz_way_12 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_28 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_28 key = lab_corridor_closed } } }
+ location:hz_way_12 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_29 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_29 key = lab_corridor_closed } } }
+ location:hz_way_12 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_31 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_31 key = lab_corridor_closed } } }
+ location:hz_way_17 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_24 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_24 key = lab_corridor_closed } } }
+ location:hz_way_17 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_31 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_31 key = lab_corridor_closed } } }
+ location:hz_way_17 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_32 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_32 key = lab_corridor_closed } } }
+ location:hz_way_19 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_24 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_24 key = lab_corridor_closed } } }
+ location:hz_way_19 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_37 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_37 key = lab_corridor_closed } } }
+ location:hz_way_23 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_38 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_38 key = lab_corridor_closed } } }
+ location:hz_way_23 = { if = { limit = { has_scripted_proximity_to = { target = location:wanbiri key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:wanbiri key = lab_corridor_closed } } }
+ location:karuwali = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_09 key = lab_corridor_closed } } }
+ location:maiawali = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_04 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_04 key = lab_corridor_closed } } }
+ location:wanbiri = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_23 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_23 key = lab_corridor_closed } } }
+}
+
+lab_gate_close4 = {
+ location:hz_way_10 = { if = { limit = { NOT = { has_location_modifier = lab_corridor_closed } } add_location_modifier = { modifier = lab_corridor_closed months = -1 mode = add_and_extend } } }
+ location:bidjara = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_10 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_10 key = lab_corridor_closed value = -2 } } }
+ location:hz_spring_12 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_way_10 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_way_10 key = lab_corridor_closed value = -2 } } }
+ location:hz_way_10 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:bidjara key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:bidjara key = lab_corridor_closed value = -2 } } }
+ location:hz_way_10 = { if = { limit = { NOT = { has_scripted_proximity_to = { target = location:hz_spring_12 key = lab_corridor_closed } } } add_scripted_proximity_modifier_to = { target = location:hz_spring_12 key = lab_corridor_closed value = -2 } } }
+}
+
+lab_gate_open4 = {
+ location:hz_way_10 = { if = { limit = { has_location_modifier = lab_corridor_closed } remove_location_modifier = lab_corridor_closed } }
+ location:bidjara = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_10 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_10 key = lab_corridor_closed } } }
+ location:hz_spring_12 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_10 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_way_10 key = lab_corridor_closed } } }
+ location:hz_way_10 = { if = { limit = { has_scripted_proximity_to = { target = location:bidjara key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:bidjara key = lab_corridor_closed } } }
+ location:hz_way_10 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_12 key = lab_corridor_closed } } remove_scripted_proximity_from = { target = location:hz_spring_12 key = lab_corridor_closed } } }
+}
+
+lab_gate_reset = { lab_gate_close1 = yes lab_gate_close2 = yes lab_gate_close3 = yes lab_gate_close4 = yes situation:lab_tianren = { set_variable = { name = lab_gate_initialized value = 1 } } }
+
+lab_gate_read = {
+ debug_log = "AU426_GATE_BEGIN"
+ debug_log_date = yes
+ location:hz_spring_26 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_26 hz_way_01 yes" } else = { debug_log = "AU426_EDGE hz_spring_26 hz_way_01 no" } }
+ location:hz_spring_27 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_27 hz_way_01 yes" } else = { debug_log = "AU426_EDGE hz_spring_27 hz_way_01 no" } }
+ location:hz_spring_37 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_37 hz_way_01 yes" } else = { debug_log = "AU426_EDGE hz_spring_37 hz_way_01 no" } }
+ location:hz_spring_44 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_01 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_44 hz_way_01 yes" } else = { debug_log = "AU426_EDGE hz_spring_44 hz_way_01 no" } }
+ location:hz_way_01 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_01 closed yes" } else = { debug_log = "AU426_GATE hz_way_01 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_01 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_01 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_01 owner yes" } else = { debug_log = "AU426_GATE hz_way_01 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_01 population yes" } else = { debug_log = "AU426_GATE hz_way_01 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_01 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_01 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_01 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_01 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_01 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_01 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_01 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_01 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_01 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_01 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_01 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_01 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_01 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_01 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_01 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_26 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_01 hz_spring_26 yes" } else = { debug_log = "AU426_EDGE hz_way_01 hz_spring_26 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_27 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_01 hz_spring_27 yes" } else = { debug_log = "AU426_EDGE hz_way_01 hz_spring_27 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_37 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_01 hz_spring_37 yes" } else = { debug_log = "AU426_EDGE hz_way_01 hz_spring_37 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_44 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_01 hz_spring_44 yes" } else = { debug_log = "AU426_EDGE hz_way_01 hz_spring_44 no" } }
+ location:hz_spring_26 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_02 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_26 hz_way_02 yes" } else = { debug_log = "AU426_EDGE hz_spring_26 hz_way_02 no" } }
+ location:hz_spring_40 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_02 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_40 hz_way_02 yes" } else = { debug_log = "AU426_EDGE hz_spring_40 hz_way_02 no" } }
+ location:hz_spring_43 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_02 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_43 hz_way_02 yes" } else = { debug_log = "AU426_EDGE hz_spring_43 hz_way_02 no" } }
+ location:hz_way_02 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_02 closed yes" } else = { debug_log = "AU426_GATE hz_way_02 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_02 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_02 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_02 owner yes" } else = { debug_log = "AU426_GATE hz_way_02 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_02 population yes" } else = { debug_log = "AU426_GATE hz_way_02 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_02 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_02 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_02 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_02 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_02 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_02 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_02 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_02 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_02 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_02 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_02 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_02 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_02 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_02 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_02 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_26 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_02 hz_spring_26 yes" } else = { debug_log = "AU426_EDGE hz_way_02 hz_spring_26 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_02 hz_spring_40 yes" } else = { debug_log = "AU426_EDGE hz_way_02 hz_spring_40 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_43 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_02 hz_spring_43 yes" } else = { debug_log = "AU426_EDGE hz_way_02 hz_spring_43 no" } }
+ location:hz_dry_53 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_03 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_dry_53 hz_way_03 yes" } else = { debug_log = "AU426_EDGE hz_dry_53 hz_way_03 no" } }
+ location:hz_fringe_30 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_03 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_fringe_30 hz_way_03 yes" } else = { debug_log = "AU426_EDGE hz_fringe_30 hz_way_03 no" } }
+ location:hz_spring_38 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_03 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_38 hz_way_03 yes" } else = { debug_log = "AU426_EDGE hz_spring_38 hz_way_03 no" } }
+ location:hz_way_03 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_03 closed yes" } else = { debug_log = "AU426_GATE hz_way_03 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_03 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_03 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_03 owner yes" } else = { debug_log = "AU426_GATE hz_way_03 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_03 population yes" } else = { debug_log = "AU426_GATE hz_way_03 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_03 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_03 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_03 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_03 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_03 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_03 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_03 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_03 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_03 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_03 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_03 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_03 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_03 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_03 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_03 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_dry_53 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_03 hz_dry_53 yes" } else = { debug_log = "AU426_EDGE hz_way_03 hz_dry_53 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_30 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_03 hz_fringe_30 yes" } else = { debug_log = "AU426_EDGE hz_way_03 hz_fringe_30 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_38 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_03 hz_spring_38 yes" } else = { debug_log = "AU426_EDGE hz_way_03 hz_spring_38 no" } }
+ location:hz_fringe_23 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_04 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_fringe_23 hz_way_04 yes" } else = { debug_log = "AU426_EDGE hz_fringe_23 hz_way_04 no" } }
+ location:hz_fringe_7 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_04 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_fringe_7 hz_way_04 yes" } else = { debug_log = "AU426_EDGE hz_fringe_7 hz_way_04 no" } }
+ location:maiawali = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_04 key = lab_corridor_closed } } debug_log = "AU426_EDGE maiawali hz_way_04 yes" } else = { debug_log = "AU426_EDGE maiawali hz_way_04 no" } }
+ location:hz_way_04 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_04 closed yes" } else = { debug_log = "AU426_GATE hz_way_04 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_04 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_04 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_04 owner yes" } else = { debug_log = "AU426_GATE hz_way_04 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_04 population yes" } else = { debug_log = "AU426_GATE hz_way_04 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_04 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_04 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_04 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_04 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_04 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_04 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_04 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_04 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_04 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_04 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_04 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_04 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_04 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_04 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_04 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_23 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_04 hz_fringe_23 yes" } else = { debug_log = "AU426_EDGE hz_way_04 hz_fringe_23 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_7 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_04 hz_fringe_7 yes" } else = { debug_log = "AU426_EDGE hz_way_04 hz_fringe_7 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:maiawali key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_04 maiawali yes" } else = { debug_log = "AU426_EDGE hz_way_04 maiawali no" } }
+ location:hz_spring_32 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_05 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_32 hz_way_05 yes" } else = { debug_log = "AU426_EDGE hz_spring_32 hz_way_05 no" } }
+ location:jingili = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_05 key = lab_corridor_closed } } debug_log = "AU426_EDGE jingili hz_way_05 yes" } else = { debug_log = "AU426_EDGE jingili hz_way_05 no" } }
+ location:hz_way_05 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_05 closed yes" } else = { debug_log = "AU426_GATE hz_way_05 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_05 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_05 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_05 owner yes" } else = { debug_log = "AU426_GATE hz_way_05 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_05 population yes" } else = { debug_log = "AU426_GATE hz_way_05 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_05 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_05 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_05 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_05 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_05 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_05 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_05 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_05 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_05 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_05 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_05 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_05 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_05 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_05 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_05 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_32 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_05 hz_spring_32 yes" } else = { debug_log = "AU426_EDGE hz_way_05 hz_spring_32 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:jingili key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_05 jingili yes" } else = { debug_log = "AU426_EDGE hz_way_05 jingili no" } }
+ location:hz_spring_35 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_06 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_35 hz_way_06 yes" } else = { debug_log = "AU426_EDGE hz_spring_35 hz_way_06 no" } }
+ location:hz_spring_36 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_06 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_36 hz_way_06 yes" } else = { debug_log = "AU426_EDGE hz_spring_36 hz_way_06 no" } }
+ location:hz_spring_44 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_06 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_44 hz_way_06 yes" } else = { debug_log = "AU426_EDGE hz_spring_44 hz_way_06 no" } }
+ location:hz_way_06 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_06 closed yes" } else = { debug_log = "AU426_GATE hz_way_06 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_06 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_06 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_06 owner yes" } else = { debug_log = "AU426_GATE hz_way_06 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_06 population yes" } else = { debug_log = "AU426_GATE hz_way_06 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_06 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_06 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_06 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_06 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_06 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_06 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_06 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_06 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_06 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_06 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_06 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_06 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_06 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_06 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_06 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_35 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_06 hz_spring_35 yes" } else = { debug_log = "AU426_EDGE hz_way_06 hz_spring_35 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_36 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_06 hz_spring_36 yes" } else = { debug_log = "AU426_EDGE hz_way_06 hz_spring_36 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_44 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_06 hz_spring_44 yes" } else = { debug_log = "AU426_EDGE hz_way_06 hz_spring_44 no" } }
+ location:hz_ikala_1 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_07 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_ikala_1 hz_way_07 yes" } else = { debug_log = "AU426_EDGE hz_ikala_1 hz_way_07 no" } }
+ location:hz_spring_44 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_07 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_44 hz_way_07 yes" } else = { debug_log = "AU426_EDGE hz_spring_44 hz_way_07 no" } }
+ location:hz_way_07 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_07 closed yes" } else = { debug_log = "AU426_GATE hz_way_07 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_07 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_07 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_07 owner yes" } else = { debug_log = "AU426_GATE hz_way_07 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_07 population yes" } else = { debug_log = "AU426_GATE hz_way_07 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_07 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_07 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_07 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_07 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_07 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_07 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_07 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_07 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_07 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_07 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_07 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_07 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_07 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_07 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_07 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_ikala_1 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_07 hz_ikala_1 yes" } else = { debug_log = "AU426_EDGE hz_way_07 hz_ikala_1 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_44 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_07 hz_spring_44 yes" } else = { debug_log = "AU426_EDGE hz_way_07 hz_spring_44 no" } }
+ location:hz_spring_24 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_08 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_24 hz_way_08 yes" } else = { debug_log = "AU426_EDGE hz_spring_24 hz_way_08 no" } }
+ location:hz_spring_38 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_08 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_38 hz_way_08 yes" } else = { debug_log = "AU426_EDGE hz_spring_38 hz_way_08 no" } }
+ location:hz_way_08 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_08 closed yes" } else = { debug_log = "AU426_GATE hz_way_08 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_08 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_08 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_08 owner yes" } else = { debug_log = "AU426_GATE hz_way_08 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_08 population yes" } else = { debug_log = "AU426_GATE hz_way_08 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_08 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_08 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_08 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_08 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_08 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_08 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_08 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_08 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_08 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_08 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_08 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_08 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_08 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_08 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_08 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_24 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_08 hz_spring_24 yes" } else = { debug_log = "AU426_EDGE hz_way_08 hz_spring_24 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_38 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_08 hz_spring_38 yes" } else = { debug_log = "AU426_EDGE hz_way_08 hz_spring_38 no" } }
+ location:hz_fringe_36 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_fringe_36 hz_way_09 yes" } else = { debug_log = "AU426_EDGE hz_fringe_36 hz_way_09 no" } }
+ location:hz_spring_02 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_02 hz_way_09 yes" } else = { debug_log = "AU426_EDGE hz_spring_02 hz_way_09 no" } }
+ location:hz_spring_28 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_28 hz_way_09 yes" } else = { debug_log = "AU426_EDGE hz_spring_28 hz_way_09 no" } }
+ location:hz_spring_29 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_29 hz_way_09 yes" } else = { debug_log = "AU426_EDGE hz_spring_29 hz_way_09 no" } }
+ location:karuwali = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_09 key = lab_corridor_closed } } debug_log = "AU426_EDGE karuwali hz_way_09 yes" } else = { debug_log = "AU426_EDGE karuwali hz_way_09 no" } }
+ location:hz_way_09 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_09 closed yes" } else = { debug_log = "AU426_GATE hz_way_09 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_09 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_09 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_09 owner yes" } else = { debug_log = "AU426_GATE hz_way_09 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_09 population yes" } else = { debug_log = "AU426_GATE hz_way_09 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_09 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_09 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_09 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_09 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_09 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_09 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_09 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_09 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_09 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_09 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_09 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_09 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_09 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_09 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_09 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_36 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_09 hz_fringe_36 yes" } else = { debug_log = "AU426_EDGE hz_way_09 hz_fringe_36 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_02 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_09 hz_spring_02 yes" } else = { debug_log = "AU426_EDGE hz_way_09 hz_spring_02 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_28 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_09 hz_spring_28 yes" } else = { debug_log = "AU426_EDGE hz_way_09 hz_spring_28 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_29 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_09 hz_spring_29 yes" } else = { debug_log = "AU426_EDGE hz_way_09 hz_spring_29 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:karuwali key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_09 karuwali yes" } else = { debug_log = "AU426_EDGE hz_way_09 karuwali no" } }
+ location:bidjara = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_10 key = lab_corridor_closed } } debug_log = "AU426_EDGE bidjara hz_way_10 yes" } else = { debug_log = "AU426_EDGE bidjara hz_way_10 no" } }
+ location:hz_spring_12 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_10 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_12 hz_way_10 yes" } else = { debug_log = "AU426_EDGE hz_spring_12 hz_way_10 no" } }
+ location:hz_way_10 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_10 closed yes" } else = { debug_log = "AU426_GATE hz_way_10 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_10 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_10 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_10 owner yes" } else = { debug_log = "AU426_GATE hz_way_10 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_10 population yes" } else = { debug_log = "AU426_GATE hz_way_10 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_10 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_10 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_10 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_10 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_10 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_10 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_10 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_10 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_10 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_10 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_10 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_10 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_10 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_10 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_10 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:bidjara key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_10 bidjara yes" } else = { debug_log = "AU426_EDGE hz_way_10 bidjara no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_12 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_10 hz_spring_12 yes" } else = { debug_log = "AU426_EDGE hz_way_10 hz_spring_12 no" } }
+ location:hz_spring_30 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_11 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_30 hz_way_11 yes" } else = { debug_log = "AU426_EDGE hz_spring_30 hz_way_11 no" } }
+ location:hz_spring_40 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_11 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_40 hz_way_11 yes" } else = { debug_log = "AU426_EDGE hz_spring_40 hz_way_11 no" } }
+ location:hz_way_11 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_11 closed yes" } else = { debug_log = "AU426_GATE hz_way_11 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_11 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_11 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_11 owner yes" } else = { debug_log = "AU426_GATE hz_way_11 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_11 population yes" } else = { debug_log = "AU426_GATE hz_way_11 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_11 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_11 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_11 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_11 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_11 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_11 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_11 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_11 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_11 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_11 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_11 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_11 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_11 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_11 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_11 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_30 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_11 hz_spring_30 yes" } else = { debug_log = "AU426_EDGE hz_way_11 hz_spring_30 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_11 hz_spring_40 yes" } else = { debug_log = "AU426_EDGE hz_way_11 hz_spring_40 no" } }
+ location:hz_fringe_10 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_fringe_10 hz_way_12 yes" } else = { debug_log = "AU426_EDGE hz_fringe_10 hz_way_12 no" } }
+ location:hz_fringe_36 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_fringe_36 hz_way_12 yes" } else = { debug_log = "AU426_EDGE hz_fringe_36 hz_way_12 no" } }
+ location:hz_spring_28 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_28 hz_way_12 yes" } else = { debug_log = "AU426_EDGE hz_spring_28 hz_way_12 no" } }
+ location:hz_spring_29 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_29 hz_way_12 yes" } else = { debug_log = "AU426_EDGE hz_spring_29 hz_way_12 no" } }
+ location:hz_spring_31 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_12 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_31 hz_way_12 yes" } else = { debug_log = "AU426_EDGE hz_spring_31 hz_way_12 no" } }
+ location:hz_way_12 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_12 closed yes" } else = { debug_log = "AU426_GATE hz_way_12 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_12 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_12 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_12 owner yes" } else = { debug_log = "AU426_GATE hz_way_12 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_12 population yes" } else = { debug_log = "AU426_GATE hz_way_12 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_12 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_12 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_12 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_12 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_12 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_12 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_12 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_12 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_12 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_12 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_12 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_12 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_12 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_12 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_12 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_10 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_12 hz_fringe_10 yes" } else = { debug_log = "AU426_EDGE hz_way_12 hz_fringe_10 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_36 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_12 hz_fringe_36 yes" } else = { debug_log = "AU426_EDGE hz_way_12 hz_fringe_36 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_28 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_12 hz_spring_28 yes" } else = { debug_log = "AU426_EDGE hz_way_12 hz_spring_28 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_29 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_12 hz_spring_29 yes" } else = { debug_log = "AU426_EDGE hz_way_12 hz_spring_29 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_31 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_12 hz_spring_31 yes" } else = { debug_log = "AU426_EDGE hz_way_12 hz_spring_31 no" } }
+ location:hz_fringe_20 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_fringe_20 hz_way_14 yes" } else = { debug_log = "AU426_EDGE hz_fringe_20 hz_way_14 no" } }
+ location:hz_spring_40 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_40 hz_way_14 yes" } else = { debug_log = "AU426_EDGE hz_spring_40 hz_way_14 no" } }
+ location:hz_spring_41 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_41 hz_way_14 yes" } else = { debug_log = "AU426_EDGE hz_spring_41 hz_way_14 no" } }
+ location:kundal = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } debug_log = "AU426_EDGE kundal hz_way_14 yes" } else = { debug_log = "AU426_EDGE kundal hz_way_14 no" } }
+ location:martu = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_14 key = lab_corridor_closed } } debug_log = "AU426_EDGE martu hz_way_14 yes" } else = { debug_log = "AU426_EDGE martu hz_way_14 no" } }
+ location:hz_way_14 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_14 closed yes" } else = { debug_log = "AU426_GATE hz_way_14 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_14 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_14 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_14 owner yes" } else = { debug_log = "AU426_GATE hz_way_14 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_14 population yes" } else = { debug_log = "AU426_GATE hz_way_14 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_14 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_14 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_14 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_14 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_14 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_14 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_14 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_14 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_14 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_14 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_14 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_14 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_14 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_14 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_14 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_20 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_14 hz_fringe_20 yes" } else = { debug_log = "AU426_EDGE hz_way_14 hz_fringe_20 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_14 hz_spring_40 yes" } else = { debug_log = "AU426_EDGE hz_way_14 hz_spring_40 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_41 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_14 hz_spring_41 yes" } else = { debug_log = "AU426_EDGE hz_way_14 hz_spring_41 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:kundal key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_14 kundal yes" } else = { debug_log = "AU426_EDGE hz_way_14 kundal no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:martu key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_14 martu yes" } else = { debug_log = "AU426_EDGE hz_way_14 martu no" } }
+ location:hz_fringe_15 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_fringe_15 hz_way_16 yes" } else = { debug_log = "AU426_EDGE hz_fringe_15 hz_way_16 no" } }
+ location:hz_fringe_16 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_fringe_16 hz_way_16 yes" } else = { debug_log = "AU426_EDGE hz_fringe_16 hz_way_16 no" } }
+ location:hz_spring_34 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_34 hz_way_16 yes" } else = { debug_log = "AU426_EDGE hz_spring_34 hz_way_16 no" } }
+ location:hz_spring_45 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_16 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_45 hz_way_16 yes" } else = { debug_log = "AU426_EDGE hz_spring_45 hz_way_16 no" } }
+ location:hz_way_16 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_16 closed yes" } else = { debug_log = "AU426_GATE hz_way_16 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_16 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_16 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_16 owner yes" } else = { debug_log = "AU426_GATE hz_way_16 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_16 population yes" } else = { debug_log = "AU426_GATE hz_way_16 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_16 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_16 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_16 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_16 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_16 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_16 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_16 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_16 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_16 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_16 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_16 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_16 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_16 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_16 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_16 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_15 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_16 hz_fringe_15 yes" } else = { debug_log = "AU426_EDGE hz_way_16 hz_fringe_15 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_16 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_16 hz_fringe_16 yes" } else = { debug_log = "AU426_EDGE hz_way_16 hz_fringe_16 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_34 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_16 hz_spring_34 yes" } else = { debug_log = "AU426_EDGE hz_way_16 hz_spring_34 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_45 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_16 hz_spring_45 yes" } else = { debug_log = "AU426_EDGE hz_way_16 hz_spring_45 no" } }
+ location:hz_spring_24 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_17 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_24 hz_way_17 yes" } else = { debug_log = "AU426_EDGE hz_spring_24 hz_way_17 no" } }
+ location:hz_spring_31 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_17 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_31 hz_way_17 yes" } else = { debug_log = "AU426_EDGE hz_spring_31 hz_way_17 no" } }
+ location:hz_spring_32 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_17 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_32 hz_way_17 yes" } else = { debug_log = "AU426_EDGE hz_spring_32 hz_way_17 no" } }
+ location:hz_way_17 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_17 closed yes" } else = { debug_log = "AU426_GATE hz_way_17 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_17 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_17 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_17 owner yes" } else = { debug_log = "AU426_GATE hz_way_17 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_17 population yes" } else = { debug_log = "AU426_GATE hz_way_17 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_17 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_17 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_17 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_17 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_17 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_17 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_17 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_17 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_17 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_17 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_17 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_17 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_17 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_17 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_17 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_24 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_17 hz_spring_24 yes" } else = { debug_log = "AU426_EDGE hz_way_17 hz_spring_24 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_31 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_17 hz_spring_31 yes" } else = { debug_log = "AU426_EDGE hz_way_17 hz_spring_31 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_32 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_17 hz_spring_32 yes" } else = { debug_log = "AU426_EDGE hz_way_17 hz_spring_32 no" } }
+ location:hz_spring_35 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_18 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_35 hz_way_18 yes" } else = { debug_log = "AU426_EDGE hz_spring_35 hz_way_18 no" } }
+ location:hz_spring_40 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_18 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_40 hz_way_18 yes" } else = { debug_log = "AU426_EDGE hz_spring_40 hz_way_18 no" } }
+ location:hz_way_18 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_18 closed yes" } else = { debug_log = "AU426_GATE hz_way_18 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_18 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_18 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_18 owner yes" } else = { debug_log = "AU426_GATE hz_way_18 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_18 population yes" } else = { debug_log = "AU426_GATE hz_way_18 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_18 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_18 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_18 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_18 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_18 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_18 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_18 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_18 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_18 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_18 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_18 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_18 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_18 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_18 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_18 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_35 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_18 hz_spring_35 yes" } else = { debug_log = "AU426_EDGE hz_way_18 hz_spring_35 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_40 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_18 hz_spring_40 yes" } else = { debug_log = "AU426_EDGE hz_way_18 hz_spring_40 no" } }
+ location:hz_spring_24 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_19 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_24 hz_way_19 yes" } else = { debug_log = "AU426_EDGE hz_spring_24 hz_way_19 no" } }
+ location:hz_spring_37 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_19 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_37 hz_way_19 yes" } else = { debug_log = "AU426_EDGE hz_spring_37 hz_way_19 no" } }
+ location:hz_way_19 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_19 closed yes" } else = { debug_log = "AU426_GATE hz_way_19 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_19 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_19 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_19 owner yes" } else = { debug_log = "AU426_GATE hz_way_19 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_19 population yes" } else = { debug_log = "AU426_GATE hz_way_19 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_19 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_19 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_19 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_19 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_19 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_19 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_19 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_19 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_19 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_19 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_19 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_19 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_19 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_19 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_19 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_24 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_19 hz_spring_24 yes" } else = { debug_log = "AU426_EDGE hz_way_19 hz_spring_24 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_37 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_19 hz_spring_37 yes" } else = { debug_log = "AU426_EDGE hz_way_19 hz_spring_37 no" } }
+ location:buljigu = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_21 key = lab_corridor_closed } } debug_log = "AU426_EDGE buljigu hz_way_21 yes" } else = { debug_log = "AU426_EDGE buljigu hz_way_21 no" } }
+ location:hz_fringe_3 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_21 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_fringe_3 hz_way_21 yes" } else = { debug_log = "AU426_EDGE hz_fringe_3 hz_way_21 no" } }
+ location:hz_spring_36 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_21 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_36 hz_way_21 yes" } else = { debug_log = "AU426_EDGE hz_spring_36 hz_way_21 no" } }
+ location:hz_way_21 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_21 closed yes" } else = { debug_log = "AU426_GATE hz_way_21 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_21 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_21 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_21 owner yes" } else = { debug_log = "AU426_GATE hz_way_21 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_21 population yes" } else = { debug_log = "AU426_GATE hz_way_21 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_21 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_21 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_21 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_21 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_21 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_21 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_21 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_21 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_21 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_21 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_21 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_21 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_21 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_21 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_21 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:buljigu key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_21 buljigu yes" } else = { debug_log = "AU426_EDGE hz_way_21 buljigu no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_fringe_3 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_21 hz_fringe_3 yes" } else = { debug_log = "AU426_EDGE hz_way_21 hz_fringe_3 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_36 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_21 hz_spring_36 yes" } else = { debug_log = "AU426_EDGE hz_way_21 hz_spring_36 no" } }
+ location:hz_spring_34 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_22 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_34 hz_way_22 yes" } else = { debug_log = "AU426_EDGE hz_spring_34 hz_way_22 no" } }
+ location:hz_spring_35 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_22 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_35 hz_way_22 yes" } else = { debug_log = "AU426_EDGE hz_spring_35 hz_way_22 no" } }
+ location:hz_way_22 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_22 closed yes" } else = { debug_log = "AU426_GATE hz_way_22 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_22 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_22 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_22 owner yes" } else = { debug_log = "AU426_GATE hz_way_22 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_22 population yes" } else = { debug_log = "AU426_GATE hz_way_22 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_22 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_22 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_22 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_22 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_22 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_22 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_22 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_22 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_22 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_22 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_22 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_22 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_22 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_22 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_22 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_34 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_22 hz_spring_34 yes" } else = { debug_log = "AU426_EDGE hz_way_22 hz_spring_34 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_35 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_22 hz_spring_35 yes" } else = { debug_log = "AU426_EDGE hz_way_22 hz_spring_35 no" } }
+ location:hz_spring_38 = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_23 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_spring_38 hz_way_23 yes" } else = { debug_log = "AU426_EDGE hz_spring_38 hz_way_23 no" } }
+ location:wanbiri = { if = { limit = { has_scripted_proximity_to = { target = location:hz_way_23 key = lab_corridor_closed } } debug_log = "AU426_EDGE wanbiri hz_way_23 yes" } else = { debug_log = "AU426_EDGE wanbiri hz_way_23 no" } }
+ location:hz_way_23 = { if = { limit = { has_location_modifier = lab_corridor_closed } debug_log = "AU426_GATE hz_way_23 closed yes" } else = { debug_log = "AU426_GATE hz_way_23 closed no" }
+ if = { limit = { is_passable = yes } debug_log = "AU426_GATE hz_way_23 static_passable yes" } else = { debug_log = "AU426_GATE hz_way_23 static_passable no" }
+ if = { limit = { exists = owner } debug_log = "AU426_GATE hz_way_23 owner yes" } else = { debug_log = "AU426_GATE hz_way_23 owner no" }
+ if = { limit = { population > 0 } debug_log = "AU426_GATE hz_way_23 population yes" } else = { debug_log = "AU426_GATE hz_way_23 population no" }
+ if = { limit = { proximity >= 100 } debug_log = "AU426_GATE hz_way_23 proximity_ge 100" }
+ else_if = { limit = { proximity >= 90 } debug_log = "AU426_GATE hz_way_23 proximity_ge 90" }
+ else_if = { limit = { proximity >= 80 } debug_log = "AU426_GATE hz_way_23 proximity_ge 80" }
+ else_if = { limit = { proximity >= 70 } debug_log = "AU426_GATE hz_way_23 proximity_ge 70" }
+ else_if = { limit = { proximity >= 60 } debug_log = "AU426_GATE hz_way_23 proximity_ge 60" }
+ else_if = { limit = { proximity >= 50 } debug_log = "AU426_GATE hz_way_23 proximity_ge 50" }
+ else_if = { limit = { proximity >= 40 } debug_log = "AU426_GATE hz_way_23 proximity_ge 40" }
+ else_if = { limit = { proximity >= 30 } debug_log = "AU426_GATE hz_way_23 proximity_ge 30" }
+ else_if = { limit = { proximity >= 20 } debug_log = "AU426_GATE hz_way_23 proximity_ge 20" }
+ else_if = { limit = { proximity >= 10 } debug_log = "AU426_GATE hz_way_23 proximity_ge 10" }
+ else_if = { limit = { proximity >= 5 } debug_log = "AU426_GATE hz_way_23 proximity_ge 5" }
+ else_if = { limit = { proximity >= 1 } debug_log = "AU426_GATE hz_way_23 proximity_ge 1" }
+ else_if = { limit = { proximity >= 0.1 } debug_log = "AU426_GATE hz_way_23 proximity_ge 0.1" }
+ else_if = { limit = { proximity >= 0.001 } debug_log = "AU426_GATE hz_way_23 proximity_ge 0.001" }
+ else = { debug_log = "AU426_GATE hz_way_23 proximity_lt 0.001" }
+ if = { limit = { has_scripted_proximity_to = { target = location:hz_spring_38 key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_23 hz_spring_38 yes" } else = { debug_log = "AU426_EDGE hz_way_23 hz_spring_38 no" }
+ if = { limit = { has_scripted_proximity_to = { target = location:wanbiri key = lab_corridor_closed } } debug_log = "AU426_EDGE hz_way_23 wanbiri yes" } else = { debug_log = "AU426_EDGE hz_way_23 wanbiri no" } }
+ location:bidjara = { if = { limit = { exists = owner } debug_log = "AU426_TEST bidjara owner yes" } else = { debug_log = "AU426_TEST bidjara owner no" } if = { limit = { has_river = yes } debug_log = "AU426_TEST bidjara river yes" } else = { debug_log = "AU426_TEST bidjara river no" } if = { limit = { proximity >= 1 } debug_log = "AU426_TEST bidjara proximity_ge 1" } if = { limit = { proximity >= 10 } debug_log = "AU426_TEST bidjara proximity_ge 10" } if = { limit = { proximity >= 20 } debug_log = "AU426_TEST bidjara proximity_ge 20" } if = { limit = { proximity >= 30 } debug_log = "AU426_TEST bidjara proximity_ge 30" } if = { limit = { proximity >= 40 } debug_log = "AU426_TEST bidjara proximity_ge 40" } if = { limit = { proximity >= 50 } debug_log = "AU426_TEST bidjara proximity_ge 50" } if = { limit = { proximity >= 60 } debug_log = "AU426_TEST bidjara proximity_ge 60" } if = { limit = { proximity >= 70 } debug_log = "AU426_TEST bidjara proximity_ge 70" } if = { limit = { proximity >= 80 } debug_log = "AU426_TEST bidjara proximity_ge 80" } if = { limit = { proximity >= 90 } debug_log = "AU426_TEST bidjara proximity_ge 90" } if = { limit = { proximity >= 100 } debug_log = "AU426_TEST bidjara proximity_ge 100" } }
+ location:hz_spring_12 = { if = { limit = { exists = owner } debug_log = "AU426_TEST hz_spring_12 owner yes" } else = { debug_log = "AU426_TEST hz_spring_12 owner no" } if = { limit = { has_river = yes } debug_log = "AU426_TEST hz_spring_12 river yes" } else = { debug_log = "AU426_TEST hz_spring_12 river no" } if = { limit = { proximity >= 1 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 1" } if = { limit = { proximity >= 10 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 10" } if = { limit = { proximity >= 20 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 20" } if = { limit = { proximity >= 30 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 30" } if = { limit = { proximity >= 40 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 40" } if = { limit = { proximity >= 50 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 50" } if = { limit = { proximity >= 60 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 60" } if = { limit = { proximity >= 70 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 70" } if = { limit = { proximity >= 80 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 80" } if = { limit = { proximity >= 90 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 90" } if = { limit = { proximity >= 100 } debug_log = "AU426_TEST hz_spring_12 proximity_ge 100" } }
+ debug_log = "AU426_GATE_END"
+}
+
+lab_core_read = {
+ debug_log = "AU426_CORE_BEGIN"
+ debug_log_date = yes
+ location:hz_water_07 = { if = { limit = { location_size = 1192 } debug_log = "AU426_CORE hz_water_07 size_unchanged yes" } else = { debug_log = "AU426_CORE hz_water_07 size_unchanged no" } if = { limit = { is_land = yes } debug_log = "AU426_CORE hz_water_07 land yes" } else = { debug_log = "AU426_CORE hz_water_07 land no" } if = { limit = { is_ownable = yes } debug_log = "AU426_CORE hz_water_07 ownable yes" } else = { debug_log = "AU426_CORE hz_water_07 ownable no" } if = { limit = { is_passable = yes } debug_log = "AU426_CORE hz_water_07 passable yes" } else = { debug_log = "AU426_CORE hz_water_07 passable no" } if = { limit = { has_river = yes } debug_log = "AU426_CORE hz_water_07 river yes" } else = { debug_log = "AU426_CORE hz_water_07 river no" } if = { limit = { is_adjacent_to_lake = yes } debug_log = "AU426_CORE hz_water_07 lake_adj yes" } else = { debug_log = "AU426_CORE hz_water_07 lake_adj no" } }
+ location:eyre_lake = { if = { limit = { location_size = 7187 } debug_log = "AU426_CORE eyre_lake size_unchanged yes" } else = { debug_log = "AU426_CORE eyre_lake size_unchanged no" } if = { limit = { is_land = yes } debug_log = "AU426_CORE eyre_lake land yes" } else = { debug_log = "AU426_CORE eyre_lake land no" } if = { limit = { is_ownable = yes } debug_log = "AU426_CORE eyre_lake ownable yes" } else = { debug_log = "AU426_CORE eyre_lake ownable no" } if = { limit = { is_passable = yes } debug_log = "AU426_CORE eyre_lake passable yes" } else = { debug_log = "AU426_CORE eyre_lake passable no" } if = { limit = { has_river = yes } debug_log = "AU426_CORE eyre_lake river yes" } else = { debug_log = "AU426_CORE eyre_lake river no" } if = { limit = { is_adjacent_to_lake = yes } debug_log = "AU426_CORE eyre_lake lake_adj yes" } else = { debug_log = "AU426_CORE eyre_lake lake_adj no" } }
+ location:kaniyang = { if = { limit = { location_size = 933 } debug_log = "AU426_CORE kaniyang size_unchanged yes" } else = { debug_log = "AU426_CORE kaniyang size_unchanged no" } if = { limit = { is_land = yes } debug_log = "AU426_CORE kaniyang land yes" } else = { debug_log = "AU426_CORE kaniyang land no" } if = { limit = { is_ownable = yes } debug_log = "AU426_CORE kaniyang ownable yes" } else = { debug_log = "AU426_CORE kaniyang ownable no" } if = { limit = { is_passable = yes } debug_log = "AU426_CORE kaniyang passable yes" } else = { debug_log = "AU426_CORE kaniyang passable no" } if = { limit = { has_river = yes } debug_log = "AU426_CORE kaniyang river yes" } else = { debug_log = "AU426_CORE kaniyang river no" } if = { limit = { is_adjacent_to_lake = yes } debug_log = "AU426_CORE kaniyang lake_adj yes" } else = { debug_log = "AU426_CORE kaniyang lake_adj no" } }
+ location:hz_way_10 = { if = { limit = { location_size = 1906 } debug_log = "AU426_CORE hz_way_10 size_unchanged yes" } else = { debug_log = "AU426_CORE hz_way_10 size_unchanged no" } if = { limit = { is_land = yes } debug_log = "AU426_CORE hz_way_10 land yes" } else = { debug_log = "AU426_CORE hz_way_10 land no" } if = { limit = { is_ownable = yes } debug_log = "AU426_CORE hz_way_10 ownable yes" } else = { debug_log = "AU426_CORE hz_way_10 ownable no" } if = { limit = { is_passable = yes } debug_log = "AU426_CORE hz_way_10 passable yes" } else = { debug_log = "AU426_CORE hz_way_10 passable no" } if = { limit = { has_river = yes } debug_log = "AU426_CORE hz_way_10 river yes" } else = { debug_log = "AU426_CORE hz_way_10 river no" } if = { limit = { is_adjacent_to_lake = yes } debug_log = "AU426_CORE hz_way_10 lake_adj yes" } else = { debug_log = "AU426_CORE hz_way_10 lake_adj no" } }
+ location:hz42_gurbillup_01 = { if = { limit = { location_size = 415 } debug_log = "AU426_CORE hz42_gurbillup_01 size_unchanged yes" } else = { debug_log = "AU426_CORE hz42_gurbillup_01 size_unchanged no" } if = { limit = { is_land = yes } debug_log = "AU426_CORE hz42_gurbillup_01 land yes" } else = { debug_log = "AU426_CORE hz42_gurbillup_01 land no" } if = { limit = { is_ownable = yes } debug_log = "AU426_CORE hz42_gurbillup_01 ownable yes" } else = { debug_log = "AU426_CORE hz42_gurbillup_01 ownable no" } if = { limit = { is_passable = yes } debug_log = "AU426_CORE hz42_gurbillup_01 passable yes" } else = { debug_log = "AU426_CORE hz42_gurbillup_01 passable no" } if = { limit = { has_river = yes } debug_log = "AU426_CORE hz42_gurbillup_01 river yes" } else = { debug_log = "AU426_CORE hz42_gurbillup_01 river no" } if = { limit = { is_adjacent_to_lake = yes } debug_log = "AU426_CORE hz42_gurbillup_01 lake_adj yes" } else = { debug_log = "AU426_CORE hz42_gurbillup_01 lake_adj no" } }
+ location:manjimup = { if = { limit = { location_size = 678 } debug_log = "AU426_CORE manjimup size_unchanged yes" } else = { debug_log = "AU426_CORE manjimup size_unchanged no" } if = { limit = { is_land = yes } debug_log = "AU426_CORE manjimup land yes" } else = { debug_log = "AU426_CORE manjimup land no" } if = { limit = { is_ownable = yes } debug_log = "AU426_CORE manjimup ownable yes" } else = { debug_log = "AU426_CORE manjimup ownable no" } if = { limit = { is_passable = yes } debug_log = "AU426_CORE manjimup passable yes" } else = { debug_log = "AU426_CORE manjimup passable no" } if = { limit = { has_river = yes } debug_log = "AU426_CORE manjimup river yes" } else = { debug_log = "AU426_CORE manjimup river no" } if = { limit = { is_adjacent_to_lake = yes } debug_log = "AU426_CORE manjimup lake_adj yes" } else = { debug_log = "AU426_CORE manjimup lake_adj no" } }
+ location:bibbulman = { if = { limit = { location_size = 541 } debug_log = "AU426_CORE bibbulman size_unchanged yes" } else = { debug_log = "AU426_CORE bibbulman size_unchanged no" } if = { limit = { is_land = yes } debug_log = "AU426_CORE bibbulman land yes" } else = { debug_log = "AU426_CORE bibbulman land no" } if = { limit = { is_ownable = yes } debug_log = "AU426_CORE bibbulman ownable yes" } else = { debug_log = "AU426_CORE bibbulman ownable no" } if = { limit = { is_passable = yes } debug_log = "AU426_CORE bibbulman passable yes" } else = { debug_log = "AU426_CORE bibbulman passable no" } if = { limit = { has_river = yes } debug_log = "AU426_CORE bibbulman river yes" } else = { debug_log = "AU426_CORE bibbulman river no" } if = { limit = { is_adjacent_to_lake = yes } debug_log = "AU426_CORE bibbulman lake_adj yes" } else = { debug_log = "AU426_CORE bibbulman lake_adj no" } }
+ location:gurbillup = { if = { limit = { location_size = 421 } debug_log = "AU426_CORE gurbillup size_unchanged yes" } else = { debug_log = "AU426_CORE gurbillup size_unchanged no" } if = { limit = { is_land = yes } debug_log = "AU426_CORE gurbillup land yes" } else = { debug_log = "AU426_CORE gurbillup land no" } if = { limit = { is_ownable = yes } debug_log = "AU426_CORE gurbillup ownable yes" } else = { debug_log = "AU426_CORE gurbillup ownable no" } if = { limit = { is_passable = yes } debug_log = "AU426_CORE gurbillup passable yes" } else = { debug_log = "AU426_CORE gurbillup passable no" } if = { limit = { has_river = yes } debug_log = "AU426_CORE gurbillup river yes" } else = { debug_log = "AU426_CORE gurbillup river no" } if = { limit = { is_adjacent_to_lake = yes } debug_log = "AU426_CORE gurbillup lake_adj yes" } else = { debug_log = "AU426_CORE gurbillup lake_adj no" } }
+ debug_log = "AU426_CORE_END"
+}

@@ -1,0 +1,140 @@
+﻿# Read-only display mirror for the official situation. Never drives engineering state, access, RGO or player choice.
+aosong_terrain_ui_sync = {
+ if = { limit = { situation:aosong_tianren = { situation_is_active = yes } }
+  situation:aosong_tianren = {
+   set_variable = { name = aosong_terrain_ui_completed value = 0 }
+   set_variable = { name = aosong_terrain_ui_opened_all value = 0 }
+   set_variable = { name = aosong_terrain_ui_water_all value = 0 }
+   set_variable = { name = aosong_terrain_ui_phase_1 value = 0 }
+   set_variable = { name = aosong_terrain_ui_opened_1 value = 0 }
+   set_variable = { name = aosong_terrain_ui_wet_1 value = 0 }
+   set_variable = { name = aosong_terrain_ui_veg_1 value = 0 }
+   set_variable = { name = aosong_terrain_ui_loc_1 value = location:manjimup }
+   if = { limit = { has_variable = aosong_terrain_ui_stage1_1 } remove_variable = aosong_terrain_ui_stage1_1 }
+   if = { limit = { has_variable = aosong_terrain_ui_stage2_1 } remove_variable = aosong_terrain_ui_stage2_1 }
+   if = { limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage1 = 2 } }
+    set_variable = { name = aosong_terrain_ui_phase_1 value = 2 }
+    set_variable = { name = aosong_terrain_ui_opened_1 value = 21 }
+    set_variable = { name = aosong_terrain_ui_wet_1 value = 7 }
+    set_variable = { name = aosong_terrain_ui_stage1_1 value = 1 }
+    change_variable = { name = aosong_terrain_ui_opened_all add = 21 }
+    change_variable = { name = aosong_terrain_ui_water_all add = 7 }
+    set_variable = { name = aosong_terrain_ui_stage2_1 value = 1 }
+    set_variable = { name = aosong_terrain_ui_veg_1 value = 28 }
+    change_variable = { name = aosong_terrain_ui_completed add = 1 }
+   }
+   else_if = { limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage1 = 1 } }
+    set_variable = { name = aosong_terrain_ui_phase_1 value = 1 }
+    set_variable = { name = aosong_terrain_ui_opened_1 value = 8 }
+    set_variable = { name = aosong_terrain_ui_wet_1 value = 7 }
+    set_variable = { name = aosong_terrain_ui_stage1_1 value = 1 }
+    change_variable = { name = aosong_terrain_ui_opened_all add = 8 }
+    change_variable = { name = aosong_terrain_ui_water_all add = 7 }
+   }
+   set_variable = { name = aosong_terrain_ui_phase_2 value = 0 }
+   set_variable = { name = aosong_terrain_ui_opened_2 value = 0 }
+   set_variable = { name = aosong_terrain_ui_wet_2 value = 0 }
+   set_variable = { name = aosong_terrain_ui_veg_2 value = 0 }
+   set_variable = { name = aosong_terrain_ui_loc_2 value = location:gunindiri }
+   if = { limit = { has_variable = aosong_terrain_ui_stage1_2 } remove_variable = aosong_terrain_ui_stage1_2 }
+   if = { limit = { has_variable = aosong_terrain_ui_stage2_2 } remove_variable = aosong_terrain_ui_stage2_2 }
+   if = { limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage2 = 2 } }
+    set_variable = { name = aosong_terrain_ui_phase_2 value = 2 }
+    set_variable = { name = aosong_terrain_ui_opened_2 value = 8 }
+    set_variable = { name = aosong_terrain_ui_wet_2 value = 7 }
+    set_variable = { name = aosong_terrain_ui_stage1_2 value = 1 }
+    change_variable = { name = aosong_terrain_ui_opened_all add = 8 }
+    change_variable = { name = aosong_terrain_ui_water_all add = 7 }
+    set_variable = { name = aosong_terrain_ui_stage2_2 value = 1 }
+    set_variable = { name = aosong_terrain_ui_veg_2 value = 71 }
+    change_variable = { name = aosong_terrain_ui_completed add = 1 }
+   }
+   else_if = { limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage2 = 1 } }
+    set_variable = { name = aosong_terrain_ui_phase_2 value = 1 }
+    set_variable = { name = aosong_terrain_ui_opened_2 value = 3 }
+    set_variable = { name = aosong_terrain_ui_wet_2 value = 7 }
+    set_variable = { name = aosong_terrain_ui_stage1_2 value = 1 }
+    change_variable = { name = aosong_terrain_ui_opened_all add = 3 }
+    change_variable = { name = aosong_terrain_ui_water_all add = 7 }
+   }
+   set_variable = { name = aosong_terrain_ui_phase_3 value = 0 }
+   set_variable = { name = aosong_terrain_ui_opened_3 value = 0 }
+   set_variable = { name = aosong_terrain_ui_wet_3 value = 0 }
+   set_variable = { name = aosong_terrain_ui_veg_3 value = 0 }
+   set_variable = { name = aosong_terrain_ui_loc_3 value = location:wemba_wemba }
+   if = { limit = { has_variable = aosong_terrain_ui_stage1_3 } remove_variable = aosong_terrain_ui_stage1_3 }
+   if = { limit = { has_variable = aosong_terrain_ui_stage2_3 } remove_variable = aosong_terrain_ui_stage2_3 }
+   if = { limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage3 = 2 } }
+    set_variable = { name = aosong_terrain_ui_phase_3 value = 2 }
+    set_variable = { name = aosong_terrain_ui_opened_3 value = 70 }
+    set_variable = { name = aosong_terrain_ui_wet_3 value = 12 }
+    set_variable = { name = aosong_terrain_ui_stage1_3 value = 1 }
+    change_variable = { name = aosong_terrain_ui_opened_all add = 70 }
+    change_variable = { name = aosong_terrain_ui_water_all add = 12 }
+    set_variable = { name = aosong_terrain_ui_stage2_3 value = 1 }
+    set_variable = { name = aosong_terrain_ui_veg_3 value = 43 }
+    change_variable = { name = aosong_terrain_ui_completed add = 1 }
+   }
+   else_if = { limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage3 = 1 } }
+    set_variable = { name = aosong_terrain_ui_phase_3 value = 1 }
+    set_variable = { name = aosong_terrain_ui_opened_3 value = 8 }
+    set_variable = { name = aosong_terrain_ui_wet_3 value = 12 }
+    set_variable = { name = aosong_terrain_ui_stage1_3 value = 1 }
+    change_variable = { name = aosong_terrain_ui_opened_all add = 8 }
+    change_variable = { name = aosong_terrain_ui_water_all add = 12 }
+   }
+   set_variable = { name = aosong_terrain_ui_phase_4 value = 0 }
+   set_variable = { name = aosong_terrain_ui_opened_4 value = 0 }
+   set_variable = { name = aosong_terrain_ui_wet_4 value = 0 }
+   set_variable = { name = aosong_terrain_ui_veg_4 value = 0 }
+   set_variable = { name = aosong_terrain_ui_loc_4 value = location:marbul }
+   if = { limit = { has_variable = aosong_terrain_ui_stage1_4 } remove_variable = aosong_terrain_ui_stage1_4 }
+   if = { limit = { has_variable = aosong_terrain_ui_stage2_4 } remove_variable = aosong_terrain_ui_stage2_4 }
+   if = { limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage4 = 2 } }
+    set_variable = { name = aosong_terrain_ui_phase_4 value = 2 }
+    set_variable = { name = aosong_terrain_ui_opened_4 value = 20 }
+    set_variable = { name = aosong_terrain_ui_wet_4 value = 10 }
+    set_variable = { name = aosong_terrain_ui_stage1_4 value = 1 }
+    change_variable = { name = aosong_terrain_ui_opened_all add = 20 }
+    change_variable = { name = aosong_terrain_ui_water_all add = 10 }
+    set_variable = { name = aosong_terrain_ui_stage2_4 value = 1 }
+    set_variable = { name = aosong_terrain_ui_veg_4 value = 179 }
+    change_variable = { name = aosong_terrain_ui_completed add = 1 }
+   }
+   else_if = { limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage4 = 1 } }
+    set_variable = { name = aosong_terrain_ui_phase_4 value = 1 }
+    set_variable = { name = aosong_terrain_ui_opened_4 value = 1 }
+    set_variable = { name = aosong_terrain_ui_wet_4 value = 10 }
+    set_variable = { name = aosong_terrain_ui_stage1_4 value = 1 }
+    change_variable = { name = aosong_terrain_ui_opened_all add = 1 }
+    change_variable = { name = aosong_terrain_ui_water_all add = 10 }
+   }
+   set_variable = { name = aosong_terrain_ui_phase_5 value = 0 }
+   set_variable = { name = aosong_terrain_ui_opened_5 value = 0 }
+   set_variable = { name = aosong_terrain_ui_wet_5 value = 0 }
+   set_variable = { name = aosong_terrain_ui_veg_5 value = 0 }
+   set_variable = { name = aosong_terrain_ui_loc_5 value = location:gogodala }
+   if = { limit = { has_variable = aosong_terrain_ui_stage1_5 } remove_variable = aosong_terrain_ui_stage1_5 }
+   if = { limit = { has_variable = aosong_terrain_ui_stage2_5 } remove_variable = aosong_terrain_ui_stage2_5 }
+   if = { limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage5 = 2 } }
+    set_variable = { name = aosong_terrain_ui_phase_5 value = 2 }
+    set_variable = { name = aosong_terrain_ui_opened_5 value = 10 }
+    set_variable = { name = aosong_terrain_ui_wet_5 value = 0 }
+    set_variable = { name = aosong_terrain_ui_stage1_5 value = 1 }
+    change_variable = { name = aosong_terrain_ui_opened_all add = 10 }
+    change_variable = { name = aosong_terrain_ui_water_all add = 0 }
+    set_variable = { name = aosong_terrain_ui_stage2_5 value = 1 }
+    set_variable = { name = aosong_terrain_ui_veg_5 value = 71 }
+    change_variable = { name = aosong_terrain_ui_completed add = 1 }
+   }
+   else_if = { limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage5 = 1 } }
+    set_variable = { name = aosong_terrain_ui_phase_5 value = 1 }
+    set_variable = { name = aosong_terrain_ui_opened_5 value = 10 }
+    set_variable = { name = aosong_terrain_ui_wet_5 value = 0 }
+    set_variable = { name = aosong_terrain_ui_stage1_5 value = 1 }
+    change_variable = { name = aosong_terrain_ui_opened_all add = 10 }
+    change_variable = { name = aosong_terrain_ui_water_all add = 0 }
+   }
+  }
+ }
+}

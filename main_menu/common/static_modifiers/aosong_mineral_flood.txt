@@ -1,0 +1,2 @@
+﻿# Mineral output suppression for submerged lakebeds only. Additive engine behavior requires live verification.
+aosong_mineral_submerged = { game_data = { category = location } local_raw_material_output = -1 local_max_rgo_size_modifier = -1 }

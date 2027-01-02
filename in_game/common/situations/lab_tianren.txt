@@ -1,0 +1,8 @@
+﻿lab_tianren = {
+ content_priority = 700
+ monthly_spawn_chance = monthly_spawn_chance_unique
+ can_start = { always = no }
+ visible = { always = no }
+ outcome = { name = "lab_done" trigger = { always = no } }
+ on_start = { set_variable = { name = lab_count value = 0 } }
+}

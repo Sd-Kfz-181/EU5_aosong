@@ -1,0 +1,22 @@
+﻿object={
+ name="hz436_direct_weir"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=yes
+ disable_instance_clearing=yes
+ layer="hz436_works_layer"
+ pdxmesh="hz436_direct_weir_mesh"
+ transform_bin_file="gfx/map/map_objects/hz436_direct_weir.bin"
+}
+object={
+ name="hz436_direct_yard"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=yes
+ disable_transform_packing=yes
+ disable_instance_clearing=yes
+ layer="hz436_works_layer"
+ pdxmesh="hz436_direct_yard_mesh"
+ transform_bin_file="gfx/map/map_objects/hz436_direct_yard.bin"
+}

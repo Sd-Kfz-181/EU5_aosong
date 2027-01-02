@@ -1,0 +1,22 @@
+﻿game_object_locator={
+ name="hz436_construction"
+ clamp_to_water_level=no
+ render_under_water=no
+ generated_content=no
+ disable_transform_packing=no
+ disable_instance_clearing=no
+ layer="hz436_works_layer"
+ instances={
+  { id=manjimup position={ 12980.500000 0.0 1412.500000 } rotation={ 0.0 0.7733421 0.0 0.6339889 } scale={ 2.1000 2.1000 2.1000 } }
+  { id=nhanta position={ 12904.500000 0.0 1793.500000 } rotation={ 0.0 -0.7733421 0.0 0.6339889 } scale={ 2.1000 2.1000 2.1000 } }
+  { id=gunindiri position={ 13868.500000 0.0 2417.500000 } rotation={ 0.0 -0.2297529 0.0 0.9732490 } scale={ 2.1000 2.1000 2.1000 } }
+  { id=hz_spring_26 position={ 13559.500000 0.0 2051.500000 } rotation={ 0.0 0.0000000 0.0 1.0000000 } scale={ 2.1000 2.1000 2.1000 } }
+  { id=hz42_hz37_hz_dry_38_01_01 position={ 14053.500000 0.0 1642.500000 } rotation={ 0.0 0.0000000 0.0 1.0000000 } scale={ 2.1000 2.1000 2.1000 } }
+  { id=wemba_wemba position={ 14243.500000 0.0 1371.500000 } rotation={ 0.0 0.0000000 0.0 1.0000000 } scale={ 2.1000 2.1000 2.1000 } }
+  { id=hz42_marbul_01 position={ 14580.500000 0.0 1759.500000 } rotation={ 0.0 0.0000000 0.0 1.0000000 } scale={ 2.1000 2.1000 2.1000 } }
+  { id=builoo position={ 14370.500000 0.0 1983.500000 } rotation={ 0.0 0.0000000 0.0 1.0000000 } scale={ 2.1000 2.1000 2.1000 } }
+  { id=zimakani_jungle position={ 14140.500000 0.0 2956.500000 } rotation={ 0.0 0.0000000 0.0 1.0000000 } scale={ 2.1000 2.1000 2.1000 } }
+  { id=niksek_jungle position={ 14193.500000 0.0 3088.500000 } rotation={ 0.0 0.0000000 0.0 1.0000000 } scale={ 2.1000 2.1000 2.1000 } }
+  { id=iau_jungle position={ 14070.500000 0.0 3143.500000 } rotation={ 0.0 0.0000000 0.0 1.0000000 } scale={ 2.1000 2.1000 2.1000 } }
+ }
+}

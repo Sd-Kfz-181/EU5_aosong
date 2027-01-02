@@ -1,0 +1,64 @@
+﻿lab_river_1_on = {
+ location:baiyungu = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:bibbulman = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:gurbillup = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:hz37_hz_fringe_14_01 = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:hz42_baiyungu_01 = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:hz42_gurbillup_01 = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:hz42_tharrgari_01 = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:manjimup = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:nhanta = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:tharrgari = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+}
+lab_river_1_off = {
+ location:baiyungu = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:bibbulman = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:gurbillup = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:hz37_hz_fringe_14_01 = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:hz42_baiyungu_01 = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:hz42_gurbillup_01 = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:hz42_tharrgari_01 = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:manjimup = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:nhanta = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:tharrgari = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+}
+lab_river_2_on = {
+ location:budjanga = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:gunindiri = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+ location:hz_yanyuwa_1 = { if = { limit = { NOT = { has_location_modifier = lab_river_irrigation_proxy } } add_location_modifier = { modifier = lab_river_irrigation_proxy months = -1 mode = add_and_extend } } }
+}
+lab_river_2_off = {
+ location:budjanga = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:gunindiri = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+ location:hz_yanyuwa_1 = { if = { limit = { has_location_modifier = lab_river_irrigation_proxy } remove_location_modifier = lab_river_irrigation_proxy } }
+}
+lab_river_reset = { lab_river_1_off = yes lab_river_2_off = yes }
+lab_river_read = {
+ debug_log = "AU431 RIVER_BEGIN"
+ debug_log_date = yes
+ if = { limit = { situation:lab_tianren = { var:lab_done1 = 1 } } debug_log = "AU431 PHASE 1 on" } else = { debug_log = "AU431 PHASE 1 off" }
+ if = { limit = { situation:lab_tianren = { var:lab_done2 = 1 } } debug_log = "AU431 PHASE 2 on" } else = { debug_log = "AU431 PHASE 2 off" }
+ debug_log = "AU431 ROUTE hz_water_07 zone 1"
+ debug_log = "AU431 ROUTE hz_water_28 zone 1"
+ debug_log = "AU431 ROUTE hz_water_11 zone 1"
+ debug_log = "AU431 ROUTE hz_water_15 zone 2"
+ location:baiyungu = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER baiyungu native yes" } else = { debug_log = "AU431 RIVER baiyungu native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER baiyungu irrigation yes" } else = { debug_log = "AU431 RIVER baiyungu irrigation no" } }
+ location:bibbulman = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER bibbulman native yes" } else = { debug_log = "AU431 RIVER bibbulman native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER bibbulman irrigation yes" } else = { debug_log = "AU431 RIVER bibbulman irrigation no" } }
+ location:budjanga = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER budjanga native yes" } else = { debug_log = "AU431 RIVER budjanga native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER budjanga irrigation yes" } else = { debug_log = "AU431 RIVER budjanga irrigation no" } }
+ location:eyre_lake = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER eyre_lake native yes" } else = { debug_log = "AU431 RIVER eyre_lake native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER eyre_lake irrigation yes" } else = { debug_log = "AU431 RIVER eyre_lake irrigation no" } }
+ location:gunindiri = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER gunindiri native yes" } else = { debug_log = "AU431 RIVER gunindiri native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER gunindiri irrigation yes" } else = { debug_log = "AU431 RIVER gunindiri irrigation no" } }
+ location:gurbillup = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER gurbillup native yes" } else = { debug_log = "AU431 RIVER gurbillup native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER gurbillup irrigation yes" } else = { debug_log = "AU431 RIVER gurbillup irrigation no" } }
+ location:hz37_hz_fringe_14_01 = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER hz37_hz_fringe_14_01 native yes" } else = { debug_log = "AU431 RIVER hz37_hz_fringe_14_01 native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER hz37_hz_fringe_14_01 irrigation yes" } else = { debug_log = "AU431 RIVER hz37_hz_fringe_14_01 irrigation no" } }
+ location:hz42_baiyungu_01 = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER hz42_baiyungu_01 native yes" } else = { debug_log = "AU431 RIVER hz42_baiyungu_01 native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER hz42_baiyungu_01 irrigation yes" } else = { debug_log = "AU431 RIVER hz42_baiyungu_01 irrigation no" } }
+ location:hz42_gurbillup_01 = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER hz42_gurbillup_01 native yes" } else = { debug_log = "AU431 RIVER hz42_gurbillup_01 native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER hz42_gurbillup_01 irrigation yes" } else = { debug_log = "AU431 RIVER hz42_gurbillup_01 irrigation no" } }
+ location:hz42_tharrgari_01 = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER hz42_tharrgari_01 native yes" } else = { debug_log = "AU431 RIVER hz42_tharrgari_01 native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER hz42_tharrgari_01 irrigation yes" } else = { debug_log = "AU431 RIVER hz42_tharrgari_01 irrigation no" } }
+ location:hz_water_07 = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER hz_water_07 native yes" } else = { debug_log = "AU431 RIVER hz_water_07 native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER hz_water_07 irrigation yes" } else = { debug_log = "AU431 RIVER hz_water_07 irrigation no" } }
+ location:hz_water_11 = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER hz_water_11 native yes" } else = { debug_log = "AU431 RIVER hz_water_11 native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER hz_water_11 irrigation yes" } else = { debug_log = "AU431 RIVER hz_water_11 irrigation no" } }
+ location:hz_water_15 = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER hz_water_15 native yes" } else = { debug_log = "AU431 RIVER hz_water_15 native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER hz_water_15 irrigation yes" } else = { debug_log = "AU431 RIVER hz_water_15 irrigation no" } }
+ location:hz_water_28 = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER hz_water_28 native yes" } else = { debug_log = "AU431 RIVER hz_water_28 native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER hz_water_28 irrigation yes" } else = { debug_log = "AU431 RIVER hz_water_28 irrigation no" } }
+ location:hz_yanyuwa_1 = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER hz_yanyuwa_1 native yes" } else = { debug_log = "AU431 RIVER hz_yanyuwa_1 native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER hz_yanyuwa_1 irrigation yes" } else = { debug_log = "AU431 RIVER hz_yanyuwa_1 irrigation no" } }
+ location:manjimup = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER manjimup native yes" } else = { debug_log = "AU431 RIVER manjimup native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER manjimup irrigation yes" } else = { debug_log = "AU431 RIVER manjimup irrigation no" } }
+ location:nhanta = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER nhanta native yes" } else = { debug_log = "AU431 RIVER nhanta native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER nhanta irrigation yes" } else = { debug_log = "AU431 RIVER nhanta irrigation no" } }
+ location:tharrgari = { if = { limit = { has_river = yes } debug_log = "AU431 RIVER tharrgari native yes" } else = { debug_log = "AU431 RIVER tharrgari native no" } if = { limit = { has_location_modifier = lab_river_irrigation_proxy } debug_log = "AU431 RIVER tharrgari irrigation yes" } else = { debug_log = "AU431 RIVER tharrgari irrigation no" } }
+ debug_log = "AU431 RIVER_END"
+}

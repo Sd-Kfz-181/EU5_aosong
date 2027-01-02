@@ -1,0 +1,55 @@
+﻿dynamic_game_object = {
+	name = "desert_sandstorm"
+	schematic_name = { "sand_storm_01_small_schematic" "sand_storm_01_medium_schematic" "sand_storm_01_large_schematic" }
+	entity_province_size_thresholds = { 1100.0 2100.0 }
+	temporary = yes
+}
+
+dynamic_game_object = {
+	name = "snowstorm"
+	schematic_name = { "snow_storm_01_small_schematic" "snow_storm_01_medium_schematic" "snow_storm_01_large_schematic" }
+	entity_province_size_thresholds = { 2000.0 4000.0 }
+	temporary = yes
+}
+
+dynamic_game_object = {
+	name = "seastorm"
+	schematic_name = { "sea_storm_01_small_schematic" "sea_storm_01_medium_schematic" "sea_storm_01_large_schematic" }
+	entity_province_size_thresholds = { 7000.0 13500.0 }
+	temporary = yes
+}
+
+dynamic_game_object = {
+	name = "volcano_eruption"
+	schematic_name = "volcano_eruption_schematic"
+	temporary = yes
+	map_id = { wadi_el_melik chudovo mabuya almanzora kaitangata oltu sughar }
+}
+
+dynamic_game_object = {
+	name = "volcano_eruption_test"
+	schematic_name = "volcano_eruption_schematic"
+	temporary = yes
+}
+
+
+dynamic_game_object = {
+ name = "hz436_construction"
+ schematic_name = "hz436_construction_schematic"
+ temporary = yes
+ map_id = { manjimup nhanta gunindiri hz_spring_26 hz42_hz37_hz_dry_38_01_01 wemba_wemba hz42_marbul_01 builoo zimakani_jungle niksek_jungle iau_jungle }
+}
+
+dynamic_game_object = {
+ name = "hz436_ancient_weir"
+ schematic_name = "hz436_ancient_weir_schematic"
+ temporary = yes
+ map_id = { manjimup nhanta gunindiri }
+}
+
+dynamic_game_object = {
+ name = "hz436_native_bridge_fallback"
+ schematic_name = "hz436_native_bridge_fallback_schematic"
+ temporary = yes
+ map_id = { manjimup nhanta gunindiri }
+}

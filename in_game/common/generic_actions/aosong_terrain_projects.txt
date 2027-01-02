@@ -1,0 +1,135 @@
+﻿aosong_terrain_project_1 = {
+ type = situation
+ ai_tick = never
+ automation_tick = never
+ potential = { scope:actor = { has_variable = aosong_tianren_unlocked is_ai = no } }
+ allow = {
+  hidden_trigger = { scope:actor = { has_variable = aosong_tianren_unlocked is_ai = no } }
+  custom_tooltip = { text = aosong_terrain_ui_stage_available_tt situation:lab_tianren = { situation_is_active = yes var:lab_stage1 < 2 } }
+  custom_tooltip = { text = aosong_terrain_ui_anchors1_tt OR = { location:manjimup = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } location:nhanta = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } } }
+ }
+ price = price:aosong_terrain_preview_price
+ select_trigger = {
+  looking_for_a = situation
+  target_flag = recipient
+  name = "choose_situation"
+  column = { data = name }
+  visible = { situation:aosong_tianren = this situation_is_active = yes }
+ }
+ effect = {
+  if = { limit = { situation:lab_tianren = { var:lab_stage1 = 0 } } custom_tooltip = aosong_terrain_ui_phase1_1 }
+  else_if = { limit = { situation:lab_tianren = { var:lab_stage1 = 1 } } custom_tooltip = aosong_terrain_ui_phase2_1 }
+  hidden_effect = { scope:actor = {
+  if = { limit = { has_variable = aosong_tianren_unlocked situation:aosong_tianren = { situation_is_active = yes } } aosong_terrain_project_1_advance = yes }
+ } }
+ }
+ ai_will_do = { add = 0 }
+}
+aosong_terrain_project_2 = {
+ type = situation
+ ai_tick = never
+ automation_tick = never
+ potential = { scope:actor = { has_variable = aosong_tianren_unlocked is_ai = no } }
+ allow = {
+  hidden_trigger = { scope:actor = { has_variable = aosong_tianren_unlocked is_ai = no } }
+  custom_tooltip = { text = aosong_terrain_ui_stage_available_tt situation:lab_tianren = { situation_is_active = yes var:lab_stage2 < 2 } }
+  custom_tooltip = { text = aosong_terrain_ui_anchors2_tt OR = { location:gunindiri = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } location:budjanga = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } } }
+ }
+ price = price:aosong_terrain_preview_price
+ select_trigger = {
+  looking_for_a = situation
+  target_flag = recipient
+  name = "choose_situation"
+  column = { data = name }
+  visible = { situation:aosong_tianren = this situation_is_active = yes }
+ }
+ effect = {
+  if = { limit = { situation:lab_tianren = { var:lab_stage2 = 0 } } custom_tooltip = aosong_terrain_ui_phase1_2 }
+  else_if = { limit = { situation:lab_tianren = { var:lab_stage2 = 1 } } custom_tooltip = aosong_terrain_ui_phase2_2 }
+  hidden_effect = { scope:actor = {
+  if = { limit = { has_variable = aosong_tianren_unlocked situation:aosong_tianren = { situation_is_active = yes } } aosong_terrain_project_2_advance = yes }
+ } }
+ }
+ ai_will_do = { add = 0 }
+}
+aosong_terrain_project_3 = {
+ type = situation
+ ai_tick = never
+ automation_tick = never
+ potential = { scope:actor = { has_variable = aosong_tianren_unlocked is_ai = no } }
+ allow = {
+  hidden_trigger = { scope:actor = { has_variable = aosong_tianren_unlocked is_ai = no } }
+  custom_tooltip = { text = aosong_terrain_ui_stage_available_tt situation:lab_tianren = { situation_is_active = yes var:lab_stage3 < 2 } }
+  custom_tooltip = { text = aosong_terrain_ui_anchors3_tt OR = { location:wemba_wemba = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } location:hz42_ngadjuri_02 = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } } }
+ }
+ price = price:aosong_terrain_preview_price
+ select_trigger = {
+  looking_for_a = situation
+  target_flag = recipient
+  name = "choose_situation"
+  column = { data = name }
+  visible = { situation:aosong_tianren = this situation_is_active = yes }
+ }
+ effect = {
+  if = { limit = { situation:lab_tianren = { var:lab_stage3 = 0 } } custom_tooltip = aosong_terrain_ui_phase1_3 }
+  else_if = { limit = { situation:lab_tianren = { var:lab_stage3 = 1 } } custom_tooltip = aosong_terrain_ui_phase2_3 }
+  hidden_effect = { scope:actor = {
+  if = { limit = { has_variable = aosong_tianren_unlocked situation:aosong_tianren = { situation_is_active = yes } } aosong_terrain_project_3_advance = yes }
+ } }
+ }
+ ai_will_do = { add = 0 }
+}
+aosong_terrain_project_4 = {
+ type = situation
+ ai_tick = never
+ automation_tick = never
+ potential = { scope:actor = { has_variable = aosong_tianren_unlocked is_ai = no } }
+ allow = {
+  hidden_trigger = { scope:actor = { has_variable = aosong_tianren_unlocked is_ai = no } }
+  custom_tooltip = { text = aosong_terrain_ui_stage_available_tt situation:lab_tianren = { situation_is_active = yes var:lab_stage4 < 2 } }
+  custom_tooltip = { text = aosong_terrain_ui_anchors4_tt OR = { location:marbul = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } location:builoo = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } } }
+ }
+ price = price:aosong_terrain_preview_price
+ select_trigger = {
+  looking_for_a = situation
+  target_flag = recipient
+  name = "choose_situation"
+  column = { data = name }
+  visible = { situation:aosong_tianren = this situation_is_active = yes }
+ }
+ effect = {
+  if = { limit = { situation:lab_tianren = { var:lab_stage4 = 0 } } custom_tooltip = aosong_terrain_ui_phase1_4 }
+  else_if = { limit = { situation:lab_tianren = { var:lab_stage4 = 1 } } custom_tooltip = aosong_terrain_ui_phase2_4 }
+  hidden_effect = { scope:actor = {
+  if = { limit = { has_variable = aosong_tianren_unlocked situation:aosong_tianren = { situation_is_active = yes } } aosong_terrain_project_4_advance = yes }
+ } }
+ }
+ ai_will_do = { add = 0 }
+}
+aosong_terrain_project_5 = {
+ type = situation
+ ai_tick = never
+ automation_tick = never
+ potential = { scope:actor = { has_variable = aosong_tianren_unlocked is_ai = no } }
+ allow = {
+  hidden_trigger = { scope:actor = { has_variable = aosong_tianren_unlocked is_ai = no } }
+  custom_tooltip = { text = aosong_terrain_ui_stage_available_tt situation:lab_tianren = { situation_is_active = yes var:lab_stage5 < 2 } }
+  custom_tooltip = { text = aosong_terrain_ui_anchors5_tt OR = { location:gogodala = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } location:bamu = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } location:suki = { OR = { owner ?= scope:actor top_owner ?= scope:actor } } } }
+ }
+ price = price:aosong_terrain_preview_price
+ select_trigger = {
+  looking_for_a = situation
+  target_flag = recipient
+  name = "choose_situation"
+  column = { data = name }
+  visible = { situation:aosong_tianren = this situation_is_active = yes }
+ }
+ effect = {
+  if = { limit = { situation:lab_tianren = { var:lab_stage5 = 0 } } custom_tooltip = aosong_terrain_ui_phase1_5 }
+  else_if = { limit = { situation:lab_tianren = { var:lab_stage5 = 1 } } custom_tooltip = aosong_terrain_ui_phase2_5 }
+  hidden_effect = { scope:actor = {
+  if = { limit = { has_variable = aosong_tianren_unlocked situation:aosong_tianren = { situation_is_active = yes } } aosong_terrain_project_5_advance = yes }
+ } }
+ }
+ ai_will_do = { add = 0 }
+}

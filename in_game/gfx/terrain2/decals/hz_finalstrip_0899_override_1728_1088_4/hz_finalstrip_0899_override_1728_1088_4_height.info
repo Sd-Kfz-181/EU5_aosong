@@ -1,0 +1,6 @@
+source_resolution={ 512 128 }
+num_channels=1
+bytes_per_channel=2
+empty_value={ 0 0 0 0 }
+lzav=yes
+tile_infos={ { offset=0 size=34803 } { offset=34803 size=34792 } { offset=69595 size=34853 } { offset=104448 size=34853 } { offset=139301 size=16937 } { offset=156238 size=16937 } { offset=173175 size=8496 } }

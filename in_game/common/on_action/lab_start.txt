@@ -1,0 +1,5 @@
+﻿# AU436 persistent engine-state carrier; no player-visible second situation.
+on_game_start = { on_actions = { aosong_terrain_boot } }
+on_game_started_after_lobby = { on_actions = { aosong_terrain_resume } }
+aosong_terrain_boot = { effect = { aosong_terrain_initialize = yes } }
+aosong_terrain_resume = { effect = { aosong_terrain_initialize = yes } }

@@ -34,6 +34,7 @@ aosong_tianren_good_allowed = {
 		this = goods:saffron
 		this = goods:silk
 		this = goods:tea
+		this = goods:legumes
 		this = goods:dyes
 	}
 }
@@ -95,6 +96,7 @@ aosong_tianren_location_ok = {
 					this = goods:silk
 					this = goods:tea
 					this = goods:dyes
+					this = goods:legumes
 				}
 			}
 			is_goods_valid_for_location = scope:target_good
@@ -103,17 +105,17 @@ aosong_tianren_location_ok = {
 		AND = {
 			scope:target_good = { this = goods:silk }
 			OR = {
-				climate = tropical
-				climate = subtropical
-				climate = continental
-				climate = mediterranean
-				climate = oceanic
+				lab435_climate_effective_tropical = yes
+				lab435_climate_effective_subtropical = yes
+				lab435_climate_effective_continental = yes
+				lab435_climate_effective_mediterranean = yes
+				lab435_climate_effective_oceanic = yes
 			}
 			OR = {
-				vegetation = farmland
-				vegetation = forest
-				vegetation = woods
-				vegetation = grasslands
+				lab435_veg_effective_farmland = yes
+				lab435_veg_effective_forest = yes
+				lab435_veg_effective_woods = yes
+				lab435_veg_effective_grasslands = yes
 			}
 			OR = {
 				topography = flatland
@@ -125,13 +127,13 @@ aosong_tianren_location_ok = {
 		AND = {
 			scope:target_good = { this = goods:tea }
 			OR = {
-				climate = tropical
-				climate = subtropical
+				lab435_climate_effective_tropical = yes
+				lab435_climate_effective_subtropical = yes
 			}
 			OR = {
-				vegetation = woods
-				vegetation = forest
-				vegetation = jungle
+				lab435_veg_effective_woods = yes
+				lab435_veg_effective_forest = yes
+				lab435_veg_effective_jungle = yes
 			}
 			OR = {
 				topography = flatland
@@ -144,18 +146,27 @@ aosong_tianren_location_ok = {
 		AND = {
 			scope:target_good = { this = goods:dyes }
 			OR = {
-				climate = tropical
-				climate = subtropical
+				lab435_climate_effective_tropical = yes
+				lab435_climate_effective_subtropical = yes
 			}
 			OR = {
-				vegetation = jungle
-				vegetation = forest
-				vegetation = woods
+				lab435_veg_effective_jungle = yes
+				lab435_veg_effective_forest = yes
+				lab435_veg_effective_woods = yes
 			}
 			OR = {
 				topography = flatland
 				topography = hills
 				topography = plateau
+			}
+		}
+		AND = {
+			scope:target_good = { this = goods:legumes }
+			OR = { topography = flatland topography = hills topography = plateau topography = wetlands }
+			OR = { lab435_veg_effective_farmland = yes lab435_veg_effective_grasslands = yes }
+			OR = {
+				OR = { lab435_climate_effective_tropical = yes lab435_climate_effective_subtropical = yes lab435_climate_effective_oceanic = yes lab435_climate_effective_mediterranean = yes lab435_climate_effective_continental = yes lab435_climate_effective_subpolar = yes }
+				AND = { lab435_veg_effective_farmland = yes OR = { lab435_climate_effective_hot_semi_arid = yes lab435_climate_effective_cold_semi_arid = yes } }
 			}
 		}
 	}

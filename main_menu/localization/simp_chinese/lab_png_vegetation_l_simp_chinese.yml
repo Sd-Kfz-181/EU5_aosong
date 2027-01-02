@@ -1,0 +1,9 @@
+﻿l_simp_chinese:
+ lab_png_forest_closed: "新几内亚未开发原始林地"
+ STATIC_MODIFIER_NAME_lab_png_forest_closed: "新几内亚未开发原始林地"
+ lab_developed_farmland: "已开发农田（植被代理）"
+ STATIC_MODIFIER_NAME_lab_developed_farmland: "已开发农田（植被代理）"
+ lab_developed_grassland: "已开发草地（植被代理）"
+ STATIC_MODIFIER_NAME_lab_developed_grassland: "已开发草地（植被代理）"
+ lab_managed_woodland: "经营林地（植被代理）"
+ STATIC_MODIFIER_NAME_lab_managed_woodland: "经营林地（植被代理）"

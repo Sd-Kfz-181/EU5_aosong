@@ -1,0 +1,4 @@
+﻿l_simp_chinese:
+ lab_river_irrigation_proxy: "人工河道灌溉（工程模拟）"
+ lab_river_irrigation_proxy_desc: "人工水利工程改善局部粮食生产；不是游戏原生河流或过河判定。"
+ STATIC_MODIFIER_NAME_lab_river_irrigation_proxy: "人工河道灌溉（工程模拟）"

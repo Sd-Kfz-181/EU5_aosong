@@ -1,0 +1,59 @@
+﻿pdxmesh = {
+ name = "hz436_direct_weir_mesh"
+ file = "hz436_direct_weir.mesh"
+ lod_percentages = { lod = { index = 1 percent = 5.0 } lod = { index = 2 percent = 2.0 } }
+ meshsettings = {
+  name = "hz436_direct_weir_stone_lod0Shape"
+  index = 0
+  texture_diffuse = "hz436_stone_diffuse.dds"
+  texture_normal = "hz436_stone_normal.dds"
+  texture_specular = "hz436_stone_properties.dds"
+  shader = "hz436_weir"
+  shader_file = "gfx/FX/pdxmesh.shader"
+ }
+ meshsettings = {
+  name = "hz436_direct_weir_wood_lod0Shape"
+  index = 0
+  texture_diffuse = "hz436_wood_diffuse.dds"
+  texture_normal = "hz436_wood_normal.dds"
+  texture_specular = "hz436_wood_properties.dds"
+  shader = "hz436_weir"
+  shader_file = "gfx/FX/pdxmesh.shader"
+ }
+ meshsettings = {
+  name = "hz436_direct_weir_stone_lod1Shape"
+  index = 0
+  texture_diffuse = "hz436_stone_diffuse.dds"
+  texture_normal = "hz436_stone_normal.dds"
+  texture_specular = "hz436_stone_properties.dds"
+  shader = "hz436_weir"
+  shader_file = "gfx/FX/pdxmesh.shader"
+ }
+ meshsettings = {
+  name = "hz436_direct_weir_wood_lod1Shape"
+  index = 0
+  texture_diffuse = "hz436_wood_diffuse.dds"
+  texture_normal = "hz436_wood_normal.dds"
+  texture_specular = "hz436_wood_properties.dds"
+  shader = "hz436_weir"
+  shader_file = "gfx/FX/pdxmesh.shader"
+ }
+ meshsettings = {
+  name = "hz436_direct_weir_stone_lod2Shape"
+  index = 0
+  texture_diffuse = "hz436_stone_diffuse.dds"
+  texture_normal = "hz436_stone_normal.dds"
+  texture_specular = "hz436_stone_properties.dds"
+  shader = "hz436_weir"
+  shader_file = "gfx/FX/pdxmesh.shader"
+ }
+ meshsettings = {
+  name = "hz436_direct_weir_wood_lod2Shape"
+  index = 0
+  texture_diffuse = "hz436_wood_diffuse.dds"
+  texture_normal = "hz436_wood_normal.dds"
+  texture_specular = "hz436_wood_properties.dds"
+  shader = "hz436_weir"
+  shader_file = "gfx/FX/pdxmesh.shader"
+ }
+}

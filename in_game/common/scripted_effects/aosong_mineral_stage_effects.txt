@@ -1,0 +1,1163 @@
+﻿# All assigned Australian mineral sites, frozen final resource tags.
+## Scope and effect names follow proven preview3 equivalents.
+aosong_mineral_project_1_phase_1_finish = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage1 = 1 } }
+  location:hz_spring_42 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:martu = {
+   if = {
+    limit = { raw_material = goods:millet NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+ }
+}
+aosong_mineral_project_1_phase_2_finish = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage1 = 2 } }
+  location:badimaya = {
+   if = {
+    limit = { raw_material = goods:livestock NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:copper
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:djalendi = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:galaagu = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:goods_gold
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz37_hz_fringe_4_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz37_kalaako_01 = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:lead
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_djalendi_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_galaagu_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:goods_gold
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_hz37_kalaako_01_01 = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:lead
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_hz_mirning_1_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:alum
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_ingadi_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_kalaako_02 = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:lead
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_kalaamaya_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_kalaamaya_02 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_karroun_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_malpa_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:copper
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_malpa_02 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:copper
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_fringe_1 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:goods_gold
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_fringe_4 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_spring_30 = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:lead
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_spring_34 = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:goods_gold
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_spring_36 = {
+   if = {
+    limit = { raw_material = goods:livestock NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:goods_gold
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:ingadi = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:jinigudera = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:kalaako = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:lead
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:kalaamaya = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:karroun = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:malpa = {
+   if = {
+    limit = { raw_material = goods:fish NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:copper
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:manjimup = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:goods_gold
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:martuthunira = {
+   if = {
+    limit = { raw_material = goods:millet NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:munite = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:sand
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:takalako = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:gems
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+ }
+}
+aosong_mineral_project_2_phase_2_finish = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage2 = 2 } }
+  location:budjanga = {
+   if = {
+    limit = { raw_material = goods:livestock NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:lead
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_fringe_20 = {
+   if = {
+    limit = { raw_material = goods:millet NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:copper
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_malak_malak_1 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:limilngan = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+ }
+}
+aosong_mineral_project_3_phase_2_finish = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage3 = 2 } }
+  location:aluri = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:alum
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz37_hz_fringe_6_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:goods_gold
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_aluri_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:alum
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_dja_dja_wurrung_01 = {
+   if = {
+    limit = { raw_material = goods:fruit NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:goods_gold
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:nonga = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+ }
+}
+aosong_mineral_project_4_phase_1_finish = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage4 = 1 } }
+  location:barundji = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:copper
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+ }
+}
+aosong_mineral_project_4_phase_2_finish = {
+ if = {
+  limit = { situation:lab_tianren = { situation_is_active = yes var:lab_stage4 = 2 } }
+  location:awabakal = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:blue_mountains = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:boandik = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:lead
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:galibal = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:geawegal = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:gugu_badhun = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:gunnedah = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz37_wull_wull_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_barunggam_01 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_boandik_01 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:lead
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_boandik_02 = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:lead
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_boandik_03 = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:lead
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_burdekin_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_burdekin_02 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_galibal_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_galibal_02 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_geawegal_01 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_gugu_badhun_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_gunnedah_02 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_hz_gugu_badhun_2_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_hz_murranbulla_1_01 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:tin
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_hz_worimi_1_01 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:gems
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_kamilaroi_01 = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_murranbulla_01 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:tin
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_murranbulla_02 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:tin
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_murranbulla_03 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:tin
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_wull_wull_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_yauan_01 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:sand
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz42_yilba_01 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:silver
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_gugu_badhun_1 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_gugu_badhun_2 = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_murranbulla_1 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:tin
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_murrumgama_1 = {
+   if = {
+    limit = { raw_material = goods:fruit NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_range_yauan_1 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:sand
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:hz_worimi_1 = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:gems
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:kamilaroi = {
+   if = {
+    limit = { raw_material = goods:fiber_crops NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:murranbulla = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:tin
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:ngarigo = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:gems
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:thurrawal = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:goods_gold
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:wigal_wollumbul = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:iron
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:wull_wull = {
+   if = {
+    limit = { raw_material = goods:wild_game NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:coal
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+  location:yauan = {
+   if = {
+    limit = { raw_material = goods:lumber NOT = { has_variable = lab436_rgo_player_selected } NOT = { has_variable = aosong_mineral_auto_unlocked } NOT = { OR = { has_location_modifier = lab435_earthwork_closed has_location_modifier = lab_corridor_closed has_location_modifier = lab_png_forest_closed has_location_modifier = lab_probe_lake_flooded } } }
+    change_raw_material = goods:sand
+    set_variable = { name = aosong_mineral_auto_unlocked value = 1 }
+   }
+  }
+ }
+}
+aosong_mineral_diagnostic_rollback = {
+ location:aluri = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:alum NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:awabakal = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:badimaya = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:copper NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:livestock }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:barundji = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:copper NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:blue_mountains = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:boandik = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:lead NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:budjanga = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:lead NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:livestock }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:djalendi = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:galaagu = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:goods_gold NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:galibal = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:geawegal = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:gugu_badhun = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:gunnedah = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz37_hz_fringe_4_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz37_hz_fringe_6_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:goods_gold NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz37_kalaako_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:lead NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz37_wull_wull_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_aluri_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:alum NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_barunggam_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_boandik_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:lead NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_boandik_02 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:lead NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_boandik_03 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:lead NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_burdekin_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_burdekin_02 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_dja_dja_wurrung_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:goods_gold NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fruit }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_djalendi_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_galaagu_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:goods_gold NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_galibal_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_galibal_02 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_geawegal_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_gugu_badhun_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_gunnedah_02 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_hz37_kalaako_01_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:lead NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_hz_gugu_badhun_2_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_hz_mirning_1_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:alum NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_hz_murranbulla_1_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:tin NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_hz_worimi_1_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:gems NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_ingadi_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_kalaako_02 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:lead NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_kalaamaya_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_kalaamaya_02 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_kamilaroi_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_karroun_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_malpa_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:copper NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_malpa_02 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:copper NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_murranbulla_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:tin NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_murranbulla_02 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:tin NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_murranbulla_03 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:tin NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_wull_wull_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_yauan_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:sand NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz42_yilba_01 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:silver NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_fringe_1 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:goods_gold NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_fringe_20 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:copper NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:millet }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_fringe_4 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_gugu_badhun_1 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_gugu_badhun_2 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_malak_malak_1 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_murranbulla_1 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:tin NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_murrumgama_1 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fruit }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_range_yauan_1 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:sand NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_spring_30 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:lead NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_spring_34 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:goods_gold NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_spring_36 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:goods_gold NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:livestock }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_spring_42 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:hz_worimi_1 = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:gems NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:ingadi = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:jinigudera = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:kalaako = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:lead NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:kalaamaya = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:kamilaroi = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fiber_crops }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:karroun = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:limilngan = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:malpa = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:copper NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:fish }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:manjimup = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:goods_gold NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:martu = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:millet }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:martuthunira = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:millet }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:munite = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:sand NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:murranbulla = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:tin NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:ngarigo = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:gems NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:nonga = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:takalako = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:gems NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:thurrawal = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:goods_gold NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:wigal_wollumbul = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:iron NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:wull_wull = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:coal NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:wild_game }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+ location:yauan = {
+  if = { limit = { has_variable = aosong_mineral_auto_unlocked }
+   if = { limit = { raw_material = goods:sand NOT = { has_variable = lab436_rgo_player_selected } } change_raw_material = goods:lumber }
+   remove_variable = aosong_mineral_auto_unlocked
+  }
+ }
+}
+aosong_mineral_flood_state_2 = {
+ location:hz_water_09 = {
+  if = { limit = { has_location_modifier = lab_probe_lake_flooded } if = { limit = { NOT = { has_location_modifier = aosong_mineral_submerged } } add_location_modifier = { modifier = aosong_mineral_submerged months = -1 mode = add_and_extend } } }
+  else = { if = { limit = { has_location_modifier = aosong_mineral_submerged } remove_location_modifier = aosong_mineral_submerged } }
+ }
+}
+aosong_mineral_flood_state_4 = {
+ location:hz_water_13 = {
+  if = { limit = { has_location_modifier = lab_probe_lake_flooded } if = { limit = { NOT = { has_location_modifier = aosong_mineral_submerged } } add_location_modifier = { modifier = aosong_mineral_submerged months = -1 mode = add_and_extend } } }
+  else = { if = { limit = { has_location_modifier = aosong_mineral_submerged } remove_location_modifier = aosong_mineral_submerged } }
+ }
+ location:hz_water_21 = {
+  if = { limit = { has_location_modifier = lab_probe_lake_flooded } if = { limit = { NOT = { has_location_modifier = aosong_mineral_submerged } } add_location_modifier = { modifier = aosong_mineral_submerged months = -1 mode = add_and_extend } } }
+  else = { if = { limit = { has_location_modifier = aosong_mineral_submerged } remove_location_modifier = aosong_mineral_submerged } }
+ }
+ location:hz_water_22 = {
+  if = { limit = { has_location_modifier = lab_probe_lake_flooded } if = { limit = { NOT = { has_location_modifier = aosong_mineral_submerged } } add_location_modifier = { modifier = aosong_mineral_submerged months = -1 mode = add_and_extend } } }
+  else = { if = { limit = { has_location_modifier = aosong_mineral_submerged } remove_location_modifier = aosong_mineral_submerged } }
+ }
+ location:hz_water_26 = {
+  if = { limit = { has_location_modifier = lab_probe_lake_flooded } if = { limit = { NOT = { has_location_modifier = aosong_mineral_submerged } } add_location_modifier = { modifier = aosong_mineral_submerged months = -1 mode = add_and_extend } } }
+  else = { if = { limit = { has_location_modifier = aosong_mineral_submerged } remove_location_modifier = aosong_mineral_submerged } }
+ }
+}

@@ -1,0 +1,18 @@
+﻿lab_bed_west_setup = {
+ if = { limit = { situation:lab_tianren = { var:lab_done1 = 0 } c:MAM = { NOT = { has_variable = lab_bed_west_used } } }
+  location:kaniyang = { change_location_owner_forcefully = c:MAM change_location_controller = c:MAM }
+  location:hz_water_07 = { change_location_owner_forcefully = c:MAM change_location_controller = c:MAM }
+  c:MAM = { set_capital = location:kaniyang set_variable = { name = lab_bed_west_used value = 1 } }
+  location:kaniyang = { create_sub_unit_of_category = sub_unit_category:army_heavy_infantry }
+  debug_log = "AU429 SETUP west"
+ }
+}
+lab_bed_frome_setup = {
+ if = { limit = { situation:lab_tianren = { var:lab_done3 = 0 } c:MAM = { NOT = { has_variable = lab_bed_frome_used } } }
+  location:hz_spring_06 = { change_location_owner_forcefully = c:MAM change_location_controller = c:MAM }
+  location:hz_bed_frome_lake = { change_location_owner_forcefully = c:MAM change_location_controller = c:MAM }
+  c:MAM = { set_capital = location:hz_spring_06 set_variable = { name = lab_bed_frome_used value = 1 } }
+  location:hz_spring_06 = { create_sub_unit_of_category = sub_unit_category:army_heavy_infantry }
+  debug_log = "AU429 SETUP frome"
+ }
+}

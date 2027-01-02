@@ -49,7 +49,9 @@ aosong_tianren = {
 
 	on_start = {
 		set_variable = { name = aosong_tianren_count value = 0 }
-	}
+	
+		aosong_terrain_ui_sync = yes
+}
 
 	# 【2026-11-28 定：去掉全部里程碑】
 	#   原先 5 / 15 / 30 次各给一档永久国家修正（原料生产产出 / 人口增长 / 加工生产效率）。

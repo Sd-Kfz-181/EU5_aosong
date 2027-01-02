@@ -1,4 +1,5 @@
 locations={
+
 stockholm = {
 	define_pop = {	type = nobles	size = 0.031	culture = swedish	religion = catholic }
 	define_pop = {	type = clergy	size = 0.096	culture = swedish	religion = catholic }
@@ -101992,7 +101993,10 @@ walyalup = {
 	define_pop = {	type = tribesmen	size = 0.165	culture = noongar_culture	religion = dreamtime_religion }
 }
 whadjuk = {
-	define_pop = {	type = tribesmen	size = 0.359	culture = noongar_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.191	culture = noongar_culture	religion = dreamtime_religion }
+}
+hz_whadjuk_1 = {
+	define_pop = {	type = tribesmen	size = 0.168	culture = noongar_culture	religion = dreamtime_religion }
 }
 kaleap = {
 	define_pop = {	type = tribesmen	size = 0.361	culture = noongar_culture	religion = dreamtime_religion }
@@ -102007,25 +102011,40 @@ goreng = {
 	define_pop = {	type = tribesmen	size = 0.385	culture = noongar_culture	religion = dreamtime_religion }
 }
 jerramungup = {
-	define_pop = {	type = tribesmen	size = 0.696	culture = noongar_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.520	culture = noongar_culture	religion = dreamtime_religion }
+}
+hz_jerramungup_1 = {
+	define_pop = {	type = tribesmen	size = 0.176	culture = noongar_culture	religion = dreamtime_religion }
 }
 noongar = {
-	define_pop = {	type = tribesmen	size = 0.603	culture = noongar_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.245	culture = noongar_culture	religion = dreamtime_religion }
+}
+hz_noongar_1 = {
+	define_pop = {	type = tribesmen	size = 0.358	culture = noongar_culture	religion = dreamtime_religion }
 }
 cocanarup = {
 	define_pop = {	type = tribesmen	size = 0.588	culture = noongar_culture	religion = dreamtime_religion }
 }
 wudjari = {
-	define_pop = {	type = tribesmen	size = 0.874	culture = noongar_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.422	culture = noongar_culture	religion = dreamtime_religion }
+}
+hz_wudjari_1 = {
+	define_pop = {	type = tribesmen	size = 0.452	culture = noongar_culture	religion = dreamtime_religion }
 }
 kalaako = {
-	define_pop = {	type = tribesmen	size = 1.080	culture = malpa_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.838	culture = malpa_culture	religion = dreamtime_religion }
+}
+hz_kalaako_1 = {
+	define_pop = {	type = tribesmen	size = 0.242	culture = malpa_culture	religion = dreamtime_religion }
 }
 galaagu = {
 	define_pop = {	type = tribesmen	size = 0.576	culture = malpa_culture	religion = dreamtime_religion }
 }
 wangkatja = {
-	define_pop = {	type = tribesmen	size = 0.912	culture = ngatjumay_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.619	culture = ngatjumay_culture	religion = dreamtime_religion }
+}
+hz_wangkatja_1 = {
+	define_pop = {	type = tribesmen	size = 0.293	culture = ngatjumay_culture	religion = dreamtime_religion }
 }
 cowan_lake = {
 }
@@ -102036,7 +102055,10 @@ balladonia = {
 	define_pop = {	type = tribesmen	size = 0.416	culture = noongar_culture	religion = dreamtime_religion }
 }
 bardok = {
-	define_pop = {	type = tribesmen	size = 0.795	culture = noongar_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.274	culture = noongar_culture	religion = dreamtime_religion }
+}
+hz_bardok_1 = {
+	define_pop = {	type = tribesmen	size = 0.521	culture = noongar_culture	religion = dreamtime_religion }
 }
 malpa = {
 	define_pop = {	type = tribesmen	size = 0.636	culture = malpa_culture	religion = dreamtime_religion }
@@ -102066,7 +102088,10 @@ kongal_marawar = {
 	define_pop = {	type = tribesmen	size = 0.289	culture = noongar_culture	religion = dreamtime_religion }
 }
 djiralay = {
-	define_pop = {	type = tribesmen	size = 0.307	culture = noongar_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.104	culture = noongar_culture	religion = dreamtime_religion }
+}
+hz_djiralay_1 = {
+	define_pop = {	type = tribesmen	size = 0.203	culture = noongar_culture	religion = dreamtime_religion }
 }
 kongal_boyal = {
 	define_pop = {	type = tribesmen	size = 0.320	culture = noongar_culture	religion = dreamtime_religion }
@@ -102103,8 +102128,7 @@ takalako = {
 kalaamaya = {
 	define_pop = {	type = tribesmen	size = 0.589	culture = kalaamaya_culture	religion = dreamtime_religion }
 }
-western_australian_desert = {
-}
+
 carey_lake = {
 }
 badimaya = {
@@ -102126,7 +102150,10 @@ daguda = {
 	define_pop = {	type = tribesmen	size = 0.224	culture = nhanta_culture	religion = dreamtime_religion }
 }
 tedei = {
-	define_pop = {	type = tribesmen	size = 0.608	culture = malkana_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.181	culture = malkana_culture	religion = dreamtime_religion }
+}
+hz_tedei_1 = {
+	define_pop = {	type = tribesmen	size = 0.427	culture = malkana_culture	religion = dreamtime_religion }
 }
 thung_arra = {
 	define_pop = {	type = tribesmen	size = 0.338	culture = noongar_culture	religion = dreamtime_religion }
@@ -102138,7 +102165,10 @@ malkana = {
 	define_pop = {	type = tribesmen	size = 0.397	culture = malkana_culture	religion = dreamtime_religion }
 }
 yinggarda = {
-	define_pop = {	type = tribesmen	size = 0.580	culture = yinggarda_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.232	culture = yinggarda_culture	religion = dreamtime_religion }
+}
+hz_yinggarda_1 = {
+	define_pop = {	type = tribesmen	size = 0.348	culture = yinggarda_culture	religion = dreamtime_religion }
 }
 kakarakala = {
 	define_pop = {	type = tribesmen	size = 0.425	culture = yinggarda_culture	religion = dreamtime_religion }
@@ -102147,7 +102177,10 @@ majanna = {
 	define_pop = {	type = tribesmen	size = 0.455	culture = baiyungu_culture	religion = dreamtime_religion }
 }
 maia = {
-	define_pop = {	type = tribesmen	size = 0.598	culture = baiyungu_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.204	culture = baiyungu_culture	religion = dreamtime_religion }
+}
+hz_maia_1 = {
+	define_pop = {	type = tribesmen	size = 0.394	culture = baiyungu_culture	religion = dreamtime_religion }
 }
 tharrgari = {
 	define_pop = {	type = tribesmen	size = 0.462	culture = purduna_culture	religion = dreamtime_religion }
@@ -102179,14 +102212,23 @@ yindjibarndi = {
 noanamaronga = {
 	define_pop = {	type = tribesmen	size = 0.494	culture = nhuwala_culture	religion = dreamtime_religion }
 }
-little_sandy_desert = {
-}
+
+
+
+
+
+
+
+
+
 carnegie_lake = {
 }
 disappointment_lake = {
 }
-gibson_desert = {
-}
+
+
+
+
 jaburrara = {
 	define_pop = {	type = tribesmen	size = 0.267	culture = martuthunira_culture	religion = dreamtime_religion }
 }
@@ -102203,7 +102245,10 @@ kariyarra = {
 	define_pop = {	type = tribesmen	size = 0.383	culture = ngarluma_culture	religion = dreamtime_religion }
 }
 nyamal = {
-	define_pop = {	type = tribesmen	size = 0.527	culture = nyamal_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.369	culture = nyamal_culture	religion = dreamtime_religion }
+}
+hz_nyamal_1 = {
+	define_pop = {	type = tribesmen	size = 0.158	culture = nyamal_culture	religion = dreamtime_religion }
 }
 ngarla = {
 	define_pop = {	type = tribesmen	size = 0.585	culture = nyamal_culture	religion = dreamtime_religion }
@@ -102215,13 +102260,30 @@ iparuka = {
 	define_pop = {	type = tribesmen	size = 0.880	culture = nyangumarda_culture	religion = dreamtime_religion }
 }
 nyangumarda = {
-	define_pop = {	type = tribesmen	size = 0.900	culture = nyangumarda_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.588	culture = nyangumarda_culture	religion = dreamtime_religion }
+}
+hz_nyangumarda_1 = {
+	define_pop = {	type = tribesmen	size = 0.312	culture = nyangumarda_culture	religion = dreamtime_religion }
 }
 karajarri = {
 	define_pop = {	type = tribesmen	size = 0.480	culture = karajarri_culture	religion = dreamtime_religion }
 }
-great_sandy_desert = {
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 dora_lake = {
 }
 gregory_lake = {
@@ -102230,127 +102292,172 @@ mackay_lake_australia = {
 }
 amadeus_lake = {
 }
-yawuru  = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 5.709	culture = song_culture	religion = sanjiao }
+yawuru = {
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 3.579 culture = song_culture religion = sanjiao }
 }
-jukun  = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 5.709	culture = song_culture	religion = sanjiao }
+jukun = {
+	define_pop = { type = clergy size = 0.012 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 5.408 culture = song_culture religion = sanjiao }
 }
-ngumbari  = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 19.166	culture = song_culture	religion = sanjiao }
+ngumbari = {
+	define_pop = { type = clergy size = 0.014 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 19.467 culture = song_culture religion = sanjiao }
 }
-jabirrjabirr  = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 19.166	culture = song_culture	religion = sanjiao }
+jabirrjabirr = {
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 19.166 culture = song_culture religion = sanjiao }
 }
-bardi_australia  = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 7.616	culture = song_culture	religion = sanjiao }
+bardi_australia = {
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 7.616 culture = song_culture religion = sanjiao }
 }
 nimanburu = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 28.972	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = burghers	size = 2	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = laborers	size = 4	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = nobles	size = 0.1	culture = song_culture	religion = sanjiao }
+	define_pop = { type = burghers size = 2.000 culture = song_culture religion = sanjiao }
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = laborers size = 4.000 culture = song_culture religion = sanjiao }
+	define_pop = { type = nobles size = 0.100 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 28.972 culture = song_culture religion = sanjiao }
 }
-nyikina  = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 23.961	culture = song_culture	religion = sanjiao }
+nyikina = {
+	define_pop = { type = clergy size = 0.007 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 13.081 culture = song_culture religion = sanjiao }
+}
+hz_nyikina_1 = {
+	define_pop = { type = clergy size = 0.006 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 10.880 culture = song_culture religion = sanjiao }
 }
 warwa = {
-	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 29.270	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.015 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 29.270 culture = song_culture religion = sanjiao }
 }
 unggarangi = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 2.848	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 2.848 culture = song_culture religion = sanjiao }
 }
 umida = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 2.844	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.017 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 2.844 culture = song_culture religion = sanjiao }
 }
 unggami = {
-	define_pop = {	type = clergy	size = 0.014	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 2.847	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.007 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.424 culture = song_culture religion = sanjiao }
 }
 worora = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 5.706	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.007 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 2.484 culture = song_culture religion = sanjiao }
+}
+hz_worora_1 = {
+	define_pop = { type = clergy size = 0.009 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 3.222 culture = song_culture religion = sanjiao }
 }
 wilinggin = {
-	define_pop = {	type = clergy	size = 0.012	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 3.803	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.004 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.223 culture = song_culture religion = sanjiao }
+}
+hz_wilinggin_1 = {
+	define_pop = { type = clergy size = 0.004 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.321 culture = song_culture religion = sanjiao }
 }
 wunambui = {
-	define_pop = {	type = clergy	size = 0.018	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 4.750	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.018 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 4.750 culture = song_culture religion = sanjiao }
 }
 gamberre = {
-	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 5.707	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.015 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 5.707 culture = song_culture religion = sanjiao }
 }
 mangala = {
-	define_pop = {	type = tribesmen	size = 0.558	culture = nyikina_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.337	culture = nyikina_culture	religion = dreamtime_religion }
+}
+hz_mangala_1 = {
+	define_pop = {	type = tribesmen	size = 0.221	culture = nyikina_culture	religion = dreamtime_religion }
 }
 gooniyandi = {
-	define_pop = {	type = tribesmen	size = 0.948	culture = gooniyandi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.330	culture = gooniyandi_culture	religion = dreamtime_religion }
+}
+hz_gooniyandi_1 = {
+	define_pop = {	type = tribesmen	size = 0.618	culture = gooniyandi_culture	religion = dreamtime_religion }
 }
 jaru = {
-	define_pop = {	type = tribesmen	size = 1.691	culture = jaru_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.959	culture = jaru_culture	religion = dreamtime_religion }
+}
+hz_jaru_1 = {
+	define_pop = {	type = tribesmen	size = 0.421	culture = jaru_culture	religion = dreamtime_religion }
+}
+hz_jaru_2 = {
+	define_pop = {	type = tribesmen	size = 0.311	culture = jaru_culture	religion = dreamtime_religion }
 }
 oladjau = {
 	define_pop = {	type = tribesmen	size = 0.570	culture = worla_culture	religion = dreamtime_religion }
 }
 bunuba = {
-	define_pop = {	type = tribesmen	size = 0.760	culture = nyikina_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.379	culture = nyikina_culture	religion = dreamtime_religion }
+}
+hz_bunuba_1 = {
+	define_pop = {	type = tribesmen	size = 0.381	culture = nyikina_culture	religion = dreamtime_religion }
 }
 gurindji = {
-	define_pop = {	type = tribesmen	size = 0.936	culture = gurindji_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.636	culture = gurindji_culture	religion = dreamtime_religion }
+}
+hz_gurindji_1 = {
+	define_pop = {	type = tribesmen	size = 0.300	culture = gurindji_culture	religion = dreamtime_religion }
 }
 kija = {
-	define_pop = {	type = tribesmen	size = 0.732	culture = kija_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.532	culture = kija_culture	religion = dreamtime_religion }
+}
+hz_kija_1 = {
+	define_pop = {	type = tribesmen	size = 0.200	culture = kija_culture	religion = dreamtime_religion }
 }
 worla = {
-	define_pop = {	type = tribesmen	size = 0.767	culture = worla_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.527	culture = worla_culture	religion = dreamtime_religion }
+}
+hz_worla_1 = {
+	define_pop = {	type = tribesmen	size = 0.240	culture = worla_culture	religion = dreamtime_religion }
 }
 ngarinyin = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 5.709	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.007 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 3.267 culture = song_culture religion = sanjiao }
+}
+hz_ngarinyin_1 = {
+	define_pop = { type = clergy size = 0.006 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 2.442 culture = song_culture religion = sanjiao }
 }
 balanggarra = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 7.613	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.016 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 7.613 culture = song_culture religion = sanjiao }
 }
 miwa = {
-	define_pop = {	type = clergy	size = 0.014	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.523	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.014 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.523 culture = song_culture religion = sanjiao }
 }
 kwini = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 19.162	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.017 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 19.162 culture = song_culture religion = sanjiao }
 }
 bagu = {
-	define_pop = {	type = clergy	size = 0.012	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.525	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.012 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.525 culture = song_culture religion = sanjiao }
 }
 yiiji = {
-	define_pop = {	type = clergy	size = 0.018	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 19.161	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.018 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 19.161 culture = song_culture religion = sanjiao }
 }
 kadjerong = {
-	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 29.392	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.015 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 29.392 culture = song_culture religion = sanjiao }
+}
+hz_kadjerong_1 = {
 }
 jarrakan = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 6.663	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 6.663 culture = song_culture religion = sanjiao }
 }
 doolboong = {
-	define_pop = {	type = tribesmen	size = 0.615	culture = doolboong_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.270	culture = doolboong_culture	religion = dreamtime_religion }
+}
+hz_doolboong_1 = {
+	define_pop = {	type = tribesmen	size = 0.345	culture = doolboong_culture	religion = dreamtime_religion }
 }
 ngarinman = {
 	define_pop = {	type = tribesmen	size = 0.546	culture = ngarinman_culture	religion = dreamtime_religion }
@@ -102359,160 +102466,218 @@ ngaliwuru = {
 	define_pop = {	type = tribesmen	size = 0.505	culture = ngaliwuru_culture	religion = dreamtime_religion }
 }
 karangpurru = {
-	define_pop = {	type = tribesmen	size = 0.585	culture = karangpurru_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.351	culture = karangpurru_culture	religion = dreamtime_religion }
+}
+hz_karangpurru_1 = {
+	define_pop = {	type = tribesmen	size = 0.234	culture = karangpurru_culture	religion = dreamtime_religion }
 }
 mudburra = {
-	define_pop = {	type = tribesmen	size = 1.284	culture = mudbarra_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.372	culture = mudbarra_culture	religion = dreamtime_religion }
+}
+hz_mudburra_1 = {
+	define_pop = {	type = tribesmen	size = 0.399	culture = mudbarra_culture	religion = dreamtime_religion }
+}
+hz_mudburra_2 = {
+	define_pop = {	type = tribesmen	size = 0.513	culture = mudbarra_culture	religion = dreamtime_religion }
 }
 warlmanpa = {
-	define_pop = {	type = tribesmen	size = 0.917	culture = mudbarra_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.512	culture = mudbarra_culture	religion = dreamtime_religion }
+}
+hz_warlmanpa_1 = {
+	define_pop = {	type = tribesmen	size = 0.405	culture = mudbarra_culture	religion = dreamtime_religion }
 }
 bilinara = {
-	define_pop = {	type = tribesmen	size = 1.027	culture = bilinara_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.260	culture = bilinara_culture	religion = dreamtime_religion }
+}
+hz_bilinara_1 = {
+	define_pop = {	type = tribesmen	size = 0.767	culture = bilinara_culture	religion = dreamtime_religion }
 }
 jaminjung = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 5.706	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.016 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 5.706 culture = song_culture religion = sanjiao }
 }
 alura = {
-	define_pop = {	type = clergy	size = 0.014	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 2.847	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.014 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 2.847 culture = song_culture religion = sanjiao }
 }
 nagor = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.520	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.017 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.504 culture = song_culture religion = sanjiao }
 }
 murrinh_patha = {
-	define_pop = {	type = clergy	size = 0.012	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 6.664	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.010 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 5.310 culture = song_culture religion = sanjiao }
 }
 malak_malak = {
-	define_pop = {	type = clergy	size = 0.018	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 5.704	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.011 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 4.808 culture = song_culture religion = sanjiao }
+}
+hz_malak_malak_1 = {
+	define_pop = { type = clergy size = 0.007 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 3.011 culture = song_culture religion = sanjiao }
 }
 marrithiyel = {
-	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 7.614	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.015 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 7.614 culture = song_culture religion = sanjiao }
 }
 kuwena = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 5.709	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 5.502 culture = song_culture religion = sanjiao }
 }
 kungarakany = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 23.948	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 12.751 culture = song_culture religion = sanjiao }
+}
+hz_kungarakany_1 = {
+	define_pop = { type = clergy size = 0.009 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 11.122 culture = song_culture religion = sanjiao }
 }
 larrakia = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 30.997	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.017 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 30.997 culture = song_culture religion = sanjiao }
 }
 tiwi = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 7.612	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.017 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 7.612 culture = song_culture religion = sanjiao }
 }
 woolna = {
-	define_pop = {	type = clergy	size = 0.012	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 23.962	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.012 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 23.962 culture = song_culture religion = sanjiao }
 }
 maung = {
-	define_pop = {	type = nobles	size = 0.358	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = clergy	size = 0.996	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 53.979	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = burghers	size = 3.888	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = laborers	size = 5	culture = song_culture	religion = sanjiao }
+	define_pop = { type = burghers size = 3.888 culture = song_culture religion = sanjiao }
+	define_pop = { type = clergy size = 0.996 culture = song_culture religion = sanjiao }
+	define_pop = { type = laborers size = 5.000 culture = song_culture religion = sanjiao }
+	define_pop = { type = nobles size = 0.358 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 53.979 culture = song_culture religion = sanjiao }
 }
 konbudj = {
-	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 7.614	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.015 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 7.614 culture = song_culture religion = sanjiao }
 }
 kundjeymi = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.524	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 6.037 culture = song_culture religion = sanjiao }
 }
 gunbalang = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.521	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.016 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.521 culture = song_culture religion = sanjiao }
 }
 dangbon = {
-	define_pop = {	type = clergy	size = 0.014	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 7.615	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.014 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 7.615 culture = song_culture religion = sanjiao }
 }
 nakara = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 11.427	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.017 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 11.427 culture = song_culture religion = sanjiao }
 }
 ongkakaringa = {
-	define_pop = {	type = clergy	size = 0.012	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 1.895	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 2.064 culture = song_culture religion = sanjiao }
 }
 kamor = {
-	define_pop = {	type = clergy	size = 0.018	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 15.240	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.011 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 8.383 culture = song_culture religion = sanjiao }
+}
+hz_kamor_1 = {
+	define_pop = { type = clergy size = 0.014 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 7.209 culture = song_culture religion = sanjiao }
 }
 wardaman = {
-	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 3.800	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.004 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.080 culture = song_culture religion = sanjiao }
+}
+hz_wardaman_1 = {
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.943 culture = song_culture religion = sanjiao }
 }
 jawoyn = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 19.166	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.010 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 12.054 culture = song_culture religion = sanjiao }
+}
+hz_jawoyn_1 = {
+	define_pop = { type = clergy size = 0.009 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 8.341 culture = song_culture religion = sanjiao }
 }
 wagiman = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 2.845	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.017 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 5.375 culture = song_culture religion = sanjiao }
 }
 limilngan = {
-	define_pop = {	type = clergy	size = 0.014	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 5.708	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.012 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 6.446 culture = song_culture religion = sanjiao }
 }
 gunwinggu = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 3.798	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.015 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 3.558 culture = song_culture religion = sanjiao }
 }
 mangarayi = {
-	define_pop = {	type = clergy	size = 0.012	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 28.989	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.012 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 28.989 culture = song_culture religion = sanjiao }
 }
 ngalakan = {
-	define_pop = {	type = clergy	size = 0.018	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 23.956	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.009 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 12.245 culture = song_culture religion = sanjiao }
+}
+hz_ngalakan_1 = {
+	define_pop = { type = clergy size = 0.009 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 10.828 culture = song_culture religion = sanjiao }
 }
 ngandi = {
-	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 23.959	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.015 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 23.893 culture = song_culture religion = sanjiao }
 }
 ngalkbun = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 2.848	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.011 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 2.358 culture = song_culture religion = sanjiao }
 }
 nunggubuyu = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.521	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 4.931 culture = song_culture religion = sanjiao }
+}
+hz_nunggubuyu_1 = {
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 4.728 culture = song_culture religion = sanjiao }
 }
 warnindilyakwa = {
-	define_pop = {	type = clergy	size = 0.014	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 7.615	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.014 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 7.615 culture = song_culture religion = sanjiao }
 }
 rembarnga = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 3.798	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.010 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 2.261 culture = song_culture religion = sanjiao }
+}
+hz_rembarnga_1 = {
+	define_pop = { type = clergy size = 0.007 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.528 culture = song_culture religion = sanjiao }
 }
 yolngu = {
-	define_pop = {	type = clergy	size = 0.012	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 29.669	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.012 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 29.669 culture = song_culture religion = sanjiao }
+}
+hz_yolngu_1 = {
 }
 burara = {
-	define_pop = {	type = clergy	size = 0.018	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 19.161	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.018 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 19.161 culture = song_culture religion = sanjiao }
 }
 yangman = {
-	define_pop = {	type = tribesmen	size = 0.689	culture = yangman_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.454	culture = yangman_culture	religion = dreamtime_religion }
+}
+hz_yangman_1 = {
+	define_pop = {	type = tribesmen	size = 0.235	culture = yangman_culture	religion = dreamtime_religion }
 }
 alawa = {
-	define_pop = {	type = tribesmen	size = 0.846	culture = yangman_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.631	culture = yangman_culture	religion = dreamtime_religion }
+}
+hz_alawa_1 = {
+	define_pop = {	type = tribesmen	size = 0.215	culture = yangman_culture	religion = dreamtime_religion }
 }
 ngandji = {
-	define_pop = {	type = tribesmen	size = 0.665	culture = ngandji_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.478	culture = ngandji_culture	religion = dreamtime_religion }
+}
+hz_ngandji_1 = {
+	define_pop = {	type = tribesmen	size = 0.187	culture = ngandji_culture	religion = dreamtime_religion }
 }
 gunindiri = {
 	define_pop = {	type = tribesmen	size = 0.458	culture = gunindiri_culture	religion = dreamtime_religion }
@@ -102527,43 +102692,56 @@ waanyi = {
 	define_pop = {	type = tribesmen	size = 0.488	culture = waanyi_culture	religion = dreamtime_religion }
 }
 nguburinji = {
-	define_pop = {	type = tribesmen	size = 0.702	culture = ganggalida_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.511	culture = ganggalida_culture	religion = dreamtime_religion }
+}
+hz_nguburinji_1 = {
+	define_pop = {	type = tribesmen	size = 0.191	culture = ganggalida_culture	religion = dreamtime_religion }
 }
 wilingura = {
-	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 7.614	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.007 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 4.099 culture = song_culture religion = sanjiao }
 }
 mara = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 31.345	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 31.345 culture = song_culture religion = sanjiao }
+}
+hz_mara_1 = {
 }
 anula = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.521	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.016 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.521 culture = song_culture religion = sanjiao }
 }
 yanyuwa = {
-	define_pop = {	type = clergy	size = 0.014	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.523	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.006 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 3.841 culture = song_culture religion = sanjiao }
+}
+hz_yanyuwa_1 = {
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 5.682 culture = song_culture religion = sanjiao }
 }
 manangoora = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 19.162	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.480 culture = song_culture religion = sanjiao }
 }
 gananggalinda = {
-	define_pop = {	type = clergy	size = 0.012	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 1.895	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.004 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 0.663 culture = song_culture religion = sanjiao }
+}
+hz_gananggalinda_1 = {
+	define_pop = { type = clergy size = 0.004 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 0.604 culture = song_culture religion = sanjiao }
 }
 gayardilt = {
-	define_pop = {	type = clergy	size = 0.018	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 0.936	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.009 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 0.468 culture = song_culture religion = sanjiao }
 }
 mingin_australia = {
-	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 3.800	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.007 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.899 culture = song_culture religion = sanjiao }
 }
 lardil = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 3.802	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 3.802 culture = song_culture religion = sanjiao }
 }
 jingili = {
 	define_pop = {	type = tribesmen	size = 0.712	culture = jingili_culture	religion = dreamtime_religion }
@@ -102591,33 +102769,38 @@ andegerebenha = {
 }
 tanami_desert = {
 }
+
+
+
+
+
 yadhaigana = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 19.163	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.016 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 19.163 culture = song_culture religion = sanjiao }
 }
 anggamudi = {
-	define_pop = {	type = clergy	size = 0.014	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.523	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.014 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.523 culture = song_culture religion = sanjiao }
 }
 tjungundji = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.520	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.017 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.520 culture = song_culture religion = sanjiao }
 }
 wuthathi = {
-	define_pop = {	type = clergy	size = 0.012	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.525	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.012 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.525 culture = song_culture religion = sanjiao }
 }
 anguthimri = {
-	define_pop = {	type = clergy	size = 0.018	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 29.286	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.018 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 29.286 culture = song_culture religion = sanjiao }
 }
 awngthim = {
-	define_pop = {	type = clergy	size = 0.015	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.522	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.015 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.522 culture = song_culture religion = sanjiao }
 }
 winda_winda = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 1.894	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.894 culture = song_culture religion = sanjiao }
 }
 yupangathi = {
 	define_pop = {	type = tribesmen	size = 0.103	culture = anggamudi_culture	religion = dreamtime_religion }
@@ -102647,41 +102830,55 @@ kuukuyani = {
 	define_pop = {	type = tribesmen	size = 0.168	culture = kaantju_culture	religion = dreamtime_religion }
 }
 kukatj = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.521	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 4.710 culture = song_culture religion = sanjiao }
 }
 kuthant = {
-	define_pop = {	type = clergy	size = 0.014	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 23.960	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.006 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.248 culture = song_culture religion = sanjiao }
+}
+hz_kuthant_1 = {
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 14.072 culture = song_culture religion = sanjiao }
 }
 koknar = {
-	define_pop = {	type = clergy	size = 0.017	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 23.957	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.009 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 12.981 culture = song_culture religion = sanjiao }
+}
+hz_koknar_1 = {
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 11.616 culture = song_culture religion = sanjiao }
 }
 bakanh = {
-	define_pop = {	type = clergy	size = 0.012	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 9.525	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.012 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.628 culture = song_culture religion = sanjiao }
 }
 yir_yoront = {
-	define_pop = {	type = clergy	size = 0.018	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 23.956	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.018 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 23.853 culture = song_culture religion = sanjiao }
 }
 koko_bera = {
-	define_pop = {	type = clergy	size = 0.016	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 28.744	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = burghers	size = 2	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = laborers	size = 4	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = nobles	size = 0.1	culture = song_culture	religion = sanjiao }
+	define_pop = { type = burghers size = 2.000 culture = song_culture religion = sanjiao }
+	define_pop = { type = clergy size = 0.016 culture = song_culture religion = sanjiao }
+	define_pop = { type = laborers size = 4.000 culture = song_culture religion = sanjiao }
+	define_pop = { type = nobles size = 0.100 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 28.744 culture = song_culture religion = sanjiao }
 }
 wiknatanja = {
-	define_pop = {	type = clergy	size = 0.013	culture = song_culture	religion = sanjiao }
-	define_pop = {	type = peasants	size = 7.616	culture = song_culture	religion = sanjiao }
+	define_pop = { type = clergy size = 0.013 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 7.616 culture = song_culture religion = sanjiao }
 }
 umbindhamu = {
 	define_pop = {	type = tribesmen	size = 0.197	culture = lamalama_culture	religion = dreamtime_religion }
 }
 kunjen = {
-	define_pop = {	type = tribesmen	size = 0.740	culture = kunjen_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.433	culture = kunjen_culture	religion = dreamtime_religion }
+}
+hz_kunjen_1 = {
+	define_pop = {	type = tribesmen	size = 0.170	culture = kunjen_culture	religion = dreamtime_religion }
+}
+hz_kunjen_2 = {
+	define_pop = {	type = tribesmen	size = 0.137	culture = kunjen_culture	religion = dreamtime_religion }
 }
 lamalama = {
 	define_pop = {	type = tribesmen	size = 0.239	culture = lamalama_culture	religion = dreamtime_religion }
@@ -102690,10 +102887,16 @@ kokowarra = {
 	define_pop = {	type = tribesmen	size = 0.306	culture = kokowarra_culture	religion = dreamtime_religion }
 }
 kokomini = {
-	define_pop = {	type = tribesmen	size = 0.475	culture = kokomini_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.313	culture = kokomini_culture	religion = dreamtime_religion }
+}
+hz_kokomini_1 = {
+	define_pop = {	type = tribesmen	size = 0.162	culture = kokomini_culture	religion = dreamtime_religion }
 }
 kuku_yalanji = {
-	define_pop = {	type = tribesmen	size = 0.466	culture = kuku_yalanji_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.176	culture = kuku_yalanji_culture	religion = dreamtime_religion }
+}
+hz_kuku_yalanji_1 = {
+	define_pop = {	type = tribesmen	size = 0.290	culture = kuku_yalanji_culture	religion = dreamtime_religion }
 }
 wujal_wujal = {
 	define_pop = {	type = tribesmen	size = 0.317	culture = kuku_yalanji_culture	religion = dreamtime_religion }
@@ -102723,7 +102926,10 @@ wimanja = {
 	define_pop = {	type = tribesmen	size = 0.301	culture = kuku_yalanji_culture	religion = dreamtime_religion }
 }
 wailulu = {
-	define_pop = {	type = tribesmen	size = 0.398	culture = kuku_yalanji_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.283	culture = kuku_yalanji_culture	religion = dreamtime_religion }
+}
+hz_wailulu_1 = {
+	define_pop = {	type = tribesmen	size = 0.115	culture = kuku_yalanji_culture	religion = dreamtime_religion }
 }
 warungu = {
 	define_pop = {	type = tribesmen	size = 0.608	culture = djirbalngan_culture	religion = dreamtime_religion }
@@ -102732,25 +102938,52 @@ burdekin = {
 	define_pop = {	type = tribesmen	size = 0.488	culture = wargamaygan_culture	religion = dreamtime_religion }
 }
 mayi_kutuna = {
-	define_pop = {	type = tribesmen	size = 0.603	culture = mayi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.303	culture = mayi_culture	religion = dreamtime_religion }
+}
+hz_mayi_kutuna_1 = {
+	define_pop = {	type = tribesmen	size = 0.167	culture = mayi_culture	religion = dreamtime_religion }
+}
+hz_mayi_kutuna_2 = {
+	define_pop = {	type = tribesmen	size = 0.133	culture = mayi_culture	religion = dreamtime_religion }
 }
 mayi_yapi = {
-	define_pop = {	type = tribesmen	size = 0.576	culture = mayi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.157	culture = mayi_culture	religion = dreamtime_religion }
+}
+hz_mayi_yapi_1 = {
+	define_pop = {	type = tribesmen	size = 0.235	culture = mayi_culture	religion = dreamtime_religion }
+}
+hz_mayi_yapi_2 = {
+	define_pop = {	type = tribesmen	size = 0.184	culture = mayi_culture	religion = dreamtime_religion }
 }
 makulu = {
-	define_pop = {	type = tribesmen	size = 0.441	culture = mayi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.278	culture = mayi_culture	religion = dreamtime_religion }
+}
+hz_makulu_1 = {
+	define_pop = {	type = tribesmen	size = 0.163	culture = mayi_culture	religion = dreamtime_religion }
 }
 mahi_kulan = {
-	define_pop = {	type = tribesmen	size = 0.681	culture = mayi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.409	culture = mayi_culture	religion = dreamtime_religion }
+}
+hz_mahi_kulan_1 = {
+	define_pop = {	type = tribesmen	size = 0.272	culture = mayi_culture	religion = dreamtime_religion }
 }
 walangama = {
 	define_pop = {	type = tribesmen	size = 0.429	culture = mayi_culture	religion = dreamtime_religion }
 }
 kungara = {
-	define_pop = {	type = tribesmen	size = 0.372	culture = nyawaygi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.224	culture = nyawaygi_culture	religion = dreamtime_religion }
+}
+hz_kungara_1 = {
+	define_pop = {	type = tribesmen	size = 0.148	culture = nyawaygi_culture	religion = dreamtime_religion }
 }
 kurtjar = {
-	define_pop = {	type = tribesmen	size = 0.493	culture = kurtjar_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.170	culture = kurtjar_culture	religion = dreamtime_religion }
+}
+hz_kurtjar_1 = {
+	define_pop = {	type = tribesmen	size = 0.155	culture = kurtjar_culture	religion = dreamtime_religion }
+}
+hz_kurtjar_2 = {
+	define_pop = {	type = tribesmen	size = 0.168	culture = kurtjar_culture	religion = dreamtime_religion }
 }
 agwarmin = {
 	define_pop = {	type = tribesmen	size = 0.494	culture = bindal_culture	religion = dreamtime_religion }
@@ -102759,7 +102992,10 @@ yanga = {
 	define_pop = {	type = tribesmen	size = 0.569	culture = yanga_culture	religion = dreamtime_religion }
 }
 takalak = {
-	define_pop = {	type = tribesmen	size = 0.470	culture = wargamaygan_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.289	culture = wargamaygan_culture	religion = dreamtime_religion }
+}
+hz_takalak_1 = {
+	define_pop = {	type = tribesmen	size = 0.181	culture = wargamaygan_culture	religion = dreamtime_religion }
 }
 wangkamana = {
 	define_pop = {	type = tribesmen	size = 0.522	culture = yalarrnga_culture	religion = dreamtime_religion }
@@ -102789,25 +103025,58 @@ kalkadoon = {
 	define_pop = {	type = tribesmen	size = 0.695	culture = kalkadoon_culture	religion = dreamtime_religion }
 }
 mayi_thakurti = {
-	define_pop = {	type = tribesmen	size = 0.627	culture = mayi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.396	culture = mayi_culture	religion = dreamtime_religion }
+}
+hz_mayi_thakurti_1 = {
+	define_pop = {	type = tribesmen	size = 0.231	culture = mayi_culture	religion = dreamtime_religion }
 }
 ngwaun = {
-	define_pop = {	type = tribesmen	size = 0.597	culture = mayi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.363	culture = mayi_culture	religion = dreamtime_religion }
+}
+hz_ngwaun_1 = {
+	define_pop = {	type = tribesmen	size = 0.234	culture = mayi_culture	religion = dreamtime_religion }
 }
 quippen_bura = {
-	define_pop = {	type = tribesmen	size = 1.298	culture = wunumara_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.958	culture = wunumara_culture	religion = dreamtime_religion }
+}
+hz_quippen_bura_1 = {
+	define_pop = {	type = tribesmen	size = 0.340	culture = wunumara_culture	religion = dreamtime_religion }
 }
 wanamara = {
-	define_pop = {	type = tribesmen	size = 1.081	culture = wunumara_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.207	culture = wunumara_culture	religion = dreamtime_religion }
+}
+hz_wanamara_1 = {
+	define_pop = {	type = tribesmen	size = 0.186	culture = wunumara_culture	religion = dreamtime_religion }
+}
+hz_wanamara_2 = {
+	define_pop = {	type = tribesmen	size = 0.245	culture = wunumara_culture	religion = dreamtime_religion }
+}
+hz_wanamara_3 = {
+	define_pop = {	type = tribesmen	size = 0.443	culture = wunumara_culture	religion = dreamtime_religion }
 }
 mbara = {
-	define_pop = {	type = tribesmen	size = 0.470	culture = mbara_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.371	culture = mbara_culture	religion = dreamtime_religion }
+}
+hz_mbara_1 = {
+	define_pop = {	type = tribesmen	size = 0.099	culture = mbara_culture	religion = dreamtime_religion }
 }
 puruga = {
-	define_pop = {	type = tribesmen	size = 0.642	culture = mbara_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.242	culture = mbara_culture	religion = dreamtime_religion }
+}
+hz_puruga_1 = {
+	define_pop = {	type = tribesmen	size = 0.218	culture = mbara_culture	religion = dreamtime_religion }
+}
+hz_puruga_2 = {
+	define_pop = {	type = tribesmen	size = 0.182	culture = mbara_culture	religion = dreamtime_religion }
 }
 gugu_badhun = {
-	define_pop = {	type = tribesmen	size = 0.849	culture = mbara_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.320	culture = mbara_culture	religion = dreamtime_religion }
+}
+hz_gugu_badhun_1 = {
+	define_pop = {	type = tribesmen	size = 0.305	culture = mbara_culture	religion = dreamtime_religion }
+}
+hz_gugu_badhun_2 = {
+	define_pop = {	type = tribesmen	size = 0.224	culture = mbara_culture	religion = dreamtime_religion }
 }
 bindal = {
 	define_pop = {	type = tribesmen	size = 0.244	culture = bindal_culture	religion = dreamtime_religion }
@@ -102837,16 +103106,31 @@ baradha = {
 	define_pop = {	type = tribesmen	size = 0.241	culture = baradha_culture	religion = dreamtime_religion }
 }
 guwinmal = {
-	define_pop = {	type = tribesmen	size = 0.572	culture = guwinmal_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.254	culture = guwinmal_culture	religion = dreamtime_religion }
+}
+hz_guwinmal_1 = {
+	define_pop = {	type = tribesmen	size = 0.318	culture = guwinmal_culture	religion = dreamtime_religion }
 }
 yirandali = {
 	define_pop = {	type = tribesmen	size = 0.508	culture = yirandali_culture	religion = dreamtime_religion }
 }
 kutjala = {
-	define_pop = {	type = tribesmen	size = 0.832	culture = yuwi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.220	culture = yuwi_culture	religion = dreamtime_religion }
+}
+hz_kutjala_1 = {
+	define_pop = {	type = tribesmen	size = 0.268	culture = yuwi_culture	religion = dreamtime_religion }
+}
+hz_kutjala_2 = {
+	define_pop = {	type = tribesmen	size = 0.176	culture = yuwi_culture	religion = dreamtime_religion }
+}
+hz_kutjala_3 = {
+	define_pop = {	type = tribesmen	size = 0.168	culture = yuwi_culture	religion = dreamtime_religion }
 }
 yangga = {
-	define_pop = {	type = tribesmen	size = 0.382	culture = yangga_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.245	culture = yangga_culture	religion = dreamtime_religion }
+}
+hz_yangga_1 = {
+	define_pop = {	type = tribesmen	size = 0.137	culture = yangga_culture	religion = dreamtime_religion }
 }
 yilba = {
 	define_pop = {	type = tribesmen	size = 0.614	culture = yilba_culture	religion = dreamtime_religion }
@@ -102866,7 +103150,19 @@ yagalingu = {
 buchanan_lake = {
 }
 iningai = {
-	define_pop = {	type = tribesmen	size = 1.672	culture = guwa_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.308	culture = guwa_culture	religion = dreamtime_religion }
+}
+hz_iningai_1 = {
+	define_pop = {	type = tribesmen	size = 0.196	culture = guwa_culture	religion = dreamtime_religion }
+}
+hz_iningai_2 = {
+	define_pop = {	type = tribesmen	size = 0.181	culture = guwa_culture	religion = dreamtime_religion }
+}
+hz_iningai_3 = {
+	define_pop = {	type = tribesmen	size = 0.417	culture = guwa_culture	religion = dreamtime_religion }
+}
+hz_iningai_4 = {
+	define_pop = {	type = tribesmen	size = 0.570	culture = guwa_culture	religion = dreamtime_religion }
 }
 kuungkari = {
 	define_pop = {	type = tribesmen	size = 1.349	culture = guwa_culture	religion = dreamtime_religion }
@@ -102878,7 +103174,10 @@ dwarawala = {
 	define_pop = {	type = tribesmen	size = 0.340	culture = bidjara_culture	religion = dreamtime_religion }
 }
 builoo = {
-	define_pop = {	type = tribesmen	size = 0.535	culture = yagalingu_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.353	culture = yagalingu_culture	religion = dreamtime_religion }
+}
+hz_builoo_1 = {
+	define_pop = {	type = tribesmen	size = 0.182	culture = yagalingu_culture	religion = dreamtime_religion }
 }
 bidjara = {
 	define_pop = {	type = tribesmen	size = 0.654	culture = bidjara_culture	religion = dreamtime_religion }
@@ -102892,8 +103191,19 @@ badjidi = {
 nguri = {
 	define_pop = {	type = tribesmen	size = 0.396	culture = bidjara_culture	religion = dreamtime_religion }
 }
-simpson_desert = {
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 blanche_lake = {
 }
 darumbal = {
@@ -102903,16 +103213,25 @@ bayali = {
 	define_pop = {	type = tribesmen	size = 0.385	culture = bayali_culture	religion = dreamtime_religion }
 }
 gureng_gureng = {
-	define_pop = {	type = tribesmen	size = 0.689	culture = gureng_gureng_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.359	culture = gureng_gureng_culture	religion = dreamtime_religion }
+}
+hz_gureng_gureng_1 = {
+	define_pop = {	type = tribesmen	size = 0.330	culture = gureng_gureng_culture	religion = dreamtime_religion }
 }
 badtjala = {
 	define_pop = {	type = tribesmen	size = 0.407	culture = badtjala_culture	religion = dreamtime_religion }
 }
 waka_waka = {
-	define_pop = {	type = tribesmen	size = 0.442	culture = gubbi_gubbi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.319	culture = gubbi_gubbi_culture	religion = dreamtime_religion }
+}
+hz_waka_waka_1 = {
+	define_pop = {	type = tribesmen	size = 0.123	culture = gubbi_gubbi_culture	religion = dreamtime_religion }
 }
 murrumgama = {
-	define_pop = {	type = tribesmen	size = 0.562	culture = gubbi_gubbi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.393	culture = gubbi_gubbi_culture	religion = dreamtime_religion }
+}
+hz_murrumgama_1 = {
+	define_pop = {	type = tribesmen	size = 0.169	culture = gubbi_gubbi_culture	religion = dreamtime_religion }
 }
 gubbi_gubbi = {
 	define_pop = {	type = tribesmen	size = 0.366	culture = gubbi_gubbi_culture	religion = dreamtime_religion }
@@ -102942,10 +103261,16 @@ wadjigu = {
 	define_pop = {	type = tribesmen	size = 0.396	culture = wangan_culture	religion = dreamtime_religion }
 }
 gangulu = {
-	define_pop = {	type = tribesmen	size = 0.421	culture = gangulu_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.328	culture = gangulu_culture	religion = dreamtime_religion }
+}
+hz_gangulu_1 = {
+	define_pop = {	type = tribesmen	size = 0.093	culture = gangulu_culture	religion = dreamtime_religion }
 }
 wakgun = {
-	define_pop = {	type = tribesmen	size = 0.494	culture = gangulu_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.323	culture = gangulu_culture	religion = dreamtime_religion }
+}
+hz_wakgun_1 = {
+	define_pop = {	type = tribesmen	size = 0.171	culture = gangulu_culture	religion = dreamtime_religion }
 }
 yiman_australia = {
 	define_pop = {	type = tribesmen	size = 0.380	culture = gangulu_culture	religion = dreamtime_religion }
@@ -102954,7 +103279,10 @@ gungabula = {
 	define_pop = {	type = tribesmen	size = 0.371	culture = barunggam_culture	religion = dreamtime_religion }
 }
 mandandanji = {
-	define_pop = {	type = tribesmen	size = 0.746	culture = barunggam_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.249	culture = barunggam_culture	religion = dreamtime_religion }
+}
+hz_mandandanji_1 = {
+	define_pop = {	type = tribesmen	size = 0.497	culture = barunggam_culture	religion = dreamtime_religion }
 }
 gogai = {
 	define_pop = {	type = tribesmen	size = 0.718	culture = barunggam_culture	religion = dreamtime_religion }
@@ -102969,7 +103297,10 @@ bigambul = {
 	define_pop = {	type = tribesmen	size = 0.559	culture = barunggam_culture	religion = dreamtime_religion }
 }
 turrbal = {
-	define_pop = {	type = tribesmen	size = 0.569	culture = turrbal_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.102	culture = turrbal_culture	religion = dreamtime_religion }
+}
+hz_turrbal_1 = {
+	define_pop = {	type = tribesmen	size = 0.467	culture = turrbal_culture	religion = dreamtime_religion }
 }
 geynyan = {
 	define_pop = {	type = tribesmen	size = 0.445	culture = barunggam_culture	religion = dreamtime_religion }
@@ -102987,10 +103318,16 @@ wadjar = {
 	define_pop = {	type = tribesmen	size = 0.393	culture = gumbaynggirr_culture	religion = dreamtime_religion }
 }
 bundjalung = {
-	define_pop = {	type = tribesmen	size = 0.290	culture = bundjalung_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.122	culture = bundjalung_culture	religion = dreamtime_religion }
+}
+hz_bundjalung_1 = {
+	define_pop = {	type = tribesmen	size = 0.168	culture = bundjalung_culture	religion = dreamtime_religion }
 }
 quandamooka = {
-	define_pop = {	type = tribesmen	size = 0.413	culture = quandamooka_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.192	culture = quandamooka_culture	religion = dreamtime_religion }
+}
+hz_quandamooka_1 = {
+	define_pop = {	type = tribesmen	size = 0.221	culture = quandamooka_culture	religion = dreamtime_religion }
 }
 wigal_wollumbul = {
 	define_pop = {	type = tribesmen	size = 0.578	culture = barunggam_culture	religion = dreamtime_religion }
@@ -103018,8 +103355,43 @@ wonnarua = {
 }
 strzelecki_desert = {
 }
-sturt_stony_desert = {
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 burugardi = {
 	define_pop = {	type = tribesmen	size = 0.403	culture = gumbaynggirr_culture	religion = dreamtime_religion }
 }
@@ -103035,31 +103407,49 @@ biripi = {
 	define_pop = {	type = tribesmen	size = 0.371	culture = biripi_culture	religion = dreamtime_religion }
 }
 guringai = {
-	define_pop = {	type = tribesmen	size = 0.405	culture = worimi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.163	culture = worimi_culture	religion = dreamtime_religion }
+}
+hz_guringai_1 = {
+	define_pop = {	type = tribesmen	size = 0.242	culture = worimi_culture	religion = dreamtime_religion }
 }
 geawegal = {
 	define_pop = {	type = tribesmen	size = 0.366	culture = geawegal_culture	religion = dreamtime_religion }
 }
 worimi = {
-	define_pop = {	type = tribesmen	size = 0.493	culture = worimi_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.168	culture = worimi_culture	religion = dreamtime_religion }
+}
+hz_worimi_1 = {
+	define_pop = {	type = tribesmen	size = 0.325	culture = worimi_culture	religion = dreamtime_religion }
 }
 gumbaynggirr = {
-	define_pop = {	type = tribesmen	size = 0.573	culture = gumbaynggirr_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.253	culture = gumbaynggirr_culture	religion = dreamtime_religion }
+}
+hz_gumbaynggirr_1 = {
+	define_pop = {	type = tribesmen	size = 0.320	culture = gumbaynggirr_culture	religion = dreamtime_religion }
 }
 wirrai_durhai = {
 	define_pop = {	type = tribesmen	size = 0.556	culture = wiradjuri_culture	religion = dreamtime_religion }
 }
 guwandhaang = {
-	define_pop = {	type = tribesmen	size = 0.740	culture = wiradjuri_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.500	culture = wiradjuri_culture	religion = dreamtime_religion }
+}
+hz_guwandhaang_1 = {
+	define_pop = {	type = tribesmen	size = 0.240	culture = wiradjuri_culture	religion = dreamtime_religion }
 }
 cootamundra = {
-	define_pop = {	type = tribesmen	size = 0.668	culture = wiradjuri_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.453	culture = wiradjuri_culture	religion = dreamtime_religion }
+}
+hz_cootamundra_1 = {
+	define_pop = {	type = tribesmen	size = 0.215	culture = wiradjuri_culture	religion = dreamtime_religion }
 }
 thurrawal = {
 	define_pop = {	type = tribesmen	size = 0.609	culture = wiradjuri_culture	religion = dreamtime_religion }
 }
 murranbulla = {
-	define_pop = {	type = tribesmen	size = 0.684	culture = wiradjuri_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.464	culture = wiradjuri_culture	religion = dreamtime_religion }
+}
+hz_murranbulla_1 = {
+	define_pop = {	type = tribesmen	size = 0.220	culture = wiradjuri_culture	religion = dreamtime_religion }
 }
 boandik = {
 	define_pop = {	type = tribesmen	size = 0.504	culture = gundungurra_culture	religion = dreamtime_religion }
@@ -103068,7 +103458,10 @@ bangarang = {
 	define_pop = {	type = tribesmen	size = 0.506	culture = gundungurra_culture	religion = dreamtime_religion }
 }
 narrandera = {
-	define_pop = {	type = tribesmen	size = 0.717	culture = gundungurra_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.475	culture = gundungurra_culture	religion = dreamtime_religion }
+}
+hz_narrandera_1 = {
+	define_pop = {	type = tribesmen	size = 0.242	culture = gundungurra_culture	religion = dreamtime_religion }
 }
 awabakal = {
 	define_pop = {	type = tribesmen	size = 0.518	culture = wiradjuri_culture	religion = dreamtime_religion }
@@ -103085,16 +103478,28 @@ guramal = {
 	define_pop = {	type = tribesmen	size = 0.608	culture = gundungurra_culture	religion = dreamtime_religion }
 }
 tharawal = {
-	define_pop = {	type = tribesmen	size = 0.410	culture = tharawal_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.182	culture = tharawal_culture	religion = dreamtime_religion }
+}
+hz_tharawal_1 = {
+	define_pop = {	type = tribesmen	size = 0.228	culture = tharawal_culture	religion = dreamtime_religion }
 }
 ngarigo = {
-	define_pop = {	type = tribesmen	size = 0.636	culture = gundungurra_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.444	culture = gundungurra_culture	religion = dreamtime_religion }
+}
+hz_ngarigo_1 = {
+	define_pop = {	type = tribesmen	size = 0.192	culture = gundungurra_culture	religion = dreamtime_religion }
 }
 jerrinja = {
-	define_pop = {	type = tribesmen	size = 0.356	culture = tharawal_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.155	culture = tharawal_culture	religion = dreamtime_religion }
+}
+hz_jerrinja_1 = {
+	define_pop = {	type = tribesmen	size = 0.201	culture = tharawal_culture	religion = dreamtime_religion }
 }
 didthul = {
-	define_pop = {	type = tribesmen	size = 0.344	culture = yuin_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.095	culture = yuin_culture	religion = dreamtime_religion }
+}
+hz_didthul_1 = {
+	define_pop = {	type = tribesmen	size = 0.249	culture = yuin_culture	religion = dreamtime_religion }
 }
 george_lake = {
 }
@@ -103111,10 +103516,16 @@ wadbilliga_mountains = {
 kosciuszko_mountains = {
 }
 bidwell = {
-	define_pop = {	type = tribesmen	size = 0.361	culture = bidwell_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.198	culture = bidwell_culture	religion = dreamtime_religion }
+}
+hz_bidwell_1 = {
+	define_pop = {	type = tribesmen	size = 0.163	culture = bidwell_culture	religion = dreamtime_religion }
 }
 krauatungalung = {
-	define_pop = {	type = tribesmen	size = 0.354	culture = bidwell_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.110	culture = bidwell_culture	religion = dreamtime_religion }
+}
+hz_krauatungalung_1 = {
+	define_pop = {	type = tribesmen	size = 0.244	culture = bidwell_culture	religion = dreamtime_religion }
 }
 krowathunkkooloong = {
 	define_pop = {	type = tribesmen	size = 0.233	culture = bidwell_culture	religion = dreamtime_religion }
@@ -103129,7 +103540,10 @@ brataulung = {
 	define_pop = {	type = tribesmen	size = 0.290	culture = boon_wurrung_culture	religion = dreamtime_religion }
 }
 boon_wurrung = {
-	define_pop = {	type = tribesmen	size = 0.359	culture = boon_wurrung_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.262	culture = boon_wurrung_culture	religion = dreamtime_religion }
+}
+hz_boon_wurrung_1 = {
+	define_pop = {	type = tribesmen	size = 0.097	culture = boon_wurrung_culture	religion = dreamtime_religion }
 }
 yarra = {
 	define_pop = {	type = tribesmen	size = 0.307	culture = kurnai_culture	religion = dreamtime_religion }
@@ -103138,13 +103552,22 @@ kurnai = {
 	define_pop = {	type = tribesmen	size = 0.340	culture = kurnai_culture	religion = dreamtime_religion }
 }
 jaitmatang = {
-	define_pop = {	type = tribesmen	size = 0.540	culture = jaitmatang_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.401	culture = jaitmatang_culture	religion = dreamtime_religion }
+}
+hz_jaitmatang_1 = {
+	define_pop = {	type = tribesmen	size = 0.139	culture = jaitmatang_culture	religion = dreamtime_religion }
 }
 waveroo = {
-	define_pop = {	type = tribesmen	size = 0.467	culture = waveroo_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.221	culture = waveroo_culture	religion = dreamtime_religion }
+}
+hz_waveroo_1 = {
+	define_pop = {	type = tribesmen	size = 0.246	culture = waveroo_culture	religion = dreamtime_religion }
 }
 taungurung = {
-	define_pop = {	type = tribesmen	size = 0.486	culture = wurundjeri_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.200	culture = wurundjeri_culture	religion = dreamtime_religion }
+}
+hz_taungurung_1 = {
+	define_pop = {	type = tribesmen	size = 0.286	culture = wurundjeri_culture	religion = dreamtime_religion }
 }
 woi_wurrung = {
 	define_pop = {	type = tribesmen	size = 0.237	culture = wurundjeri_culture	religion = dreamtime_religion }
@@ -103155,19 +103578,31 @@ karta_pintingga = {
 	define_pop = {	type = tribesmen	size = 0.233	culture = ngarrindjeri_culture	religion = dreamtime_religion }
 }
 latje_latje = {
-	define_pop = {	type = tribesmen	size = 0.757	culture = latje_latje_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.255	culture = latje_latje_culture	religion = dreamtime_religion }
+}
+hz_latje_latje_1 = {
+	define_pop = {	type = tribesmen	size = 0.191	culture = latje_latje_culture	religion = dreamtime_religion }
+}
+hz_latje_latje_2 = {
+	define_pop = {	type = tribesmen	size = 0.311	culture = latje_latje_culture	religion = dreamtime_religion }
 }
 millewa = {
 	define_pop = {	type = tribesmen	size = 0.355	culture = ngarrindjeri_culture	religion = dreamtime_religion }
 }
 chala = {
-	define_pop = {	type = tribesmen	size = 0.490	culture = ngargad_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.333	culture = ngargad_culture	religion = dreamtime_religion }
+}
+hz_chala_1 = {
+	define_pop = {	type = tribesmen	size = 0.157	culture = ngargad_culture	religion = dreamtime_religion }
 }
 kooinkill = {
 	define_pop = {	type = tribesmen	size = 0.537	culture = ngargad_culture	religion = dreamtime_religion }
 }
 ngarrindjeri = {
-	define_pop = {	type = tribesmen	size = 0.448	culture = ngarrindjeri_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.266	culture = ngarrindjeri_culture	religion = dreamtime_religion }
+}
+hz_ngarrindjeri_1 = {
+	define_pop = {	type = tribesmen	size = 0.182	culture = ngarrindjeri_culture	religion = dreamtime_religion }
 }
 ngargad = {
 	define_pop = {	type = tribesmen	size = 0.325	culture = ngargad_culture	religion = dreamtime_religion }
@@ -103182,23 +103617,35 @@ djappuminyou = {
 	define_pop = {	type = tribesmen	size = 0.463	culture = wergaia_culture	religion = dreamtime_religion }
 }
 jakelbalak = {
-	define_pop = {	type = tribesmen	size = 0.587	culture = wergaia_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.430	culture = wergaia_culture	religion = dreamtime_religion }
+}
+hz_jakelbalak_1 = {
+	define_pop = {	type = tribesmen	size = 0.157	culture = wergaia_culture	religion = dreamtime_religion }
 }
 alexandrina_lake = {
 }
 lake_yarli = {
 }
 dadi_dadi = {
-	define_pop = {	type = tribesmen	size = 0.414	culture = nari_nari_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.165	culture = nari_nari_culture	religion = dreamtime_religion }
+}
+hz_dadi_dadi_1 = {
+	define_pop = {	type = tribesmen	size = 0.249	culture = nari_nari_culture	religion = dreamtime_religion }
 }
 nari_nari = {
 	define_pop = {	type = tribesmen	size = 0.394	culture = nari_nari_culture	religion = dreamtime_religion }
 }
 malegoondeet = {
-	define_pop = {	type = tribesmen	size = 0.694	culture = wiradjuri_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.242	culture = wiradjuri_culture	religion = dreamtime_religion }
+}
+hz_malegoondeet_1 = {
+	define_pop = {	type = tribesmen	size = 0.452	culture = wiradjuri_culture	religion = dreamtime_religion }
 }
 kureinji = {
-	define_pop = {	type = tribesmen	size = 0.531	culture = nari_nari_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.289	culture = nari_nari_culture	religion = dreamtime_religion }
+}
+hz_kureinji_1 = {
+	define_pop = {	type = tribesmen	size = 0.242	culture = nari_nari_culture	religion = dreamtime_religion }
 }
 madi_madi = {
 	define_pop = {	type = tribesmen	size = 0.463	culture = nari_nari_culture	religion = dreamtime_religion }
@@ -103213,7 +103660,10 @@ barkinji = {
 	define_pop = {	type = tribesmen	size = 0.728	culture = wiradjuri_culture	religion = dreamtime_religion }
 }
 barundji = {
-	define_pop = {	type = tribesmen	size = 0.750	culture = wiradjuri_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.226	culture = wiradjuri_culture	religion = dreamtime_religion }
+}
+hz_barundji_1 = {
+	define_pop = {	type = tribesmen	size = 0.524	culture = wiradjuri_culture	religion = dreamtime_religion }
 }
 yunggai = {
 	define_pop = {	type = tribesmen	size = 0.322	culture = gundungurra_culture	religion = dreamtime_religion }
@@ -103222,22 +103672,37 @@ wemba_wemba = {
 	define_pop = {	type = tribesmen	size = 0.548	culture = wemba_wemba_culture	religion = dreamtime_religion }
 }
 marin_balluk = {
-	define_pop = {	type = tribesmen	size = 0.380	culture = wathaurong_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.248	culture = wathaurong_culture	religion = dreamtime_religion }
+}
+hz_marin_balluk_1 = {
+	define_pop = {	type = tribesmen	size = 0.132	culture = wathaurong_culture	religion = dreamtime_religion }
 }
 dja_dja_wurrung = {
-	define_pop = {	type = tribesmen	size = 0.512	culture = jardwadjali_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.383	culture = jardwadjali_culture	religion = dreamtime_religion }
+}
+hz_dja_dja_wurrung_1 = {
+	define_pop = {	type = tribesmen	size = 0.129	culture = jardwadjali_culture	religion = dreamtime_religion }
 }
 ngunawal = {
 	define_pop = {	type = tribesmen	size = 0.350	culture = ngunawal_culture	religion = dreamtime_religion }
 }
 lail_buil = {
-	define_pop = {	type = tribesmen	size = 0.623	culture = jardwadjali_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.406	culture = jardwadjali_culture	religion = dreamtime_religion }
+}
+hz_lail_buil_1 = {
+	define_pop = {	type = tribesmen	size = 0.217	culture = jardwadjali_culture	religion = dreamtime_religion }
 }
 ngurraiillam = {
-	define_pop = {	type = tribesmen	size = 0.652	culture = ngurraiillam_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.275	culture = ngurraiillam_culture	religion = dreamtime_religion }
+}
+hz_ngurraiillam_1 = {
+	define_pop = {	type = tribesmen	size = 0.377	culture = ngurraiillam_culture	religion = dreamtime_religion }
 }
 wotjobaluk = {
-	define_pop = {	type = tribesmen	size = 0.428	culture = wergaia_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.247	culture = wergaia_culture	religion = dreamtime_religion }
+}
+hz_wotjobaluk_1 = {
+	define_pop = {	type = tribesmen	size = 0.181	culture = wergaia_culture	religion = dreamtime_religion }
 }
 baraba_baraba = {
 	define_pop = {	type = tribesmen	size = 0.428	culture = baraba_baraba_culture	religion = dreamtime_religion }
@@ -103246,10 +103711,16 @@ yorta_yorta = {
 	define_pop = {	type = tribesmen	size = 0.448	culture = yorta_yorta_culture	religion = dreamtime_religion }
 }
 yakkajari = {
-	define_pop = {	type = tribesmen	size = 0.548	culture = wiradjuri_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.144	culture = wiradjuri_culture	religion = dreamtime_religion }
+}
+hz_yakkajari_1 = {
+	define_pop = {	type = tribesmen	size = 0.404	culture = wiradjuri_culture	religion = dreamtime_religion }
 }
 wiradjuri = {
-	define_pop = {	type = tribesmen	size = 0.597	culture = wiradjuri_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.199	culture = wiradjuri_culture	religion = dreamtime_religion }
+}
+hz_wiradjuri_1 = {
+	define_pop = {	type = tribesmen	size = 0.398	culture = wiradjuri_culture	religion = dreamtime_religion }
 }
 wachigari = {
 	define_pop = {	type = tribesmen	size = 0.439	culture = wiradjuri_culture	religion = dreamtime_religion }
@@ -103261,10 +103732,16 @@ coonawarra = {
 	define_pop = {	type = tribesmen	size = 0.257	culture = jardwadjali_culture	religion = dreamtime_religion }
 }
 jardwajali = {
-	define_pop = {	type = tribesmen	size = 0.506	culture = jardwadjali_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.375	culture = jardwadjali_culture	religion = dreamtime_religion }
+}
+hz_jardwajali_1 = {
+	define_pop = {	type = tribesmen	size = 0.131	culture = jardwadjali_culture	religion = dreamtime_religion }
 }
 gunditjmara = {
-	define_pop = {	type = tribesmen	size = 0.414	culture = gunditjmara_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.230	culture = gunditjmara_culture	religion = dreamtime_religion }
+}
+hz_gunditjmara_1 = {
+	define_pop = {	type = tribesmen	size = 0.184	culture = gunditjmara_culture	religion = dreamtime_religion }
 }
 djabwurung = {
 	define_pop = {	type = tribesmen	size = 0.275	culture = jardwadjali_culture	religion = dreamtime_religion }
@@ -103296,10 +103773,19 @@ west_palawa = {
 	define_pop = {	type = tribesmen	size = 0.058	culture = palawa_culture	religion = dreamtime_religion }
 }
 peerapper = {
-	define_pop = {	type = tribesmen	size = 0.775	culture = palawa_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.152	culture = palawa_culture	religion = dreamtime_religion }
+}
+hz_peerapper_1 = {
+	define_pop = {	type = tribesmen	size = 0.403	culture = palawa_culture	religion = dreamtime_religion }
+}
+hz_peerapper_2 = {
+	define_pop = {	type = tribesmen	size = 0.220	culture = palawa_culture	religion = dreamtime_religion }
 }
 tommeginne = {
-	define_pop = {	type = tribesmen	size = 0.333	culture = palawa_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.223	culture = palawa_culture	religion = dreamtime_religion }
+}
+hz_tommeginne_1 = {
+	define_pop = {	type = tribesmen	size = 0.110	culture = palawa_culture	religion = dreamtime_religion }
 }
 tyerrernotepanner = {
 	define_pop = {	type = tribesmen	size = 0.261	culture = palawa_culture	religion = dreamtime_religion }
@@ -103308,13 +103794,25 @@ pyemmairrener = {
 	define_pop = {	type = tribesmen	size = 0.390	culture = pyemmairrener_culture	religion = dreamtime_religion }
 }
 lairmairrener = {
-	define_pop = {	type = tribesmen	size = 0.576	culture = toogee_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.347	culture = toogee_culture	religion = dreamtime_religion }
+}
+hz_lairmairrener_1 = {
+	define_pop = {	type = tribesmen	size = 0.229	culture = toogee_culture	religion = dreamtime_religion }
 }
 paredarerme = {
-	define_pop = {	type = tribesmen	size = 0.684	culture = paredarerme_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.245	culture = paredarerme_culture	religion = dreamtime_religion }
+}
+hz_paredarerme_1 = {
+	define_pop = {	type = tribesmen	size = 0.162	culture = paredarerme_culture	religion = dreamtime_religion }
+}
+hz_paredarerme_2 = {
+	define_pop = {	type = tribesmen	size = 0.277	culture = paredarerme_culture	religion = dreamtime_religion }
 }
 toogee = {
-	define_pop = {	type = tribesmen	size = 0.911	culture = toogee_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.469	culture = toogee_culture	religion = dreamtime_religion }
+}
+hz_toogee_1 = {
+	define_pop = {	type = tribesmen	size = 0.442	culture = toogee_culture	religion = dreamtime_religion }
 }
 narangga = {
 	define_pop = {	type = tribesmen	size = 0.404	culture = narangga_culture	religion = dreamtime_religion }
@@ -103338,13 +103836,28 @@ aluri = {
 	define_pop = {	type = tribesmen	size = 0.247	culture = ngadjuri_culture	religion = dreamtime_religion }
 }
 nukunu = {
-	define_pop = {	type = tribesmen	size = 0.363	culture = nukunu_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.214	culture = nukunu_culture	religion = dreamtime_religion }
+}
+hz_nukunu_1 = {
+	define_pop = {	type = tribesmen	size = 0.149	culture = nukunu_culture	religion = dreamtime_religion }
 }
 meru = {
-	define_pop = {	type = tribesmen	size = 0.534	culture = ngargad_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.266	culture = ngargad_culture	religion = dreamtime_religion }
+}
+hz_meru_1 = {
+	define_pop = {	type = tribesmen	size = 0.182	culture = ngargad_culture	religion = dreamtime_religion }
+}
+hz_meru_2 = {
+	define_pop = {	type = tribesmen	size = 0.086	culture = ngargad_culture	religion = dreamtime_religion }
 }
 nanja = {
-	define_pop = {	type = tribesmen	size = 0.573	culture = ngargad_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.099	culture = ngargad_culture	religion = dreamtime_religion }
+}
+hz_nanja_1 = {
+	define_pop = {	type = tribesmen	size = 0.149	culture = ngargad_culture	religion = dreamtime_religion }
+}
+hz_nanja_2 = {
+	define_pop = {	type = tribesmen	size = 0.325	culture = ngargad_culture	religion = dreamtime_religion }
 }
 danggali = {
 	define_pop = {	type = tribesmen	size = 0.643	culture = nari_nari_culture	religion = dreamtime_religion }
@@ -103370,10 +103883,37 @@ south_eyre_lake = {
 }
 eyre_lake = {
 }
-pedrika_desert = {
-}
+
+
+
+
+
+
+
 south_australian_desert = {
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 frome_lake = {
 }
 kooapudna = {
@@ -103383,7 +103923,10 @@ wanbirujurari = {
 	define_pop = {	type = tribesmen	size = 0.244	culture = banggarla_culture	religion = dreamtime_religion }
 }
 jadliaura = {
-	define_pop = {	type = tribesmen	size = 0.385	culture = banggarla_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.228	culture = banggarla_culture	religion = dreamtime_religion }
+}
+hz_jadliaura_1 = {
+	define_pop = {	type = tribesmen	size = 0.157	culture = banggarla_culture	religion = dreamtime_religion }
 }
 arkaba_tura = {
 	define_pop = {	type = tribesmen	size = 0.203	culture = banggarla_culture	religion = dreamtime_religion }
@@ -103395,15 +103938,27 @@ pamkala = {
 	define_pop = {	type = tribesmen	size = 0.246	culture = banggarla_culture	religion = dreamtime_religion }
 }
 battara = {
-	define_pop = {	type = tribesmen	size = 0.345	culture = nawu_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.244	culture = nawu_culture	religion = dreamtime_religion }
+}
+hz_battara_1 = {
+	define_pop = {	type = tribesmen	size = 0.101	culture = nawu_culture	religion = dreamtime_religion }
 }
 gnowoo = {
-	define_pop = {	type = tribesmen	size = 0.616	culture = nawu_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.219	culture = nawu_culture	religion = dreamtime_religion }
+}
+hz_gnowoo_1 = {
+	define_pop = {	type = tribesmen	size = 0.197	culture = nawu_culture	religion = dreamtime_religion }
+}
+hz_gnowoo_2 = {
+	define_pop = {	type = tribesmen	size = 0.200	culture = nawu_culture	religion = dreamtime_religion }
 }
 torres_lake_saltpan = {
 }
 nawu = {
-	define_pop = {	type = tribesmen	size = 0.490	culture = nawu_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.319	culture = nawu_culture	religion = dreamtime_religion }
+}
+hz_nawu_1 = {
+	define_pop = {	type = tribesmen	size = 0.171	culture = nawu_culture	religion = dreamtime_religion }
 }
 banggarla = {
 	define_pop = {	type = tribesmen	size = 0.472	culture = banggarla_culture	religion = dreamtime_religion }
@@ -103419,10 +103974,16 @@ nonga = {
 	define_pop = {	type = tribesmen	size = 0.474	culture = wirangu_culture	religion = dreamtime_religion }
 }
 kadu = {
-	define_pop = {	type = tribesmen	size = 0.484	culture = wirangu_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.212	culture = wirangu_culture	religion = dreamtime_religion }
+}
+hz_kadu_1 = {
+	define_pop = {	type = tribesmen	size = 0.272	culture = wirangu_culture	religion = dreamtime_religion }
 }
 ceduna = {
-	define_pop = {	type = tribesmen	size = 0.467	culture = wirangu_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.178	culture = wirangu_culture	religion = dreamtime_religion }
+}
+hz_ceduna_1 = {
+	define_pop = {	type = tribesmen	size = 0.289	culture = wirangu_culture	religion = dreamtime_religion }
 }
 wirangu = {
 	define_pop = {	type = tribesmen	size = 0.532	culture = wirangu_culture	religion = dreamtime_religion }
@@ -103443,22 +104004,47 @@ wanbiri = {
 	define_pop = {	type = tribesmen	size = 0.517	culture = mirning_culture	religion = dreamtime_religion }
 }
 ngandatha = {
-	define_pop = {	type = tribesmen	size = 0.772	culture = mirning_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.325	culture = mirning_culture	religion = dreamtime_religion }
+}
+hz_ngandatha_1 = {
+	define_pop = {	type = tribesmen	size = 0.447	culture = mirning_culture	religion = dreamtime_religion }
 }
 ikala = {
-	define_pop = {	type = tribesmen	size = 0.690	culture = mirning_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.228	culture = mirning_culture	religion = dreamtime_religion }
+}
+hz_ikala_1 = {
+	define_pop = {	type = tribesmen	size = 0.462	culture = mirning_culture	religion = dreamtime_religion }
 }
 mirning = {
-	define_pop = {	type = tribesmen	size = 0.916	culture = mirning_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.145	culture = mirning_culture	religion = dreamtime_religion }
+}
+hz_mirning_1 = {
+	define_pop = {	type = tribesmen	size = 0.435	culture = mirning_culture	religion = dreamtime_religion }
+}
+hz_mirning_2 = {
+	define_pop = {	type = tribesmen	size = 0.336	culture = mirning_culture	religion = dreamtime_religion }
 }
 malba = {
-	define_pop = {	type = tribesmen	size = 0.743	culture = ngatjumay_culture	religion = dreamtime_religion }
+	define_pop = {	type = tribesmen	size = 0.474	culture = ngatjumay_culture	religion = dreamtime_religion }
+}
+hz_malba_1 = {
+	define_pop = {	type = tribesmen	size = 0.269	culture = ngatjumay_culture	religion = dreamtime_religion }
 }
 buljigu = {
 	define_pop = {	type = tribesmen	size = 0.730	culture = ngatjumay_culture	religion = dreamtime_religion }
 }
-great_victoria_desert = {
-}
+
+
+
+
+
+
+
+
+
+
+
+
 maurice_lake = {
 }
 great_australian_bight = {
@@ -108763,4 +109349,1283 @@ zealandia_sea = {
 }
 eastern_southern_ocean = {
 }
+hz_water_01 = {
+}
+hz_water_02 = {
+}
+hz_water_03 = {
+}
+hz_water_04 = {
+}
+hz_water_05 = {
+}
+hz_water_06 = {
+}
+hz_water_07 = {
+}
+hz_water_08 = {
+}
+hz_water_09 = {
+}
+hz_water_10 = {
+}
+hz_water_11 = {
+}
+hz_water_12 = {
+}
+hz_water_13 = {
+}
+hz_water_14 = {
+}
+hz_water_15 = {
+}
+hz_water_16 = {
+}
+hz_water_17 = {
+}
+hz_water_18 = {
+}
+hz_water_19 = {
+}
+hz_water_20 = {
+}
+hz_water_21 = {
+}
+hz_water_22 = {
+}
+hz_water_23 = {
+}
+hz_water_24 = {
+}
+hz_water_25 = {
+}
+hz_water_26 = {
+}
+hz_water_27 = {
+}
+hz_water_28 = {
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+hz_range_awabakal_1 = {
+}
+hz_range_burugardi_1 = {
+}
+hz_range_geawegal_1 = {
+}
+
+
+
+hz_range_jungaa_1 = {
+}
+
+
+
+
+
+
+
+
+hz_range_nganyaywana_1 = {
+}
+hz_range_ngarbal_1 = {
+}
+hz_range_takalako_1 = {
+}
+
+hz_range_toogee_1 = {
+}
+hz_range_wadjar_1 = {
+}
+
+
+hz_range_wonnarua_1 = {
+}
+hz_range_yauan_1 = {
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+hz_divide_16 = {
+}
+hz_divide_17 = {
+}
+hz_divide_18 = {
+}
+hz_divide_19 = {
+}
+hz_divide_20 = {
+}
+hz_divide_21 = {
+}
+hz_divide_22 = {
+}
+hz_divide_23 = {
+}
+hz_dry_1 = {
+}
+hz_dry_3 = {
+}
+hz_dry_7 = {
+}
+hz_dry_9 = {
+}
+hz_dry_10 = {
+}
+hz_dry_20 = {
+}
+hz_dry_35 = {
+}
+hz_dry_38 = {
+}
+hz_dry_43 = {
+}
+hz_dry_45 = {
+}
+hz_dry_49 = {
+}
+hz_dry_53 = {
+}
+hz_dry_57 = {
+}
+hz_spring_01 = {
+}
+hz_spring_02 = {
+}
+hz_spring_03 = {
+}
+hz_spring_04 = {
+}
+hz_spring_05 = {
+}
+hz_spring_06 = {
+}
+hz_spring_07 = {
+}
+hz_spring_08 = {
+}
+hz_spring_09 = {
+}
+hz_spring_10 = {
+}
+hz_spring_11 = {
+}
+hz_spring_12 = {
+}
+hz_spring_13 = {
+}
+hz_spring_14 = {
+}
+hz_spring_15 = {
+}
+hz_spring_16 = {
+}
+hz_spring_17 = {
+}
+hz_spring_18 = {
+}
+hz_spring_19 = {
+}
+hz_spring_20 = {
+}
+hz_spring_21 = {
+}
+hz_spring_22 = {
+}
+hz_spring_23 = {
+}
+hz_spring_24 = {
+}
+hz_spring_25 = {
+}
+hz_spring_26 = {
+}
+hz_spring_27 = {
+}
+hz_spring_28 = {
+}
+hz_spring_29 = {
+}
+hz_spring_30 = {
+}
+hz_spring_31 = {
+}
+hz_spring_32 = {
+}
+hz_spring_33 = {
+}
+hz_spring_34 = {
+}
+hz_spring_35 = {
+}
+hz_spring_36 = {
+}
+hz_spring_37 = {
+}
+hz_spring_38 = {
+}
+hz_spring_39 = {
+}
+hz_spring_40 = {
+}
+hz_spring_41 = {
+}
+hz_spring_42 = {
+}
+hz_spring_43 = {
+}
+hz_spring_44 = {
+}
+hz_spring_45 = {
+}
+hz_spring_46 = {
+}
+hz_way_01 = {
+}
+hz_way_02 = {
+}
+hz_way_03 = {
+}
+hz_way_04 = {
+}
+hz_way_05 = {
+}
+hz_way_06 = {
+}
+hz_way_07 = {
+}
+hz_way_08 = {
+}
+hz_way_09 = {
+}
+hz_way_10 = {
+}
+hz_way_11 = {
+}
+hz_way_12 = {
+}
+hz_way_14 = {
+}
+hz_way_16 = {
+}
+hz_way_17 = {
+}
+hz_way_18 = {
+}
+hz_way_19 = {
+}
+hz_way_21 = {
+}
+hz_way_22 = {
+}
+hz_way_23 = {
+}
+hz_fringe_1 = {
+}
+hz_fringe_2 = {
+}
+hz_fringe_3 = {
+}
+hz_fringe_4 = {
+}
+hz_fringe_6 = {
+}
+hz_fringe_7 = {
+}
+hz_fringe_8 = {
+}
+hz_fringe_9 = {
+}
+hz_fringe_10 = {
+}
+hz_fringe_14 = {
+}
+hz_fringe_15 = {
+}
+hz_fringe_16 = {
+}
+hz_fringe_17 = {
+}
+hz_fringe_18 = {
+}
+hz_fringe_20 = {
+}
+hz_fringe_23 = {
+}
+hz_fringe_30 = {
+}
+hz_fringe_36 = {
+}
+hz37_cocanarup_01 = {
+}
+hz37_kalaako_01 = {
+}
+hz37_wangkatja_01 = {
+}
+hz37_ngatjumay_01 = {
+}
+hz37_jinigudera_01 = {
+}
+hz37_ngarla_01 = {
+}
+hz37_kundal_01 = {
+}
+hz37_iparuka_01 = {
+}
+hz37_nyangumarda_01 = {
+}
+hz37_jaru_01 = {
+}
+hz37_jingili_01 = {
+}
+hz37_wakaya_01 = {
+}
+hz37_wakabunga_01 = {
+}
+hz37_guwa_01 = {
+}
+hz37_kalkadoon_01 = {
+}
+hz37_quippen_bura_01 = {
+}
+hz37_yagalingu_01 = {
+}
+hz37_gayiri_01 = {
+}
+hz37_wull_wull_01 = {
+}
+hz37_bangarang_01 = {
+}
+hz37_barkinji_01 = {
+}
+hz37_south_australian_desert_01 = {
+}
+hz37_wanbiri_01 = {
+}
+hz37_buljigu_01 = {
+}
+hz37_hz_bardok_1_01 = {
+}
+hz37_hz_bilinara_1_01 = {
+}
+hz37_hz_iningai_4_01 = {
+}
+hz37_hz_turrbal_1_01 = {
+}
+hz37_hz_toogee_1_01 = {
+}
+hz37_hz_ikala_1_01 = {
+}
+hz37_hz_dry_38_01 = {
+}
+hz37_hz_dry_45_01 = {
+}
+hz37_hz_dry_49_01 = {
+}
+hz37_hz_dry_51_01 = {
+}
+hz37_hz_dry_52_01 = {
+}
+hz37_hz_fringe_4_01 = {
+}
+hz37_hz_fringe_6_01 = {
+}
+hz37_hz_fringe_7_01 = {
+}
+hz37_hz_fringe_14_01 = {
+}
+hz37_hz_fringe_17_01 = {
+}
+hz42_wardandi_01 = {
+}
+hz42_gurbillup_01 = {
+}
+hz42_bibbulman_01 = {
+}
+hz42_mallee_01 = {
+}
+hz42_yoberrore_01 = {
+}
+hz42_pinjarup_01 = {
+}
+hz42_narroging_01 = {
+}
+hz42_willman_01 = {
+}
+hz42_whadjuk_01 = {
+}
+hz42_kaleap_01 = {
+}
+hz42_kaleap_02 = {
+}
+hz42_minang_01 = {
+}
+hz42_jubururu_01 = {
+}
+hz42_jubururu_02 = {
+}
+hz42_goreng_01 = {
+}
+hz42_goreng_02 = {
+}
+hz42_jerramungup_01 = {
+}
+hz42_jerramungup_02 = {
+}
+hz42_noongar_01 = {
+}
+hz42_cocanarup_01 = {
+}
+hz42_wudjari_01 = {
+}
+hz42_wudjari_02 = {
+}
+hz42_kalaako_01 = {
+}
+hz42_kalaako_02 = {
+}
+hz42_galaagu_01 = {
+}
+hz42_wangkatja_01 = {
+}
+hz42_balladonia_01 = {
+}
+hz42_malpa_01 = {
+}
+hz42_malpa_02 = {
+}
+hz42_yuat_01 = {
+}
+hz42_jawan_01 = {
+}
+hz42_jawan_02 = {
+}
+hz42_ballardong_01 = {
+}
+hz42_ballardong_02 = {
+}
+hz42_kukerin_01 = {
+}
+hz42_yabro_01 = {
+}
+hz42_nyaki_nyaki_01 = {
+}
+hz42_mandurah_01 = {
+}
+hz42_karroun_01 = {
+}
+hz42_jungal_01 = {
+}
+hz42_kaprun_01 = {
+}
+hz42_kalaamaya_01 = {
+}
+hz42_kalaamaya_02 = {
+}
+hz42_badimaya_01 = {
+}
+hz42_wardal_01 = {
+}
+hz42_yamatji_01 = {
+}
+hz42_thung_arra_01 = {
+}
+hz42_buluguda_01 = {
+}
+hz42_kakarakala_01 = {
+}
+hz42_majanna_01 = {
+}
+hz42_tharrgari_01 = {
+}
+hz42_baiyungu_01 = {
+}
+hz42_ingadi_01 = {
+}
+hz42_djalendi_01 = {
+}
+hz42_nhuwala_01 = {
+}
+hz42_martuthunira_01 = {
+}
+hz42_noanamaronga_01 = {
+}
+hz42_palyku_01 = {
+}
+hz42_kariyarra_01 = {
+}
+hz42_kundal_01 = {
+}
+hz42_iparuka_01 = {
+}
+hz42_nyangumarda_01 = {
+}
+hz42_karajarri_01 = {
+}
+hz42_yawuru_01 = {
+	define_pop = { type = clergy size = 0.005 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 2.130 culture = song_culture religion = sanjiao }
+}
+hz42_unggami_01 = {
+	define_pop = { type = clergy size = 0.007 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.423 culture = song_culture religion = sanjiao }
+}
+hz42_wilinggin_01 = {
+	define_pop = { type = clergy size = 0.004 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.259 culture = song_culture religion = sanjiao }
+}
+hz42_jaru_01 = {
+}
+hz42_oladjau_01 = {
+}
+hz42_bunuba_01 = {
+}
+hz42_gurindji_01 = {
+}
+hz42_kija_01 = {
+}
+hz42_worla_01 = {
+}
+hz42_ngarinman_01 = {
+}
+hz42_ngaliwuru_01 = {
+}
+hz42_warlmanpa_01 = {
+}
+hz42_yangman_01 = {
+}
+hz42_alawa_01 = {
+}
+hz42_alawa_02 = {
+}
+hz42_gunindiri_01 = {
+}
+hz42_budjanga_01 = {
+}
+hz42_budjanga_02 = {
+}
+hz42_waanyi_01 = {
+}
+hz42_nguburinji_01 = {
+}
+hz42_wilingura_01 = {
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 3.848 culture = song_culture religion = sanjiao }
+}
+hz42_manangoora_01 = {
+	define_pop = { type = clergy size = 0.009 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 9.686 culture = song_culture religion = sanjiao }
+}
+hz42_gayardilt_01 = {
+	define_pop = { type = clergy size = 0.009 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 0.468 culture = song_culture religion = sanjiao }
+}
+hz42_mingin_australia_01 = {
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 1.901 culture = song_culture religion = sanjiao }
+}
+hz42_jingili_01 = {
+}
+hz42_warumungu_01 = {
+}
+hz42_wambaya_01 = {
+}
+hz42_wakaya_01 = {
+}
+hz42_wakabunga_01 = {
+}
+hz42_bulamu_01 = {
+}
+hz42_andegerebenha_01 = {
+}
+hz42_kukatj_01 = {
+	define_pop = { type = clergy size = 0.008 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 4.811 culture = song_culture religion = sanjiao }
+}
+hz42_kunjen_01 = {
+}
+hz42_djabuganjdji_01 = {
+}
+hz42_wargamaygan_01 = {
+}
+hz42_wargamaygan_02 = {
+}
+hz42_nyawaygi_01 = {
+}
+hz42_nyawaygi_02 = {
+}
+hz42_nyawaygi_03 = {
+}
+hz42_burdekin_01 = {
+}
+hz42_burdekin_02 = {
+}
+hz42_mayi_kutuna_01 = {
+}
+hz42_mahi_kulan_01 = {
+}
+hz42_walangama_01 = {
+}
+hz42_yanga_01 = {
+}
+hz42_yanga_02 = {
+}
+hz42_pitta_pitta_01 = {
+}
+hz42_yalarrnga_01 = {
+}
+hz42_maiawali_01 = {
+}
+hz42_yada_01 = {
+}
+hz42_karuwali_01 = {
+}
+hz42_kabikabi_01 = {
+}
+hz42_mayi_thakurti_01 = {
+}
+hz42_ngwaun_01 = {
+}
+hz42_quippen_bura_01 = {
+}
+hz42_mbara_01 = {
+}
+hz42_gugu_badhun_01 = {
+}
+hz42_bindal_01 = {
+}
+hz42_wulgurukaba_01 = {
+}
+hz42_biria_01 = {
+}
+hz42_giya_01 = {
+}
+hz42_perembba_01 = {
+}
+hz42_yuwi_01 = {
+}
+hz42_toolginburra_01 = {
+}
+hz42_toolginburra_02 = {
+}
+hz42_baradha_01 = {
+}
+hz42_yirandali_01 = {
+}
+hz42_kutjala_01 = {
+}
+hz42_yangga_01 = {
+}
+hz42_yangga_02 = {
+}
+hz42_yilba_01 = {
+}
+hz42_yambina_01 = {
+}
+hz42_yambina_02 = {
+}
+hz42_owanburra_01 = {
+}
+hz42_wangan_01 = {
+}
+hz42_wangan_02 = {
+}
+hz42_builoo_01 = {
+}
+hz42_bidjara_01 = {
+}
+hz42_bidjara_02 = {
+}
+hz42_margany_01 = {
+}
+hz42_badjidi_01 = {
+}
+hz42_nguri_01 = {
+}
+hz42_bayali_01 = {
+}
+hz42_bayali_02 = {
+}
+hz42_gureng_gureng_01 = {
+}
+hz42_gureng_gureng_02 = {
+}
+hz42_badtjala_01 = {
+}
+hz42_waka_waka_01 = {
+}
+hz42_murrumgama_01 = {
+}
+hz42_gubbi_gubbi_01 = {
+}
+hz42_gubbi_gubbi_02 = {
+}
+hz42_burrum_01 = {
+}
+hz42_barna_01 = {
+}
+hz42_woppaburra_01 = {
+}
+hz42_kanolu_01 = {
+}
+hz42_orambul_01 = {
+}
+hz42_orambul_02 = {
+}
+hz42_garingbal_01 = {
+}
+hz42_garingbal_02 = {
+}
+hz42_wadjigu_01 = {
+}
+hz42_gangulu_01 = {
+}
+hz42_wakgun_01 = {
+}
+hz42_mandandanji_01 = {
+}
+hz42_mandandanji_02 = {
+}
+hz42_gogai_01 = {
+}
+hz42_wull_wull_01 = {
+}
+hz42_barunggam_01 = {
+}
+hz42_barunggam_02 = {
+}
+hz42_geynyan_01 = {
+}
+hz42_marbul_01 = {
+}
+hz42_galibal_01 = {
+}
+hz42_galibal_02 = {
+}
+hz42_quandamooka_01 = {
+}
+hz42_kamilaroi_01 = {
+}
+hz42_camel_duahi_01 = {
+}
+hz42_gunnedah_01 = {
+}
+hz42_gunnedah_02 = {
+}
+hz42_tjake_01 = {
+}
+hz42_yauan_01 = {
+}
+hz42_wailwan_01 = {
+}
+hz42_wailwan_02 = {
+}
+hz42_dainggatti_01 = {
+}
+hz42_dainggatti_02 = {
+}
+hz42_biripi_01 = {
+}
+hz42_geawegal_01 = {
+}
+hz42_gumbaynggirr_01 = {
+}
+hz42_wirrai_durhai_01 = {
+}
+hz42_wirrai_durhai_02 = {
+}
+hz42_wirrai_durhai_03 = {
+}
+hz42_guwandhaang_01 = {
+}
+hz42_guwandhaang_02 = {
+}
+hz42_guwandhaang_03 = {
+}
+hz42_cootamundra_01 = {
+}
+hz42_cootamundra_02 = {
+}
+hz42_thurrawal_01 = {
+}
+hz42_murranbulla_01 = {
+}
+hz42_murranbulla_02 = {
+}
+hz42_murranbulla_03 = {
+}
+hz42_boandik_01 = {
+}
+hz42_boandik_02 = {
+}
+hz42_boandik_03 = {
+}
+hz42_bangarang_01 = {
+}
+hz42_narrandera_01 = {
+}
+hz42_dharug_01 = {
+}
+hz42_dharug_02 = {
+}
+hz42_eora_01 = {
+}
+hz42_guramal_01 = {
+}
+hz42_guramal_02 = {
+}
+hz42_ngarigo_01 = {
+}
+hz42_yuin_01 = {
+}
+hz42_bidwell_01 = {
+}
+hz42_krauatungalung_01 = {
+}
+hz42_krowathunkkooloong_01 = {
+}
+hz42_boon_wurrung_01 = {
+}
+hz42_yarra_01 = {
+}
+hz42_kurnai_01 = {
+}
+hz42_jaitmatang_01 = {
+}
+hz42_waveroo_01 = {
+}
+hz42_waveroo_02 = {
+}
+hz42_woi_wurrung_01 = {
+}
+hz42_latje_latje_01 = {
+}
+hz42_millewa_01 = {
+}
+hz42_chala_01 = {
+}
+hz42_chala_02 = {
+}
+hz42_kooinkill_01 = {
+}
+hz42_kooinkill_02 = {
+}
+hz42_kooinkill_03 = {
+}
+hz42_ngarrindjeri_01 = {
+}
+hz42_ngargad_01 = {
+}
+hz42_ngargad_02 = {
+}
+hz42_kromelak_01 = {
+}
+hz42_bindjali_01 = {
+}
+hz42_djappuminyou_01 = {
+}
+hz42_djappuminyou_02 = {
+}
+hz42_jakelbalak_01 = {
+}
+hz42_jakelbalak_02 = {
+}
+hz42_nari_nari_01 = {
+}
+hz42_nari_nari_02 = {
+}
+hz42_kureinji_01 = {
+}
+hz42_madi_madi_01 = {
+}
+hz42_madi_madi_02 = {
+}
+hz42_yitha_yitha_01 = {
+}
+hz42_yitha_yitha_02 = {
+}
+hz42_yitha_yitha_03 = {
+}
+hz42_wandjiwalgu_01 = {
+}
+hz42_wandjiwalgu_02 = {
+}
+hz42_barkinji_01 = {
+}
+hz42_barundji_01 = {
+}
+hz42_yunggai_01 = {
+}
+hz42_marin_balluk_01 = {
+}
+hz42_dja_dja_wurrung_01 = {
+}
+hz42_ngunawal_01 = {
+}
+hz42_ngunawal_02 = {
+}
+hz42_lail_buil_01 = {
+}
+hz42_lail_buil_02 = {
+}
+hz42_ngurraiillam_01 = {
+}
+hz42_baraba_baraba_01 = {
+}
+hz42_yorta_yorta_01 = {
+}
+hz42_yorta_yorta_02 = {
+}
+hz42_yakkajari_01 = {
+}
+hz42_buandig_01 = {
+}
+hz42_buandig_02 = {
+}
+hz42_coonawarra_01 = {
+}
+hz42_jardwajali_01 = {
+}
+hz42_jardwajali_02 = {
+}
+hz42_gunditjmara_01 = {
+}
+hz42_djabwurung_01 = {
+}
+hz42_balla_arat_01 = {
+}
+hz42_giraiwurung_01 = {
+}
+hz42_geelong_01 = {
+}
+hz42_wathaurong_01 = {
+}
+hz42_lairmairrener_01 = {
+}
+hz42_kaurna_pangkarra_01 = {
+}
+hz42_boanawari_01 = {
+}
+hz42_burra_burra_01 = {
+}
+hz42_aluri_01 = {
+}
+hz42_meru_01 = {
+}
+hz42_danggali_01 = {
+}
+hz42_danggali_02 = {
+}
+hz42_manuri_01 = {
+}
+hz42_ngadjuri_01 = {
+}
+hz42_ngadjuri_02 = {
+}
+hz42_ngadjuri_03 = {
+}
+hz42_wirameju_01 = {
+}
+hz42_south_australian_desert_01 = {
+}
+hz42_south_australian_desert_02 = {
+}
+hz42_south_australian_desert_03 = {
+}
+hz42_south_australian_desert_04 = {
+}
+hz42_kooapudna_01 = {
+}
+hz42_banggarla_01 = {
+}
+hz42_wirangu_01 = {
+}
+hz42_tidni_01 = {
+}
+hz42_malba_01 = {
+}
+hz42_hz_noongar_1_01 = {
+}
+hz42_hz_noongar_1_02 = {
+}
+hz42_hz_wudjari_1_01 = {
+}
+hz42_hz_wudjari_1_02 = {
+}
+hz42_hz_kalaako_1_01 = {
+}
+hz42_hz_djiralay_1_01 = {
+}
+hz42_hz_tedei_1_01 = {
+}
+hz42_hz_yinggarda_1_01 = {
+}
+hz42_hz_maia_1_01 = {
+}
+hz42_hz_nyangumarda_1_01 = {
+}
+hz42_hz_gooniyandi_1_01 = {
+}
+hz42_hz_bunuba_1_01 = {
+}
+hz42_hz_doolboong_1_01 = {
+}
+hz42_hz_mudburra_1_01 = {
+}
+hz42_hz_mudburra_2_01 = {
+}
+hz42_hz_warlmanpa_1_01 = {
+}
+hz42_hz_bilinara_1_01 = {
+}
+hz42_hz_gananggalinda_1_01 = {
+	define_pop = { type = clergy size = 0.004 culture = song_culture religion = sanjiao }
+	define_pop = { type = peasants size = 0.624 culture = song_culture religion = sanjiao }
+}
+hz42_hz_wanamara_3_01 = {
+}
+hz42_hz_gugu_badhun_2_01 = {
+}
+hz42_hz_guwinmal_1_01 = {
+}
+hz42_hz_kutjala_1_01 = {
+}
+hz42_hz_iningai_2_01 = {
+}
+hz42_hz_gureng_gureng_1_01 = {
+}
+hz42_hz_waka_waka_1_01 = {
+}
+hz42_hz_mandandanji_1_01 = {
+}
+hz42_hz_quandamooka_1_01 = {
+}
+hz42_hz_worimi_1_01 = {
+}
+hz42_hz_gumbaynggirr_1_01 = {
+}
+hz42_hz_guwandhaang_1_01 = {
+}
+hz42_hz_cootamundra_1_01 = {
+}
+hz42_hz_murranbulla_1_01 = {
+}
+hz42_hz_narrandera_1_01 = {
+}
+hz42_hz_jerrinja_1_01 = {
+}
+hz42_hz_didthul_1_01 = {
+}
+hz42_hz_krauatungalung_1_01 = {
+}
+hz42_hz_waveroo_1_01 = {
+}
+hz42_hz_taungurung_1_01 = {
+}
+hz42_hz_latje_latje_1_01 = {
+}
+hz42_hz_latje_latje_2_01 = {
+}
+hz42_hz_dadi_dadi_1_01 = {
+}
+hz42_hz_malegoondeet_1_01 = {
+}
+hz42_hz_malegoondeet_1_02 = {
+}
+hz42_hz_malegoondeet_1_03 = {
+}
+hz42_hz_kureinji_1_01 = {
+}
+hz42_hz_barundji_1_01 = {
+}
+hz42_hz_barundji_1_02 = {
+}
+hz42_hz_marin_balluk_1_01 = {
+}
+hz42_hz_lail_buil_1_01 = {
+}
+hz42_hz_ngurraiillam_1_01 = {
+}
+hz42_hz_wotjobaluk_1_01 = {
+}
+hz42_hz_yakkajari_1_01 = {
+}
+hz42_hz_yakkajari_1_02 = {
+}
+hz42_hz_wiradjuri_1_01 = {
+}
+hz42_hz_wiradjuri_1_02 = {
+}
+hz42_hz_wiradjuri_1_03 = {
+}
+hz42_hz_gunditjmara_1_01 = {
+}
+hz42_hz_peerapper_1_01 = {
+}
+hz42_hz_nanja_2_01 = {
+}
+hz42_hz_ngandatha_1_01 = {
+}
+hz42_hz_mirning_1_01 = {
+}
+hz42_hz_dry_38_01 = {
+}
+hz42_hz_dry_38_02 = {
+}
+hz42_hz_dry_45_01 = {
+}
+hz42_hz_dry_45_02 = {
+}
+hz42_hz_dry_45_03 = {
+}
+hz42_hz_dry_45_04 = {
+}
+hz42_hz_dry_45_05 = {
+}
+hz42_hz_dry_45_06 = {
+}
+hz42_hz_dry_49_01 = {
+}
+hz42_hz_fringe_1_01 = {
+}
+hz42_hz_fringe_6_01 = {
+}
+hz42_hz_fringe_23_01 = {
+}
+hz42_hz_fringe_23_02 = {
+}
+hz42_hz37_cocanarup_01_01 = {
+}
+hz42_hz37_kalaako_01_01 = {
+}
+hz42_hz37_jaru_01_01 = {
+}
+hz42_hz37_wakaya_01_01 = {
+}
+hz42_hz37_wull_wull_01_01 = {
+}
+hz42_hz37_bangarang_01_01 = {
+}
+hz42_hz37_barkinji_01_01 = {
+}
+hz42_hz37_barkinji_01_02 = {
+}
+hz42_hz37_south_australian_desert_01_01 = {
+}
+hz42_hz37_south_australian_desert_01_02 = {
+}
+hz42_hz37_south_australian_desert_01_03 = {
+}
+hz42_hz37_south_australian_desert_01_04 = {
+}
+hz42_hz37_buljigu_01_01 = {
+}
+hz42_hz37_hz_turrbal_1_01_01 = {
+}
+hz42_hz37_hz_dry_38_01_01 = {
+}
+hz42_hz37_hz_dry_45_01_01 = {
+}
+hz42_hz37_hz_fringe_4_01_01 = {
+}
+hz42_hz37_hz_fringe_17_01_01 = {
+}
+hz_bed_mackay_lake_australia = {
+}
+hz_bed_south_eyre_lake = {
+}
+hz_bed_eyre_lake = {
+}
+hz_bed_frome_lake = {
+}
+hz_bed_frome_lake_east = {
+}
+hz_bed_torres_lake_saltpan = {
+}
+hz_bed_gilles_lake = {
+}
+hz_bed_gairdner_lake = {
+}
+
 }

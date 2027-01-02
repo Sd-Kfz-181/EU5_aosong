@@ -1,0 +1,72 @@
+locations = {
+ hz_way_01 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_02 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_03 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_04 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_05 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_06 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_07 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_08 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_09 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_10 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_11 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_12 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_14 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_16 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_17 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_18 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_19 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_21 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_22 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+ hz_way_23 = { timed_modifiers = { timed_modifiers = { { modifier="lab_corridor_closed" start_date=1111.1.1 date=9999.1.1 size=1 } } } }
+
+	
+	malmo = {
+		timed_modifiers={
+				timed_modifiers={ 
+				{
+					modifier="skane_herring_market"
+					start_date=1111.1.1
+					date=9999.1.1
+					size=1
+				} 
+			}
+		}
+	}
+
+	freiberg = {
+		timed_modifiers={
+				timed_modifiers={ 
+				{
+					modifier="freiberg_base"
+					start_date=1111.1.1
+					date=9999.1.1
+					size=1
+				} 
+			}
+		}
+	}
+
+	sidi_fredj = {
+		integration_progress = 78.49
+	}
+}

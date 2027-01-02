@@ -84,5 +84,32 @@ nimanburu= 24
 
 
 
+	hz42_gayardilt_01 = 12
+	hz42_hz_gananggalinda_1_01 = 11
+	hz42_kukatj_01 = 10
+	hz42_manangoora_01 = 10
+	hz42_mingin_australia_01 = 9
+	hz42_unggami_01 = 8
+	hz42_wilinggin_01 = 10
+	hz42_wilingura_01 = 12
+	hz42_yawuru_01 = 7
+	hz_gananggalinda_1 = 11
+	hz_jawoyn_1 = 11
+	hz_kadjerong_1 = 23
+	hz_kamor_1 = 10
+	hz_koknar_1 = 12
+	hz_kungarakany_1 = 10
+	hz_kuthant_1 = 11
+	hz_malak_malak_1 = 10
+	hz_mara_1 = 23
+	hz_ngalakan_1 = 10
+	hz_ngarinyin_1 = 9
+	hz_nunggubuyu_1 = 9
+	hz_nyikina_1 = 13
+	hz_rembarnga_1 = 8
+	hz_wardaman_1 = 10
+	hz_wilinggin_1 = 10
+	hz_worora_1 = 13
+	hz_yanyuwa_1 = 8
+	hz_yolngu_1 = 26
 }
-

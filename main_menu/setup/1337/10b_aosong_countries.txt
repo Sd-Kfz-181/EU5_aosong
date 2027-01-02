@@ -2,28 +2,50 @@ countries = {
 	countries = {
 	GSG = { #大宋
 		own_control_core = {
-			#warwa
-			warwa unggarangi umida unggami worora wilinggin wunambui gamberre
 
-            #nagrinyin
-             ngarinyin balanggarra miwa kwini bagu yiiji kadjerong jarrakan
+    # 提维东州 (hz37_pr_tiwi_province_01)
+    dangbon gunbalang konbudj kundjeymi limilngan maung nakara
+    # 贾敏琼东北州 (hz42_pr_jaminjung_province_01)
+    hz_malak_malak_1 kuwena malak_malak
+    # 库卡特吉北州 (hz42_pr_kukatj_province_01)
+    bakanh koko_bera wiknatanja yir_yoront
+    # 库卡特吉东州 (hz42_pr_kukatj_province_02)
+    hz_koknar_1
+    # 恩加拉坎东北州 (hz42_pr_ngalakan_province_01)
+    burara hz_rembarnga_1 hz_yolngu_1 nunggubuyu yolngu
+    # 瓦尔瓦东北州 (hz42_pr_warwa_province_01)
+    gamberre hz42_wilinggin_01 hz_wilinggin_1 wilinggin worora wunambui
+    # 威灵古拉东南州 (hz42_pr_wilingura_province_01)
+    gananggalinda gayardilt hz42_gayardilt_01 hz42_hz_gananggalinda_1_01 hz42_mingin_australia_01 hz_gananggalinda_1 mingin_australia
+    # 贾沃因 (hz_size_gunwinggu_province)
+    gunwinggu hz_jawoyn_1 hz_kamor_1 hz_water_03 jawoyn mangarayi wagiman
+    # 马南古拉 (hz_size_hz42_manangoora_01_province)
+    hz42_manangoora_01 hz_yanyuwa_1 lardil manangoora yanyuwa
+    # 卡杰龙 (hz_size_hz_kadjerong_1_province)
+    hz_kadjerong_1 jarrakan kadjerong kwini yiiji
+    # 贾敏琼 (jaminjung_province)
+    alura jaminjung marrithiyel murrinh_patha nagor
+    # 库卡特吉 (kukatj_province)
+    hz42_kukatj_01 hz_kuthant_1 koknar kukatj kuthant
+    # 曼加拉 (mangala_province)
+    nyikina
+    # 恩加拉坎 (ngalakan_province)
+    hz_ngalakan_1 hz_nunggubuyu_1 ngalakan ngalkbun ngandi rembarnga warnindilyakwa
+    # 恩加林因 (ngarinyin_province)
+    bagu balanggarra hz_ngarinyin_1 miwa ngarinyin
+    # 翁卡卡林加 (ongkakaringa_province)
+    hz_wardaman_1 hz_water_05 hz_water_09 kamor ongkakaringa wardaman
+    # 提维 (tiwi_province)
+    hz_kungarakany_1 kungarakany larrakia tiwi woolna
+    # 瓦尔瓦 (warwa_province)
+    hz42_unggami_01 hz_worora_1 umida unggami unggarangi warwa
+    # 威灵古拉 (wilingura_province)
+    anula hz42_wilingura_01 hz_mara_1 mara wilingura
+    # 亚代加纳 (yadhaigana_province)
+    anggamudi anguthimri awngthim tjungundji winda_winda wuthathi yadhaigana
+    # 亚乌鲁 (yawuru_province)
+    bardi_australia hz42_yawuru_01 hz_nyikina_1 jabirrjabirr jukun ngumbari nimanburu yawuru
 
-            #jaminjung_province 
-
-            jaminjung alura nagor murrinh_patha malak_malak marrithiyel kuwena kungarakany larrakia
-            #tiwi_province 
-            tiwi woolna maung konbudj kundjeymi gunbalang dangbon nakara 
-				#ongkakaringa_province
-            ongkakaringa kamor wardaman jawoyn wagiman limilngan gunwinggu mangarayi
-             #ngalakan_province 
-             ngalakan ngandi ngalkbun nunggubuyu warnindilyakwa rembarnga yolngu burara
-             #wilingura_province 
-             wilingura mara anula yanyuwa manangoora gananggalinda gayardilt mingin_australia lardil
-
-            yadhaigana anggamudi tjungundji wuthathi anguthimri awngthim winda_winda
-
-             kukatj kuthant koknar bakanh yir_yoront koko_bera wiknatanja
-			 nyikina yawuru jukun ngumbari jabirrjabirr bardi_australia nimanburu
 		}
 
 	

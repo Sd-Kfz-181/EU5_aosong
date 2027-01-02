@@ -1,0 +1,149 @@
+﻿WE_PERFORM_aosong_terrain_project_1_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_terrain_project_1_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_terrain_project_1_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_terrain_project_2_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_terrain_project_2_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_terrain_project_2_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_terrain_project_3_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_terrain_project_3_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_terrain_project_3_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_terrain_project_4_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_terrain_project_4_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_terrain_project_4_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+WE_PERFORM_aosong_terrain_project_5_ACTION = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+ACTION_aosong_terrain_project_5_PERFORMED_ON_US = {
+	log=yes
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}
+
+PERFORM_aosong_terrain_project_5_ACTION = {
+	log=no
+	onmap=no
+	popup=no
+	idle=no
+	option=no
+	pausepopup=no
+	message_category = government
+}

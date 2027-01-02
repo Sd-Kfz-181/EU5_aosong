@@ -100,6 +100,330 @@ situation_panel = {
 					card_common = {
 						blockoverride "card_bg" { using = bg_paper_card_situations }
 						blockoverride "header_decor_templates" {
+							using = bg_card_header_01_society
+							using = bg_cabinet_card_frame
+						}
+						blockoverride "common_header_icon_texture" { texture = "gfx/interface/icons/situations/aosong_tianren.dds" }
+						blockoverride "common_header_text" { text = "aosong_terrain_ui_title" }
+						blockoverride "common_header_extra_right" {  }
+						blockoverride "card_common_bottom_margin" { margin = { 12 10 } }
+						blockoverride "common_bottom_content" {
+      vbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 8
+        hbox = {
+          layoutpolicy_horizontal = expanding
+          spacing = 8
+          expand = {}
+          vbox = {
+            icon = { size = { 204 83 } texture = "gfx/interface/illustrations/aosong/aosong_tianren_1.dds" }
+            text_single = { autoresize = yes text = "aosong_terrain_ui_water_img" fontsize = 14 }
+          }
+          vbox = {
+            icon = { size = { 204 83 } texture = "gfx/interface/illustrations/situation/aosong_tianren.dds" }
+            text_single = { autoresize = yes text = "aosong_terrain_ui_farm_img" fontsize = 14 }
+          }
+          expand = {}
+        }
+        hbox = {
+          layoutpolicy_horizontal = expanding
+          spacing = 8
+          text_single = { autoresize = yes fontsize = 16 raw_text = "[Localize('aosong_terrain_ui_all')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_completed').GetValue|0] / 5   [Localize('aosong_terrain_ui_all_open')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_opened_all').GetValue|0] / 129" }
+          expand = {}
+          text_single = { autoresize = yes fontsize = 16 raw_text = "[Localize('aosong_terrain_ui_all_water')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_water_all').GetValue|0] / 36" }
+        }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_preview" fontsize = 14 }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_map_note" fontsize = 13 }
+        vbox = {
+          layoutpolicy_horizontal = expanding
+          ignoreinvisible = yes
+          spacing = 12
+          datamodel = "[ActionGroup.GetActions]"
+          item = {
+            vbox = {
+              layoutpolicy_horizontal = expanding
+              ignoreinvisible = yes
+              spacing = 3
+              vbox = {
+      visible = "[EqualTo_string(GenericAction.GetKey, 'aosong_terrain_project_1')]"
+      layoutpolicy_horizontal = expanding
+      ignoreinvisible = yes
+      spacing = 4
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 10
+        icon = { size = { 102 102 } texture = "gfx/interface/illustrations/aosong/aosong_terrain_project_map_1.dds" }
+        vbox = {
+          layoutpolicy_horizontal = expanding
+          ignoreinvisible = yes
+          spacing = 3
+          text_single = { autoresize = yes text = "aosong_terrain_ui_project1" fontsize = 20 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase0" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_1').IsSet)]" fontsize = 16 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1" visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_1').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_1').IsSet))]" fontsize = 16 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_1').IsSet]" fontsize = 16 }
+          text_single = { autoresize = yes fontsize = 15 raw_text = "[Localize('aosong_terrain_ui_open')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_opened_1').GetValue|0] / 21    [Localize('aosong_terrain_ui_water')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_wet_1').GetValue|0] / 7" }
+          text_single = { autoresize = yes fontsize = 15 raw_text = "[Localize('aosong_terrain_ui_plant')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_veg_1').GetValue|0] / 28" }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1_1_next" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_1').IsSet)]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1_1_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_1').IsSet]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_1_locked" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_1').IsSet)]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_1_next" visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_1').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_1').IsSet))]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_1_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_1').IsSet]" fontsize = 14 }
+        }
+      }
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 8
+        text_single = { autoresize = yes text = "aosong_terrain_ui_anchor_intro" fontsize = 14 }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_anchors1" fontsize = 14 }
+        expand = {}
+        button_minimize = {
+          datacontext = "[GetLocationByKey('manjimup')]"
+          visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_loc_1').IsSet]"
+          size = { 25 25 }
+          blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/goto.dds" texture_density = 2 }
+          action_tooltip = { title = "aosong_terrain_ui_goto_1" on_action = "[PanToLocation(Location.Self)]" }
+          tooltipwidget = { BasicFunctionalTooltip = {} }
+          using = snd_UI_backward
+        }
+      }
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 6
+        ast_action = { visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_1').IsSet)]" blockoverride "ast_label" { text = "aosong_terrain_ui_started" } }
+        ast_action = { visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_1').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_1').IsSet))]" blockoverride "ast_label" { text = "aosong_terrain_ui_next" } }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_1').IsSet]" fontsize = 17 }
+        expand = {}
+      }
+    }
+vbox = {
+      visible = "[EqualTo_string(GenericAction.GetKey, 'aosong_terrain_project_2')]"
+      layoutpolicy_horizontal = expanding
+      ignoreinvisible = yes
+      spacing = 4
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 10
+        icon = { size = { 102 102 } texture = "gfx/interface/illustrations/aosong/aosong_terrain_project_map_2.dds" }
+        vbox = {
+          layoutpolicy_horizontal = expanding
+          ignoreinvisible = yes
+          spacing = 3
+          text_single = { autoresize = yes text = "aosong_terrain_ui_project2" fontsize = 20 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase0" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_2').IsSet)]" fontsize = 16 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1" visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_2').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_2').IsSet))]" fontsize = 16 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_2').IsSet]" fontsize = 16 }
+          text_single = { autoresize = yes fontsize = 15 raw_text = "[Localize('aosong_terrain_ui_open')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_opened_2').GetValue|0] / 8    [Localize('aosong_terrain_ui_water')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_wet_2').GetValue|0] / 7" }
+          text_single = { autoresize = yes fontsize = 15 raw_text = "[Localize('aosong_terrain_ui_plant')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_veg_2').GetValue|0] / 71" }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1_2_next" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_2').IsSet)]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1_2_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_2').IsSet]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_2_locked" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_2').IsSet)]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_2_next" visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_2').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_2').IsSet))]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_2_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_2').IsSet]" fontsize = 14 }
+        }
+      }
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 8
+        text_single = { autoresize = yes text = "aosong_terrain_ui_anchor_intro" fontsize = 14 }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_anchors2" fontsize = 14 }
+        expand = {}
+        button_minimize = {
+          datacontext = "[GetLocationByKey('gunindiri')]"
+          visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_loc_2').IsSet]"
+          size = { 25 25 }
+          blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/goto.dds" texture_density = 2 }
+          action_tooltip = { title = "aosong_terrain_ui_goto_2" on_action = "[PanToLocation(Location.Self)]" }
+          tooltipwidget = { BasicFunctionalTooltip = {} }
+          using = snd_UI_backward
+        }
+      }
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 6
+        ast_action = { visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_2').IsSet)]" blockoverride "ast_label" { text = "aosong_terrain_ui_started" } }
+        ast_action = { visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_2').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_2').IsSet))]" blockoverride "ast_label" { text = "aosong_terrain_ui_next" } }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_2').IsSet]" fontsize = 17 }
+        expand = {}
+      }
+    }
+vbox = {
+      visible = "[EqualTo_string(GenericAction.GetKey, 'aosong_terrain_project_3')]"
+      layoutpolicy_horizontal = expanding
+      ignoreinvisible = yes
+      spacing = 4
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 10
+        icon = { size = { 102 102 } texture = "gfx/interface/illustrations/aosong/aosong_terrain_project_map_3.dds" }
+        vbox = {
+          layoutpolicy_horizontal = expanding
+          ignoreinvisible = yes
+          spacing = 3
+          text_single = { autoresize = yes text = "aosong_terrain_ui_project3" fontsize = 20 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase0" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_3').IsSet)]" fontsize = 16 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1" visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_3').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_3').IsSet))]" fontsize = 16 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_3').IsSet]" fontsize = 16 }
+          text_single = { autoresize = yes fontsize = 15 raw_text = "[Localize('aosong_terrain_ui_open')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_opened_3').GetValue|0] / 70    [Localize('aosong_terrain_ui_water')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_wet_3').GetValue|0] / 12" }
+          text_single = { autoresize = yes fontsize = 15 raw_text = "[Localize('aosong_terrain_ui_plant')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_veg_3').GetValue|0] / 43" }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1_3_next" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_3').IsSet)]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1_3_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_3').IsSet]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_3_locked" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_3').IsSet)]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_3_next" visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_3').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_3').IsSet))]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_3_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_3').IsSet]" fontsize = 14 }
+        }
+      }
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 8
+        text_single = { autoresize = yes text = "aosong_terrain_ui_anchor_intro" fontsize = 14 }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_anchors3" fontsize = 14 }
+        expand = {}
+        button_minimize = {
+          datacontext = "[GetLocationByKey('wemba_wemba')]"
+          visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_loc_3').IsSet]"
+          size = { 25 25 }
+          blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/goto.dds" texture_density = 2 }
+          action_tooltip = { title = "aosong_terrain_ui_goto_3" on_action = "[PanToLocation(Location.Self)]" }
+          tooltipwidget = { BasicFunctionalTooltip = {} }
+          using = snd_UI_backward
+        }
+      }
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 6
+        ast_action = { visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_3').IsSet)]" blockoverride "ast_label" { text = "aosong_terrain_ui_started" } }
+        ast_action = { visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_3').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_3').IsSet))]" blockoverride "ast_label" { text = "aosong_terrain_ui_next" } }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_3').IsSet]" fontsize = 17 }
+        expand = {}
+      }
+    }
+vbox = {
+      visible = "[EqualTo_string(GenericAction.GetKey, 'aosong_terrain_project_4')]"
+      layoutpolicy_horizontal = expanding
+      ignoreinvisible = yes
+      spacing = 4
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 10
+        icon = { size = { 102 102 } texture = "gfx/interface/illustrations/aosong/aosong_terrain_project_map_4.dds" }
+        vbox = {
+          layoutpolicy_horizontal = expanding
+          ignoreinvisible = yes
+          spacing = 3
+          text_single = { autoresize = yes text = "aosong_terrain_ui_project4" fontsize = 20 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase0" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_4').IsSet)]" fontsize = 16 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1" visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_4').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_4').IsSet))]" fontsize = 16 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_4').IsSet]" fontsize = 16 }
+          text_single = { autoresize = yes fontsize = 15 raw_text = "[Localize('aosong_terrain_ui_open')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_opened_4').GetValue|0] / 20    [Localize('aosong_terrain_ui_water')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_wet_4').GetValue|0] / 10" }
+          text_single = { autoresize = yes fontsize = 15 raw_text = "[Localize('aosong_terrain_ui_plant')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_veg_4').GetValue|0] / 179" }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1_4_next" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_4').IsSet)]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1_4_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_4').IsSet]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_4_locked" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_4').IsSet)]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_4_next" visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_4').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_4').IsSet))]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_4_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_4').IsSet]" fontsize = 14 }
+        }
+      }
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 8
+        text_single = { autoresize = yes text = "aosong_terrain_ui_anchor_intro" fontsize = 14 }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_anchors4" fontsize = 14 }
+        expand = {}
+        button_minimize = {
+          datacontext = "[GetLocationByKey('marbul')]"
+          visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_loc_4').IsSet]"
+          size = { 25 25 }
+          blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/goto.dds" texture_density = 2 }
+          action_tooltip = { title = "aosong_terrain_ui_goto_4" on_action = "[PanToLocation(Location.Self)]" }
+          tooltipwidget = { BasicFunctionalTooltip = {} }
+          using = snd_UI_backward
+        }
+      }
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 6
+        ast_action = { visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_4').IsSet)]" blockoverride "ast_label" { text = "aosong_terrain_ui_started" } }
+        ast_action = { visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_4').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_4').IsSet))]" blockoverride "ast_label" { text = "aosong_terrain_ui_next" } }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_4').IsSet]" fontsize = 17 }
+        expand = {}
+      }
+    }
+vbox = {
+      visible = "[EqualTo_string(GenericAction.GetKey, 'aosong_terrain_project_5')]"
+      layoutpolicy_horizontal = expanding
+      ignoreinvisible = yes
+      spacing = 4
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 10
+        icon = { size = { 102 102 } texture = "gfx/interface/illustrations/aosong/aosong_terrain_project_map_5.dds" }
+        vbox = {
+          layoutpolicy_horizontal = expanding
+          ignoreinvisible = yes
+          spacing = 3
+          text_single = { autoresize = yes text = "aosong_terrain_ui_project5" fontsize = 20 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase0" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_5').IsSet)]" fontsize = 16 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1" visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_5').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_5').IsSet))]" fontsize = 16 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_5').IsSet]" fontsize = 16 }
+          text_single = { autoresize = yes fontsize = 15 raw_text = "[Localize('aosong_terrain_ui_open')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_opened_5').GetValue|0] / 10    [Localize('aosong_terrain_ui_water')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_wet_5').GetValue|0] / 0" }
+          text_single = { autoresize = yes fontsize = 15 raw_text = "[Localize('aosong_terrain_ui_plant')] [SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_veg_5').GetValue|0] / 71" }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1_5_next" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_5').IsSet)]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase1_5_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_5').IsSet]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_5_locked" visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_5').IsSet)]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_5_next" visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_5').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_5').IsSet))]" fontsize = 14 }
+          text_single = { autoresize = yes text = "aosong_terrain_ui_phase2_5_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_5').IsSet]" fontsize = 14 }
+        }
+      }
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 8
+        text_single = { autoresize = yes text = "aosong_terrain_ui_anchor_intro" fontsize = 14 }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_anchors5" fontsize = 14 }
+        expand = {}
+        button_minimize = {
+          datacontext = "[GetLocationByKey('gogodala')]"
+          visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_loc_5').IsSet]"
+          size = { 25 25 }
+          blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/goto.dds" texture_density = 2 }
+          action_tooltip = { title = "aosong_terrain_ui_goto_5" on_action = "[PanToLocation(Location.Self)]" }
+          tooltipwidget = { BasicFunctionalTooltip = {} }
+          using = snd_UI_backward
+        }
+      }
+      hbox = {
+        layoutpolicy_horizontal = expanding
+        ignoreinvisible = yes
+        spacing = 6
+        ast_action = { visible = "[Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_5').IsSet)]" blockoverride "ast_label" { text = "aosong_terrain_ui_started" } }
+        ast_action = { visible = "[And(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage1_5').IsSet, Not(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_5').IsSet))]" blockoverride "ast_label" { text = "aosong_terrain_ui_next" } }
+        text_single = { autoresize = yes text = "aosong_terrain_ui_done" visible = "[SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('aosong_terrain_ui_stage2_5').IsSet]" fontsize = 17 }
+        expand = {}
+      }
+    }
+            }
+          }
+        }
+      }
+    }
+					}
+					card_common = {
+						blockoverride "card_bg" { using = bg_paper_card_situations }
+						blockoverride "header_decor_templates" {
 							using = bg_card_header_01_government
 							using = bg_cabinet_card_frame
 						}
@@ -200,7 +524,7 @@ situation_panel = {
 									datamodel = "[ActionGroup.GetActions]"
 									item = {
 										vbox = {
-											visible = "[Not(EqualTo_string(GenericAction.GetKey, 'aosong_tianren_reclaim'))]"
+											visible = "[Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_location_stop'), Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_province_stop'), Or(EqualTo_string(GenericAction.GetKey, 'aosong_resettle_area_stop'), EqualTo_string(GenericAction.GetKey, 'aosong_resettle_region_stop'))))]"
 											layoutpolicy_horizontal = expanding
 											ignoreinvisible = yes
 											spacing = 8

@@ -1,0 +1,30 @@
+﻿lab436_model_state_1 = {
+ location:manjimup = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage1 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+ location:nhanta = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage1 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+ location:manjimup = { remove_vfx = "hz436_native_bridge_fallback" }
+ location:nhanta = { remove_vfx = "hz436_native_bridge_fallback" }
+}
+lab436_model_state_2 = {
+ location:gunindiri = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage2 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+ location:hz_spring_26 = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage2 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+ location:gunindiri = { remove_vfx = "hz436_native_bridge_fallback" }
+}
+lab436_model_state_3 = {
+ location:hz42_hz37_hz_dry_38_01_01 = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage3 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+ location:wemba_wemba = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage3 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+}
+lab436_model_state_4 = {
+ location:hz42_marbul_01 = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage4 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+ location:builoo = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage4 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+}
+lab436_model_state_5 = {
+ location:zimakani_jungle = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage5 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+ location:niksek_jungle = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage5 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+ location:iau_jungle = { remove_vfx = "hz436_construction" if = { limit = { situation:lab_tianren = { var:lab_stage5 = 1 } } add_vfx = { name = "hz436_construction" duration = 0 } } }
+}
+lab436_test_native_weir_fallback = {
+ location:manjimup = { remove_vfx = "hz436_ancient_weir" remove_vfx = "hz436_native_bridge_fallback" if = { limit = { situation:lab_tianren = { var:lab_stage1 >= 1 } } add_vfx = { name = "hz436_native_bridge_fallback" duration = 0 } } }
+ location:nhanta = { remove_vfx = "hz436_ancient_weir" remove_vfx = "hz436_native_bridge_fallback" if = { limit = { situation:lab_tianren = { var:lab_stage1 >= 1 } } add_vfx = { name = "hz436_native_bridge_fallback" duration = 0 } } }
+ location:gunindiri = { remove_vfx = "hz436_ancient_weir" remove_vfx = "hz436_native_bridge_fallback" if = { limit = { situation:lab_tianren = { var:lab_stage2 >= 1 } } add_vfx = { name = "hz436_native_bridge_fallback" duration = 0 } } }
+}
+lab436_refresh_models = { lab436_model_state_1 = yes lab436_model_state_2 = yes lab436_model_state_3 = yes lab436_model_state_4 = yes lab436_model_state_5 = yes }

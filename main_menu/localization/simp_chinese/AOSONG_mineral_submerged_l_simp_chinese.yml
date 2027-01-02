@@ -1,0 +1,4 @@
+﻿l_simp_chinese:
+ aosong_mineral_submerged:0 "矿区已淹没"
+ STATIC_MODIFIER_NAME_aosong_mineral_submerged:0 "矿区已淹没"
+ aosong_mineral_submerged_desc:0 "湖泊蓄水后，该处矿产不再可开发。"

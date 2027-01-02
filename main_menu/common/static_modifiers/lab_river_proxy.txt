@@ -1,0 +1,1 @@
+﻿lab_river_irrigation_proxy = { game_data = { category = location } local_food_production_mult = 0.05 }

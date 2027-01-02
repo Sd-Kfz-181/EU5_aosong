@@ -1,0 +1,26 @@
+﻿l_simp_chinese:
+ lab_gate_notice.t: "特许殖民地遭撤销"
+ lab_gate_notice.a: "待工程完成后再来"
+ hz_gate_01_province: "西沙北缘"
+
+ hz_gate_04_province: "沙海诸泉"
+ hz_gate_05_province: "西沙南道"
+ hz_gate_06_province: "北境双泉"
+ hz_gate_07_province: "北境三泉"
+ hz_gate_08_province: "北原南道"
+ hz_gate_12_province: "赤沙泉道"
+ hz_gate_15_province: "东泽三泉"
+ hz_gate_19_province: "中原双泉"
+ hz_gate_20_province: "中部三道"
+ hz_gate_22_province: "东部沙原"
+ hz_gate_23_province: "梅凯奥山口"
+ hz_gate_24_province: "尼克塞克山口"
+ lab_gate_notice.1.desc: "目标省份尚未开放，本月已撤销该省的殖民章程。请在西澳二期土地改造完成后重新申请。已取得的土地不受影响。"
+ lab_gate_notice.2.desc: "目标省份尚未开放，本月已撤销该省的殖民章程。请在北澳二期土地改造完成后重新申请。已取得的土地不受影响。"
+ lab_gate_notice.3.desc: "目标省份尚未开放，本月已撤销该省的殖民章程。请在中澳二期土地改造完成后重新申请。已取得的土地不受影响。"
+ lab_gate_notice.4.desc: "目标省份尚未开放，本月已撤销该省的殖民章程。请在东澳二期土地改造完成后重新申请。已取得的土地不受影响。"
+ lab_gate_notice.5.desc: "目标省份尚未开放，本月已撤销该省的殖民章程。请在新几内亚一期开路完成后重新申请。已取得的土地不受影响。"
+
+ lab_gate_notice.6.desc: "本工程省需北澳一期及中澳二期完成后开放，殖民章程已撤销。届时请重新申请，已取得土地不受影响。"
+
+ hz_boundary_fringe6_province: "塔纳米东缘"

@@ -1,0 +1,161 @@
+﻿aosong_port_yaowangang_phase1 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 9
+ local_merchant_capacity = 0.9
+ local_port_cost_distance_impact = -0.045
+ local_monthly_development_modifier = 0.045
+}
+
+aosong_port_yaowangang_phase2 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 15
+ local_merchant_capacity = 1.5
+ local_port_cost_distance_impact = -0.075
+ local_monthly_development_modifier = 0.075
+}
+
+aosong_port_xufugang_phase1 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 6
+ local_merchant_capacity = 0.6
+ local_port_cost_distance_impact = -0.03
+ local_monthly_development_modifier = 0.03
+}
+
+aosong_port_xufugang_phase2 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 10
+ local_merchant_capacity = 1
+ local_port_cost_distance_impact = -0.05
+ local_monthly_development_modifier = 0.05
+}
+
+aosong_port_suchuangangqu_phase1 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 6
+ local_merchant_capacity = 0.6
+ local_port_cost_distance_impact = -0.03
+ local_monthly_development_modifier = 0.03
+}
+
+aosong_port_suchuangangqu_phase2 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 10
+ local_merchant_capacity = 1
+ local_port_cost_distance_impact = -0.05
+ local_monthly_development_modifier = 0.05
+}
+
+aosong_port_xinghengang_phase1 = {
+ game_data = { category = location }
+ free_building_levels = 15
+ local_merchant_capacity = 1.5
+ local_port_cost_distance_impact = -0.075
+ local_monthly_development_modifier = 0.075
+}
+
+aosong_port_xinghengang_phase2 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 25
+ local_merchant_capacity = 2.5
+ local_port_cost_distance_impact = -0.125
+ local_monthly_development_modifier = 0.125
+}
+
+aosong_port_beibinggangqu_phase1 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 9
+ local_merchant_capacity = 0.9
+ local_port_cost_distance_impact = -0.045
+ local_monthly_development_modifier = 0.045
+}
+
+aosong_port_beibinggangqu_phase2 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 15
+ local_merchant_capacity = 1.5
+ local_port_cost_distance_impact = -0.075
+ local_monthly_development_modifier = 0.075
+}
+
+aosong_port_jiangzhougang_phase1 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 6
+ local_merchant_capacity = 0.6
+ local_port_cost_distance_impact = -0.03
+ local_monthly_development_modifier = 0.03
+}
+
+aosong_port_jiangzhougang_phase2 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 10
+ local_merchant_capacity = 1
+ local_port_cost_distance_impact = -0.05
+ local_monthly_development_modifier = 0.05
+}
+
+aosong_port_xingangang_phase1 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 12
+ local_merchant_capacity = 1.2
+ local_port_cost_distance_impact = -0.06
+ local_monthly_development_modifier = 0.06
+}
+
+aosong_port_xingangang_phase2 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 20
+ local_merchant_capacity = 2
+ local_port_cost_distance_impact = -0.1
+ local_monthly_development_modifier = 0.1
+}
+
+aosong_port_jiuzhougang_phase1 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 12
+ local_merchant_capacity = 1.2
+ local_port_cost_distance_impact = -0.06
+ local_monthly_development_modifier = 0.06
+}
+
+aosong_port_jiuzhougang_phase2 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 20
+ local_merchant_capacity = 2
+ local_port_cost_distance_impact = -0.1
+ local_monthly_development_modifier = 0.1
+}
+
+aosong_port_tianmengang_phase1 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 9
+ local_merchant_capacity = 0.9
+ local_port_cost_distance_impact = -0.045
+ local_monthly_development_modifier = 0.045
+}
+
+aosong_port_tianmengang_phase2 = {
+ game_data = { category = location }
+ max_ships_built_at_same_time = 1
+ free_building_levels = 15
+ local_merchant_capacity = 1.5
+ local_port_cost_distance_impact = -0.075
+ local_monthly_development_modifier = 0.075
+}
+
